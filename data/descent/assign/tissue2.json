@@ -49,6 +49,16 @@
    "over": {
     "capillary": "vessel_wall"
    }
+  },
+  "dense_connective": {
+   "over": {
+    "ground": "water"
+   }
+  },
+  "dog_olfactory_epithelium": {
+   "over": {
+    "mucus": "water"
+   }
   }
  }
 }
