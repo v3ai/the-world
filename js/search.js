@@ -293,7 +293,7 @@
     if (!m) return ['Card', 'No 3D model yet; here is what it is'];
     if (e.fc) return ['Card', 'No 3D model of it yet; here is what it is'];   // its place in the app is only loosely related (tools/search/force_card.txt): the card opens, the camera stays
     if (m === 'place' || (m === 'via' && !e.wh)) return ['Card', 'No 3D model of it yet' + (e.wh ? '; it also flies to ' + e.wh : '')];
-    if (m === 'scene') return ['Tissue close-up', `Fly to the part that holds it, then look inside: “${e.wh}”`];
+    if (m === 'scene') return ['Tissue close-up', e.ht ? `Fly to the ${e.ht}'s ${e.hv || 'part'}, then look inside: “${e.wh}”` : `Fly to the part that holds it, then look inside: “${e.wh}”`];
     if (m === 'thing') return ['Model of a thing', `Fly to it in ${e.wh}, with its card`];
     const to = e.wh ? 'Fly to ' + e.wh + ', with its card' : 'Fly to where it happens, with its card';
     return [{ phone: 'Part of your phone', particle: 'Particle', place: 'Topic with a place', molecule: 'Topic with a molecule', crystal: 'Topic with a crystal', atom: 'Element', park: 'In the park', body: 'Body part', via: 'Topic with a place', goto: 'Topic with a place' }[m] || 'Topic',
@@ -443,7 +443,13 @@
     const good = res.results.filter(r => r.band === 0), weak = res.results.filter(r => r.band === 1);
     const take = (list, caps) => { const cnt = {}, o = []; list.forEach(r => { const g = r.e.g; cnt[g] = (cnt[g] || 0) + 1; if (cnt[g] <= (caps[g] || 3)) o.push(r); }); return o; };
     // one row for one thing: a row with the same shown name, group and kind as one above it is dropped (the same pond or oak found through two routes)
-    const seen = new Set(), uniq = r => { const d = describe(r), k = SC.displayTitle(r.e).toLowerCase() + '|' + r.e.g + '|' + d[0]; if (seen.has(k)) return false; seen.add(k); return true; };
+    const seen = new Set(), seenT = new Set(), seenS = new Set(), modelT = new Set(res.results.filter(r => r.e.g === 'model').map(r => SC.displayTitle(r.e).toLowerCase()));
+    const uniq = r => {
+      const d = describe(r), t = SC.displayTitle(r.e).toLowerCase(), k = t + '|' + r.e.g + '|' + d[0]; if (seen.has(k)) return false;
+      if (r.e.m === 'scene' && r.e.sc) { if (seenS.has(r.e.sc)) return false; seenS.add(r.e.sc); }   // the tendon, its tissue and the tissue's close-up are one place: one row
+      else if (r.e.g === 'card' || r.e.g === 'lab') { if (modelT.has(t) || seenT.has(t)) return false; seenT.add(t); }   // "Mars" the planet and "Mars" the card: the model's row opens the card too
+      seen.add(k); return true;
+    };
     const rows = take(good.filter(uniq), CAP).concat(good.length >= 4 ? [] : take(weak.filter(uniq), { model: 3, card: 3, lab: 2, trail: 2 }).slice(0, 4)); // loose matches only when there are few good ones
     const rank = r => r.band === 1 ? 9 : { model: 0, card: 1, lab: 1, trail: 2, book: 3 }[r.e.g] ?? 4;   // one group head per group: rows of a group stay together, in their own order
     return rows.map((r, i) => [r, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(x => x[0]);
@@ -475,7 +481,7 @@
       rows.forEach((r, idx) => { if (r.note) { if (shown.has(r.note)) r.note = ''; else shown.add(r.note); } const g = r.band === 1 ? 'weak' : (r.e.g === 'lab' ? 'card' : r.e.g); if (g !== cur) { if (ul) ul += '</ul>'; cur = g; ul += `<div class="sgh">${g === 'weak' ? 'Related' : GROUP_TITLE[g]}</div><ul role="presentation">`; } ul += row(r, idx); });
       h += ul + '</ul>';
     }
-    const weakRows = res.weak.filter(r => !rows.some(x => x.e.id === r.e.id));   // a card already listed above is not listed again as "mentioned"
+    const tShown = new Set(rows.map(x => SC.displayTitle(x.e).toLowerCase())), weakRows = res.weak.filter(r => { const t = SC.displayTitle(r.e).toLowerCase(); if (rows.some(x => x.e.id === r.e.id) || tShown.has(t)) return false; tShown.add(t); return true; });   // a card already listed above is not listed again as "mentioned"
     if (weakRows.length && rows.filter(r => r.band === 0).length < 3) {
       S.weakRows = weakRows; const base = rows.length;
       h += `<div class="sgh">Mentioned in these cards</div><ul role="presentation">${weakRows.map((r, k) => { S.rows.push(r); return row(Object.assign({ near: false, note: '' }, r), base + k); }).join('')}</ul>`;

@@ -143,13 +143,13 @@ const SCENES = [];
     const sc = typeof c.scene === 'string' ? c.scene : c.scene && c.scene.type ? c.scene.type + ':' + (c.scene.id || c.scene.kind || '') : '';
     if (/^tissue2?:./.test(sc) && !(c.scene && c.scene.variant)) (matScene[k] = matScene[k] || []).push(sc);
   }));
-  const hostsOf = {}; const addHost = (key, node, why) => { if (node && NODE[node] && flies(node)) (hostsOf[key] = hostsOf[key] || []).push({ node, why }); };
-  const things = J('data/things/index.json').things.map(t => t.id), partNode = {};
-  things.forEach(t => { const def = J(`data/things/${t}/thing.json`); partNode[t] = Object.fromEntries(def.parts.map(p => [p.id, p.node])); def.parts.forEach(p => { if (p.deeper && p.deeper.type === 'tissue2') addHost('tissue2:' + p.deeper.id, p.node, `${t}.${p.id} deeper`); }); });
+  const hostsOf = {}; const addHost = (key, node, why, thing) => { if (node && NODE[node] && flies(node)) (hostsOf[key] = hostsOf[key] || []).push({ node, why, thing }); };
+  const things = J('data/things/index.json').things.map(t => t.id), partNode = {}, thingTitle = {};
+  things.forEach(t => { const def = J(`data/things/${t}/thing.json`); partNode[t] = Object.fromEntries(def.parts.map(p => [p.id, p.node])); thingTitle[t] = String(def.title || def.label || t).toLowerCase(); def.parts.forEach(p => { if (p.deeper && p.deeper.type === 'tissue2') addHost('tissue2:' + p.deeper.id, p.node, `${t}.${p.id} deeper`, t); }); });
   ['body', 'organ'].concat(things).forEach(k => {
     if (!exists(`data/descent/assign/${k}.json`)) return; const a = J(`data/descent/assign/${k}.json`);
-    Object.entries(a.ids || {}).forEach(([pid, m]) => (matScene[typeof m === 'string' ? m : ''] || []).forEach(sc => addHost(sc, partNode[k] ? partNode[k][pid] : pid, `${k}.${pid} -> ${m}`)));
-    Object.entries(a.nodes || {}).forEach(([nid, m]) => (matScene[typeof m === 'string' ? m : ''] || []).forEach(sc => addHost(sc, nid, `${k} node ${nid} -> ${m}`)));
+    Object.entries(a.ids || {}).forEach(([pid, m]) => (matScene[typeof m === 'string' ? m : ''] || []).forEach(sc => addHost(sc, partNode[k] ? partNode[k][pid] : pid, `${k}.${pid} -> ${m}`, partNode[k] ? k : '')));
+    Object.entries(a.nodes || {}).forEach(([nid, m]) => (matScene[typeof m === 'string' ? m : ''] || []).forEach(sc => addHost(sc, nid, `${k} node ${nid} -> ${m}`, partNode[k] ? k : '')));
   });
   const lines = f => exists(f) ? fs.readFileSync(path.join(root, f), 'utf8').split('\n').map(l => l.replace(/#.*/, '').trim()).filter(Boolean) : [];
   const HOST_OVERRIDE = {}; lines('tools/search/scene_hosts.txt').forEach(l => { const [a, b] = l.split(/\s*=>\s*/); if (b === 'none') { HOST_OVERRIDE[a] = null; return; } if (!NODE[b] || !flies(b)) { console.error('scene_hosts.txt: ' + b + ' is not a card that flies'); process.exit(1); } HOST_OVERRIDE[a] = b; });
@@ -159,15 +159,15 @@ const SCENES = [];
   [...keys].sort().forEach(key => {
     const [type, id] = key.split(':'); let node, title;
     if (type === 'tissue2') { const d = J(`data/things/tissues/${id}.json`); node = d.node; title = d.title; } else { node = TISSUE_NODE[id]; title = node && NODE[node] && NODE[node].title; }
-    const host = HOST_OVERRIDE[key] === null ? [] : HOST_OVERRIDE[key] ? [{ node: HOST_OVERRIDE[key], why: 'scene_hosts.txt' }] : hostsOf[key] || [];
+    const host = HOST_OVERRIDE[key] === null ? [] : HOST_OVERRIDE[key] ? [{ node: HOST_OVERRIDE[key], why: 'scene_hosts.txt', thing: (hostsOf[key] || []).find(h => h.node === HOST_OVERRIDE[key])?.thing }] : hostsOf[key] || [];
     if (!host.length || !node || !NODE[node]) return;
-    SCENES.push({ key, title, node, host: host[0].node, why: host[0].why, cards: [node].concat(EXTRA[key] || []).filter(c => NODE[c]) });
+    SCENES.push({ key, title, node, host: host[0].node, thing: host[0].thing ? thingTitle[host[0].thing] : '', why: host[0].why, cards: [node].concat(EXTRA[key] || []).filter(c => NODE[c]) });
   });
   console.log(`tissue close-ups: ${SCENES.length} scenes with a way in`);
   const taken = new Set();
   SCENES.forEach(sc => sc.cards.forEach(c => {
     const e = E.find(x => x.id === 'node:' + c); if (!e || e.g === 'model' || taken.has(c) || c === sc.host) return;   // a card that already flies somewhere keeps that
-    taken.add(c); e.g = 'model'; e.m = 'scene'; e.sc = sc.key; e.via = sc.host; e.wh = sc.title; delete e.fc;
+    taken.add(c); e.g = 'model'; e.m = 'scene'; e.sc = sc.key; e.via = sc.host; e.wh = sc.title; if (sc.thing) { e.ht = sc.thing; e.hv = String((NODE[sc.host] || {}).title || '').toLowerCase(); } delete e.fc;
   }));
 }
 const byId = new Map(E.map(e => [e.id, e]));
