@@ -55,10 +55,11 @@
 <div id="push" class="glass"><span id="pushT"></span></div>
 <div id="tip"></div>
 <div id="toasts"></div>
-<div id="fade"></div>
-<div id="help" role="dialog" aria-label="How to use The World">
+<div id="fade"><p id="bootNote" role="status">Building the world&hellip;</p></div>
+<div id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
   <div class="card">
-    <h1>Everything, at its true size.</h1>
+    <div class="hhead"><h1 id="helpTitle">Everything, at its true size.</h1><button class="hx" id="helpX" type="button" title="Close this introduction (Escape)">Close</button></div>
+    <div class="hbody">
     <p class="lead">A proton, a cell, a park, the Earth, the Milky Way: one world you can zoom through. Here is all you need.</p>
     <ol class="steps">
       <li><b>Scroll to zoom.</b><span>Scroll, or pinch on a phone, to move toward whatever is under the pointer. You can keep going in or out across more than 40 powers of ten. Drag to look around.</span></li>
@@ -66,18 +67,48 @@
       <li><b>Watch the ruler.</b><span>The scale down the left edge shows how big your view is. Click a place on it, such as Your skin, London or the Milky Way, to fly there. On a phone, tap the strip, or choose Library and open Places on the scale.</span></li>
     </ol>
     <div class="grid">
-      <span class="key">Where am I?</span><span>The path at the top of the panel (Universe, Milky Way, Earth and so on) shows where you are. Click a step to fly out to it, or press Back to return.</span>
+      <span class="key">Where am I?</span><span>The path at the top of the panel (Universe, Milky Way, Earth and so on) shows where you are. Click a step to fly out to it, or press Back to return. The address in your browser follows you, so the browser's Back button, a reload or a shared link brings you to the same place.</span>
       <span class="key">One panel</span><span>Everything to read is in the panel on the right: the place you are in, the thing you selected, a question trail, notes on what a picture is. Minimise folds it to a tab at the edge; it then stays folded until you click a thing or the tab.</span>
       <span class="key">Find anything</span><span>Use the search field at the top right (heart, gold, caffeine, London, mitosis, a battery) to find places, elements, molecules, topics and 51 open textbooks. Library lists them to browse.<span class="kb"> Press / from anywhere to jump to the field.</span></span>
-      <span class="key">Speed meter</span><span>Add ?stats=1 to the address to see frames per second and what the drawing costs (Shift+P on a keyboard). On a phone the panel scrolls, and Hide closes it.</span>
+      <span class="key">Two pictures</span><span>Realistic, in the top bar, switches between the illustrated picture and a realistic one. The page reloads in the other picture, at the same place.</span>
       <span class="key">Tours and tracks</span><span>Tour in or Tour out flies the whole way, one stop at a time. Tracks are guided paths through a subject.</span>
     </div>
-    <button class="go" id="goBtn">Start exploring</button>
     <div class="fine">Illustrations say on screen when they are simplified. Reopen this page any time with Help.</div>
+    </div>
+    <div class="hfoot"><button class="go" id="goBtn" type="button">Start exploring</button><span class="kb">or press Escape</span></div>
   </div>
 </div>
+<script>
+/* The welcome card answers at once, before the 3D engine has loaded: Start, Close, a click outside the card and Escape all close it, and it is
+   shown once per browser (a reload, the Realistic button or a shared link does not bring it back; Help does). */
+(function () {
+  var h = document.getElementById('help'), K = 'cz3_seenHelp', seen = false;
+  try { seen = localStorage.getItem(K) === 'true'; } catch (e) { }
+  if (seen) h.classList.add('hide'); else { try { localStorage.setItem(K, 'true'); } catch (e) { } }
+  function shut() {
+    if (h.classList.contains('hide')) return; h.classList.add('hide');
+    var c = document.getElementById('c'); if (c) try { c.focus({ preventScroll: true }); } catch (e) { }
+  }
+  window.helpShut = shut;
+  window.helpOpen = function () { h.classList.remove('hide'); var g = document.getElementById('goBtn'); if (g) g.focus({ preventScroll: true }); };
+  document.getElementById('goBtn').addEventListener('click', shut);
+  document.getElementById('helpX').addEventListener('click', shut);
+  h.addEventListener('click', function (e) { if (e.target === h) shut(); });
+  addEventListener('keydown', function (e) {
+    if (h.classList.contains('hide')) return;
+    if (e.key === 'Escape') { e.stopPropagation(); shut(); return; }   // only the card: Escape here does not also leave a trail or close a card behind it
+    if (e.key !== 'Tab') return;   /* a dialog keeps the keyboard inside it while it is open */
+    var f = [].filter.call(h.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])'), function (x) { return x.offsetParent !== null; });
+    if (!f.length) return; var a = f[0], z = f[f.length - 1];
+    if (!h.contains(document.activeElement)) { e.preventDefault(); a.focus(); }
+    else if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+  }, true);
+  if (!seen) document.getElementById('goBtn').focus({ preventScroll: true });
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>if(!window.THREE)document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;z-index:99;font:16px Inter">Could not load the 3D engine. Please check your connection and reload.</div>');</script>
+<script>if(!window.THREE)document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;z-index:99;font:16px/1.5 \'IBM Plex Sans\',system-ui,sans-serif">Could not load the 3D engine. Please check your connection and reload.</div>');</script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/Pass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
