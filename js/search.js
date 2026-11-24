@@ -403,7 +403,11 @@
     if (typeof closePops === 'function') closePops();
     if (c === 'mol') { placeGo('mol:' + key); afterFlight(() => { const F = cam.A; if (F && F.info && F.type === 'mol') openInfoOf(F.info, F); }); return true; }
     if (c === 'crystal') { placeGo('crystal:' + key); afterFlight(() => { const F = cam.A; if (F && F.info && F.type === 'crystal') openInfoOf(F.info, F); }); return true; }
-    if (c === 'el') { goToNode('at_el_' + key); return true; }
+    if (c === 'el') {   // the atom's card opens as the flight begins; on a phone it was closed again when the atom came into view, so the row's promise ("with its card") is kept after the flight
+      const cid = 'at_el_' + key; goToNode(cid);
+      afterFlight(() => { try { if (typeof infoState !== 'undefined' && !(infoState && infoState.node === cid) && NODE[cid]) showBodyNode(cid, null); } catch (er) { } });
+      return true;
+    }
     if (c === 'node') { if (!NODE[key]) return false; if (e.m === 'scene' && e.via) return sceneFlight(e); const RL = e.rl && LANDMARKS.find(l => l.label === e.rl); if (RL) { RL.go(); afterFlight(() => { try { showBodyNode(key, null); } catch (er) { } }); return true; } if (e.fc && typeof showBodyNode === 'function') showBodyNode(key, null); else goToNode(key); return true; }   // "the genetic code" opened its card and flew to a methionine molecule, the amino acid of the start codon: a card whose place is only loosely related does not move the camera
     if (c === 'kn') { (typeof loadKnowledge === 'function' ? loadKnowledge() : Promise.resolve()).then(() => showNode(key)); return true; }
     if (c === 'lm') { const L = LANDMARKS.find(l => l.label === key); if (!L) return false; L.go(); if (e.card) afterFlight(() => openCardById(e.card)); return true; }
