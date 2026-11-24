@@ -104,6 +104,7 @@ function startView() {
   const park = FR.park;
   // make sure the chain down to the park exists and is placed
   chainOf(park).reverse().forEach(f => { f.ensure(); if (f.place) f.place(); });
+  fly = null; zoom.pending = 0; zoom.pivot = null; anchored.length = 0; ztDrop('start');   // a scroll made while the world was loading does not carry over into the first view
   cam.A = park; cam.T.set(0, 1.1, 0); cam.D = 7; cam.dir.set(.35, .28, 1).normalize(); cam.up.set(0, 1, 0);
   if (innerWidth <= 860 && innerHeight > innerWidth) { cam.T.set(.62, .95, .3); cam.D = 8.4; }   // a phone held upright sees a narrow strip: stand a little further back and look between the person and the dog, so the dog is not cut off at the edge
 }

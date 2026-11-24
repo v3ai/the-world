@@ -198,6 +198,7 @@ class Frame {
   constructor(o) {
     Object.assign(this, { name: '', unit: 1, radius: 1, r0: 0, r1: Infinity, parent: null, pos: new V3(), quat: new THREE.Quaternion(), children: [], opts: {}, dynamic: false, info: null, up: null, env: null }, o);
     this.built = false; this.alpha = 0; this.lastUsed = 0; this.cam = new THREE.PerspectiveCamera(50, W / H, 1e-3, 1e6);
+    this._o = o;   // the options it was made with: a scene made on the way down is made again from them when the address names it (js/engine_ui.js, THE ADDRESS)
   }
   ensure() {
     if (this.built) return;
@@ -814,6 +815,7 @@ function ztPivot(out) {
   return convertP(out, f, cam.A);
 }
 function zoomBy(lnDelta, x, y) {
+  if (!cam.A) return;   // the world is still being built: nothing to zoom yet
   lastInput = performance.now(); fly = null; cancelTour(); if (lnDelta < 0) camHold = null;
   if (lnDelta < 0 && x !== undefined && ztg.f && (Math.abs(x - ztg.x) > ZT_PX || Math.abs(y - ztg.y) > ZT_PX)) ztDrop('pointer moved');
   if (lnDelta < 0 && x !== undefined && ztg.f && zoom.pivot && anchored.includes(zoom.pivot)) {
@@ -1092,7 +1094,7 @@ function bindHold(el, dir) {
   el.addEventListener('pointerdown', start); el.addEventListener('pointerup', stop); el.addEventListener('pointerleave', stop); el.addEventListener('pointercancel', stop);
 }
 addEventListener('keydown', e => {
-  if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey || !cam.A) return;
   const k = e.key;
   if (k === '+' || k === '=') zoomBy(-.5, W / 2, H / 2);
   else if (k === '-' || k === '_') zoomBy(.5);
@@ -1473,6 +1475,7 @@ const SKY_IDS = new Set(['air', 'cmb']);   // the park's sky dome and the microw
 const isBackdrop = h => !!h.obj.userData.backdrop || ((h.obj.userData.priority ?? 1) < 0 && SKY_IDS.has(h.id));
 /* ts: when the click happened (the event's own time stamp), so that two clicks 200 ms apart are a double click even when a slow frame delivers the second one late */
 function onClick(x, y, touch, ts) {
+  if (!cam.A) return;
   const now = ts || performance.now(), lc = lastClick; _fsTok++; _fsPend = false;
   const near = lc && Math.hypot(x - lc.x, y - lc.y) < (touch ? DBL_PX_TOUCH : DBL_PX), dms = touch ? DBL_MS_TOUCH : DBL_MS, lms = touch ? DBL_LATE_MS_TOUCH : DBL_LATE_MS;
   /* measured from when the app had finished answering the first click (lc.done): on a busy phone the card of the first tap took 700 ms to draw, and the second

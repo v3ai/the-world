@@ -140,7 +140,8 @@ const DESCENT = (() => {
     const R = resolve(id, q && q.what); if (!R) return null;
     if (R.stop) return { stop: R };
     const f = sceneFrame(R.scene, T, P, R, q); if (!f) return null;
-    return { f: decorate(f, R), R };
+    decorate(f, R); f.dz.q = { what: (q && q.what) || null, id: (q && q.id) || null, node: (q && q.node) || null };   // what was pointed at: the address makes the scene again from the material and this (js/engine_ui.js, THE ADDRESS)
+    return { f, R };
   }
 
   /* ---------- the rule, as trySpawn calls it ---------- */

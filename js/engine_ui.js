@@ -66,6 +66,127 @@ function navBack() {
   } finally { navQuiet--; }
   navUpdate();
 }
+/* ================= THE ADDRESS =================
+   The place the visitor is in lives in the address, so that a reload, the Realistic button, the browser's Back and Forward and a shared link all
+   come back to it: #at=<frame>&t=<x,y,z>&d=<metres>&v=<x,y,z>[&n=<levels made on the way down>][&c=<the open card>]
+   - at: the deepest frame of the camera's chain that is built in advance, by its key in FR (park, body, earth ...) or its name under the nearest
+     one (park/English%20oak~2: the third of that name);
+   - n: the scenes made while zooming below it (soil, a crystal, an atom of it), each as the material it shows (js/descent.js) or the options its
+     frame was made with, and where it sits (base64 of JSON); they are made again on arrival, so the descent goes on from there as before;
+   - t, d, v: the camera's target in the deepest of those, its distance in metres, and the direction from the target to the eye;
+   - c: the card that is open (node:, kn: or info: and its id).
+   A new history entry is made when the visitor comes to rest somewhere that differs from the last entry (another frame or card, four times nearer
+   or further, or a view's width away); smaller changes only update the entry. Back and Forward fly to the entry's place. */
+const ADDR = { ready: false, restT: 0, t: 0, curS: '', last: null, applying: false, fkeys: null };
+const ADDR_KEYS = ['type', 'name', 'unit', 'radius', 'r0', 'r1', 'spawnD', 'pinned', 'opts', 'center', 'up', 'maxPolar', 'landOn', 'fineD', 'fineNext', 'core', 'faceUp'];
+const addrB64 = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const addrUnB64 = s => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))));
+/* a number to the precision that matters: q is the smallest step that can be seen */
+function addrN(v, q) { if (!isFinite(v) || Math.abs(v) < q) return '0'; return String(+v.toPrecision(Math.min(17, Math.max(3, Math.ceil(Math.log10(Math.abs(v) / q)) + 1)))); }
+const addrName = f => encodeURIComponent((f._o && f._o.name) || f.name || f.type);
+function addrFrameKey(f) {
+  if (!ADDR.fkeys) { ADDR.fkeys = new Map(); for (const k in FR) { const v = FR[k]; if (v instanceof Frame && !ADDR.fkeys.has(v)) ADDR.fkeys.set(v, k); } }
+  const k = ADDR.fkeys.get(f); if (k) return k;
+  if (!f.parent) return 'root';
+  const nm = addrName(f), same = f.parent.children.filter(c => !c.dynamic && addrName(c) === nm), i = same.indexOf(f);
+  return addrFrameKey(f.parent) + '/' + nm + (i > 0 ? '~' + i : '');
+}
+function addrFrameOf(key) {
+  const segs = String(key || '').split('/'); let f = segs[0] === 'root' ? ROOT : FR[segs[0]];
+  if (!(f instanceof Frame)) return null;
+  for (let i = 1; i < segs.length && f; i++) { const m = /^(.*)~(\d+)$/.exec(segs[i]), nm = m ? m[1] : segs[i], ix = m ? +m[2] : 0; f = f.children.filter(c => !c.dynamic && addrName(c) === nm)[ix] || null; }
+  return f;
+}
+/* how to make a scene made on the way down again: the material it shows, or the options its frame was made with */
+function addrRecipe(f) {
+  const p = f.pos.toArray().map(v => +v.toPrecision(10)), q = f.quat.toArray().map(v => +v.toPrecision(7));
+  if (f.dz && f.dz.material) return { m: f.dz.material, w: f.dz.q || null, p, q };
+  const o = f._o; if (!o || !FT[o.type]) return null;
+  const k = {}; for (const key of ADDR_KEYS) { const v = o[key]; if (v === undefined || typeof v === 'function') continue; k[key] = v && (v.isVector3 || v.isQuaternion) ? v.toArray() : v; }
+  return { o: k, p, q };
+}
+function addrBuild(P, r) {
+  let c = null;
+  try {
+    if (r.m && typeof DESCENT !== 'undefined' && DESCENT.spawnMat) c = DESCENT.spawnMat(P, r.m, new V3().fromArray(r.p), r.w || {});
+    else if (r.o && FT[r.o.type]) { const o = Object.assign({}, r.o); if (o.center) o.center = new V3().fromArray(o.center); if (o.up) o.up = new V3().fromArray(o.up); if (o.type === 'tissue2' && typeof thLoadTissue === 'function' && o.opts) thLoadTissue(o.opts.id); c = new Frame(o); }
+  } catch (e) { c = null; }
+  if (!c) return null;
+  c.pos.fromArray(r.p); c.quat.fromArray(r.q); c.dynamic = true; c.entered = true; c.keep = performance.now() + 60000; P.addChild(c);
+  return c;
+}
+const addrCardOk = k => /^(node|kn|info):./.test(k || '');
+function addrState() {
+  const A = cam.A; if (!A || !ROOT) return null;
+  let F = A; const dyn = []; while (F && F.dynamic) { dyn.unshift(F); F = F.parent; }
+  if (!F || !frameWithin(F, ROOT)) return null;
+  const recs = []; for (const f of dyn) { const r = addrRecipe(f); if (!r) break; recs.push(r); }
+  const B = recs.length ? dyn[recs.length - 1] : F;   // a level that cannot be made again: the place is given in the one above it
+  const T = convertP(cam.T.clone(), A, B), dir = convertD(cam.dir.clone(), A, B), q = cam.D / B.unit * 1e-3, at = addrFrameKey(F);
+  const card = curCard && addrCardOk(curCard.key) ? curCard.key : '';
+  const s = 'at=' + at + (recs.length ? '&n=' + addrB64(JSON.stringify(recs)) : '') + '&t=' + [T.x, T.y, T.z].map(v => addrN(v, q)).join(',') + '&d=' + +cam.D.toPrecision(4) + '&v=' + [dir.x, dir.y, dir.z].map(v => +v.toFixed(4)).join(',') + (card ? '&c=' + encodeURIComponent(card) : '');
+  return { s, sig: at + '|' + recs.map(r => r.m || r.o.type).join(',') + '|' + card, frame: B, T, D: cam.D };
+}
+/* write the place into the address: a new entry when it differs enough from the last one, else the same entry updated */
+function addrWrite(force) {
+  const st = addrState(); if (!st) return; ADDR.t = performance.now();
+  if (st.s === ADDR.curS) { if (ADDR.applying || !ADDR.last) ADDR.last = { sig: st.sig, D: st.D, T: st.T.clone(), frame: st.frame }; ADDR.applying = false; return; }
+  const L = ADDR.last, big = !!L && (L.sig !== st.sig || Math.abs(Math.log(st.D / L.D)) > Math.log(4) || (L.frame === st.frame && st.T.distanceTo(L.T) * st.frame.unit > Math.max(st.D, L.D)));
+  try { if (big && !ADDR.applying && !force) history.pushState(null, '', '#' + st.s); else history.replaceState(null, '', '#' + st.s); } catch (e) { }
+  ADDR.curS = st.s; if (!L || big || ADDR.applying) ADDR.last = { sig: st.sig, D: st.D, T: st.T.clone(), frame: st.frame };
+  ADDR.applying = false;
+}
+/* from the main loop: once the camera has been still for a moment */
+function addrTick(now) {
+  if (!ADDR.ready) return;
+  if (fly || Math.abs(zoom.pending) > 1e-3 || pointers.size || holdZoom || tour) { ADDR.restT = now; return; }
+  if (now - ADDR.restT < 600 || now - ADDR.t < 400) return;
+  addrWrite(false);
+}
+function addrParse(hash) {
+  const h = String(hash || '').replace(/^#/, ''); if (!/(^|&)at=/.test(h)) return null;
+  const st = {}; for (const kv of h.split('&')) { const i = kv.indexOf('='); if (i > 0) st[kv.slice(0, i)] = kv.slice(i + 1); }
+  const nums = s => String(s || '').split(',').map(Number);
+  try {
+    const t = nums(st.t), v = nums(st.v), d = +st.d;
+    if (t.length !== 3 || t.some(x => !isFinite(x)) || !(d > 0)) return null;
+    return { at: st.at, n: st.n ? JSON.parse(addrUnB64(st.n)) : [], T: new V3(...t), D: clamp(d, MIN_D, MAX_D), dir: v.length === 3 && v.every(isFinite) && Math.hypot(...v) > .1 ? new V3(...v).normalize() : null, c: st.c ? decodeURIComponent(st.c) : '' };
+  } catch (e) { return null; }
+}
+/* go to a place from the address: at once (a reload, a link) or by flying (Back and Forward). Returns false when the place cannot be found. */
+function addrApply(st, flyIt) {
+  let F = addrFrameOf(st.at); if (!F) return false;
+  chainOf(F).reverse().forEach(f => { f.ensure(); safePlace(f); });
+  let T = st.T, made = 0;
+  for (const r of st.n || []) { const c = addrBuild(F, r); if (!c) { T = new V3().fromArray(r.p); break; } c.ensure(); F = c; made++; }
+  ADDR.applying = true; ADDR.restT = performance.now(); cancelTour();
+  if (flyIt) { navQuiet++; try { flyTo(F, T, st.D, () => addrCard(st.c), st.dir || undefined); } finally { navQuiet--; } }
+  else { closeInfo(); jumpTo(F, T, st.D); if (st.dir) { setCamDir(st.dir); keepAbove(cam.A); } setTimeout(() => addrCard(st.c), 400); }
+  return true;
+}
+/* the card the address names: a topic, a knowledge-map topic, or a thing of the scene (found among the pickables of what is drawn; things that are
+   still loading are waited for a few seconds) */
+function addrHit(id) {
+  for (const f of drawn) {
+    if (!f.root || !f.C) continue; let found = null;
+    f.root.traverse(o => { if (!found && o.userData && (o.userData.id === id || o.userData.node === id) && (o.userData.info || o.userData.infoFn || o.userData.node || f.pickables.includes(o))) found = o; });   // a pickable thing, or an object that carries a card (a molecule's own card hangs on its name)
+    if (found) return { frame: f, obj: found, id: found.userData.id, pointLocal: found.getWorldPosition(new V3()).add(f.C), hit: null };
+  }
+  return null;
+}
+function addrCard(k, tries = 0) {
+  if (!k || (curCard && curCard.key === k)) return;
+  const i = k.indexOf(':'), kind = k.slice(0, i), id = k.slice(i + 1);
+  try {
+    if (kind === 'kn') { loadKnowledge().then(() => { if (KN_BY_ID[id]) showNode(id); }); return; }
+    if (kind === 'info' && /^el_/.test(id) && typeof showElement === 'function') { showElement(id.slice(3)); return; }
+    const h = addrHit(id);
+    if (h) { selectHit(h); return; }
+    if (kind === 'node' && typeof NODE !== 'undefined' && NODE[id]) { showBodyNode(id, null); return; }
+    if (tries < 16) setTimeout(() => addrCard(k, tries + 1), 300);
+  } catch (e) { }
+}
+addEventListener('popstate', () => { if (!ADDR.ready) return; const st = addrParse(location.hash); if (st && addrApply(st, true)) ADDR.curS = location.hash.replace(/^#/, ''); });
 const CRUMB_NAME = { 'Observable universe': 'Universe', 'Human body': 'You', 'Greenwich, London': 'London' };
 function crumbGo(f) {
   cancelTour();
@@ -733,7 +854,7 @@ function loop(now) {
   renderAll(dt);
   PERF.gpuEnd();
   const tC = performance.now(); PERF.add('render', tC - tB);
-  updateLabels(); updateCaption(); updateRuler(); updateSelMark();
+  updateLabels(); updateCaption(); updateRuler(); updateSelMark(); addrTick(now);
   /* Hover. What can be picked changes when frames arrive, load their parts or fade in: that counts as a change of the view.
      The pick itself waits until the pointer has rested and the camera is still; while either moves, the tooltip is hidden. */
   let sig = drawn.length; for (const f of drawn) sig = (sig * 31 + (f.pickables ? f.pickables.length : 0) * 2 + (f.alpha >= .5 ? 1 : 0)) | 0;
@@ -787,22 +908,33 @@ async function startApp() {
   document.addEventListener('submit', e => { if (e.target && e.target.id === 'srchForm' && document.querySelector('#srchPanel .srow')) panelShow('search'); }, true);
   $('#bLabels').classList.toggle('off', !labelsOn);
   $('#bLabels').onclick = () => { labelsOn = !labelsOn; store.set('labels', labelsOn); $('#bLabels').classList.toggle('off', !labelsOn); };
-  /* Realistic / illustrated: the two pictures are built differently from the first shader on, so the choice is kept and the page reloads with it.
-     A look named in the address (?look=1 or 2) still wins for that visit; the button drops it from the address so the kept choice applies. */
+  /* Realistic / illustrated: the two pictures are built differently from the first shader on, so the choice is kept and the page reloads with it, at the
+     same place (the address holds it: THE ADDRESS, above). A look named in the address (?look=1 or 2) still wins for that visit; the button drops it from the
+     address so the kept choice applies, unless the browser cannot keep it (storage refused or full): then the address carries it. While the page reloads,
+     the button and the screen say so. */
   { const bl = $('#bLook'), real = typeof PERF !== 'undefined' && PERF.flags.look === '2';
     if (bl) { bl.classList.toggle('on', real); bl.classList.toggle('off', !real); bl.setAttribute('aria-pressed', real ? 'true' : 'false');
-      bl.onclick = () => { try { localStorage.setItem('world.look', real ? '1' : '2'); } catch (e) { }
-        const u = new URL(location.href); try { localStorage.getItem('world.look'); u.searchParams.delete('look'); } catch (e) { u.searchParams.set('look', real ? '1' : '2'); }
-        location.href = u.toString(); }; } }
-  $('#bHelp').onclick = () => $('#help').classList.remove('hide');
-  $('#goBtn').onclick = () => { $('#help').classList.add('hide'); store.set('seenHelp', true); canvas.focus(); };
+      bl.onclick = () => {
+        if (bl.disabled) return;
+        const want = real ? '1' : '2'; let kept = false;
+        try { addrWrite(true); } catch (e) { }
+        try { localStorage.setItem('world.look', want); kept = localStorage.getItem('world.look') === want; } catch (e) { kept = false; }
+        const u = new URL(location.href); if (kept) u.searchParams.delete('look'); else u.searchParams.set('look', want);
+        bl.disabled = true; bl.setAttribute('aria-busy', 'true'); bl.classList.add('busy'); bl.textContent = 'Loading\u2026';
+        const fd = $('#fade'), bn = $('#bootNote');
+        if (bn) { bn.textContent = want === '2' ? 'Loading the realistic picture, at the same place\u2026' : 'Loading the illustrated picture, at the same place\u2026'; bn.style.animation = 'none'; bn.style.opacity = '1'; }
+        if (fd) { fd.style.transition = 'opacity .3s'; fd.style.opacity = '1'; }
+        setTimeout(() => { if (u.href === location.href) location.reload(); else location.href = u.href; }, 120);   // the same address (only the kept choice changed): a reload, as an unchanged address with a place in it would not load again
+      }; } }
+  $('#bHelp').onclick = () => { if (typeof helpOpen === 'function') helpOpen(); else $('#help').classList.remove('hide'); };   // Start, Close, a click outside and Escape are wired in index.html, so the card answers before the engine has loaded
   $('#tourIn').onclick = () => startTour(true); $('#tourOut').onclick = () => startTour(false);
   $('#tourIn2').onclick = () => { closePops(); startTour(true); }; $('#tourOut2').onclick = () => { closePops(); startTour(false); }; // the same tours, from the Library panel (the ruler's buttons have no room on a phone)
   const speeds = [[1, 'Real time'], [60, '1 min per s'], [3600, '1 hour per s'], [86400, '1 day per s'], [86400 * 30, '1 month per s'], [0, 'Paused']];
   let si = 0; $('#timeS').onclick = () => { si = (si + 1) % speeds.length; timeSpeed = speeds[si][0]; $('#timeS').textContent = speeds[si][1]; };
   $('#timeNow').onclick = () => { simTime = Date.now(); };
-  if (store.get('seenHelp', false)) $('#help').classList.add('hide');
   startView();
+  { const st0 = addrParse(location.hash); if (st0 && !addrApply(st0, false)) startView(); }   // a reload, a link or the Realistic button: back to the place in the address
+  ADDR.ready = true; ADDR.restT = performance.now();
   if (PERF.flags.stats) PERF.show(true);
   const fade = $('#fade'); fade.style.transition = 'opacity 1.2s'; requestAnimationFrame(() => fade.style.opacity = 0);
   loadKnowledge();
