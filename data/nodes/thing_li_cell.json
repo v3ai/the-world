@@ -689,7 +689,7 @@
   "layers": {
    "basics": "The sheets are not dry. Every pore of the coatings and every hole of the separator is filled with a clear liquid, the electrolyte. It is a lithium salt dissolved in organic solvents that contain no water. The liquid is the road for lithium ions between the two electrodes. It does not let electrons through, and that is essential: the electrons must take the outside path, through the phone.",
    "deeper": "The usual salt is lithium hexafluorophosphate, LiPF<sub>6</sub>, at about one mole per litre, and the solvents are organic carbonates. One of them, ethylene carbonate, turned out to be the key to using graphite at all: on the first charge a little of it breaks down on the graphite and leaves a thin solid skin (the SEI) that stops the rest of the liquid from being consumed. Ethylene carbonate is solid at room temperature (it melts at 36.4 °C), so it is mixed with a runnier carbonate.",
-   "expert": "A standard research electrolyte is 1 M LiPF<sub>6</sub> in ethylene carbonate and dimethyl carbonate, 1 : 1 (\"LP30\"); the exact recipe of a commercial phone cell, including its additives, is not published. How fast the ions can move through the pores is one of the limits on how fast a cell can be charged. No model of these molecules has been built here yet."
+   "expert": "A standard research electrolyte is 1 M LiPF<sub>6</sub> in ethylene carbonate and dimethyl carbonate, 1 : 1 (\"LP30\"); the exact recipe of a commercial phone cell, including its additives, is not published. How fast the ions can move through the pores is one of the limits on how fast a cell can be charged. These molecules are not modelled here."
   },
   "facts": [
    [

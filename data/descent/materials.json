@@ -195,7 +195,7 @@
      "name": "a short chain of amino acids",
      "scene": "mol:polyglycine_5",
      "standIn": true,
-     "note": "{What}: made of protein, a chain of hundreds of amino acids of twenty kinds, folded into its own shape. No whole protein is built yet. Shown: five units of the simplest amino acid, glycine, joined the way every protein chain is joined.",
+     "note": "{What}: made of protein, a chain of hundreds of amino acids of twenty kinds, folded into its own shape. No whole protein is shown. Shown: five units of the simplest amino acid, glycine, joined the way every protein chain is joined.",
      "title": "A five-unit chain of glycine (stands in for a protein)"
     }
    ],
@@ -314,7 +314,7 @@
      "name": "phosphate, one building block of the mineral",
      "scene": "mol:phosphate",
      "standIn": true,
-     "note": "{What}: made hard by tiny crystals of a calcium phosphate mineral, hydroxyapatite. In bone the crystals are set in collagen fibres. Neither the crystal nor any collagen is built yet. Shown: one phosphate ion, a building block of the mineral, without its calcium.",
+     "note": "{What}: made hard by tiny crystals of a calcium phosphate mineral, hydroxyapatite. In bone the crystals are set in collagen fibres. Neither the crystal nor any collagen is shown. Shown: one phosphate ion, a building block of the mineral, without its calcium.",
      "title": "Phosphate ion (a building block of bone mineral)"
     }
    ],
@@ -329,7 +329,7 @@
      "name": "a short chain of amino acids",
      "scene": "mol:polyglycine_5",
      "standIn": true,
-     "note": "{What}: made mostly of collagen, three protein chains wound into a tight triple helix, with glycine at every third place along each chain. No protein is built yet. Shown: five units of glycine joined the way a protein chain is joined.",
+     "note": "{What}: made mostly of collagen, three protein chains wound into a tight triple helix, with glycine at every third place along each chain. No protein is shown. Shown: five units of glycine joined the way a protein chain is joined.",
      "title": "A five-unit chain of glycine (stands in for collagen)"
     }
    ],
@@ -381,7 +381,7 @@
       "cell": "fungal"
      },
      "standIn": true,
-     "note": "No fungal-cell scene is built yet: the generic animal-type cell stands in. A fungal cell also has a nucleus and mitochondria, but it is a long thread inside a rigid wall of chitin, which is not drawn. Some fungal threads have no cross-walls, so many nuclei share one thread; the picture has one nucleus."
+     "note": "No fungal-cell scene is shown: the generic animal-type cell stands in. A fungal cell also has a nucleus and mitochondria, but it is a long thread inside a rigid wall of chitin, which is not drawn. Some fungal threads have no cross-walls, so many nuclei share one thread; the picture has one nucleus."
     }
    ],
    "src": "card fa_hypha, fa_chitin; Wikipedia \"Hypha\" (https://en.wikipedia.org/wiki/Hypha: aseptate or coenocytic hyphae)"
@@ -1685,7 +1685,7 @@
    "title": "A spacecraft",
    "desc": "A machine, drawn here as a marker.",
    "card": null,
-   "stop": "{What}: drawn as a marker. No model of the spacecraft itself has been built."
+   "stop": "{What}: drawn as a marker. The spacecraft itself is not modelled."
   },
   "silicate_rock": {
    "title": "Silicate rock",
@@ -2500,7 +2500,7 @@
      "name": "graphite, a stand-in for the carbon",
      "material": "graphite",
      "standIn": true,
-     "note": "{What}: carbon added to carry the electrons (carbon nanotubes were seen in a phone cell). A nanotube is a sheet of carbon rings rolled into a tube; shown instead: flat sheets of the same rings, as in graphite. No nanotube model has been built."
+     "note": "{What}: carbon added to carry the electrons (carbon nanotubes were seen in a phone cell). A nanotube is a sheet of carbon rings rolled into a tube; shown instead: flat sheets of the same rings, as in graphite. No nanotube is modelled."
     }
    ],
    "src": "card licell_cathode (Loveridge et al. 2018: carbon nanotubes on the Note 7 cathode)"
@@ -2688,7 +2688,7 @@
      "name": "cellulose",
      "material": "cellulose",
      "standIn": true,
-     "note": "{What}: cork cells are dead, their walls mostly suberin, a waxy polyester, with lignin. Neither is built yet. Shown instead: cellulose, the material of ordinary plant cell walls."
+     "note": "{What}: cork cells are dead, their walls mostly suberin, a waxy polyester, with lignin. Neither is shown. Shown instead: cellulose, the material of ordinary plant cell walls."
     }
    ],
    "src": "Pereira 2013, BioResources 8(2) (cork: suberin about 40%, lignin 22%)"
