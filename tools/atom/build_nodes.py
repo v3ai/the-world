@@ -283,6 +283,18 @@ def sup(c):
     import re
     return re.sub(r'(\d[spdfgh])(\d+)', lambda m: m.group(1) + m.group(2).translate(str.maketrans('0123456789', '⁰¹²³⁴⁵⁶⁷⁸⁹')), c)
 LETTER = 'spdfg'
+import re as _re
+_SUP = str.maketrans('0123456789', '⁰¹²³⁴⁵⁶⁷⁸⁹'); _SUB = str.maketrans('0123456789/', '₀₁₂₃₄₅₆₇₈₉⁄')
+def term(g):
+    # NIST writes a term symbol as 5D<4>: multiplicity 5, orbital letter D, total angular momentum J = 4
+    m = _re.fullmatch(r'(\d+)([A-Z])<([\d/]+)>', g or '')
+    return g if not m else m.group(1).translate(_SUP) + m.group(2) + m.group(3).translate(_SUB)
+def sentence(t):
+    t = (t or '').strip().replace('; extrapolated', '; the mass is extrapolated')
+    return t if not t or t.endswith('.') else t + '.'
+def note_clean(t):
+    # the source line already says the configuration is not in NIST
+    return _re.sub(r'^Not in NIST: a prediction from calculations \(as given in the CRC Handbook\)\. ', 'Values as given in the CRC Handbook. ', t)
 def outermost(sym):
     d = SCF['elements'][sym]; k = max(d, key=lambda q: d[q]['r_mean']); return k, d[k]['r_mean'] * A0
 for e in EL:
@@ -292,7 +304,6 @@ for e in EL:
     else: place = f"period {row}, in the f block, which is the row of {'lanthanides' if 57 <= Z <= 70 else 'actinides'} drawn below the main table (it has no group number)"
     cfg = sup(e['config'])
     b = [f"{nm} is element {Z}: its atoms have {Z} proton{'s' if Z > 1 else ''} and, when neutral, {Z} electron{'s' if Z > 1 else ''}. In the periodic table it is in {place}; its family is {e['category'].lower()}.",
-         e['summary'],
          f"In its lowest-energy state the electrons are arranged {cfg}" + ('.' if not e['config_predicted'] else ', which is a prediction: no spectrum of the neutral atom has been measured.')]
     if e['config_anomaly']: b.append(f"This breaks the usual filling order: {nm} is one of the elements whose ground-state configuration differs from the simple rule, which the configuration strip in the atom view shows.")
     facts = [['Atomic number Z', str(Z)]]
@@ -300,7 +311,7 @@ for e in EL:
         u = f" ± {e['mass_uncertainty']}" if e.get('mass_uncertainty') else ''
         facts.append(['Atomic weight', f"{e['mass']}{u} u" + ('' if iso['natural'] else ' (longest-lived isotope: no standard value)')])
     facts.append(['Electron configuration', cfg + (' (predicted)' if e['config_predicted'] else '')])
-    if e['ground_level']: facts.append(['Ground level (NIST)', e['ground_level']])
+    if e['ground_level']: facts.append(['Ground level (NIST)', term(e['ground_level'])])
     if e['ionization_eV']: facts.append(['First ionisation energy', f"{e['ionization_eV']:.4g} eV"])
     if e['electronegativity']: facts.append(['Electronegativity (Pauling)', str(e['electronegativity'])])
     ok, orm = outermost(s)
@@ -338,8 +349,8 @@ for e in EL:
     if e['config_predicted']: deeper.append("Because the configuration is predicted, relativistic calculations are used; they do not always agree.")
     if Z >= 55: deeper.append("For heavy atoms the computed sizes leave out relativity, which shrinks s and p shells and expands d and f shells, so those clouds are approximate.")
     radii = ', '.join(f"{k} {SCF['elements'][s][k]['r_mean'] * A0:.3g} pm" for k in SCF['elements'][s])
-    ex = [f"Ground level {e['ground_level']} (NIST term notation)." if e['ground_level'] else '', f"Configuration source: {e['config_source']}." + (f" {e['config_note']}" if e['config_note'] else ''),
-          f"Cloud sizes: non-relativistic self-consistent-field model; computed mean radii of the occupied subshells: {radii}.", e.get('mass_note') or '']
+    ex = [f"Ground level {term(e['ground_level'])} (NIST term symbol)." if e['ground_level'] else '', f"Configuration source: {e['config_source']}." + (f" {note_clean(e['config_note'])}" if e['config_note'] else ''),
+          f"Cloud sizes: non-relativistic self-consistent-field model; computed mean radii of the occupied subshells: {radii}.", sentence(e.get('mass_note'))]
     if e.get('ionization_unc_eV') and e['ionization_eV']: ex.append(f"First ionisation energy {e['ionization_eV']:.8g} eV (uncertainty {e['ionization_unc_eV']:.2g} eV); status: {e['ionization_status']}.")
     if e['discovered_note']: ex.append(e['discovered_note'])
     cert = 'C2' if e['config_predicted'] else 'C1'
