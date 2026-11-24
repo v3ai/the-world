@@ -1913,34 +1913,45 @@ function lblSize(el) { const k = el.textContent + '|' + document.fonts.status; i
    sat on the dog's back in the start view. A ray from the eye to the point the name is anchored on, through the models that share the depth buffer with
    it (its frame's group, as the picture draws them), finds whether something opaque of another frame is in front. A few names are looked at per frame,
    the longest unchecked first, and each keeps its answer until it is checked again; the label's own model never hides its name. */
-const LBL_OCC_PER_TICK = 4, _loRc = new THREE.Raycaster(), _loP = new V3(), _loQ = new V3(), _loHits = [];
-let _lblGroup = new Map();
+const LBL_OCC_PER_TICK = 1, LBL_OCC_BUDGET = 3, LBL_OCC_MS = 150, LBL_OCC_REST = 250, LBL_OCC_AGE = 5000, _loRc = new THREE.Raycaster(), _loP = new V3(), _loQ = new V3(), _loO = new V3(), _loHits = [];
+let _lblGroup = new Map(), _lblOccT = 0, _lblCamSig = '', _lblCamT = 0;
 function lblGroups() { _lblGroup = new Map(); let g = -1; for (const f of drawn) { if (!f._share) g++; _lblGroup.set(f, g); } }
-function lblOccluded(L, f) {
-  const gid = _lblGroup.get(f); if (gid === undefined || !L.obj) return false;
-  L.obj.getWorldPosition(_loP).add(f.C);   // the anchor, in f's coordinates
+/* the nearest solid surface on a ray, among the frames of one depth group: {frame, m (metres)} or null. Its own light raycast (pkWalk, the pick trees):
+   not pickAt, which is the click's and the zoom's, timed by the performance meter and much dearer. far: metres, or Infinity. */
+function lblRayHit(gid, rayFor, far) {
+  let best = null;
   for (const g of drawn) {
-    if (g === f || _lblGroup.get(g) !== gid || !g.pickables || !g.cam || g.alpha < .9 || g._culled) continue;
-    _loQ.copy(_loP); convertP(_loQ, f, g); _loQ.sub(g.C);
-    const o = g.cam.position, dir = _loQ.sub(o), dist = dir.length(); if (!(dist > 0)) continue;
-    _loRc.set(o, dir.divideScalar(dist)); _loRc.near = 0; _loRc.far = dist * .97; _loRc.params.Points = { threshold: 0 }; _loRc.params.Line = { threshold: 0 };
-    _loHits.length = 0;
+    if (_lblGroup.get(g) !== gid || !g.pickables || !g.cam || g.alpha < .9 || g._culled) continue;
+    if (!rayFor(g, _loRc) || !pkFrameHit(g, _loRc.ray)) continue;   // the frame's bounding sphere first, as a pick does
+    const fl = far === Infinity ? Infinity : far / g.unit; _loRc.near = 0; _loRc.far = best ? Math.min(fl, best.m / g.unit) : fl;
+    _loRc.params.Points = { threshold: 0 }; _loRc.params.Line = { threshold: 0 }; _loHits.length = 0;
     for (const p of g.pickables) if (visibleChain(p) && !p.userData.backdrop && !p.userData.noPick) pkWalk(p, _loRc, _loHits);
     for (const h of _loHits) {
       const ob = h.object, m = ob && ob.material; if (!ob || !ob.isMesh || h.distance > _loRc.far || !m || Array.isArray(m)) continue;
       if (m.visible === false || m.depthTest === false || (m.transparent && (m.opacity ?? 1) < .6) || !visibleChain(ob)) continue;
       let u = ob; while (u && !u.userData.id && !u.userData.resolve) u = u.parent; if (u && (isBackdrop({ obj: u, id: u.userData.id }) || u.userData.noPick)) continue;
-      return true;
+      if (!best || h.distance * g.unit < best.m) best = { frame: g, m: h.distance * g.unit };
     }
   }
-  /* ... and the name of a thing too small to see from here (a bee, a buttercup a few pixels across) is not set over a model that stands behind it: the bee's
-     name on the dog's back named the dog. Where its box falls on another model of the picture, it waits until the view has moved off it. */
-  {   // where the name's box is drawn (updateLabels), worked out from its anchor, so that the answer does not depend on whether it is shown now
-    const v = _loQ.copy(_loP).sub(f.C).project(f.cam), x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H, bh = (L.el._lsw && L.el._lsw.h) || 16;
-    const other = h => h && h.frame !== f && h.frame.coRender && !isBackdrop(h) && !chainOf(f).includes(h.frame) && h.hit && h.hit.object && h.hit.object.isMesh;
-    const hb = pickAt(x, _lkLbl ? y - LBL_STEM - bh / 2 : y - bh * .7);
-    if (other(hb)) { const ha = pickAt(x, y); if (!ha || ha.frame !== f) return true; }   // the box on another model, and what is seen at the name's own point is not its thing
-  }
+  return best;
+}
+function lblOccluded(L, f) {
+  const gid = _lblGroup.get(f); if (gid === undefined || !L.obj || !f.cam) return false;
+  L.obj.getWorldPosition(_loP);
+  _loP.add(_loQ.copy(L.off).multiplyScalar(L.scaleRef ? L.scaleRef.k || 1 : 1)).add(f.C);   // the anchor as updateLabels draws it, in f's coordinates
+  const anchor = _loP.clone();
+  const own = g => g === f;   // the label's own model
+  // 1. something solid of another model between the eye and the name's point
+  const dM = anchor.clone().sub(f.C).distanceTo(f.cam.position) * f.unit;
+  const toAnchor = (g, rc) => { if (own(g)) return false; _loQ.copy(anchor); convertP(_loQ, f, g); _loQ.sub(g.C); const o = g.cam.position, d = _loQ.sub(o), l = d.length(); if (!(l > 0)) return false; rc.set(o, d.divideScalar(l)); return true; };
+  if (lblRayHit(gid, toAnchor, dM * .97)) return true;
+  /* 2. the name of a thing that is not what shows at its own point (a bee, a buttercup a few pixels across in front of the dog) is not set over another model:
+     the bee's name on the dog's back named the dog. Its box is worked out from the anchor, so the answer does not depend on whether it is shown now. */
+  const v = _loQ.copy(anchor).sub(f.C).project(f.cam), x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H, bh = (L.el._lsw && L.el._lsw.h) || 16;
+  /* what a click there would get (pickAt: it prefers a small thing over the lawn behind it, as a click does), made only while the camera rests (updateLabels) */
+  const other = h => h && !own(h.frame) && h.frame.coRender && !isBackdrop(h) && !chainOf(f).includes(h.frame) && h.hit && h.hit.object && h.hit.object.isMesh;
+  const hb = pickAt(x, _lkLbl ? y - LBL_STEM - bh / 2 : y - bh * .7);
+  if (other(hb)) { const ha = pickAt(x, y); if (!ha || !own(ha.frame)) return true; }   // the box on another model, and what is seen at the name's own point is not its thing
   return false;
 }
 function updateLabels() {
@@ -1967,7 +1978,17 @@ function updateLabels() {
       L.el.style.transform = `translate(${(_lv.x * .5 + .5) * W}px,${(-_lv.y * .5 + .5) * H}px) translate(-50%,-120%)`;
     }
   }
-  if (occQ.length) { occQ.sort((a, b) => (a[0]._occT || 0) - (b[0]._occT || 0)); for (let i = 0; i < Math.min(LBL_OCC_PER_TICK, occQ.length); i++) { const [L, f] = occQ[i]; let r = false; try { r = lblOccluded(L, f); } catch (e) { r = false; } L._occ = r; L._occT = now; } }
+  /* which names are hidden behind or set over another model (lblOccluded) is worked out only while the camera rests, a few names at a time, and once per
+     view: the answer is kept with the view it was found for, and found again when the view has changed or after a few seconds (things move) */
+  const sig = cam.A ? `${cam.A.id || cam.A.name}|${cam.D.toPrecision(4)}|${cam.T.x.toPrecision(4)},${cam.T.y.toPrecision(4)},${cam.T.z.toPrecision(4)}|${cam.dir.x.toFixed(3)},${cam.dir.y.toFixed(3)},${cam.dir.z.toFixed(3)}|${W}x${H}` : '';
+  if (sig !== _lblCamSig) { _lblCamSig = sig; _lblCamT = now; }
+  if (occQ.length && now - _lblOccT > LBL_OCC_MS && now - _lblCamT > LBL_OCC_REST && !fly && Math.abs(zoom.pending) < 1e-4 && !pointers.size) {
+    const due = occQ.filter(([L]) => L._occSig !== sig || now - (L._occT || 0) > LBL_OCC_AGE);
+    if (due.length) {
+      _lblOccT = now; due.sort((a, b) => (a[0]._occSig === sig) - (b[0]._occSig === sig) || (a[0]._occT || 0) - (b[0]._occT || 0));
+      const t1 = performance.now(); for (let i = 0; i < due.length && (i < LBL_OCC_PER_TICK || performance.now() - t1 < LBL_OCC_BUDGET); i++) { const [L, f] = due[i]; let r = false; try { r = lblOccluded(L, f); } catch (e) { r = false; } L._occ = r; L._occT = now; L._occSig = sig; }
+    }
+  }
   for (const el of labelLayer.children) if (!shown.has(el)) el.style.display = 'none';
   declutterLabels(performance.now());
 }
