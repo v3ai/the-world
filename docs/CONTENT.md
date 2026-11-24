@@ -8,7 +8,7 @@ Run every command from the repository root. `node` is Node.js; the checks that n
 
 - **Manifests list the files.** `data/nodes/manifest.json`, `data/viz/manifest.json`, `data/tracks/manifest.json` and `data/trails/manifest.json` name the files the app loads. A new file is not loaded until it is listed. For topic cards and figures a later file overrides an earlier one with the same id.
 - **A broken file is skipped silently.** If a card file or a figure file is not valid JSON, the app loads nothing from it and shows no error. Always run the checks below.
-- **Generated files are overwritten.** Most existing card and figure files are written by scripts in `tools/` (for example `tools/ee_nodes/run_all.sh` deletes `data/nodes/ee_*.json` before it rebuilds them). Put hand-written cards and figures in new files rather than editing a generated one, unless you also change its generator. In two places the committed data was corrected by hand after its generator last ran: re-running `tools/things/content/bee_nodes.py` changes two links in `data/nodes/park_bee.json`, and re-baking the bee (`node tools/things/bake.mjs bee`) replaces the revised blurb, model note and eleven part names in `data/things/bee/thing.json` with older wording (the older names drop caveats such as "22 drawn as a sample; a worker has about 100"). Check `git diff` after running a generator.
+- **Generated files are overwritten.** Most existing card and figure files are written by scripts in `tools/` (for example `tools/ee_nodes/run_all.sh` deletes `data/nodes/ee_*.json` before it rebuilds them). Put hand-written cards and figures in new files rather than editing a generated one, unless you also change its generator. Not every generator reproduces what is committed: the electrical-engineering cards (`tools/ee_nodes`, whose committed `ee_*.json` were corrected by hand after the generator last ran), the body cards (`tools/nodes`, which reads a folder that is not in the repository) and the biology cards (`tools/bio_nodes/finalize.py` rewrites its files differently) are edited in the data, and their generator text is kept in step only where the same sentence appears. The robin generator adds a card (`robin_proventriculus`) that the committed file does not have. In two places the committed data was corrected by hand after its generator last ran: re-running `tools/things/content/bee_nodes.py` changes two links in `data/nodes/park_bee.json`, and re-baking the bee (`node tools/things/bake.mjs bee`) replaces the revised blurb, model note and eleven part names in `data/things/bee/thing.json` with older wording (the older names drop caveats such as "22 drawn as a sample; a worker has about 100"). Check `git diff` after running a generator.
 - **Tests that drive a browser** (`tools/trails/test_trails.py`, `tools/search/test_browser.py` and others) need a headless-browser harness that is not in this repository. The checks below run with Node or Python alone.
 
 | to add | files | check |
@@ -22,6 +22,8 @@ Run every command from the repository root. `node` is Node.js; the checks that n
 | a molecule or crystal | `data/molecules_all.json`, `data/crystals.json` | the molecule check below |
 
 ## A topic card
+
+**Language.** The cards are written in British English (colour, centre, metre, behaviour, fibre), in plain reader text: no word about who built what, which source was or was not opened, or what is planned. Write a power of ten as 10⁶, not 10^6. `python3 tools/check_content.py` checks all of this. Ids and the slugs of textbook sections keep their original spelling.
 
 **Files.** A card is one object in an array in a file in `data/nodes/`. Make a new file, for example `data/nodes/extra_my_topic.json`, containing an array, and add its name to the array in `data/nodes/manifest.json`. Do not start the name with `bio_`, `ee_`, `body_`, `park_` or `phys_`: generators and validators use those prefixes.
 
@@ -387,6 +389,7 @@ These were run on the current data. All exit 0 unless noted.
 
 | command | result |
 |---|---|
+| `python3 tools/check_content.py` | `1943 cards checked, 0 problems`: every id a card names exists, every textbook section exists, no builder's voice, no raw caret power, no American spelling of a word the cards write the British way, no empty `molecules` entry, no unescaped `<` in a formula, no Basics that repeats the summary |
 | `node tools/viz/validate.mjs $(ls data/viz/*.json \| grep -v manifest)` | `1741 specs, 0 errors` |
 | `node tools/trails/check_trails.mjs` | `15 trails, 100 stops`, `OK: no errors` |
 | `node tools/search/test_search.mjs` | `276 passed, 0 failed` |
