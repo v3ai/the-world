@@ -1,6 +1,6 @@
 # The World
 
-The World is a 3D science explorer that runs in a web browser. You zoom in one continuous motion from the cosmic web, through galaxies, the Sun, the Earth and a park in London, down into a body, a cell, DNA, an atom, a nucleus, a proton and the Standard Model particles, about 44 powers of ten in all. You can click any object to read about it, and open many of them to see what they are made of.
+The World is a 3D science explorer that runs in a web browser. It is public at https://v3ai.github.io/the-world/. You zoom in one continuous motion from the cosmic web, through galaxies, the Sun, the Earth and a park in London, down into a body, a cell, DNA, an atom, a nucleus, a proton and the Standard Model particles, about 44 powers of ten in all. You can click any object to read about it, and open many of them to see what they are made of.
 
 It is built on one rule: it tells the truth. Things are drawn at their real size and in their real place, and real data is used wherever data exists (star catalogues, ephemerides, element tables, particle measurements, anatomy meshes). Where a picture is a simplification, a model built from typical proportions, or a stand-in for something not yet built, the screen says so. Cards carry a certainty tag (C1 settled, C2 well supported, C3 debated, C4 speculative) and list open questions where there are any.
 
@@ -9,15 +9,16 @@ It is a static site with no build step: HTML, CSS, JavaScript and JSON files, dr
 ## How to use it
 
 - **Zoom.** Scroll, or pinch on a phone, to move toward whatever is under the pointer. Drag to look around. The arrow keys orbit and + and - zoom. The +/- buttons at the bottom of the scene zoom toward the middle of the view while held.
+- **Two pictures.** The default picture is illustrated. The **Realistic** button in the top bar (or `?look=2` in the address) switches to a more photographic picture; the page reloads and the choice is kept in your browser. Every feature works in both.
 - **Select.** A single click or tap selects a thing, frames it and shows its card in the one panel on the right. A click on empty space or the sky deselects. A drag is never a click.
-- **Look inside.** A double click or double tap, or the "Look inside" button on a card, shows what is inside the thing: its cut-open view if it has one, otherwise the next level down at that point. When nothing has been built there, the panel says "No closer view of this has been built yet". "See it from further out" goes back up one level.
+- **Look inside.** A double click or double tap, or the "Look inside" button on a card, shows what is inside the thing: its cut-open view if it has one, otherwise the next level down at that point. When there is no closer view, the panel says so. "See it from further out" goes back up one level.
 - **The panel.** Everything to read is in the panel: the path of places you are in (each step flies out; Back returns to the previous place and card), a question trail while one plays, the card of the selected thing, the place card, and notes on what the picture is. A card has Basics, Deeper and Expert tabs, facts, what the thing is made of and part of, textbook sections, open questions and the certainty tag. Minimise folds the panel to a tab at the edge; it then stays folded until you click a thing or the tab. On a phone it is a sheet that you drag up by its handle.
 - **The scale ruler.** The strip down the left edge shows how big your view is. Click a named place on it (Your skin, London, the Milky Way) to fly there. On a phone, tap the strip to get a list of the places nearby on the scale. The field of view is shown at the bottom left, with a Time button for the clock; the planets are placed for the date and time shown, and the clock can be run faster.
-- **Search.** The field at the top right takes everyday words (sugar, a battery, my heart, why is the sky blue, Fe, H2O). Press / or Ctrl/Cmd+K from anywhere to jump to it; Enter takes the first result. Each result says what it will do: fly to a 3D model, or only show a card.
+- **Search.** The field at the top takes everyday words (sugar, a battery, my heart, why is the sky blue, Fe, H2O). Press / or Ctrl/Cmd+K from anywhere to jump to it; Enter takes the first result. Each result says what it will do: fly to a 3D model, or only show a card.
 - **Question trails.** The Questions button lists short guided trails that start from a question ("Why is a leaf green?"). Each is five to nine stops, then an answer, what is still unknown and where to go next. Left and Right arrows step, Escape leaves, and you may wander off the trail and return to the stop.
 - **Tours.** "Tour in" and "Tour out" at the foot of the ruler fly from stop to stop along the scale, pausing at each. Scrolling, dragging, a double click or Escape cancels a tour. On a phone the tour buttons are in the Library.
 - **Library and Tracks.** Library is for browsing: the knowledge map, the places on the scale, tours and the textbook index. Tracks are guided paths through a whole degree in prerequisite order; each card in a track has previous and next buttons, and the track header counts what you have visited (kept in your browser only).
-- **Labs.** A card that has a lab shows an "Open in the ..." button. A lab fills the screen over the world; Escape or "Back to the world" returns. Cards for labs that are not built yet say "Planned".
+- **Labs.** A card that has a lab shows an "Open in the ..." button. A lab fills the screen over the world; Escape or "Back to the world" returns. A card for a lab that does not exist yet says "Planned".
 - **The body and other layered things.** Zooming into the human body, or into the dog, robin, bee, pond, soil or ryegrass, peels layers away as you go (for the body: skin, muscle, vessels, bone, organs). A card for a point on the body lists what lies under it, from the skin inward, with "Peel to here", "Hide this" and "Show everything".
 - **Labels** can be switched off with the Labels button. Help reopens the short guide.
 - **Performance meter.** Press Shift+P, or add `?stats=1` to the address. It shows frames per second, frame-time percentiles, CPU time split into update, picking and drawing, GPU time where the browser supports it (desktop Chrome and Edge), draw calls, triangles, drawing-buffer size and the GPU name, with "Copy report". These URL flags change how it draws (also live from the meter): `fx=low|high`, `bloom=half|full|0`, `dpr=auto|<number>`, `shadows=1|0`, `outline=near|all|0`, `depth=log|tight|vert`, `merge=1|0`, `idle=1|0`. Defaults: `bloom=half`, `dpr=auto`, `shadows=1`, `outline=near`, `depth=log`, `merge=1`, `idle=1`. They are explained in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
@@ -26,36 +27,36 @@ It is a static site with no build step: HTML, CSS, JavaScript and JSON files, dr
 
 Every number below was counted from the files in this repository.
 
-- **The scales of space.** 109,400 stars from the HYG catalogue with 88 constellation figures, 69 galaxies, the cosmic web, the Local Group, the Milky Way, the solar neighbourhood, and 36 Solar System bodies (the Sun, eight planets, Pluto, Ceres, Eris, Haumea, Makemake and 22 moons) placed with astronomy-engine. The view runs from the Standard Model view (a few times 10^-17 m across) to the observable universe (2 x 10^27 m).
+- **The scales of space.** 109,400 stars from the HYG catalogue with 88 constellation figures, 69 galaxies, the cosmic web, the Local Group, the Milky Way, the solar neighbourhood, and 36 Solar System bodies (the Sun, eight planets, Pluto, Ceres, Eris, Haumea, Makemake and 22 moons) placed with astronomy-engine. The view runs from the Standard Model view (a few times 10⁻¹⁷ m across) to the observable universe (2 × 10²⁷ m).
 - **Earth.** A textured globe with day, night, clouds and the Moon, a region view of Greenwich, London, and Greenwich Park at human scale. The Sun in the park follows the clock.
-- **The park.** Ten things built from data, 45 placements in all, with 622 named parts between them. Each part has a card, and 158 of them open a closer view (a tissue scene, a crystal or a molecule).
+- **The park.** Ten things built from data, 45 placements in all, with 626 named parts between them. Each part has a card, and 139 of them open a closer view (a tissue scene, a crystal or a molecule). An eleventh thing, the lithium-ion cell of the phone's battery, stands inside the phone (25 parts, 6 close-ups).
 
-  | thing | placed | parts | close-up scenes |
+  | thing | placed | parts | parts with a closer view |
   |---|---|---|---|
-  | Boulder (granite, with moss and lichen) | 2 | 6 | a quartz crystal |
-  | English oak | 19 | 26 | 3 |
-  | Fly agaric | 1 | 46 | 3 |
-  | Dog | 1 | 134 | 4 |
-  | Meadow buttercup | 12 | 47 | 4 |
-  | Honey bee worker (on a buttercup) | 1 | 68 | 4 |
-  | Pond | 1 | 52 | 3, and 9 parts that open a molecule |
-  | Robin (on the boulder) | 1 | 130 | 4 |
-  | Perennial ryegrass | 6 | 58 | 5 |
-  | Soil under the turf | 1 | 55 | 5, and 11 parts that open a crystal or a molecule |
+  | Boulder (granite, with moss and lichen) | 2 | 6 | 1 (a quartz crystal) |
+  | English oak | 19 | 26 | 4 |
+  | Fly agaric | 1 | 46 | 7 |
+  | Dog | 1 | 134 | 35 |
+  | Meadow buttercup | 12 | 47 | 15 |
+  | Honey bee worker (on a buttercup) | 1 | 68 | 8 |
+  | Pond | 1 | 55 | 14 (5 tissue scenes, 9 molecules) |
+  | Robin (on the boulder) | 1 | 131 | 45 |
+  | Perennial ryegrass | 6 | 58 | 9 |
+  | Soil under the turf | 1 | 55 | 20 (9 tissue scenes, 5 crystals, 6 molecules) |
 
-  A close-up scene is a tissue drawn cell by cell at its own scale (33 files in `data/things/tissues`, 32 reached from a part). Many things also have cut-open views and layer modes.
-- **The human body.** 122 anatomical parts in 11 systems, from BodyParts3D meshes, with 12 cut-open organ views (heart, brain, both lungs, both kidneys, both eyes, stomach, liver, pancreas, small intestine), automatic layer peeling, and 235 cards for the body, its tissues, cells and organelles.
-- **Cells, DNA, molecules and crystals.** A cell, DNA and a base pair at true size; 250 molecules in 13 categories with 3D geometry; 17 crystal lattices; liquids and gases at molecular scale; 5 protein structures (data only, not drawn yet).
+  A close-up scene is a tissue drawn cell by cell at its own scale (45 files in `data/things/tissues`). Many things also have cut-open views and layer modes.
+- **The human body.** 122 anatomical parts in 11 systems, from BodyParts3D meshes, with 12 cut-open organ views (heart, brain, both lungs, both kidneys, both eyes, stomach, liver, pancreas, small intestine), automatic layer peeling, and 235 cards for the body, its tissues, cells and organelles. Tissue close-ups (connective tissue, fat, cornea, cartilage, kidney cortex, lung alveoli, oak bark, insect gut wall) have 72 cards of their own.
+- **Cells, DNA, molecules and crystals.** A cell, DNA and a base pair at true size; 250 molecules in 13 categories with 3D geometry; 19 crystal lattices; liquids and gases at molecular scale; 5 wwPDB protein structures (data only, not drawn yet). **DNA replication** shows the machinery of a human replication fork (helicase, primase, polymerases, clamp and loader, FEN1, ligase, topoisomerase, RPA), drawn from measured structures in eleven steps (17 cards).
 - **The atom.** All 118 elements, each with measured or sourced properties, isotopes and spectral lines, and an electron cloud drawn as up to 400,000 dots sampled from the probability density, in five historical and modern models (Dalton, Thomson, Rutherford, Bohr and the quantum picture), with single subshells, any n, l, m, and two-state superpositions.
 - **The nucleus, proton and Standard Model view.** A nucleus for any number of protons and neutrons, the inside of a proton or neutron, and the Standard Model view with its 17 particles, 12 hadrons, decays and a mass axis, from the Particle Data Group's 2026 edition. 41 cards.
-- **The phone teardown.** The phone in the hand of the person in the park opens into its parts, then a processor die, a CPU core, standard cells, a CMOS inverter, a FinFET and a silicon crystal. 54 teardown cards.
+- **The phone teardown.** The phone in the hand of the person in the park opens into its parts, then a processor die, a CPU core, standard cells, a CMOS inverter, a FinFET and a silicon crystal; the battery opens into a lithium-ion cell, cut across in six views. 62 teardown cards and 18 about the cell.
 - **Question trails.** 15 trails with 100 stops in all, for example "What am I made of?", "Is a rock really solid?" and "What is inside a black hole?".
-- **Topic cards.** 1,838 cards in `data/nodes`: 603 about the park's things, 422 biology, 399 electrical engineering, 235 human body, 179 atoms and particles. Certainty: 1,477 C1, 345 C2, 15 C3, 1 C4.
-- **Knowledge map.** 309 topics with Basics, Deeper and Expert text, links to what each topic emerges from and what it explains, evidence, and 24 frontier entries (recent results and open tensions).
-- **Figures.** 1,741 interactive figure specifications (plots, fields, phasors, differential-equation models, logic circuits, diagrams) in 19 files drawn by `js/viz.js`. They cover 1,432 of the 1,838 topic cards and 307 of the 309 knowledge cards.
+- **Topic cards.** 1,943 cards in `data/nodes`: 604 about the park's things, 422 biology, 399 electrical engineering, 235 human body, 176 atoms and particles, 72 tissue close-ups, 18 about the lithium-ion cell, 17 about DNA replication. Certainty: 1,512 C1, 411 C2, 19 C3, 1 C4.
+- **Knowledge map.** 309 topics with Basics, Deeper and Expert text, links to what each topic emerges from and what it explains, evidence, and 24 verified frontier entries (recent results and open tensions).
+- **Figures.** 1,746 interactive figure specifications (plots, fields, phasors, differential-equation models, logic circuits, diagrams) in 21 files drawn by `js/viz.js`. They cover 1,437 of the 1,943 topic cards and all 309 knowledge cards.
 - **Textbooks.** An index of 51 OpenStax textbooks (titles, chapter and section headings, 21,011 glossary terms); cards link to the sections that explain them. No textbook text is copied.
 - **Tracks.** Electrical Engineering (19 sections, 399 steps) and Biology (21 sections, 545 steps).
-- **Search.** 2,577 findable things, and 591 everyday-word entries with 2,937 phrases.
+- **Search.** 2,730 findable things, and 621 everyday-word entries with 3,066 phrases.
 - **Labs.** Two are built: a Circuit Lab (schematic editor, DC, transient and AC solver, oscilloscope, Bode plotter, 37 presets) and a Semiconductor Device Lab (bands, doping, junctions, transistors, 41 presets). 301 topic cards name a lab, and 108 of them open one of these two.
 
 ## What is not done, or is approximate
@@ -78,9 +79,9 @@ python3 -m http.server 8000
 
 Any static file server works, from the repository root. The browser needs WebGL.
 
-Loaded from CDNs at run time: three.js r128 (cdnjs), its post-processing examples (`Pass`, `CopyShader`, `LuminosityHighPassShader`, `UnrealBloomPass`, from jsDelivr), astronomy-engine 2.1.19 (jsDelivr) and the Source Serif 4 and IBM Plex Sans fonts (Google Fonts). Vendored in the repository: three-mesh-bvh 0.5.24 (`js/vendor/`, MIT). Everything else, including all data, is served from the repository. If three.js fails to load, the page says so. For offline use, route the CDN URLs to local copies; `docs/DEVELOPMENT.md` describes this.
+Loaded from CDNs at run time: three.js r128 (cdnjs), its post-processing examples (`Pass`, `CopyShader`, `LuminosityHighPassShader`, `UnrealBloomPass`, from jsDelivr) and astronomy-engine 2.1.19 (jsDelivr). Vendored in the repository: three-mesh-bvh 0.5.24 and three.js's `RGBELoader.js` (`js/vendor/`, MIT), and the Source Serif 4 and IBM Plex Sans fonts (`assets/fonts/`, SIL Open Font Licence), which are served from the repository, not from Google Fonts. Everything else, including all data, is served from the repository. If three.js fails to load, the page says so. For offline use, route the CDN URLs to local copies; `docs/DEVELOPMENT.md` describes this.
 
-The repository root is laid out to be served by GitHub Pages (`.nojekyll` is present); Pages has to be enabled in the repository settings.
+The repository root is laid out to be served by GitHub Pages (`.nojekyll` is present). The public site, https://v3ai.github.io/the-world/, is built from the integration branch: every push to it goes live.
 
 ## Repository layout
 
@@ -90,19 +91,20 @@ index.html           the page: panel, ruler, help, and the script load order
 css/                 styles
 js/                  the engine, the scenes and the interface
 data/                all content as data
-assets/              textures and the attribution file
+assets/              textures, fonts and the attribution file
 docs/                development guide, figure spec, content guide, build reports
 tools/               scripts that made and check the data
 ```
 
 `css/`: `app.css` (interface, design tokens, the panel), `atom.css`, `particles.css`, `things.css`, `trails.css`, `search.css`.
 
-`js/` (files load in the order shown in `index.html`):
+`js/` (files load in the order shown in `index.html`; `look.js` holds the realistic picture, `descent.js` the double-click descent to what a thing is made of, and `replication.js` the DNA replication scene):
 
 | file | role |
 |---|---|
 | `perf.js` | URL switches, always-on counters and the performance meter; loaded first |
 | `engine.js` | nested real-scale frames, camera, zoom to cursor, picking, labels |
+| `look.js` | the realistic picture (`?look=2`): lighting, materials and sky |
 | `helpers.js` | shared drawing helpers: canvas textures, materials, point clouds |
 | `content.js`, `content_extra.js` | cards for scene objects written as code (`INFO`) |
 | `refs.js` | generated table of OpenStax section links |
@@ -121,6 +123,8 @@ tools/               scripts that made and check the data
 | `atom.js` | orbital mathematics, the dot-cloud renderer, the 118-element atom |
 | `particles.js` | proton, nucleus and the Standard Model view |
 | `things.js` | the park's things built from data, layer modes, cut-open views, tissue scenes |
+| `descent.js` | the double-click descent: from any thing to what it is made of, down to quarks |
+| `replication.js` | the DNA replication scene (the replisome) |
 | `trails.js` | the question-trail player |
 | `search.js` | search: matching and ranking, and the field |
 | `world_build.js` | assembles the frames and landmarks and sets the start view |
@@ -143,10 +147,10 @@ Every third-party data set, texture and model is credited in [assets/ATTRIBUTION
 
 - **Anatomy** meshes are derived from BodyParts3D (DBCLS). The data is published under CC BY 4.0, and its original files carry CC BY-SA 2.1 Japan, so the derived meshes are distributed under share-alike terms.
 - **Stars and constellations** come from the HYG database v4.1 (CC BY-SA 4.0) and Stellarium's modern sky culture (CC BY-SA 4.0).
-- **Textures** are from Solar System Scope (CC BY 4.0); the Earth bump and water maps come from the three-globe package (MIT) and the Pluto and Charon maps from NASA New Horizons imagery.
+- **Textures** are from Solar System Scope (CC BY 4.0); the Earth water mask comes from the three-globe package (MIT) and the Pluto and Charon maps from NASA New Horizons imagery.
 - **Elements** use the `mendeleev` package (MIT); `data/atomic/sources.json` records the sources of the finer fields (NIST, NUBASE2020, CIAAW).
 - **Molecules** are computed with RDKit (BSD-3-Clause). **Crystals** are built with ASE from published lattice parameters. **Proteins** are wwPDB entries (CC0).
 - **Textbooks.** Titles, headings and glossary terms are indexed from OpenStax books (CC BY and CC BY-NC-SA 4.0); explanations here are original and link to openstax.org.
 - **Software.** three-mesh-bvh (MIT, vendored) and astronomy-engine (MIT, loaded from a CDN).
 - **Own text.** The knowledge map and the topic cards are original text. Solar System and galaxy tables are compiled from published reference values.
-- **Particles.** The Standard Model data uses the Particle Data Group's 2026 review (CC BY 4.0); `tools/particles/SOURCES.md` lists every source. This is not yet in the attribution file.
+- **Particles.** The Standard Model data uses the Particle Data Group's 2026 review (CC BY 4.0); `tools/particles/SOURCES.md` lists every source.
