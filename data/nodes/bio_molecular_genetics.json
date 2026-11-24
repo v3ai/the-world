@@ -1360,7 +1360,7 @@
   "layers": {
    "basics": "Probabilities of independent events multiply (\"and\") and probabilities of mutually exclusive outcomes add (\"or\").",
    "deeper": "The chance that two heterozygous parents have an aa child is 1/4; for three independent children all aa it is (1/4)³. Binomial formulas count outcomes for families.",
-   "expert": "Bayesian reasoning updates carrier risk from pedigree and test information. The binomial probability of k affected among n offspring is C(n,k)p^k(1−p)^(n−k)."
+   "expert": "Bayesian reasoning updates carrier risk from pedigree and test information. The binomial probability of k affected among n offspring is C(n,k)p^k(1−p)<sup>n−k</sup>."
   },
   "facts": [
    [
@@ -2391,7 +2391,7 @@
     "1995 Texas pumas"
    ]
   ],
-  "formula": "F = Σ (½)^(n₁+n₂+1) (1+F_A), summed over every path through a common ancestor A, where n₁ and n₂ count the individuals from each parent up to and including A. For first cousins there are two common ancestors, so F = 2 × (½)⁵ = 1/16.",
+  "formula": "F = Σ (½)<sup>n₁+n₂+1</sup> (1+F_A), summed over every path through a common ancestor A, where n₁ and n₂ count the individuals from each parent up to and including A. For first cousins there are two common ancestors, so F = 2 × (½)⁵ = 1/16.",
   "certainty": "C2",
   "refs": [
    [

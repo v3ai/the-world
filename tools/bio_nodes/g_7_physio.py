@@ -10,8 +10,8 @@ use('human_body epithelial_tissue connective_tissue_loose dense_connective_tissu
 n('bio_animal_form_scaling','Animal form, size and scaling','concept','bio_homeostasis_concept bio_cell_size_limits','Body size shapes physiology.',
  'Bigger animals have lower surface-area-to-volume ratios, so they lose less heat per gram and need special structures for exchange.',
  'Metabolic rate rises with mass, but less than proportionally: a shrew burns far more energy per gram than an elephant.',
- 'Kleiber\'s law: BMR ∝ M^0.75. The origin of the 3/4 exponent (fractal supply networks vs other models) is debated. Heart rate scales ≈ M^−0.25, so most mammals have ≈ 10⁹ lifetime heartbeats.',
- 'Kleiber exponent|≈ 0.75;Shrew heart rate|≈ 800–1,000 bpm', 'BIO:33.1 BIO:33.3', f='B ∝ M^(3/4)', c='C2', oq=['The mechanistic origin and universality of the 3/4 exponent are still debated.'], k='dimensional_scaling', w='human_body')
+ 'Kleiber\'s law: BMR ∝ M<sup>0.75</sup>. The origin of the 3/4 exponent (fractal supply networks vs other models) is debated. Heart rate scales ≈ M^−0.25, so most mammals have ≈ 10⁹ lifetime heartbeats.',
+ 'Kleiber exponent|≈ 0.75;Shrew heart rate|≈ 800–1,000 bpm', 'BIO:33.1 BIO:33.3', f='B ∝ M<sup>3/4</sup>', c='C2', oq=['The mechanistic origin and universality of the 3/4 exponent are still debated.'], k='dimensional_scaling', w='human_body')
 n('bio_energy_budgets_nutrition','Nutrition and energy budgets','concept','bio_metabolic_integration','Intake, expenditure and storage.',
  'Animals get energy from food: carbohydrates, fats and proteins, and need vitamins, minerals and water.',
  'Basal metabolic rate is the minimum energy at rest. Ectotherms use ≈ 10× less energy than endotherms of the same size.',

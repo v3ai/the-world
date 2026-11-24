@@ -22,10 +22,10 @@
   "layers": {
    "basics": "In a crystal, allowed electron energies merge into bands separated by gaps. Silicon’s gap is 1.12 eV, small enough to control electrically.",
    "deeper": "A completely full valence band cannot carry net current; electrons lifted to the conduction band move freely and leave mobile holes behind.",
-   "expert": "E_g(Si)≈1.12 eV at 300 K (one table lists 1.14 eV at 302 K), Ge ≈0.66–0.67, GaAs ≈1.42–1.43 (direct), SiC ≈3.0–3.3 depending on polytype (4H ≈3.2, 6H ≈3.05), GaN 3.4; intrinsic concentration nᵢ≈10¹⁰ cm⁻³ for Si at 300 K, varying roughly as T^{3/2}e^{−E_g/2kT} (E_g itself shrinks as T rises)."
+   "expert": "E_g(Si)≈1.12 eV at 300 K (one table lists 1.14 eV at 302 K), Ge ≈0.66–0.67, GaAs ≈1.42–1.43 (direct), SiC ≈3.0–3.3 depending on polytype (4H ≈3.2, 6H ≈3.05), GaN 3.4; intrinsic concentration nᵢ≈10¹⁰ cm⁻³ for Si at 300 K, varying roughly as T<sup>3/2</sup>e<sup>−E_g/2kT</sup> (E_g itself shrinks as T rises)."
   },
   "facts": [],
-  "formula": "nᵢ ∝ T^{3/2} e^{−E_g/2kT}",
+  "formula": "nᵢ ∝ T<sup>3/2</sup> e<sup>−E_g/2kT</sup>",
   "certainty": "C1",
   "refs": [
    [
@@ -141,10 +141,10 @@
   "layers": {
    "basics": "Where p-type meets n-type, carriers diffuse across, leaving a depletion zone with a built-in field; this lets current pass one way only.",
    "deeper": "Forward bias shrinks the barrier and current grows exponentially; reverse bias widens it and little current flows.",
-   "expert": "I=I_s(e^{V/nV_T}−1); built-in potential V_bi=V_T ln(N_aN_d/nᵢ²) with V_T=kT/q the thermal voltage, about 0.6 V for Si doped 10¹⁵ cm⁻³ on both sides and rising with doping (not the 0.7 V conventional forward drop); ideality n between 1 and 2."
+   "expert": "I=I_s(e<sup>V/nV_T</sup>−1); built-in potential V_bi=V_T ln(N_aN_d/nᵢ²) with V_T=kT/q the thermal voltage, about 0.6 V for Si doped 10¹⁵ cm⁻³ on both sides and rising with doping (not the 0.7 V conventional forward drop); ideality n between 1 and 2."
   },
   "facts": [],
-  "formula": "I = I_s (e^{V/nV_T} − 1)",
+  "formula": "I = I_s (e<sup>V/nV_T</sup> − 1)",
   "certainty": "C1",
   "refs": [],
   "kn": [
@@ -385,10 +385,10 @@
   "layers": {
    "basics": "A bipolar transistor has three layers (NPN or PNP). A small base current controls a much larger collector current.",
    "deeper": "Regions: cutoff (off), active (amplifier), saturation (switch on); β=I_C/I_B is typically above 50 for small-signal parts (often 100 or more) and spreads widely between devices and varies with current and temperature. Active region: base–emitter forward-biased, base–collector reverse-biased.",
-   "expert": "I_C=I_s e^{V_BE/V_T}(1+V_CE/V_A); Ebers–Moll model; transconductance g_m=I_C/V_T."
+   "expert": "I_C=I_s e<sup>V_BE/V_T</sup>(1+V_CE/V_A); Ebers–Moll model; transconductance g_m=I_C/V_T."
   },
   "facts": [],
-  "formula": "I_C = I_s e^{V_BE/V_T}",
+  "formula": "I_C = I_s e<sup>V_BE/V_T</sup>",
   "certainty": "C1",
   "refs": [],
   "kn": [
@@ -1002,7 +1002,7 @@
   "layers": {
    "basics": "Stages are chained for more gain, with input, gain and output stages.",
    "deeper": "Gain multiplies, bandwidth shrinks, loading between stages matters.",
-   "expert": "Two-stage Miller-compensated op-amp is the textbook design; for n identical, non-interacting single-pole stages the overall bandwidth is √(2^{1/n}−1) times that of one stage."
+   "expert": "Two-stage Miller-compensated op-amp is the textbook design; for n identical, non-interacting single-pole stages the overall bandwidth is √(2<sup>1/n</sup>−1) times that of one stage."
   },
   "facts": [],
   "certainty": "C1",

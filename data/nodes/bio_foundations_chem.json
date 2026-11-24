@@ -166,12 +166,12 @@
   "layers": {
    "basics": "Life is nested: atoms form molecules, molecules form organelles and cells, cells form tissues and organs, organs form organisms, and organisms form populations, communities and ecosystems.",
    "deeper": "Each level has emergent properties that its parts lack. A heartbeat is not a property of a single cardiomyocyte, and a food web is not a property of one species.",
-   "expert": "Reductionism explains higher levels by lower ones, but explanation often runs both ways: gene expression depends on the cellular and organismal context. Scales span about 17 orders of magnitude, from atoms (≈ 10^-10 m) to the biosphere (≈ 10^7 m)."
+   "expert": "Reductionism explains higher levels by lower ones, but explanation often runs both ways: gene expression depends on the cellular and organismal context. Scales span about 17 orders of magnitude, from atoms (≈ 10⁻¹⁰ m) to the biosphere (≈ 10⁷ m)."
   },
   "facts": [
    [
     "Scale span",
-    "≈ 10^-10 m to 10^7 m"
+    "≈ 10⁻¹⁰ m to 10⁷ m"
    ],
    [
     "Cell",
@@ -1035,7 +1035,7 @@
   "summary": "The scale for hydrogen-ion concentration.",
   "layers": {
    "basics": "Acids donate hydrogen ions (H+) and bases accept them. pH is −log10[H+], so each pH unit is a ten-fold change in H+.",
-   "deeper": "Pure water has [H+] = 10^-7 M (pH 7). Stomach acid is near pH 1.5–3.5; blood is held within about 0.05 units of 7.40.",
+   "deeper": "Pure water has [H+] = 10⁻⁷ M (pH 7). Stomach acid is near pH 1.5–3.5; blood is held within about 0.05 units of 7.40.",
    "expert": "Strong acids dissociate fully; weak acids set pKa and equilibrium. Proteins' ionisable groups change charge with pH, shifting shape, binding and enzyme activity."
   },
   "facts": [
@@ -1168,14 +1168,14 @@
   ],
   "summary": "Bookkeeping for amounts of molecules.",
   "layers": {
-   "basics": "A mole is 6.022×10^23 particles. Molarity (M) is moles per litre, and you can dilute a stock using C1V1 = C2V2.",
+   "basics": "A mole is 6.022×10²³ particles. Molarity (M) is moles per litre, and you can dilute a stock using C1V1 = C2V2.",
    "deeper": "Biologists prepare buffers and media from molecular weights: mass = molarity × volume × MW. Serial dilutions (e.g. 1:10) cover many orders of magnitude.",
    "expert": "Real solutions are not ideal at high ionic strength; activity differs from concentration. In cell culture and enzyme assays, final concentrations after mixing are the numbers that matter."
   },
   "facts": [
    [
     "Avogadro constant",
-    "6.022×10^23 mol⁻¹"
+    "6.022×10²³ mol⁻¹"
    ],
    [
     "MW of glucose",
@@ -1279,7 +1279,7 @@
   "layers": {
    "basics": "Reactions must overcome an energy barrier, the activation energy. Heat, concentration and catalysts speed them up.",
    "deeper": "Rate laws express speed as a function of concentrations. Catalysts, including enzymes, lower the barrier without changing the final balance.",
-   "expert": "Arrhenius: k = A·e^(−Ea/RT), so rates roughly double for a 10 °C rise in many reactions (Q10 ≈ 2–3). Transition-state theory ties catalysis to stabilising the transition state."
+   "expert": "Arrhenius: k = A·e<sup>−Ea/RT</sup>, so rates roughly double for a 10 °C rise in many reactions (Q10 ≈ 2–3). Transition-state theory ties catalysis to stabilising the transition state."
   },
   "facts": [
    [
@@ -1288,10 +1288,10 @@
    ],
    [
     "Enzymes speed up",
-    "10^6–10^17 fold"
+    "10⁶–10¹⁷ fold"
    ]
   ],
-  "formula": "k = A·e^(−Ea/RT)",
+  "formula": "k = A·e<sup>−Ea/RT</sup>",
   "certainty": "C1",
   "refs": [
    [
@@ -2380,7 +2380,7 @@
   "layers": {
    "basics": "Phosphate groups are moved from one molecule to another, such as from ATP to a protein. Kinases add phosphate; phosphatases remove it.",
    "deeper": "Phosphoryl transfer drives signalling and energy coupling. DNA and RNA backbones are phosphodiesters, and nucleotide synthesis relies on activated triphosphates.",
-   "expert": "Transfers occur via associative or dissociative transition states, often with Mg2+ stabilising the leaving group. Phosphodiester linkages are remarkably stable: a simple model diester (dineopentyl phosphate) is estimated to have a spontaneous hydrolysis half-life of ≈ 3×10^7 years in water at 25 °C, extrapolated from measurements at higher temperature, which indicates how resistant DNA's backbone is to attack by water."
+   "expert": "Transfers occur via associative or dissociative transition states, often with Mg2+ stabilising the leaving group. Phosphodiester linkages are remarkably stable: a simple model diester (dineopentyl phosphate) is estimated to have a spontaneous hydrolysis half-life of ≈ 3×10⁷ years in water at 25 °C, extrapolated from measurements at higher temperature, which indicates how resistant DNA's backbone is to attack by water."
   },
   "facts": [
    [
@@ -2389,7 +2389,7 @@
    ],
    [
     "Model phosphodiester half-life (25 °C, water)",
-    "≈ 3×10^7 y (dineopentyl phosphate, extrapolated)"
+    "≈ 3×10⁷ y (dineopentyl phosphate, extrapolated)"
    ]
   ],
   "certainty": "C1",

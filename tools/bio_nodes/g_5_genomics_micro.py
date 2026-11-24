@@ -113,8 +113,8 @@ n('bio_bacterial_structure','Bacterial cell structure','structure','bio_prokaryo
 n('bio_microbial_growth','Microbial growth and culture','technique','bio_cytokinesis_prokaryotic_division','Growth curves and culture media.',
  'Bacteria grow exponentially in a lag, log, stationary and death-phase pattern. They are grown on media with nutrients like agar plates or broth.',
  'Growth depends on temperature, pH, oxygen and nutrients; organisms are classed as psychrophiles, mesophiles, thermophiles, aerobes, anaerobes and so on.',
- 'Exponential growth follows N = N₀·2^(t/g) with generation time g. Selective and differential media (MacConkey, blood agar) help identify species.',
- 'Generation time E. coli|≈ 20 min;Colony count|CFU/mL', 'MIC:9.1 MIC:9.2 MIC:9.4 MIC:9.6', f='N = N₀·2^(t/g)', k='population_dynamics', w='place:pond', lab='population:bacterial_growth')
+ 'Exponential growth follows N = N₀·2<sup>t/g</sup> with generation time g. Selective and differential media (MacConkey, blood agar) help identify species.',
+ 'Generation time E. coli|≈ 20 min;Colony count|CFU/mL', 'MIC:9.1 MIC:9.2 MIC:9.4 MIC:9.6', f='N = N₀·2<sup>t/g</sup>', k='population_dynamics', w='place:pond', lab='population:bacterial_growth')
 n('bio_microbial_metabolism','Microbial metabolic diversity','concept','bio_metabolism_overview bio_bacterial_structure','Many ways to make a living.',
  'Microbes get energy from light (phototrophs), organic molecules (heterotrophs) or inorganic chemicals (chemolithotrophs), and carbon from CO2 or organic matter.',
  'Anaerobic respiration uses alternatives to oxygen (nitrate, sulfate, CO2). Cyanobacteria invented oxygenic photosynthesis ≈ 2.4–3 billion years ago.',

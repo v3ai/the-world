@@ -15,7 +15,7 @@
   "layers": {
    "basics": "The nucleus is the cell's control room: it stores DNA and decides which genes are read.",
    "deeper": "DNA is wrapped around histone proteins to form chromatin; pores in the double membrane control traffic.",
-   "expert": "In a typical human cell, ≈ 6.1×10^9 bp of DNA (diploid, ≈ 2 m end to end) is packed into a nucleus roughly 5-10 µm wide with roughly two thousand or more nuclear pores (the number varies with cell type and cell-cycle stage); the nuclear lamina supports the envelope; the nucleolus makes ribosomal RNA and assembles ribosome subunits."
+   "expert": "In a typical human cell, ≈ 6.1×10⁹ bp of DNA (diploid, ≈ 2 m end to end) is packed into a nucleus roughly 5-10 µm wide with roughly two thousand or more nuclear pores (the number varies with cell type and cell-cycle stage); the nuclear lamina supports the envelope; the nucleolus makes ribosomal RNA and assembles ribosome subunits."
   },
   "facts": [
    [
@@ -28,7 +28,7 @@
    ],
    [
     "Base pairs (diploid)",
-    "≈ 6.1×10^9"
+    "≈ 6.1×10⁹"
    ]
   ],
   "did_you_know": "If you unwound the DNA from one human cell it would be about two meters long.",

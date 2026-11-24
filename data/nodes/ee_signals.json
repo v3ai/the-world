@@ -21,7 +21,7 @@
   "layers": {
    "basics": "A signal is a quantity varying with time (or position): a voltage, a sound, a row of pixels. Continuous signals exist at every instant; discrete ones only at samples.",
    "deeper": "Basic signals: step, ramp, impulse, sinusoid, exponential. Operations: shift, scale, reverse, add.",
-   "expert": "Energy vs power signals; even/odd; periodic; x[n]=x(nT); the complex exponential e^{st} is the universal building block."
+   "expert": "Energy vs power signals; even/odd; periodic; x[n]=x(nT); the complex exponential e<sup>st</sup> is the universal building block."
   },
   "facts": [],
   "certainty": "C1",
@@ -60,7 +60,7 @@
   "layers": {
    "basics": "The impulse is the idealised limit of a pulse made ever narrower and taller while its area stays 1. The step switches from 0 to 1. Feeding either into a system reveals how the system behaves.",
    "deeper": "Any signal is a sum of shifted impulses; the step is the integral of the impulse.",
-   "expert": "∫δ(t)f(t)dt=f(0) for f continuous at 0; δ is a distribution, not an ordinary function; unit step u(t)=∫_{−∞}^{t} δ(τ)dτ."
+   "expert": "∫δ(t)f(t)dt=f(0) for f continuous at 0; δ is a distribution, not an ordinary function; unit step u(t)=∫_{−∞}<sup>t</sup> δ(τ)dτ."
   },
   "facts": [],
   "formula": "∫ δ(t) f(t) dt = f(0)",
@@ -178,10 +178,10 @@
   "layers": {
    "basics": "A repeating waveform is a sum of a fundamental and its multiples; square waves need odd harmonics.",
    "deeper": "The coefficients show how much of each harmonic is present; power splits across them (Parseval).",
-   "expert": "x(t)=Σcₖe^{jkω₀t}, cₖ=(1/T)∫x e^{−jkω₀t}dt; square wave cₖ ∝ 1/k for odd k. Gibbs phenomenon: near a jump the partial sums overshoot by about 9% of the jump, and the overshoot does not shrink as more terms are added."
+   "expert": "x(t)=Σcₖe<sup>jkω₀t</sup>, cₖ=(1/T)∫x e<sup>−jkω₀t</sup>dt; square wave cₖ ∝ 1/k for odd k. Gibbs phenomenon: near a jump the partial sums overshoot by about 9% of the jump, and the overshoot does not shrink as more terms are added."
   },
   "facts": [],
-  "formula": "For x(t) periodic with period T and ω₀ = 2π/T: cₖ = (1/T) ∫ over one period of x(t) e^{−jkω₀t} dt",
+  "formula": "For x(t) periodic with period T and ω₀ = 2π/T: cₖ = (1/T) ∫ over one period of x(t) e<sup>−jkω₀t</sup> dt",
   "certainty": "C1",
   "refs": [],
   "kn": [
@@ -220,10 +220,10 @@
   "layers": {
    "basics": "The Fourier transform shows which frequencies a signal contains; narrow in time means wide in frequency.",
    "deeper": "Properties: linearity, shifting, scaling, convolution-multiplication duality, Parseval.",
-   "expert": "X(ω)=∫x(t)e^{−jωt}dt (this form exists directly for absolutely integrable signals; sinusoids and the step need generalised functions); rect↔sinc; Gaussian↔Gaussian (uncertainty); F{δ}=1."
+   "expert": "X(ω)=∫x(t)e<sup>−jωt</sup>dt (this form exists directly for absolutely integrable signals; sinusoids and the step need generalised functions); rect↔sinc; Gaussian↔Gaussian (uncertainty); F{δ}=1."
   },
   "facts": [],
-  "formula": "X(ω) = ∫ x(t) e^{−jωt} dt over all t, with inverse x(t) = (1/2π) ∫ X(ω) e^{jωt} dω",
+  "formula": "X(ω) = ∫ x(t) e<sup>−jωt</sup> dt over all t, with inverse x(t) = (1/2π) ∫ X(ω) e<sup>jωt</sup> dω",
   "certainty": "C1",
   "refs": [],
   "kn": [
@@ -303,7 +303,7 @@
   "layers": {
    "basics": "The z-transform turns difference equations (the discrete cousins of differential equations) into algebra.",
    "deeper": "The unit circle |z|=1 plays the role of the jω axis: a system is stable exactly when the region of convergence contains it. For a causal system this means all poles lie inside the circle.",
-   "expert": "X(z)=Σx[n]z⁻ⁿ; delay ↔ z⁻¹; H(z) from difference equation; mapping z=e^{sT}."
+   "expert": "X(z)=Σx[n]z⁻ⁿ; delay ↔ z⁻¹; H(z) from difference equation; mapping z=e<sup>sT</sup>."
   },
   "facts": [],
   "formula": "X(z) = Σ x[n] z⁻ⁿ",

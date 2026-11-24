@@ -384,7 +384,7 @@
   "layers": {
    "basics": "A flip-flop samples its input on a clock edge and holds the value until the next edge.",
    "deeper": "D stores data; T toggles; JK is a generalised version. Two latches back-to-back (master–slave) make an edge-triggered D FF.",
-   "expert": "Setup/hold constraints; clock-to-Q delay; metastability MTBF=e^{t_r/τ}/(T₀ f_c f_d)."
+   "expert": "Setup/hold constraints; clock-to-Q delay; metastability MTBF=e<sup>t_r/τ</sup>/(T₀ f_c f_d)."
   },
   "facts": [],
   "certainty": "C1",

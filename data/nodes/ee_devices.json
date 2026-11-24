@@ -69,10 +69,10 @@
   "layers": {
    "basics": "The Fermi–Dirac distribution tells the probability that an energy state is occupied; the Fermi level is the energy at which that probability is exactly ½. Well below it states are almost all full; well above it they are almost all empty.",
    "deeper": "In n-type material E_F moves toward the conduction band; in p-type toward the valence band.",
-   "expert": "f(E)=1/(1+e^{(E−E_F)/kT}); n=N_c e^{−(E_c−E_F)/kT}; N_c≈2.9×10¹⁹ cm⁻³ for Si at 300 K (calculated from N_c=2(2πm*kT/h²)^{3/2} with density-of-states mass m*≈1.09m₀; tabulated values differ slightly with the mass used); the exponential form holds only in the non-degenerate case, E_c−E_F ≫ kT."
+   "expert": "f(E)=1/(1+e<sup>(E−E_F)/kT</sup>); n=N_c e<sup>−(E_c−E_F)/kT</sup>; N_c≈2.9×10¹⁹ cm⁻³ for Si at 300 K (calculated from N_c=2(2πm*kT/h²)<sup>3/2</sup> with density-of-states mass m*≈1.09m₀; tabulated values differ slightly with the mass used); the exponential form holds only in the non-degenerate case, E_c−E_F ≫ kT."
   },
   "facts": [],
-  "formula": "f(E) = 1/(1 + e^{(E−E_F)/kT})",
+  "formula": "f(E) = 1/(1 + e<sup>(E−E_F)/kT</sup>)",
   "certainty": "C1",
   "refs": [
    [
@@ -249,7 +249,7 @@
   "layers": {
    "basics": "As channels shorten, the drain starts to control the barrier: threshold falls, leakage rises, and current saturates through velocity limits.",
    "deeper": "DIBL, velocity saturation, hot carriers, and gate leakage. FinFETs and nanosheet (gate-all-around) transistors wrap the gate around the channel, which greatly improves gate control and reduces DIBL, though short-channel effects do not vanish.",
-   "expert": "DIBL (mV/V), V_T roll-off, subthreshold leakage ∝10^{−V_T/S}; Dennard scaling broke down in the mid-2000s (about 2005–2007) because leakage current and threshold voltage stopped shrinking with feature size, so power density rose."
+   "expert": "DIBL (mV/V), V_T roll-off, subthreshold leakage ∝10<sup>−V_T/S</sup>; Dennard scaling broke down in the mid-2000s (about 2005–2007) because leakage current and threshold voltage stopped shrinking with feature size, so power density rose."
   },
   "facts": [],
   "certainty": "C1",
@@ -465,7 +465,7 @@
   "layers": {
    "basics": "Chips are made by repeating cycles of depositing, patterning and etching thin layers on a polished silicon wafer.",
    "deeper": "Steps: crystal growth → wafer → oxidation → lithography → etch → doping → deposition → metallisation → test and packaging.",
-   "expert": "Czochralski growth; cleanroom air is filtered to very low particle counts, with mini-environments around wafers at ISO class 1; a modern chip with eleven or more metal levels takes over 300 sequenced processing steps and about 11–15 weeks at advanced nodes; Poisson yield model Y=e^{−AD} (A die area, D defect density, defects random and independent), while clustered defects are better fitted by Seeds, Murphy or similar models."
+   "expert": "Czochralski growth; cleanroom air is filtered to very low particle counts, with mini-environments around wafers at ISO class 1; a modern chip with eleven or more metal levels takes over 300 sequenced processing steps and about 11–15 weeks at advanced nodes; Poisson yield model Y=e<sup>−AD</sup> (A die area, D defect density, defects random and independent), while clustered defects are better fitted by Seeds, Murphy or similar models."
   },
   "facts": [],
   "certainty": "C1",
@@ -506,7 +506,7 @@
   "layers": {
    "basics": "Ions accelerated to keV–MeV energies are implanted into the wafer; a later anneal repairs the crystal damage and moves the dopants onto lattice sites so they become electrically active. Dopants can also be introduced by thermal diffusion at high temperature.",
    "deeper": "Dose sets concentration and energy sets depth (typical implant energies are 10–500 keV, reaching from about 10 nm to 1 µm); annealing repairs damage and activates the dopants.",
-   "expert": "Gaussian range profile; channelling; rapid thermal annealing; diffusion D=D₀e^{−E_a/kT}."
+   "expert": "Gaussian range profile; channelling; rapid thermal annealing; diffusion D=D₀e<sup>−E_a/kT</sup>."
   },
   "facts": [],
   "certainty": "C1",

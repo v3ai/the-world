@@ -50,7 +50,7 @@
    ],
    [
     "Neurons",
-    "≈ 8.6×10^10 (86.1 ± 8.1 billion; Azevedo et al. 2009, 4 adult male brains)"
+    "≈ 8.6×10¹⁰ (86.1 ± 8.1 billion; Azevedo et al. 2009, 4 adult male brains)"
    ],
    [
     "Power use",
@@ -324,7 +324,7 @@
   "facts": [
    [
     "Neurons",
-    "≈ 1.6×10^10"
+    "≈ 1.6×10¹⁰"
    ],
    [
     "Area (unfolded)",
@@ -494,7 +494,7 @@
   "facts": [
    [
     "Axons",
-    "≈ 2-3×10^8"
+    "≈ 2-3×10⁸"
    ],
    [
     "Length",
@@ -702,7 +702,7 @@
    ],
    [
     "Neurons",
-    "≈ 6.9×10^10"
+    "≈ 6.9×10¹⁰"
    ]
   ],
   "did_you_know": "It holds around 80% of all neurons in the brain though it is a tenth of the mass.",
@@ -896,11 +896,11 @@
    ],
    [
     "Rods",
-    "≈ 9.2×10^7 (7.8-10.7×10^7 between retinas; Curcio et al. 1990)"
+    "≈ 9.2×10⁷ (7.8-10.7×10⁷ between retinas; Curcio et al. 1990)"
    ],
    [
     "Cones",
-    "≈ 4.6×10^6 (4.1-5.3×10^6 between retinas; Curcio et al. 1990)"
+    "≈ 4.6×10⁶ (4.1-5.3×10⁶ between retinas; Curcio et al. 1990)"
    ]
   ],
   "did_you_know": "The eye's retina is technically part of the brain, grown out from the embryonic forebrain.",
@@ -961,11 +961,11 @@
    ],
    [
     "Rods",
-    "≈ 9.2×10^7 (7.8-10.7×10^7 between retinas; Curcio et al. 1990)"
+    "≈ 9.2×10⁷ (7.8-10.7×10⁷ between retinas; Curcio et al. 1990)"
    ],
    [
     "Cones",
-    "≈ 4.6×10^6 (4.1-5.3×10^6 between retinas; Curcio et al. 1990)"
+    "≈ 4.6×10⁶ (4.1-5.3×10⁶ between retinas; Curcio et al. 1990)"
    ]
   ],
   "did_you_know": "The eye's retina is technically part of the brain, grown out from the embryonic forebrain.",
@@ -1240,7 +1240,7 @@
   "facts": [
    [
     "Photoreceptors",
-    "≈ 9.2×10^7 rods + ≈ 4.6×10^6 cones (Curcio et al. 1990, 8 retinas)"
+    "≈ 9.2×10⁷ rods + ≈ 4.6×10⁶ cones (Curcio et al. 1990, 8 retinas)"
    ]
   ],
   "did_you_know": "The retina processes information before sending it to the brain.",
@@ -1287,7 +1287,7 @@
   "layers": {
    "basics": "Where you look directly, light lands on the fovea, packed with cones.",
    "deeper": "It supplies the high-resolution color vision you use for reading.",
-   "expert": "Peak cone density averages ≈ 2×10^5 cones/mm² (about 1.0-3.2×10^5 between people) and the central ≈ 0.35 mm has no rods (Curcio et al. 1990). Cones there connect mainly through the midget pathway, signals from a single cone are largely conveyed to one ON and one OFF midget bipolar cell, each of which contacts a single midget ganglion cell."
+   "expert": "Peak cone density averages ≈ 2×10⁵ cones/mm² (about 1.0-3.2×10⁵ between people) and the central ≈ 0.35 mm has no rods (Curcio et al. 1990). Cones there connect mainly through the midget pathway, signals from a single cone are largely conveyed to one ON and one OFF midget bipolar cell, each of which contacts a single midget ganglion cell."
   },
   "facts": [
    [
@@ -1296,7 +1296,7 @@
    ],
    [
     "Peak cone density",
-    "≈ 2×10^5 per mm² (1.0-3.2×10^5 between people)"
+    "≈ 2×10⁵ per mm² (1.0-3.2×10⁵ between people)"
    ]
   ],
   "did_you_know": "Only about 1-2 degrees of your visual field is truly sharp.",
@@ -1343,12 +1343,12 @@
   "layers": {
    "basics": "The cable from the eye to the brain.",
    "deeper": "It leaves at the optic disc, which has no photoreceptors, creating the blind spot.",
-   "expert": "Myelinated by oligodendrocytes (CNS tract); about 10^6 axons (the count varies between people and falls by roughly 4,000 per year with age); partial decussation at the optic chiasm."
+   "expert": "Myelinated by oligodendrocytes (CNS tract); about 10⁶ axons (the count varies between people and falls by roughly 4,000 per year with age); partial decussation at the optic chiasm."
   },
   "facts": [
    [
     "Axons",
-    "≈ 10^6, varying between people (Jonas et al. 1992)"
+    "≈ 10⁶, varying between people (Jonas et al. 1992)"
    ]
   ],
   "did_you_know": "Each of your eyes has a blind spot your brain fills in.",

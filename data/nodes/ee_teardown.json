@@ -2660,7 +2660,7 @@
   "layers": {
    "basics": "In an NMOS, raising the gate voltage above threshold attracts electrons to the surface, forming a conducting channel between source and drain.",
    "deeper": "Below threshold, a depletion region isolates source from drain; above it an inversion layer forms and current flows.",
-   "expert": "Switching delay is limited by charging the gate and load capacitance: t≈0.69RC; subthreshold leakage ∝ 10^{(V_GS−V_T)/S}; short-channel devices need multi-gate geometries (FinFET, now gate-all-around) for electrostatic control."
+   "expert": "Switching delay is limited by charging the gate and load capacitance: t≈0.69RC; subthreshold leakage ∝ 10<sup>(V_GS−V_T)/S</sup>; short-channel devices need multi-gate geometries (FinFET, now gate-all-around) for electrostatic control."
   },
   "facts": [],
   "certainty": "C1",

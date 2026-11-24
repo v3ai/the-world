@@ -301,20 +301,20 @@
   "layers": {
    "basics": "Blood is a liquid tissue. Its fluid part, plasma, carries proteins and dissolved substances; floating in it are red cells that carry oxygen, white cells that defend you, and platelets that help blood clot.",
    "deeper": "Cells include red cells, white cells and platelets; plasma carries proteins and solutes.",
-   "expert": "Hematopoiesis from HSCs; erythrocytes ≈ 4.5-5.5×10^12/L, leukocytes ≈ 4-11×10^9/L, platelets ≈ 150-400×10^9/L."
+   "expert": "Hematopoiesis from HSCs; erythrocytes ≈ 4.5-5.5×10¹²/L, leukocytes ≈ 4-11×10⁹/L, platelets ≈ 150-400×10⁹/L."
   },
   "facts": [
    [
     "Red cells",
-    "≈ 5×10^12/L"
+    "≈ 5×10¹²/L"
    ],
    [
     "White cells",
-    "≈ 7×10^9/L"
+    "≈ 7×10⁹/L"
    ],
    [
     "Platelets",
-    "≈ 2.5×10^11/L"
+    "≈ 2.5×10¹¹/L"
    ]
   ],
   "did_you_know": "Red blood cells outnumber white cells about 700 to 1.",

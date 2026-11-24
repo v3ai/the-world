@@ -723,10 +723,10 @@
   "layers": {
    "basics": "When a capacitor charges through a resistor, the voltage rises fast then levels off; the time constant is R×C.",
    "deeper": "After one time constant the capacitor is 63% charged; after five it is effectively full. Used for timers, debouncing and filters.",
-   "expert": "v(t)=V_f+(V_0−V_f)e^{−t/τ}, τ=RC. Charging an initially empty capacitor to a source voltage V, the source delivers CV²: half is stored and half is dissipated in R, whatever R is."
+   "expert": "v(t)=V_f+(V_0−V_f)e<sup>−t/τ</sup>, τ=RC. Charging an initially empty capacitor to a source voltage V, the source delivers CV²: half is stored and half is dissipated in R, whatever R is."
   },
   "facts": [],
-  "formula": "v(t) = V_f + (V₀−V_f) e^{−t/RC}",
+  "formula": "v(t) = V_f + (V₀−V_f) e<sup>−t/RC</sup>",
   "certainty": "C1",
   "refs": [
    [
@@ -768,10 +768,10 @@
   "layers": {
    "basics": "After a switch closes, current in a coil climbs towards its final value V/R with time constant L/R: about 63% of the way after one L/R.",
    "deeper": "It mirrors the RC case with current and voltage roles swapped.",
-   "expert": "i(t)=I_f+(I₀−I_f)e^{−tR/L}; opening a switch on an inductive load forces large di/dt unless a path is provided."
+   "expert": "i(t)=I_f+(I₀−I_f)e<sup>−tR/L</sup>; opening a switch on an inductive load forces large di/dt unless a path is provided."
   },
   "facts": [],
-  "formula": "i(t) = I_f + (I₀−I_f) e^{−tR/L}",
+  "formula": "i(t) = I_f + (I₀−I_f) e<sup>−tR/L</sup>",
   "certainty": "C1",
   "refs": [
    [

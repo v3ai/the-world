@@ -684,10 +684,10 @@
   "layers": {
    "basics": "An RTOS switches between tasks predictably so deadlines are met.",
    "deeper": "Priority-based preemptive scheduling, semaphores, queues; FreeRTOS and Zephyr are common.",
-   "expert": "Rate-monotonic analysis: for n periodic, independent tasks under preemptive fixed priorities (shorter period, higher priority) with deadline equal to period, the set is schedulable if total utilisation U = Σ Cᵢ/Tᵢ (computation time over period) is at most n(2^{1/n}−1). The test is sufficient but not necessary, and the bound falls toward ln 2 ≈ 0.693 as n grows. Also priority inversion, priority inheritance, worst-case execution time."
+   "expert": "Rate-monotonic analysis: for n periodic, independent tasks under preemptive fixed priorities (shorter period, higher priority) with deadline equal to period, the set is schedulable if total utilisation U = Σ Cᵢ/Tᵢ (computation time over period) is at most n(2<sup>1/n</sup>−1). The test is sufficient but not necessary, and the bound falls toward ln 2 ≈ 0.693 as n grows. Also priority inversion, priority inheritance, worst-case execution time."
   },
   "facts": [],
-  "formula": "U = Σ Cᵢ/Tᵢ ≤ n(2^{1/n} − 1)",
+  "formula": "U = Σ Cᵢ/Tᵢ ≤ n(2<sup>1/n</sup> − 1)",
   "certainty": "C1",
   "refs": [],
   "ext": [

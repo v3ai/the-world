@@ -36,7 +36,7 @@ n('bio_fatty_acids_fats','Fatty acids and triglycerides','molecule','bio_macromo
 n('bio_membrane_lipids','Phospholipids, glycolipids and sphingolipids','structure','bio_fatty_acids_fats','Amphipathic lipids that form membranes.',
  'Phospholipids have a polar head and two fatty-acid tails. In water they assemble into bilayers with tails hidden inside.',
  'Head groups (choline, ethanolamine, serine) and tail saturation tune membrane charge and fluidity. Sphingolipids are enriched in the outer leaflet and in nerve myelin.',
- 'The critical micelle concentration of bilayer-forming lipids is extremely low (≈ 10^-10 M), so bilayers are stable. Flip-flop between leaflets is slow without scramblases or flippases.',
+ 'The critical micelle concentration of bilayer-forming lipids is extremely low (≈ 10⁻¹⁰ M), so bilayers are stable. Flip-flop between leaflets is slow without scramblases or flippases.',
  'Bilayer thickness|≈ 4–5 nm;Lateral diffusion of lipids|≈ 1 µm²/s', 'BIO:3.3 BIO:5.1 ORG:27.3', k='membrane_structure', w='mol:popc', mol='popc sphingosine choline ethanolamine')
 n('bio_steroids_terpenoids','Steroids, terpenoids and signalling lipids','molecule','bio_fatty_acids_fats','Ring-based and isoprene-derived lipids with signalling roles.',
  'Cholesterol, sex hormones and cortisol are steroids built from four fused rings. Vitamins A and carotenoids are made from isoprene units.',
@@ -102,8 +102,8 @@ n('bio_rna_types','RNA types and structure','structure','bio_nucleotides','Messe
 n('bio_enzyme_catalysis','Enzymes as biological catalysts','concept','bio_reaction_kinetics bio_protein_structure','Proteins that speed reactions up to a trillion-fold.',
  'Enzymes bind a substrate at the active site and turn it into product. They are not used up and make reactions fast enough for life.',
  'They lower activation energy by orienting substrates, straining bonds and providing acid–base or covalent catalysis. Each is highly specific.',
- 'Rate enhancements range from 10^6 to > 10^17 (orotidine decarboxylase). Catalytic proficiency reflects transition-state binding much tighter than substrate binding.',
- 'Orotidine decarboxylase speed-up|≈ 10^17;Carbonic anhydrase kcat|≈ 10^6 s⁻¹', 'BIO:6.5 COB:4.1 ORG:26.10', k='enzymes', w='mol:aa_ser', rel='bio_active_site_induced_fit')
+ 'Rate enhancements range from 10⁶ to > 10¹⁷ (orotidine decarboxylase). Catalytic proficiency reflects transition-state binding much tighter than substrate binding.',
+ 'Orotidine decarboxylase speed-up|≈ 10¹⁷;Carbonic anhydrase kcat|≈ 10⁶ s⁻¹', 'BIO:6.5 COB:4.1 ORG:26.10', k='enzymes', w='mol:aa_ser', rel='bio_active_site_induced_fit')
 n('bio_active_site_induced_fit','Active site and induced fit','concept','bio_enzyme_catalysis','The pocket where chemistry happens.',
  'The active site is a small pocket whose shape and chemistry fit the substrate. Binding can make it close around the substrate, called induced fit.',
  'Lock-and-key was the older picture; induced fit and conformational selection show enzymes are flexible.',
@@ -117,7 +117,7 @@ n('bio_cofactors_coenzymes','Cofactors, coenzymes and vitamins','concept','bio_e
 n('bio_michaelis_menten','Michaelis–Menten kinetics','law','bio_active_site_induced_fit','How reaction rate depends on substrate concentration.',
  'At low substrate, rate rises in proportion to substrate; at high substrate the enzyme saturates and the rate levels off at Vmax.',
  'Km is the substrate level giving half-maximal rate; a low Km means tight binding. kcat is the turnover number per enzyme per second.',
- 'Derived from E + S ⇌ ES → E + P with the steady-state assumption: Km = (k₋₁ + kcat)/k₁. The ratio kcat/Km (≤ 10^8–10^9 M⁻¹s⁻¹, diffusion limit) measures catalytic efficiency.',
+ 'Derived from E + S ⇌ ES → E + P with the steady-state assumption: Km = (k₋₁ + kcat)/k₁. The ratio kcat/Km (≤ 10⁸–10⁹ M⁻¹s⁻¹, diffusion limit) measures catalytic efficiency.',
  'Typical Km|≈ 10⁻⁵–10⁻² M;Catalase kcat|≈ 4×10⁷ s⁻¹', 'BIO:6.5 CHE:12.7', f='v = Vmax·[S]/(Km + [S])', k='enzymes reaction_kinetics', w='mol:aa_ser', lab='enzyme:michaelis_menten', rel='derivative')
 n('bio_lineweaver_burk','Linearised enzyme plots','technique','bio_michaelis_menten','Straight-line views of enzyme data.',
  'Plotting 1/v against 1/[S] gives a straight line from which Vmax and Km can be read.',

@@ -348,7 +348,7 @@
   "layers": {
    "basics": "The large intestine turns leftovers into stool and hosts trillions of helpful bacteria.",
    "deeper": "It includes cecum, colon and rectum. Gut microbes ferment fiber into useful fatty acids.",
-   "expert": "Colonic transit is far slower than the 3-5 hours chyme spends in the small intestine; microbial fermentation gives short-chain fatty acids (acetate, propionate, butyrate) used by colonocytes; microbial density in colon contents is very high, on the order of 10^11 bacterial cells per millilitre of content (roughly per gram)."
+   "expert": "Colonic transit is far slower than the 3-5 hours chyme spends in the small intestine; microbial fermentation gives short-chain fatty acids (acetate, propionate, butyrate) used by colonocytes; microbial density in colon contents is very high, on the order of 10¹¹ bacterial cells per millilitre of content (roughly per gram)."
   },
   "facts": [
    [
@@ -361,7 +361,7 @@
    ],
    [
     "Microbes",
-    "≈ 4×10^13 (whole body)"
+    "≈ 4×10¹³ (whole body)"
    ]
   ],
   "did_you_know": "Bacteria make up a large share of stool, and the share depends on diet.",
@@ -402,11 +402,11 @@
   "facts": [
    [
     "Bacterial cells (70 kg reference man)",
-    "≈ 4×10^13 (≈ 25% uncertainty); human cells ≈ 3×10^13"
+    "≈ 4×10¹³ (≈ 25% uncertainty); human cells ≈ 3×10¹³"
    ],
    [
     "Gene catalogue (pooled across people)",
-    "≈ 3.3×10^6 (2010 study, 124 people)"
+    "≈ 3.3×10⁶ (2010 study, 124 people)"
    ]
   ],
   "did_you_know": "The ratio of microbial to human cells is closer to 1:1 than the older 10:1 estimate.",
@@ -470,7 +470,7 @@
    ],
    [
     "Hepatocytes",
-    "≈ 1.5×10^11 (from ≈ 10^8 per gram, range 0.65-1.85×10^8)"
+    "≈ 1.5×10¹¹ (from ≈ 10⁸ per gram, range 0.65-1.85×10⁸)"
    ]
   ],
   "did_you_know": "The liver can regenerate to full size from as little as a quarter of its mass.",
@@ -678,7 +678,7 @@
   "facts": [
    [
     "Islets",
-    "≈ 10^6"
+    "≈ 10⁶"
    ],
    [
     "Diameter",
@@ -743,7 +743,7 @@
    ],
    [
     "Nephrons",
-    "≈ 10^6"
+    "≈ 10⁶"
    ]
   ],
   "did_you_know": "Each kidney is only about the size of a fist, but together they receive about a quarter of the blood the heart pumps at rest.",
@@ -801,7 +801,7 @@
    ],
    [
     "Nephrons",
-    "≈ 10^6"
+    "≈ 10⁶"
    ]
   ],
   "did_you_know": "Each kidney is only about the size of a fist, but together they receive about a quarter of the blood the heart pumps at rest.",
@@ -1023,7 +1023,7 @@
    ],
    [
     "Per kidney",
-    "≈ 10^6"
+    "≈ 10⁶"
    ]
   ],
   "did_you_know": "Each kidney holds more than a million of these filter-and-tube units, all working side by side.",
@@ -2264,7 +2264,7 @@
    ],
    [
     "Sperm made",
-    "≈ 10^8 per day (≈ 45-300 million, both testes, healthy adult)"
+    "≈ 10⁸ per day (≈ 45-300 million, both testes, healthy adult)"
    ]
   ],
   "did_you_know": "Sperm production works best a few degrees below core body temperature.",

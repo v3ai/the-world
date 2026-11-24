@@ -1199,7 +1199,7 @@
   "layers": {
    "basics": "Bacteria grow exponentially in a lag, log, stationary and death-phase pattern. They are grown on media with nutrients like agar plates or broth.",
    "deeper": "Growth depends on temperature, pH, oxygen and nutrients; organisms are classed as psychrophiles, mesophiles, thermophiles, aerobes, anaerobes and so on.",
-   "expert": "Exponential growth follows N = N₀·2^(t/g) with generation time g. Selective and differential media (MacConkey, blood agar) help identify species."
+   "expert": "Exponential growth follows N = N₀·2<sup>t/g</sup> with generation time g. Selective and differential media (MacConkey, blood agar) help identify species."
   },
   "facts": [
    [
@@ -1211,7 +1211,7 @@
     "in the exponential (log) phase"
    ]
   ],
-  "formula": "N = N₀·2^(t/g)",
+  "formula": "N = N₀·2<sup>t/g</sup>",
   "certainty": "C1",
   "refs": [
    [

@@ -26,7 +26,7 @@
   "layers": {
    "basics": "Neurons collect signals with branches (dendrites), decide whether to fire, and send pulses along a long fiber (axon).",
    "deeper": "The soma holds the nucleus; the axon may be wrapped in insulating myelin; synapses at the tips release neurotransmitters.",
-   "expert": "Resting potential ≈ -70 mV; action potential via voltage-gated Na+/K+ channels; axon lengths up to ≈ 1 m; ≈ 10^3-10^4 synapses per cortical neuron."
+   "expert": "Resting potential ≈ -70 mV; action potential via voltage-gated Na+/K+ channels; axon lengths up to ≈ 1 m; ≈ 10³-10⁴ synapses per cortical neuron."
   },
   "facts": [
    [
@@ -39,7 +39,7 @@
    ],
    [
     "Synapses",
-    "≈ 10^3-10^4"
+    "≈ 10³-10⁴"
    ]
   ],
   "did_you_know": "Some neurons in your leg are about a meter long, the longest cells in the body.",
@@ -138,7 +138,7 @@
   "layers": {
    "basics": "Red blood cells carry oxygen from lungs to tissues. They have no nucleus, so there's more room for hemoglobin.",
    "deeper": "Their biconcave shape gives a large surface and flexibility to squeeze through capillaries. They live ≈ 120 days.",
-   "expert": "≈ 270 million hemoglobin molecules per cell; glycolysis only (no mitochondria); spectrin-actin skeleton; removed by splenic macrophages; ≈ 2×10^6 made per second."
+   "expert": "≈ 270 million hemoglobin molecules per cell; glycolysis only (no mitochondria); spectrin-actin skeleton; removed by splenic macrophages; ≈ 2×10⁶ made per second."
   },
   "facts": [
    [
@@ -151,7 +151,7 @@
    ],
    [
     "Hemoglobin per cell",
-    "≈ 2.7×10^8 molecules"
+    "≈ 2.7×10⁸ molecules"
    ]
   ],
   "did_you_know": "Each second your marrow releases about two million new red blood cells.",
@@ -406,7 +406,7 @@
   "layers": {
    "basics": "Platelets stick to wounds and to each other to form a plug and start a clot.",
    "deeper": "They are pieces of giant marrow cells (megakaryocytes) and last about a week.",
-   "expert": "Activated via collagen/GPVI and thrombin; α- and dense granules; integrin αIIbβ3 binds fibrinogen; ≈ 150-400×10^9/L."
+   "expert": "Activated via collagen/GPVI and thrombin; α- and dense granules; integrin αIIbβ3 binds fibrinogen; ≈ 150-400×10⁹/L."
   },
   "facts": [
    [
@@ -1050,12 +1050,12 @@
   "layers": {
    "basics": "Rods let you see at night, but only in shades of gray.",
    "deeper": "They contain a light-catching pigment (rhodopsin) stacked in discs.",
-   "expert": "≈ 9.2×10^7 per eye (78–107 million; Curcio et al. 1990); single-photon sensitivity; rhodopsin with 11-cis-retinal; phototransduction via transducin-PDE6 cascade; hyperpolarizes in light."
+   "expert": "≈ 9.2×10⁷ per eye (78–107 million; Curcio et al. 1990); single-photon sensitivity; rhodopsin with 11-cis-retinal; phototransduction via transducin-PDE6 cascade; hyperpolarizes in light."
   },
   "facts": [
    [
     "Number",
-    "≈ 9.2×10^7 per eye"
+    "≈ 9.2×10⁷ per eye"
    ],
    [
     "Length",
@@ -1101,12 +1101,12 @@
   "layers": {
    "basics": "Cones detect color and fine detail in bright light.",
    "deeper": "Three kinds respond best to short (blue-violet), medium (green) and long (yellow-green) wavelengths; the long kind is often called \"red\", which is a simplification. The brain compares the three signals to see all colours, including red.",
-   "expert": "≈ 4.6×10^6 per eye (4.1–5.3 million; Curcio et al. 1990), concentrated at the fovea; S, M, L opsins; faster, less sensitive than rods."
+   "expert": "≈ 4.6×10⁶ per eye (4.1–5.3 million; Curcio et al. 1990), concentrated at the fovea; S, M, L opsins; faster, less sensitive than rods."
   },
   "facts": [
    [
     "Number",
-    "≈ 4.6×10^6 per eye"
+    "≈ 4.6×10⁶ per eye"
    ],
    [
     "Types",
