@@ -16,14 +16,16 @@
   function plain(s) {
     return String(s == null ? '' : s).replace(/[₀-₉⁰¹²³⁴-⁹₊₋⁺⁻]/g, c => SUPSUB[c] || c).replace(/[αβγδεμντπσλωΔΩ]/g, c => GREEK[c] || c).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’‘`´]/g, "'");
   }
-  function norm(s) { return plain(s).toLowerCase().replace(/'/g, '').replace(/ß/g, 'ss').replace(/æ/g, 'ae').replace(/ø/g, 'o').replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function norm(s) { return plain(s).toLowerCase().replace(/\b([a-z])-([a-z])\b/g, '$1$2').replace(/'/g, '').replace(/ß/g, 'ss').replace(/æ/g, 'ae').replace(/ø/g, 'o').replace(/[^a-z0-9]+/g, ' ').trim(); }
   const FILLER = new Set(('a an the of is are was were be been am do does did what whats which who whom whose how why where when whenever can could would should will shall may might must ' +
     'to for in on at by with from into onto about as it its this that these those there here and or but if then than so just please ' +
     'my your our their his her me i you we us they them mine tell show find see look looks looking take bring get give want need like called named name ' +
     'work works worked working made make makes making consists consist exactly really actually kind sort type tiny big small ' +
     'something anything thing stuff one some any').split(' '));
   FILLER.delete('big'); FILLER.delete('small'); FILLER.delete('tiny'); FILLER.delete('kind'); FILLER.delete('type'); FILLER.delete('sort'); FILLER.delete('name'); FILLER.delete('one');
+  const IRREGULAR = { leaves: 'leaf', teeth: 'tooth', feet: 'foot', mice: 'mouse', lice: 'louse', geese: 'goose', wolves: 'wolf', knives: 'knife', lives: 'life', halves: 'half', shelves: 'shelf', loaves: 'loaf', calves: 'calf', fungi: 'fungus', nuclei: 'nucleus', radii: 'radius', vertebrae: 'vertebra', larvae: 'larva', bacteria: 'bacterium', criteria: 'criterion', phenomena: 'phenomenon', children: 'child', women: 'woman', men: 'man', people: 'person', cacti: 'cactus', stimuli: 'stimulus', alveoli: 'alveolus', bronchi: 'bronchus', glomeruli: 'glomerulus', hyphae: 'hypha', algae: 'alga', corneae: 'cornea', gladioli: 'gladiolus', bacilli: 'bacillus', loci: 'locus', foci: 'focus', indices: 'index', matrices: 'matrix', vertices: 'vertex', axes: 'axis' };
   function stem(w) {
+    if (IRREGULAR[w]) return IRREGULAR[w];
     const n = w.length; if (n < 4) return w;
     if (w.endsWith('ies') && n > 4) return w.slice(0, -3) + 'y';
     if (/(ss|us|is)$/.test(w)) return w;
@@ -31,9 +33,22 @@
     if (w.endsWith('s')) return w.slice(0, -1);
     return w;
   }
+  /* British and American spellings are one word: "colour blindness" finds "color blindness", "haemoglobin" finds "hemoglobin", "fibre" finds "fiber".
+     Both the index and the query pass through this, so a card written either way is found either way. */
+  const UK_OUR = new Set('colour colours flavour flavours behaviour behaviours humour neighbour neighbours favour honour labour odour odours rumour tumour tumours vapour vapours harbour armour saviour endeavour rigour vigour splendour clamour glamour parlour candour'.split(' '));
+  const UK_RE = new Set('centre centres fibre fibres litre litres metre metres calibre theatre lustre spectre sombre meagre sabre titre'.split(' '));
+  function usSpell(w) {
+    if (w.length < 5) return w;
+    if (UK_OUR.has(w)) return w.replace(/our(s?)$/, 'or$1');
+    if (UK_RE.has(w)) return w.replace(/re(s?)$/, 'er$1');
+    if (/^haem|^anaem|^oestr|^foet|^paed|^orthopaed|^leukaem|^septicaem|^ischaem/.test(w)) return w.replace(/^haem/, 'hem').replace(/^anaem/, 'anem').replace(/^oestr/, 'estr').replace(/^foet/, 'fet').replace(/^paed/, 'ped').replace(/^orthopaed/, 'orthoped').replace(/^leukaem/, 'leukem').replace(/^septicaem/, 'septicem').replace(/^ischaem/, 'ischem');
+    if (w === 'sulphur' || w === 'sulphate' || w === 'sulphide' || w === 'sulphuric' || w === 'sulphite') return w.replace('sulph', 'sulf');
+    if (w === 'grey') return 'gray';
+    return w;
+  }
   function allTokens(s) { const n = norm(s); return n ? n.split(' ') : []; }
   /* the words that carry meaning, stemmed; if a phrase is all filler ("what is it") keep everything */
-  function contentTokens(s) { const t = allTokens(s); const c = t.filter(w => !FILLER.has(w)); return (c.length ? c : t).map(stem); }
+  function contentTokens(s) { const t = allTokens(s); const c = t.filter(w => !FILLER.has(w)); return (c.length ? c : t).map(w => stem(usSpell(w))); }
   SC.norm = norm; SC.stem = stem; SC.contentTokens = contentTokens; SC.FILLER = FILLER;
 
   /* ---------- chemical formulas and symbols ---------- */
@@ -116,6 +131,8 @@
         const head = bare.split(':')[0].trim(); if (head && head !== bare) addKey(ei, head, .92, 'title');
         head.split(/ and |, | or | vs\.? /i).forEach(p => { p = p.trim(); if (p && p !== head && contentTokens(p).length && !parts.has(p)) { parts.add(p); addKey(ei, p, .72, 'part'); } });
       }
+      // a part of a creature or a place in the park is also found by naming the creature first: "bee wing", "oak bark", "dog femur", "pond skater"
+      if (e.c === 'node') { const pm = PREFIX_RE.exec(e.id.slice(5)); if (pm) { const pw = PREFIX_WORD[pm[1]]; [bare].concat(parensOf(t).filter(x => x.length > 1)).forEach(x => { if (x && !norm(x).split(' ').includes(pw) && !(pw === 'grass' && /grass/i.test(x))) addKey(ei, pw + ' ' + x, .88, 'alt'); }); } }
       (e.a || []).forEach(a => addKey(ei, a, .9, 'alt'));
       (e.kw || []).forEach(a => addKey(ei, a, .55, 'kw'));
       if (e.f) { const s = formulaSig(e.f); if (s) { let l = idx.sig.get(s); if (!l) idx.sig.set(s, l = []); l.push(ei); } }
@@ -156,7 +173,30 @@
     return { raw: p, rawToks, toks, stems, phrase: stems.join(' ') };
   }
   /* run a query. Returns {results:[{e, score, why, note, near, band}], hint, partial:[...], q} */
+  /* Words that ask for a picture or an explanation of a thing without naming another thing ("band diagram", "photosynthesis equation", "heart picture"). A query that finds
+     nothing as typed is tried again without them, so that "p-n junction diagram" finds the p-n junction. (Only when it found nothing: "Standard Model" and "wave equation" are names.) */
+  const GENERIC = new Set(['diagram', 'diagrams', 'picture', 'pictures', 'image', 'images', 'photo', 'photos', 'illustration', 'drawing', 'equation', 'equations', 'definition', 'meaning', 'explained', 'explanation', 'overview', 'basics', 'introduction', 'info', 'information', 'facts', 'fact', 'tutorial', 'simple', 'simply', 'chart', 'graph', 'schematic', 'symbol', 'example', 'examples', '3d']);
   SC.query = function (idx, raw, opt) {
+    opt = opt || {};
+    const r0 = query1(idx, raw, opt);
+    if (r0.results.length || opt.noRelax) return r0;
+    const toks = allTokens(raw), keep = toks.filter(w => !GENERIC.has(w) && !GENERIC.has(stem(w)));
+    if (keep.length && keep.length < toks.length) {
+      const r1 = query1(idx, keep.join(' '), opt);
+      if (r1.results.length) { r1.relaxed = toks.filter(w => GENERIC.has(w) || GENERIC.has(stem(w))); r1.q.raw = r0.q.raw; return r1; }
+    }
+    // a query of several words that names one thing and one more ("p-n junction diode"): try each word dropped, but only the longest remaining run that finds a good match
+    if (toks.length >= 3) {
+      let found = null;
+      for (let drop = toks.length - 1; drop >= 0 && !found; drop--) {
+        const sub = toks.filter((_, i) => i !== drop).join(' '), r = query1(idx, sub, opt);
+        if (r.results.length && r.results[0].band === 0 && r.results[0].score >= 80) found = r;
+      }
+      if (found) { found.relaxed = [], found.q.raw = r0.q.raw; return found; }
+    }
+    return r0;
+  };
+  function query1(idx, raw, opt) {
     opt = opt || {};
     const q = parse(raw), out = { results: [], hint: null, partial: [], weak: [], q };
     if (!q.toks.length) return out;
@@ -215,7 +255,7 @@
     out.partial = [...partial].map(([ei, b]) => ({ e: idx.E[ei], id: idx.E[ei].id, score: b.s, why: 'part' })).filter(r => !best.has(idx.byId.get(r.id))).sort((a, b) => b.score - a.score).slice(0, 8);
     if (list.filter(r => r.band === 0).length < 3 && !(opt.noWeak)) out.weak = SC.weak(idx, q).slice(0, 6);
     return out;
-  };
+  }
   /* last resort: cards whose one-line summary mentions every word typed (built on first use, never on a keystroke when the answer is strong) */
   SC.weak = function (idx, q) {
     if (!idx.weak) { idx.weak = new Map(); idx.E.forEach((e, ei) => { if (e.c === 'el' || !e.s) return; new Set(allTokens(e.s).filter(w => w.length > 2 && !FILLER.has(w)).map(stem)).forEach(w => { let l = idx.weak.get(w); if (!l) idx.weak.set(w, l = []); l.push(ei); }); }); }
@@ -225,6 +265,41 @@
   };
   SC.displayTitle = displayTitle;
   SC.GROUP_RANK = GROUP_RANK;
+
+  /* ---------- what a row says it will do (in Part 1 so that the unit tests can read every row) ---------- */
+  /* the word for what a place or body is: the index carries it (`ko`, from tools/search/build.mjs); an older index is read from the subtitle, matching the whole word at the START only
+     (a subtitle such as "Planet 4" must never be taken for a moon) */
+  function placeKind(e) {
+    if (e.ko) return e.ko;
+    const s = String(e.s || '');
+    if (/^Moon of /.test(s) || /^Earth's Moon/.test(s)) return 'Moon';
+    if (/^Dwarf planet/i.test(s)) return 'Dwarf planet';
+    if (/^Planet\b/i.test(s)) return 'Planet';
+    return 'Place';
+  }
+  function describe(r) {
+    const e = r.e, c = e.c;
+    if (c === 'mol') return ['Molecule', 'Fly to a 3D model'];
+    if (c === 'crystal') return ['Crystal', 'Fly to a 3D model of its atoms'];
+    if (c === 'el') return ['Element', 'Fly to its atom, with its card'];
+    if (c === 'lm') return [placeKind(e), e.card ? 'Fly there, with its card' : 'Fly there'];
+    if (c === 'pl') return [placeKind(e), 'Fly there, with its card'];
+    if (c === 'gx') return ['Galaxy', 'Fly there'];
+    if (c === 'act') return ['Interactive', 'Open the periodic table; choose an element to fly to its atom'];
+    if (c === 'trail') return ['Question trail', `A guided journey, ${e.n || 'a few'} stops`];
+    if (c === 'lab') return ['Interactive lab', 'Opens the lab: ' + e.s];
+    if (c === 'kn') return ['Card', 'No 3D model yet; here is what it is'];
+    const m = e.m;
+    if (!m) return ['Card', 'No 3D model yet; here is what it is'];
+    if (e.fc) return ['Card', 'No 3D model of it yet; here is what it is'];   // its place in the app is only loosely related (tools/search/force_card.txt): the card opens, the camera stays
+    if (m === 'place' || (m === 'via' && !e.wh)) return ['Card', 'No 3D model of it yet' + (e.wh ? '; it also flies to ' + e.wh : '')];
+    if (m === 'scene') return ['Tissue close-up', `Fly to the part that holds it, then look inside: “${e.wh}”`];
+    if (m === 'thing') return ['Model of a thing', `Fly to it in ${e.wh}, with its card`];
+    const to = e.wh ? 'Fly to ' + e.wh + ', with its card' : 'Fly to where it happens, with its card';
+    return [{ phone: 'Part of your phone', particle: 'Particle', place: 'Topic with a place', molecule: 'Topic with a molecule', crystal: 'Topic with a crystal', atom: 'Element', park: 'In the park', body: 'Body part', via: 'Topic with a place', goto: 'Topic with a place' }[m] || 'Topic',
+      { phone: 'Fly to it inside the phone', particle: 'Standard Model view, with it chosen', place: to, molecule: to, crystal: to, via: to, goto: 'Fly there, with its card', atom: 'Fly to its atom', park: 'Fly to it in the park', body: 'Fly to it in the body, highlighted' }[m] || 'Fly there'];
+  }
+  SC.describe = describe;
 
   /* node (unit tests, coverage): expose and stop; the browser part follows */
   if (typeof module !== 'undefined' && module.exports) { module.exports = SC; }
@@ -251,27 +326,6 @@
 
   /* ----- what each kind of result will do, in plain words ----- */
   const KIND_LABEL = { gx: 'Galaxy', mol: 'Molecule', crystal: 'Crystal', el: 'Element', lm: 'Place', pl: 'Place', node: 'Topic', kn: 'Topic', trail: 'Question trail', lab: 'Interactive lab' };
-  function describe(r) {
-    const e = r.e, c = e.c;
-    if (c === 'mol') return ['Molecule', 'Fly to a 3D model'];
-    if (c === 'crystal') return ['Crystal', 'Fly to a 3D model of its atoms'];
-    if (c === 'el') return ['Element', 'Fly to its atom, with its card'];
-    if (c === 'lm') return ['Place', 'Fly there'];
-    if (c === 'pl') return [/^Moon of|planet/i.test(e.s) ? 'Moon' : e.s === 'Planet' || e.s === 'Dwarf planet' ? e.s : 'Place', 'Fly there, with its card'];
-    if (c === 'gx') return ['Galaxy', 'Fly there'];
-    if (c === 'act') return ['Interactive', 'Open the periodic table; choose an element to fly to its atom'];
-    if (c === 'trail') return ['Question trail', `A guided journey, ${e.n || 'a few'} stops`];
-    if (c === 'lab') return ['Interactive lab', 'Opens the lab: ' + e.s];
-    if (c === 'kn') return ['Card', 'No 3D model yet; here is what it is'];
-    const m = e.m;
-    if (!m) return ['Card', 'No 3D model yet; here is what it is'];
-    if (e.fc) return ['Card', 'No 3D model of it yet; here is what it is'];   // its place in the app is only loosely related (tools/search/force_card.txt): the card opens, the camera stays
-    if (m === 'place' || (m === 'via' && !e.wh)) return ['Card', 'No 3D model of it yet' + (e.wh ? '; it also flies to ' + e.wh : '')];
-    const to = e.wh ? 'Fly to ' + e.wh + ', with its card' : 'Fly to where it happens, with its card';
-    return [{ phone: 'Part of your phone', particle: 'Particle', place: 'Topic with a place', molecule: 'Topic with a molecule', crystal: 'Topic with a crystal', atom: 'Element', park: 'In the park', body: 'Body part', via: 'Topic with a place' }[m] || 'Topic',
-      { phone: 'Fly to it inside the phone', particle: 'Standard Model view, with it chosen', place: to, molecule: to, crystal: to, via: to, atom: 'Fly to its atom', park: 'Fly to it in the park', body: 'Fly to it in the body, highlighted' }[m] || 'Fly there'];
-  }
-  SC.describe = describe;
 
   /* ----- going there ----- */
   const wait = (ok, cb, max) => { let n = 0; const t = setInterval(() => { let done = false; try { done = ok(); } catch (e) { done = true; } if (done || ++n > (max || 1500)) { clearInterval(t); if (done) cb(); } }, 120); };
@@ -291,7 +345,11 @@
   function afterFlight(fn) { setTimeout(() => wait(() => !flying(), () => { try { fn(); } catch (e) { console.warn('search: card after flight failed', e && e.message); } }), 60); }
   function planetFlight(e) {
     const name = e.id.slice(3), K = 4.5;
-    if (typeof bodyPlaces === 'function') { const bp = bodyPlaces().find(b => b.title === e.t || b.title === name || b.title === 'The ' + name); if (bp) { bp.go(); return true; } }
+    if (typeof bodyPlaces === 'function') {
+      // the place list names a park thing by the title of its card ("A pond in the park" for the entry "Pond"), so look under every name the row has
+      const names = new Set([e.t, name, 'The ' + name].concat((e.card || []).map(k => typeof INFO !== 'undefined' && INFO[k] && INFO[k].title).filter(Boolean)));
+      const bp = bodyPlaces().find(b => names.has(b.title)); if (bp) { bp.go(); return true; }
+    }
     if (e.parent) { const pf = FR[e.parent]; if (!pf) return false; pf.ensure(); const o = pf.pickables.find(x => x.userData && x.userData.id === 'moon_' + name); if (!o) return false; flyTo(pf, o.position.clone(), (e.rkm || 1000) * 1000 * K); return true; }
     const f = FR[name]; if (!f) return false; f.ensure(); const o = f.pickables.find(x => x.userData && x.userData.id && x.userData.id.toLowerCase() === name.toLowerCase());
     flyTo(f, new V3(), ((o && typeof objRadiusLocal === 'function' && objRadiusLocal(o) * f.unit) || (e.rkm || 2000) * 1000) * K); return true;
@@ -302,22 +360,59 @@
     lg.ensure(); const p = raDec3(e.ra, e.dec, e.mpc * 1000).applyQuaternion(Q_EQ_TO_GAL).add(SUN_GAL);
     flyTo(lg, p, Math.max(e.kpc, .3) * lg.unit * 2.6); return true;
   }
+  /* A tissue close-up (a scene of data/things/tissues): fly to the part that leads into it (e.via, found by tools/search/build.mjs from the descent tables), then look
+     inside the way a visitor does (the card's "Look inside", a double click on the middle of the view) until the scene is entered, then open the card that was asked for.
+     A part of a thing is first cut open, and the next look goes through its layers: a few looks are made, each after the flight of the one before. */
+  /* run fn once the camera has been still for a moment (a cut-open view and the frames that load after a flight settle a little after `fly` is null). With `expectFlight`, the
+     stillness before the flight has even begun does not count: a flight to a frame that is still being built starts a little after it was asked for. */
+  function calm(fn, still, expectFlight) {
+    let n = 0, since = 0, saw = !expectFlight; const t0 = performance.now(), t = setInterval(() => {
+      const now = performance.now(); if (flying()) { saw = true; since = 0; } else if (saw && !since) since = now;
+      if ((saw && since && now - since >= (still || 800)) || (!saw && now - t0 > 30000) || ++n > 6000) { clearInterval(t); try { fn(); } catch (er) { console.warn('search: close-up failed', er && er.message); } }
+    }, 150);
+  }
+  function sceneFlight(e) {
+    const key = e.id.slice(5), [stype, sid] = String(e.sc).split(':');   // 'tissue2:<scene file>' or 'tissue:<kind>'
+    const isIt = f => f.type === stype && f.opts && (stype === 'tissue2' ? f.opts.id === sid : f.opts.kind === sid);
+    const inScene = () => chainOf(cam.A).some(f => isIt(f) || (f.children || []).some(isIt)) || (fly && fly.frame && chainOf(fly.frame).some(isIt));   // entered, or made and about to be flown into
+    const TOO_DEEP = new Set(['mol', 'crystal', 'atom', 'nucleus', 'proton', 'sm', 'liquid', 'gas', 'plasma']);   // past the scene: one look too many
+    if (typeof goToNode !== 'function' || !NODE[e.via] || typeof lookInsidePlace !== 'function') { goToNode(key); return false; }
+    /* "Look inside" at the part: in a thing, on the part's own mesh (the middle of the view can be a layer in front of it, or the ground behind a cut-away part); elsewhere on what is in the middle of the view */
+    const look = () => {
+      const F = cam.A;
+      if (F && F.type === 'thing' && F.T && F.T.list && typeof lookInside === 'function') {
+        const rec = F.T.list.find(r => r.pd && r.pd.node === e.via && !r.flow && r.g), t = typeof thFindNode === 'function' ? thFindNode(e.via) : null;
+        if (rec) return lookInside({ frame: F, obj: rec.g, id: rec.pd.id, pointLocal: t && t.p ? t.p.clone() : cam.T.clone() });
+      }
+      return lookInsidePlace();
+    };
+    let tries = 0;
+    const giveUp = () => { say('Could not open that close-up from here; its card is shown.'); try { showBodyNode(key, null); } catch (er) { } };
+    const step = () => {
+      if (inScene()) { calm(() => { try { showBodyNode(key, null); } catch (er) { } }, 500, false); return; }
+      if (++tries > 4 || TOO_DEEP.has(cam.A.type)) return giveUp();
+      look(); calm(step, 1500, false);
+    };
+    goToNode(e.via); calm(step, 1000, true);
+    return true;
+  }
+  /* go to a result: true when something was started, false when nothing could be (the caller says so: a row must never do nothing) */
   function go(r) {
     const e = r.e || r, id = e.id, c = e.c; const key = id.slice(id.indexOf(':') + 1);
     if (typeof cancelTour === 'function') cancelTour();
     if (typeof closePops === 'function') closePops();
-    say(c === 'node' || c === 'kn' ? '' : '');
-    if (c === 'mol') { placeGo('mol:' + key); afterFlight(() => { const F = cam.A; if (F && F.info && F.type === 'mol') openInfoOf(F.info, F); }); }
-    else if (c === 'crystal') { placeGo('crystal:' + key); afterFlight(() => { const F = cam.A; if (F && F.info && F.type === 'crystal') openInfoOf(F.info, F); }); }
-    else if (c === 'el') { goToNode('at_el_' + key); }
-    else if (c === 'node') { if (e.fc && typeof showBodyNode === 'function') showBodyNode(key, null); else goToNode(key); }   // "the genetic code" opened its card and flew to a methionine molecule, the amino acid of the start codon: a card whose place is only loosely related does not move the camera
-    else if (c === 'kn') { (typeof loadKnowledge === 'function' ? loadKnowledge() : Promise.resolve()).then(() => showNode(key)); }
-    else if (c === 'lm') { const L = LANDMARKS.find(l => l.label === key); if (L) { L.go(); if (e.card) afterFlight(() => openCardById(e.card)); } }
-    else if (c === 'pl') { if (planetFlight(e)) afterFlight(() => openCardById(e.card)); }
-    else if (c === 'gx') galaxyFlight(e);
-    else if (c === 'act') { goToNode('at_el_H'); afterFlight(() => { if (typeof ATM !== 'undefined' && ATM.openPicker) ATM.openPicker(); }); }
-    else if (c === 'trail') { TRAILS.load().then(() => TRAILS.start(key, 0)); }
-    else if (c === 'lab') { const [lab, preset] = key.split('/'); openLab(lab, preset, 'Search'); }
+    if (c === 'mol') { placeGo('mol:' + key); afterFlight(() => { const F = cam.A; if (F && F.info && F.type === 'mol') openInfoOf(F.info, F); }); return true; }
+    if (c === 'crystal') { placeGo('crystal:' + key); afterFlight(() => { const F = cam.A; if (F && F.info && F.type === 'crystal') openInfoOf(F.info, F); }); return true; }
+    if (c === 'el') { goToNode('at_el_' + key); return true; }
+    if (c === 'node') { if (!NODE[key]) return false; if (e.m === 'scene' && e.via) return sceneFlight(e); const RL = e.rl && LANDMARKS.find(l => l.label === e.rl); if (RL) { RL.go(); afterFlight(() => { try { showBodyNode(key, null); } catch (er) { } }); return true; } if (e.fc && typeof showBodyNode === 'function') showBodyNode(key, null); else goToNode(key); return true; }   // "the genetic code" opened its card and flew to a methionine molecule, the amino acid of the start codon: a card whose place is only loosely related does not move the camera
+    if (c === 'kn') { (typeof loadKnowledge === 'function' ? loadKnowledge() : Promise.resolve()).then(() => showNode(key)); return true; }
+    if (c === 'lm') { const L = LANDMARKS.find(l => l.label === key); if (!L) return false; L.go(); if (e.card) afterFlight(() => openCardById(e.card)); return true; }
+    if (c === 'pl') { if (!planetFlight(e)) return false; afterFlight(() => openCardById(e.card)); return true; }
+    if (c === 'gx') return galaxyFlight(e);
+    if (c === 'act') { goToNode('at_el_H'); afterFlight(() => { if (typeof ATM !== 'undefined' && ATM.openPicker) ATM.openPicker(); }); return true; }
+    if (c === 'trail') { TRAILS.load().then(() => TRAILS.start(key, 0)); return true; }
+    if (c === 'lab') { const [lab, preset] = key.split('/'); openLab(lab, preset, 'Search'); return true; }
+    return false;
   }
   SC.go = go;
 
@@ -327,7 +422,9 @@
   function groupRows(res) {
     const good = res.results.filter(r => r.band === 0), weak = res.results.filter(r => r.band === 1);
     const take = (list, caps) => { const cnt = {}, o = []; list.forEach(r => { const g = r.e.g; cnt[g] = (cnt[g] || 0) + 1; if (cnt[g] <= (caps[g] || 3)) o.push(r); }); return o; };
-    const rows = take(good, CAP).concat(good.length >= 4 ? [] : take(weak, { model: 3, card: 3, lab: 2, trail: 2 }).slice(0, 4)); // loose matches only when there are few good ones
+    // one row for one thing: a row with the same shown name, group and kind as one above it is dropped (the same pond or oak found through two routes)
+    const seen = new Set(), uniq = r => { const d = describe(r), k = SC.displayTitle(r.e).toLowerCase() + '|' + r.e.g + '|' + d[0]; if (seen.has(k)) return false; seen.add(k); return true; };
+    const rows = take(good.filter(uniq), CAP).concat(good.length >= 4 ? [] : take(weak.filter(uniq), { model: 3, card: 3, lab: 2, trail: 2 }).slice(0, 4)); // loose matches only when there are few good ones
     const rank = r => r.band === 1 ? 9 : { model: 0, card: 1, lab: 1, trail: 2, book: 3 }[r.e.g] ?? 4;   // one group head per group: rows of a group stay together, in their own order
     return rows.map((r, i) => [r, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(x => x[0]);
   }
@@ -358,11 +455,12 @@
       rows.forEach((r, idx) => { if (r.note) { if (shown.has(r.note)) r.note = ''; else shown.add(r.note); } const g = r.band === 1 ? 'weak' : (r.e.g === 'lab' ? 'card' : r.e.g); if (g !== cur) { if (ul) ul += '</ul>'; cur = g; ul += `<div class="sgh">${g === 'weak' ? 'Related' : GROUP_TITLE[g]}</div><ul role="presentation">`; } ul += row(r, idx); });
       h += ul + '</ul>';
     }
-    if (res.weak.length && rows.filter(r => r.band === 0).length < 3) {
-      S.weakRows = res.weak; const base = rows.length;
-      h += `<div class="sgh">Mentioned in these cards</div><ul role="presentation">${res.weak.map((r, k) => { S.rows.push(r); return row(Object.assign({ near: false, note: '' }, r), base + k); }).join('')}</ul>`;
+    const weakRows = res.weak.filter(r => !rows.some(x => x.e.id === r.e.id));   // a card already listed above is not listed again as "mentioned"
+    if (weakRows.length && rows.filter(r => r.band === 0).length < 3) {
+      S.weakRows = weakRows; const base = rows.length;
+      h += `<div class="sgh">Mentioned in these cards</div><ul role="presentation">${weakRows.map((r, k) => { S.rows.push(r); return row(Object.assign({ near: false, note: '' }, r), base + k); }).join('')}</ul>`;
     }
-    if (!rows.length && !res.weak.length) {
+    if (!rows.length && !weakRows.length) {
       const sug = res.partial.slice(0, 5); S.rows = sug.map(r => r);
       h += `<div class="smsg"><b>Nothing in the explorer matches “${esc(raw)}”.</b> ${sug.length ? 'The closest things it does have:' : 'Search knows names of materials, body parts, devices, places, elements, molecules and topics. Try one of these:'}</div>`;
       if (sug.length) h += `<ul role="presentation">${sug.map((r, k) => row(r, k)).join('')}</ul>`; else h += `<div class="schips">${STARTERS.slice(0, 6).map(t => `<button type="button" data-q="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
@@ -387,7 +485,9 @@
   function choose(i) {
     const r = S.rows[i]; if (!r) return;
     const raw = S.q; const rec = store.get('searchRecent', []).filter(x => x !== raw); rec.unshift(raw); store.set('searchRecent', rec.slice(0, 8));
-    closePanel(true); go(r);
+    closePanel(true);
+    let went = false; try { went = go(r); } catch (er) { console.warn('search: going to', r.e && r.e.id, 'failed', er && er.message); }
+    if (!went) say('Could not go there: ' + SC.displayTitle(r.e) + '.');
     try { const c = document.getElementById('c'); if (c) c.focus(); } catch (e) { }
   }
   S.choose = choose;
@@ -431,7 +531,15 @@
       <div id="srchPanel" role="listbox" aria-label="Search results" tabindex="-1"></div>`;
     document.body.appendChild(box); document.body.classList.add('hasSearch');
     const inp = $s('#srchQ'), form = $s('#srchForm');
-    form.onsubmit = ev => { ev.preventDefault(); if (S.sel < 0 && S.rows.length) S.sel = 0; if (S.rows.length) choose(Math.max(0, S.sel)); else { if (S.q) logMiss(S.q); } };
+    // Enter does what a click on the highlighted row does, or on the first row when none is highlighted (the arrow keys move the highlight). Typed and entered before the index
+    // has loaded: wait for it, show the rows, then choose, rather than doing nothing.
+    const submit = () => {
+      if (!S.idx && !S.failed) { S.open = true; load().then(() => { render(); submit(); }); return; }
+      if (S.q !== inp.value.trim()) render();
+      if (S.sel < 0 && S.rows.length) S.sel = 0;
+      if (S.rows.length) choose(Math.max(0, S.sel)); else { if (S.q) logMiss(S.q); say(S.q ? 'Nothing matches “' + S.q + '”.' : 'Type what you are looking for.'); }
+    };
+    form.onsubmit = ev => { ev.preventDefault(); submit(); };
     let tmr = 0; inp.addEventListener('input', () => { S.open = true; document.body.classList.add('srchOpen'); clearTimeout(tmr); render(); });
     inp.addEventListener('focus', () => { if (!S.open) openPanel(); });
     inp.addEventListener('click', () => { if (!S.open) openPanel(); });
