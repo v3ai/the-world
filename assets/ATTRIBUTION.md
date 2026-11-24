@@ -16,7 +16,7 @@ Obtained via the MIT-licensed repo https://github.com/hyqzz/Solar-Wanderer (publ
 - saturn_ring.png (RGBA alpha strip, SSS saturn_ring_alpha)
 - earth_clouds.png: SSS earth_clouds converted by us to white RGBA with alpha = cloud luminance, 2048x1024.
 Other sources:
-- earth_bump.jpg (topology) and earth_water_mask.png (water/land mask): from npm package three-globe 2.45.6 example/img (earth-topology.png, earth-water.png),
+- earth_water_mask.png (water/land mask): from npm package three-globe 2.45.6 example/img (earth-water.png),
   package license MIT (https://github.com/vasturiano/three-globe); images are NASA-derived (Blue Marble/Earth topography family); individual image provenance not stated by the package. Resized/converted by us.
 - pluto.jpg, charon.jpg: global maps from Steve Albers' NASA Science On a Sphere cylindrical-map collection (https://stevealbers.net/albers/sos/pluto/), built from NASA New Horizons imagery
   (NASA imagery is public domain). Obtained via Solar-Wanderer repo (MIT). No explicit license text on the Albers files: treated as NASA public-domain data composite; flag for review.
