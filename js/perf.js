@@ -205,7 +205,8 @@ const PERF = (() => {
     el.querySelector('#pfCopy').onclick = () => {
       const t = P.report(), ta = el.querySelector('#pfText'), note = el.querySelector('#pfNote');
       const shown = () => { ta.hidden = false; ta.value = t; ta.focus(); ta.select(); };
-      const ok = () => { note.textContent = 'Report copied. Paste it into a message.'; }, fail = () => { shown(); let done = false; try { done = document.execCommand('copy'); } catch (e) { } note.textContent = done ? 'Report copied. Paste it into a message.' : 'Could not reach the clipboard: select the text below and copy it.'; };
+      const btn = el.querySelector('#pfCopy'), said = () => { btn.textContent = 'Copied'; clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = 'Copy report'; }, 1600); };   // the button itself says it worked, where the eye is
+      const ok = () => { note.textContent = 'Report copied. Paste it into a message.'; said(); }, fail = () => { shown(); let done = false; try { done = document.execCommand('copy'); } catch (e) { } note.textContent = done ? 'Report copied. Paste it into a message.' : 'Could not reach the clipboard: select the text below and copy it.'; if (done) said(); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, fail); else fail();
     };
     const $$ = id => el.querySelector(id), val = f => f === true ? '1' : f === false ? '0' : String(f);
