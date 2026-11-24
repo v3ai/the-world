@@ -1,7 +1,7 @@
 /* ================= EXTRA CONTENT: new objects, deeper layers, textbook refs ================= */
 // Book codes used in refs: UP1/UP2/UP3 University Physics, AST Astronomy 2e, BIO Biology 2e, COB Concepts of Biology,
 // MIC Microbiology, CHE Chemistry 2e, CAF Chemistry: Atoms First 2e, ORG Organic Chemistry. Format CODE + chapter.section
-INFO.saturn.body = '<p>Famous for its rings: billions of chunks of ice and rock, from dust-sized to house-sized. The main rings span about 70,000 km but average only about 20 meters thick.</p>';
+INFO.saturn.body = '<p>Famous for its rings: billions of chunks of ice and rock, from dust-sized to house-sized. The main rings span about 70,000 km but are typically only about 10 meters thick.</p>';
 
 // ---- atom models & quantum ideas
 I('atom', 'config', 'Electron configuration', 'How electrons fill orbitals', '<p>Electrons fill orbitals from lowest energy up (1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p…). Each orbital holds two electrons with opposite spins (↑↓), and electrons spread out singly across equal-energy orbitals before pairing up.</p>', [['Rules', 'Aufbau, Pauli, Hund'], ['Explains', 'The shape of the periodic table']], 'Chromium and copper break the simple filling order — a half-full or full d set is extra stable.');
@@ -241,7 +241,7 @@ INFO.kuiper.note = 'The dots are enlarged so that the belt can be seen, and thei
 INFO.moon.body = '<p>The Moon is 3,475 km across, about a quarter of Earth\'s width. Its gravity drives the ocean tides, and the same side always faces us.</p>';
 INFO.moon.facts = [['Average distance', '384,400 km (it varies between about 356,000 and 407,000 km)'], ['Light travel time', '≈ 1.3 s'], ['Walked on', '1969–1972 (12 people)']];
 INFO.moon.note = 'In the Earth view the Moon is drawn at its true size and at its true distance and position for the date shown. The card lists today\'s distance and phase.';
-INFO.saturn.body = '<p>Famous for its rings: billions of chunks of ice and rock, from dust-sized to house-sized. The main rings are hundreds of thousands of km wide but typically only about 10 to 20 meters thick.</p>';
+INFO.saturn.body = '<p>Famous for its rings: billions of chunks of ice and rock, from dust-sized to house-sized. The main rings span about 70,000 km but are typically only about 10 meters thick. (The faint outer rings reach several hundred thousand km.)</p>';
 INFO.jupiter.facts = [['Year', '11.9 years'], ['Day', '≈ 10 hours'], ['Moons', '95 or more known; four big ones are drawn']];
 INFO.mercury.fun = 'One day on Mercury, sunrise to sunrise, lasts 176 Earth days — two of its years.';
 INFO.venus.facts = [['Year', '225 days'], ['Surface temperature', '≈ 740 K (≈ 465 °C)'], ['Air pressure at the surface', '≈ 92 bar (92 × Earth\'s)'], ['Moons', '0']];
