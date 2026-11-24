@@ -4,9 +4,9 @@ from grass_lib import *
 N('grass_culm', 'The flowering stem (culm)', 'structure', 0.5, ['grass_plant'],
   "The tall, slender, jointed stem that some shoots send up in early summer to carry the flower spike.",
   "Most of the shoots in a lawn stay short and make only leaves. Some, left unmown, stretch up a hollow, jointed stem. The stem has a few leaves along it, each with a long sheath round the stem, and ends in the flower spike. Mowing regularly cuts these stems down before the flowers open, which is why a lawn rarely flowers.",
-  "Flowering stems of perennial ryegrass are 30-90 cm tall (DELTA); floras give 10-50 cm (NZ Flora) up to 90 cm (Wikipedia). When a shoot flowers its stem lengthens and lifts the growing point; after that the shoot makes no more leaves (Missouri Extension). The stem leaves are shorter than the leaves at the base.",
+  "Floras give the height of the flowering stems of perennial ryegrass as 10 to 90 cm (DELTA; NZ Flora; Wikipedia). When a shoot flowers its stem lengthens and lifts the growing point; after that the shoot makes no more leaves (Missouri Extension). The stem leaves are shorter than the leaves at the base.",
   "The three flowering stems of the model are 41-52 cm tall and lean slightly; the two nodes drawn on each are within the 'one or two (when visible)' that the flora gives. Counts and curvature are choices.",
-  [('Height of flowering stems', '30-90 cm (DELTA)'), ('After flowering starts', 'the shoot stops making leaves (Missouri)')],
+  [('Height of flowering stems', '10-90 cm (DELTA; NZ Flora)'), ('After flowering starts', 'the shoot stops making leaves (Missouri)')],
   'C1', [R_STEM], [DELTA, NZF, W_LP, MO], parts=['grass_node', 'grass_spike', 'grass_sheath'], related=['grass_base_growth', 'rn_stem'])
 
 N('grass_spike', 'The flower spike', 'structure', 0.15, ['grass_culm', 'grass_plant'],

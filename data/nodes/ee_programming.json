@@ -213,7 +213,7 @@
    "expert": "The program image holds .text (code), .data (initialised globals, copied from flash to RAM at startup) and .bss (zero-initialised globals); the stack and heap are RAM regions managed at run time; volatile prevents optimisation of device reads; atomicity of shared variables between ISR and main loop; alignment and endianness."
   },
   "facts": [],
-  "formula": "set bit n: REG |= (1u<<n);  clear bit n: REG &= ~(1u<<n)  (each is a non-atomic read-modify-write; not for write-1-to-clear registers)",
+  "formula": "set bit n: REG |= (1u&lt;&lt;n);  clear bit n: REG &= ~(1u&lt;&lt;n)  (each is a non-atomic read-modify-write; not for write-1-to-clear registers)",
   "certainty": "C1",
   "refs": [],
   "ext": [

@@ -9154,7 +9154,7 @@
 "domain": "Planetary science",
 "basics": "Moons orbiting giant planets are squeezed and flexed by tides. This heats Io into the most volcanic body known and keeps oceans liquid under the ice of Europa and Enceladus.",
 "deeper": "Tidal flexing heats a moon only if its orbit stays eccentric. For Io, Europa and Ganymede the Laplace resonance keeps it so, which is why Io's surface heat flow reaches ≈2 W/m². Giant planets also have rings made of ice and rock particles, and Titan has a thick atmosphere and methane lakes.",
-"expert": "Io heat flow ≈2 W/m²; Enceladus plume ≈200 kg/s; Saturn main rings ≈7×10⁴–1.4×10⁵ km from centre, typical thickness ≈10–20 m.",
+"expert": "Io heat flow ≈2 W/m²; Enceladus plume ≈200 kg/s; Saturn main rings ≈7×10⁴–1.4×10⁵ km from centre, typical thickness ≈10 m.",
 "regime": "Presence of oceans inferred from gravity/magnetism and plumes.",
 "emerges_from": [
 "planet_types",
