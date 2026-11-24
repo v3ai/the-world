@@ -220,12 +220,12 @@ BY['dog_baculum']['refs'] = []
 # hearing: no true human counterpart card for the ear parts; say so in words
 for i, t in [('dog_ear', 'In people the outer ear is a smaller, fixed flap; few people can move it. The human explorer has no card for the ear yet.'),
              ('dog_ear_canal', 'In people the canal is shorter and almost straight. The human explorer has no card for the ear yet.'),
-             ('dog_eardrum', 'In people: the same part. The human explorer has no card for the ear yet.'),
+             ('dog_eardrum', ' The human explorer has no card for the ear yet.'),
              ('dog_bulla', 'In people: the same chain of three bones; there is no bulla bulge. The human explorer has no card for the ear yet.'),
              ('dog_cochlea', 'In people: the same inner ear, with a narrower range of hearing. The human explorer has no card for the ear yet.')]:
     n = BY[i]
     d = n['layers']['deeper']
-    for old in ['In people the outer ear is a smaller, fixed flap; few people can move it.', 'In people the canal is shorter and almost straight.', 'In people: the same part.', 'In people: the same chain of three bones; there is no bulla bulge.', 'In people: the same inner ear; the range of hearing is narrower.']:
+    for old in ['In people the outer ear is a smaller, fixed flap; few people can move it.', 'In people the canal is shorter and almost straight.', '', 'In people: the same chain of three bones; there is no bulla bulge.', 'In people: the same inner ear; the range of hearing is narrower.']:
         d = d.replace(' ' + old, '')
     n['layers']['deeper'] = (d.rstrip() + ' ' + t).strip(); n['related'] = []
 # muscles: only true counterparts are linked
