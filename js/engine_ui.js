@@ -679,13 +679,20 @@ function buildRuler() {
   svg += '</svg>'; box.insertAdjacentHTML('beforeend', svg);
   { const ld = box.querySelectorAll('path.lead'); items.forEach((it, k) => { it.L._lead = ld[k]; }); }   // the leader line of each name, so the name and its line can be shown and hidden together
   box._items = items; box._h = h; box._sig = null;
-  items.forEach(it => { const b = document.createElement('button'); b.className = 'lm'; b.style.top = it.p + 'px'; b.textContent = it.L.label; b.title = `Fly to ${it.L.label} (${fmtLen(it.L.D)} across)`; b.onclick = () => { cancelTour(); it.L.go(); }; it.L._el = b; box.appendChild(b); });
+  items.forEach((it, k) => { const b = document.createElement('button'); b.className = 'lm'; b.tabIndex = k === 0 ? 0 : -1; b.style.top = it.p + 'px'; b.textContent = it.L.label; b.title = `Fly to ${it.L.label} (${fmtLen(it.L.D)} across)`; b.onclick = () => { cancelTour(); it.L.go(); }; it.L._el = b; box.appendChild(b); });
   const m = document.createElement('i'); m.id = 'rulerMark'; m.innerHTML = '<span class="ro" id="rulerRO"></span>'; box.appendChild(m);
   // on a phone the strip has no room for names: tapping it opens a small list of the places on the scale around where you tapped (and says where you are now); tap one to fly there
   if (!box._tap) { box._tap = 1; box.addEventListener('click', e => {
     if (e.target.closest('.lm') || !LANDMARKS.length || getComputedStyle($('#ruler .lm') || box).display !== 'none') return;
     const r = box.getBoundingClientRect(), y = e.clientY - r.top, hh = box.clientHeight || 600;
     openScalePop(y, hh, e.clientY);
+  }); }
+  /* the scale is one stop for the keyboard (tab-order): Tab enters it on one place and leaves it; the arrow keys, Home and End move along it (37 places used to
+     come before the search field) */
+  if (!box._keys) { box._keys = 1; box.addEventListener('keydown', e => {
+    const bs = [...box.querySelectorAll('.lm')].filter(x => x.offsetParent && !x.classList.contains('lmhide')), i = bs.indexOf(document.activeElement); if (i < 0) return;
+    const j = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? Math.min(bs.length - 1, i + 1) : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? Math.max(0, i - 1) : e.key === 'Home' ? 0 : e.key === 'End' ? bs.length - 1 : -1;
+    if (j < 0) return; e.preventDefault(); e.stopPropagation(); bs.forEach(x => { x.tabIndex = -1; }); bs[j].tabIndex = 0; bs[j].focus();
   }); }
   if (!buildRuler._ro) { buildRuler._ro = new ResizeObserver(() => buildRuler()); buildRuler._ro.observe(box); }
 }
@@ -898,6 +905,9 @@ async function startApp() {
   ROOT = await buildWorld();
   setupBloom(); resize();
   buildRuler();
+  /* keyboard order (tab-order): the main buttons, then the search field, then the scale (one stop), then the panel. The boxes are placed on screen by the style
+     sheets, so moving them in the page changes only the order Tab takes. The search field is made by js/search.js; it is moved once it exists. */
+  { let n = 0; const order = () => { const t = $('#topright'), sr = $('#srch'), r = $('#ruler'); if (!t || !r) return; if (sr) t.after(sr); (sr || t).after(r); if (!sr && ++n < 40) setTimeout(order, 250); }; order(); }
   bindHold($('#zin'), -1); bindHold($('#zout'), 1);
   $('#bLibrary').onclick = e => { e.stopPropagation(); openLibrary(); };
   $('#bTracks').onclick = e => { e.stopPropagation(); openTracks(); };

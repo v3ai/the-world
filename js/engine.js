@@ -318,13 +318,15 @@ function reanchor() {
     A._dzStop = null;   // there is a way down here after all: a stop said in this frame (js/descent.js) no longer holds the camera
     descend(next);
   }
-  // dispose dynamic frames we've left far behind
+  // dispose dynamic frames we've left far behind (collected first: taking one out of its parent while walking the tree skipped the sibling after it)
+  const gone = [];
   forEachFrame(f => {
     if (f.dynamic && f.parent && !drawn.includes(f) && !chainOf(cam.A).includes(f) && cam.D > f.r1 * 3 && !(f.keep > performance.now()) && !(fly && fly.frame === f)
       && (f.entered || !chainOf(cam.A).includes(f.parent) || cam.D > (f._bornD || spawnDOf(f.parent)) * 3)) {   // a child that is still waiting goes only when the camera has pulled back threefold from where it was made
-      f.dispose(); f.parent.children.splice(f.parent.children.indexOf(f), 1); if (f.proxy) f.proxy.visible = true;
+      gone.push(f);
     }
   });
+  for (const f of gone) { f.dispose(); const i = f.parent.children.indexOf(f); if (i >= 0) f.parent.children.splice(i, 1); if (f.proxy) f.proxy.visible = true; }
 }
 // Which child frame to enter when several overlap the camera target. Prefer the one on the path of the current flight.
 // Otherwise prefer a frame whose core (`core`, default `radius`, in its own units) holds the target, the smallest such core first
@@ -1036,6 +1038,8 @@ function keepAbove(f) {
   setCamDir(_fsV, _fsU);
 }
 function safeThen(t) { if (t) try { t(); } catch (e) { console.error('flight callback failed', e); } } // a throwing callback must not abort the frame
+/* with "reduce motion" asked for in the system settings, a flight is not played out: after a third of a second the camera is put where it was going (reduced-motion-ignored) */
+const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
 function stepFly(dt) {
   const F = fly; F.t += dt;
   const g = F.p.clone(); convertP(g, F.frame, cam.A);
@@ -1056,7 +1060,7 @@ function stepFly(dt) {
     if (!turned) { cam.dir.lerp(_fsV, kt).normalize(); _fsU.set(0, 1, 0); convertD(_fsU, F.frame, cam.A); _fsU.addScaledVector(cam.dir, -_fsU.dot(cam.dir)); if (_fsU.lengthSq() > .02) cam.up.lerp(_fsU.normalize(), kt).normalize(); }
   }
   if (turned && distM < cam.D * .02 && Math.abs(lnW - Math.log(cam.D)) < .03) { const t = F.then; fly = null; faceSurface(F.frame); keepAbove(cam.A); safeThen(t); }
-  if (fly === F && F.t > 60) { const t = F.then, d = F.dir; jumpTo(F.frame, F.p, F.Dg); if (d) setCamDir(convertD(d.clone(), F.frame, cam.A), convertD(new V3(0, 1, 0), F.frame, cam.A)); safeThen(t); } // never strand a tour: finish the trip
+  if (fly === F && F.t > (REDUCED_MOTION.matches ? .35 : 60)) { const t = F.then, d = F.dir; jumpTo(F.frame, F.p, F.Dg); if (d) setCamDir(convertD(d.clone(), F.frame, cam.A), convertD(new V3(0, 1, 0), F.frame, cam.A)); safeThen(t); } // never strand a tour: finish the trip
 }
 // pointer handlers
 const pointers = new Map(); let dragMoved = false, downPos = null, pinchD = 0;
