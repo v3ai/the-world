@@ -1630,7 +1630,7 @@ function frameShownSoon(f, mid) {
     const wall = performance.now() - t0;
     if ((clock - c0 < .7 && wall < 20000) || (fly && fly === fly0 && wall < 120000)) { setTimeout(go, 150); return; }
     _fsPend = false;
-    if (pointers.size || Math.abs(zoom.pending) > 1e-3 || fly || !f.built || !f.C || !chainOf(cam.A).concat(drawn).includes(f)) { _fsWhy = 'skipped'; return; }   // the visitor has clicked, scrolled or gone elsewhere meanwhile
+    if (pointers.size || Math.abs(zoom.pending) > 1e-3 || fly || !f.built || !f.C || !(chainOf(cam.A).includes(f) || chainOf(f).includes(cam.A))) { _fsWhy = 'skipped'; return; }   // the visitor has clicked, scrolled or gone elsewhere meanwhile (to a frame beside this one: the body after the boulder's cut, which is drawn too, was flown back to the boulder)
     if (mid) { const vc = viewCentre(), h0 = pickAt(vc.x, vc.y); if ((h0 && !isBackdrop(h0)) || (cam.A.att && cam.A.spawn)) { _fsWhy = 'middle on something'; return; } }
     /* what of the frame can be seen now: a grid of picks over the free area (a pick knows what a cut has removed; a bounding box does not: "Inside the eye"
        keeps both eyeballs in its parts and cuts one of them away) */
