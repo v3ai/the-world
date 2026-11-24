@@ -68,7 +68,7 @@ cards = [
   'This scene is the human cornea, drawn as a flat slice 300 micrometres wide. The sizes of the layers are measured; the cell sizes inside the epithelium and the number of keratocytes are illustrative. The dog\'s cornea, which has no distinct Bowman layer, leads here as a stand-in; birds\' corneas were not checked, and the robin\'s does not lead here.',
   [['Total thickness, centre', '≈ 529 µm (range 473–585) by optical coherence tomography; the layers below come from two sources and sum to about 541 µm'], ['Epithelium', '≈ 52.5 µm'], ['Bowman layer', '≈ 17.7 µm'], ['Stroma', '≈ 459 µm'], ['Descemet membrane', '≈ 7 µm'], ['Endothelium', '≈ 5 µm']],
   parents=(), parts=['cornea_epithelium', 'cornea_bowman', 'cornea_stroma', 'cornea_keratocyte', 'cornea_descemet', 'cornea_endothelium'], cert='C2',
-  oq=['How the layers compare in the dog and in birds was not checked here, so the scene claims nothing about them.', 'Sources give different thicknesses for Bowman layer and Descemet membrane, because the layers thicken with age and the methods differ.'],
+  oq=['How the layers compare in the dog and in birds is not covered, so the scene claims nothing about them.', 'Sources give different thicknesses for Bowman layer and Descemet membrane, because the layers thicken with age and the methods differ.'],
   refs=[['BIO', '36.5', '36-5-vision']], kind='structure'),
  card('cornea_epithelium', 'Corneal epithelium',
   'The outer skin of the cornea: about five to seven layers of cells, roughly 50 micrometres deep.',

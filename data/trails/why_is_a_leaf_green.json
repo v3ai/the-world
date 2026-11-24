@@ -41,7 +41,7 @@
     "thing": "oak"
    },
    "text": [
-    "An oak is covered in leaves: this model draws about 9,500, and a real tree has more. Each leaf is a thin, flat sheet that catches light, a little like a solar panel, and a small chemical factory. It takes in light, water and carbon dioxide and makes sugar for the whole tree."
+    "An oak is covered in leaves: a big one carries roughly 200,000 to 500,000 (rough estimates; the oak in this park is drawn with about 18,700). Each leaf is a thin, flat sheet that catches light, a little like a solar panel, and a small chemical factory. It takes in light, water and carbon dioxide and makes sugar for the whole tree."
    ],
    "model": "A procedural model of a typical English oak, not a scan of one real tree.",
    "notice": "Look at how the leaves are spread out so that most of them catch light.",
@@ -249,6 +249,6 @@
   "Chlorophyll a peaks 428 and 660 nm in diethyl ether: Bjorn, Papageorgiou, Blankenship, Govindjee 2009, Photosynthesis Research 99:85-98 (https://www.life.illinois.edu/govindjee/Bjorn_et_al%282009%29PRES99_85-98.pdf)",
   "Absorptance of lettuce leaf, blue 93.2 percent, green 81.1 percent, red 91.6 percent (LED-weighted), minimum 69.8 percent at 500 to 551 nm in one leaf spectrum; 'Green light is least absorbed by green leaves': Liu and van Iersel 2021, Frontiers in Plant Science 12:619987 (https://www.frontiersin.org/articles/10.3389/fpls.2021.619987/full)",
   "Green light drives photosynthesis more efficiently than red in strong white light, in sunflower: Terashima et al. 2009, Plant and Cell Physiology 50:684-697, doi 10.1093/pcp/pcp034 (abstract and summaries read)",
-  "Cards: oak_english, oak_leaf (about 9,500 leaves in the model), oak_leaf_palisade, oak_leaf_stoma, bio_photosynthesis_overview; leaf_section scene note"
+  "Cards: oak_english, oak_leaf (about 18,700 leaves in the model), oak_leaf_palisade, oak_leaf_stoma, bio_photosynthesis_overview; leaf_section scene note"
  ]
 }

@@ -19,7 +19,7 @@
   "layers": {
    "basics": "The lung ends in hundreds of millions of tiny air sacs called alveoli. Their walls are shared between neighbours and are full of capillaries. Red blood cells squeeze through one at a time, less than a micrometre from the air, about a hundred times thinner than a hair. Click a part.",
    "deeper": "The sizes of the alveolus, the red cell and the bronchiole are drawn at real size, and the barrier is drawn at its real thickness, which is too thin to see until you zoom in a long way. The picture is of a mammal lung, such as a person or a dog. Birds have no alveoli: their lungs exchange gas in narrow air capillaries instead. The shapes, the flat capillaries and the cell positions are schematic.",
-   "expert": "Human values are used for both species. The human barrier figure is a round value within the 0.5 to 0.6 micrometre range from the sources opened. Dog lungs have the same layers (alveolar lining cells, a thin layer of tissue and capillary lining), but the dog-specific dimensions were not read for this scene, so the dog may differ in alveolar size and barrier thickness."
+   "expert": "Human values are used for both species. The human barrier figure is a round value within the 0.5 to 0.6 micrometre range reported in the literature. Dog lungs have the same layers (alveolar lining cells, a thin layer of tissue and capillary lining), but dog-specific dimensions are not used here, so the dog may differ in alveolar size and barrier thickness."
   },
   "facts": [
    [
@@ -37,7 +37,7 @@
   ],
   "certainty": "C2",
   "open_questions": [
-   "The dog barrier thickness is not confirmed here; a secondary summary of Siegwart et al. 1971 suggests a harmonic mean near 0.5 µm."
+   "The dog barrier thickness is not firmly established; a secondary summary of Siegwart et al. 1971 suggests a harmonic mean near 0.5 µm."
   ],
   "refs": [
    [
@@ -247,7 +247,7 @@
   "layers": {
    "basics": "Oxygen has only to cross a flat lining cell, a thin basement membrane and the capillary lining. That is why the lung exchanges gas so quickly.",
    "deeper": "The figure of 0.5 to 0.6 micrometres is a harmonic mean, which is the thickness that matters for diffusion because thin spots carry most of the flow. The ordinary average is larger, about 2.2 micrometres (arithmetic mean, adult human lungs, Schierz et al. 2024), and the thinnest parts are only about 0.2 to 0.3 micrometres. OpenStax rounds the thickness to 0.5 micrometres. The scene draws the layer at 0.6 micrometres, a round value, not a measurement: 0.575 for the capillary lining and basement membrane, and 0.025 for the type I cell.",
-   "expert": "Measured values differ with species, with the method of preserving the lung and with how far it was inflated. A value measured in rat lungs, 0.57 micrometres, is close to the figure used for people; the dog value was not confirmed for this scene."
+   "expert": "Measured values differ with species, with the method of preserving the lung and with how far it was inflated. A value measured in rat lungs, 0.57 micrometres, is close to the figure used for people; a confirmed value for the dog is not used here."
   },
   "facts": [
    [
@@ -394,7 +394,7 @@
   ],
   "certainty": "C1",
   "open_questions": [
-   "The size is not measured here."
+   "The size shown is a stand-in, not a measurement."
   ],
   "refs": [
    [

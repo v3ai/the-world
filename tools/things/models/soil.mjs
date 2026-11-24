@@ -95,7 +95,7 @@ export default function build() {
   const thing = {
     id: 'soil', title: 'The soil under your feet', label: 'Soil', scientific: null, node: 'soil_block', main_part: 'hor_a',
     blurb: 'A cut block of park soil, 1.5 m across and 1.2 m deep, where the lawn meets an oak\'s roots: its layers, stones, roots, fungal threads, crumbs and pores, and the animals that live in it at true size. Click anything, or choose a layer.',
-    model_note: 'A model built from typical measurements, not a scan or a core from a real place. The rock below (flint pebbles in sand) is what the geological survey says lies under Greenwich Park; the depths of the soil layers are typical values for such a soil, not measured here. Animals are drawn at typical sizes for their kind and their places are illustrative. Fungal threads are drawn about 40 times thicker than real ones so that you can see them.',
+    model_note: 'A model built from typical measurements, not a scan or a core from a real place. The rock below (flint pebbles in sand) is what the geological survey says lies under Greenwich Park; the depths of the soil layers are typical values for such a soil, not measurements. Animals are drawn at typical sizes for their kind and their places are illustrative. Fungal threads are drawn about 40 times thicker than real ones so that you can see them.',
     size_m: { width: BLK.w, thickness: BLK.z1 - BLK.z0, deep: BLK.h }, height_m: 1.2, radius_m: 1.45, draw_m: 120, seed: 5150, label_m: 25,
     systems: [
       { id: 'turf', label: 'Turf and surface' }, { id: 'topsoil', label: 'Topsoil and crumbs' }, { id: 'subsoil', label: 'Subsoil' }, { id: 'parent', label: 'Parent material' },
