@@ -178,6 +178,7 @@ function addrHit(id) {
 function addrCard(k, tries = 0) {
   if (!k || (curCard && curCard.key === k)) return;
   const i = k.indexOf(':'), kind = k.slice(0, i), id = k.slice(i + 1);
+  ADDR.restoring = true;   // a card the address brings back was not asked for by a click: the first-visit hint stays (panelHintDone)
   try {
     if (kind === 'kn') { loadKnowledge().then(() => { if (KN_BY_ID[id]) showNode(id); }); return; }
     if (kind === 'info' && /^el_/.test(id) && typeof showElement === 'function') { showElement(id.slice(3)); return; }
@@ -185,7 +186,7 @@ function addrCard(k, tries = 0) {
     if (h) { selectHit(h); return; }
     if (kind === 'node' && typeof NODE !== 'undefined' && NODE[id]) { showBodyNode(id, null); return; }
     if (tries < 16) setTimeout(() => addrCard(k, tries + 1), 300);
-  } catch (e) { }
+  } catch (e) { } finally { ADDR.restoring = false; }
 }
 addEventListener('popstate', () => { if (!ADDR.ready) return; const st = addrParse(location.hash); if (st && addrApply(st, true)) ADDR.curS = location.hash.replace(/^#/, ''); });
 const CRUMB_NAME = { 'Observable universe': 'Universe', 'Human body': 'You', 'Greenwich, London': 'London' };
@@ -347,7 +348,7 @@ function panelSet(min) {
 }
 function panelShow(why) { PANEL.opened.push(why || '?'); if (PANEL.opened.length > 40) PANEL.opened.shift(); panelSet(false); } // PANEL.opened: what opened it, for the tests
 function panelMinimise() { panelSet(true); panelHintDone(); canvas.focus(); }
-function panelHintDone() { if (!PANEL.hint) return; PANEL.hint = false; store.set('panelHint', true); const h = $('#panelHint'); if (h) h.hidden = true; }
+function panelHintDone() { if (!PANEL.hint || (typeof ADDR !== 'undefined' && ADDR.restoring)) return; PANEL.hint = false; store.set('panelHint', true); const h = $('#panelHint'); if (h) h.hidden = true; }
 /* what the panel is about now, in a few words: the tab shows it while the panel is minimised */
 function panelTitle() {
   if (typeof TRAILS !== 'undefined' && TRAILS.cur) { const t = TRAILS.cur, n = t.stops.length; return TRAILS.i < n ? `Stop ${TRAILS.i + 1} of ${n}: ${String(t.stops[TRAILS.i].title).replace(/<[^>]+>/g, '')}` : 'The answer'; }
