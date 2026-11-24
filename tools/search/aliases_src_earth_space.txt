@@ -122,6 +122,6 @@ science, scientific method, how science works, how do we know, experiments, evid
 units, measurement, metre, meter, kilogram, second, si units, how long is a metre, how big, how heavy => kn:si_units, kn:dimensional_scaling, node:si_units_ee // src: app-card
 size, scale, how small, how large, powers of ten, orders of magnitude, scale ruler, zoom, how tiny => trail:how_big_is_everything, kn:dimensional_scaling, lm:You, lm:Observable universe // src: app-card
 help, how do i use this, how does this work, what can i do here, how to use the explorer, tutorial, controls => lm:Greenwich Park // The explorer opens in a park. Scroll to zoom, click anything for a card, and use the ruler on the left to fly to other scales. Choose Help (top right) for the full guide. // src: app-card
-park, greenwich park, the park, grass, meadow, field, outdoors, london park => lm:Greenwich Park, pl:Tree, pl:Pond, pl:Dog // src: app-card
+park, greenwich park, the park, grass, meadow, field, outdoors, london park => lm:Greenwich Park, pl:Tree, node:park_pond, pl:Dog // src: app-card
 london, the city, city, uk, england, britain => lm:London // src: app-card
 economics, money, supply and demand, inflation, markets, game theory, society, sociology, psychology, language => kn:economics_basics, kn:macro_economics, kn:game_theory, kn:sociology_basics, kn:language_cognition // src: app-card

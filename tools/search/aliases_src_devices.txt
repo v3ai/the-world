@@ -2,7 +2,7 @@
 @src ee-cards | The explorer's electrical-engineering topic cards (data/nodes/ee_*.json) describe the target; the teardown of the phone places it | -
 
 # ---------------- batteries and power ----------------
-battery, batteries, a battery, phone battery, battery pack, cell phone battery, mobile battery, lithium ion, lithium-ion, lithium ion battery, li ion, rechargeable, rechargeable battery, power bank, laptop battery => node:phone_battery, node:batteries_electrochem, node:battery_storage_systems, kn:batteries_tech, el:Li // The phone in your hand opens into its parts, and the battery is one of them: a lithium-ion cell. There is no model of a battery cell cut open yet. // src: ee-cards
+battery, batteries, a battery, phone battery, battery pack, cell phone battery, mobile battery, lithium ion, lithium-ion, lithium ion battery, li ion, rechargeable, rechargeable battery, power bank, laptop battery => node:phone_battery, node:batteries_electrochem, node:battery_storage_systems, kn:batteries_tech, el:Li // The phone's battery is a lithium-ion cell, modelled at its real size with six views: the whole cell, without the pouch, cut across its layers, one pair of sheets opened, discharging and charging. Double-click it to cut it open. // src: ee-cards
 battery storage, grid storage, store electricity, energy storage => node:battery_storage_systems, kn:batteries_tech, node:grid_renewables_smart // src: ee-cards
 electric car, electric vehicle, ev, tesla, hybrid => node:ev_motor_control, kn:electric_motors, kn:batteries_tech // src: ee-cards
 charge, charging, charger, charging my phone, phone charger, plug in, how a phone charges => node:how_a_phone_charges, node:usb_c_charger, node:phone_charger_port, node:phone_pmic, node:phone_battery // src: ee-cards
@@ -20,7 +20,7 @@ resistor, resistors => lab:circuit/ohms_law, node:electrical_basics, node:curren
 capacitor, capacitors, condenser, supercapacitor => node:capacitor_ee, node:capacitance_physics, lab:circuit/rc_charging // src: ee-cards
 inductor, inductors, coil, coils, choke => node:inductor_ee, node:inductance_physics, lab:circuit/rl_transient // src: ee-cards
 diode, diodes, rectifier => node:diode_models, node:pn_junction_ee, lab:device/pn_forward, lab:circuit/half_wave_rectifier, node:rectifiers // src: ee-cards
-semiconductor, semiconductors, doping, doped, n type, p type, pn junction => node:doping_pn_material, node:pn_junction_ee, crystal:silicon, node:energy_bands_ee, kn:semiconductors_pn, lab:device/intrinsic_si // src: ee-cards
+semiconductor, semiconductors, doping, doped, n type, p type => node:doping_pn_material, node:pn_junction_ee, crystal:silicon, node:energy_bands_ee, kn:semiconductors_pn, lab:device/intrinsic_si // src: ee-cards
 fuse, circuit breaker, trip switch => node:protection_relays_breakers // src: ee-cards
 switch, light switch, relay => node:protection_relays_breakers, node:bjt_switch_node, node:mosfet_switch_node // src: ee-cards
 solar panel, solar panels, solar cell, solar cells, photovoltaic, pv, solar power, solar energy, sunlight into electricity, solar electricity => kn:solar_cells, node:solar_pv_systems, node:photodetectors_solar, lab:device/solar_cell, crystal:silicon // Solar cells are usually made of silicon; the explorer has cards and a lab but no model of a solar panel yet. // near: crystal:silicon // src: ee-cards

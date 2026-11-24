@@ -1,0 +1,25 @@
+# Claims the hand-written blurbs make: "there is no model of X yet". Format:  <the alias phrase the blurb belongs to> => absent: <regex over model titles>
+# tools/search/test_search.mjs fails when a model (a row that flies: molecule, crystal, topic, place, body) has a title the regex matches, so a blurb that goes stale
+# when the app gains the model it denies is caught at the next run. Checked in review 3: each line was read against the app by hand.
+ear => absent: \b(human ear|inner ear|middle ear|outer ear|cochlea|eardrum|ossicles?|tympanic)\b|^(ear|ears|ear canal|eardrum)$ !except: ^node:dog_    # the dog's ear is modelled and the blurb says so; nothing of the human ear
+virus => absent: \b(virus|viruses|virion|capsid|bacteriophage)\b
+egg => absent: \b(hen'?s egg|chicken egg|eggshell|albumen)\b
+dinosaur => absent: \b(tyrannosaur|triceratops|velociraptor|stegosaur|dinosaur skeleton)\b
+fish => absent: \b(fish|shark|salmon|trout|goldfish|toad|newt|salamander)\b
+frog => absent: \b(adult frog|bullfrog)\b
+mammal => absent: \b(cat|horse|whale|cow|pig|sheep|elephant)\b
+butterfly => absent: \b(butterfly|moth|ladybird|wasp|ant|mosquito|grasshopper|termite)\b
+dragonfly => absent: \b(adult dragonfly|dragonfly adult|damselfly)\b
+solar panel => absent: \bsolar (panel|cell|module)s?\b
+ceramic => absent: \b(ceramic|porcelain|pottery|brick)\b
+microphone => absent: \b(microphone|mic)\b
+solid state battery => absent: \bsolid.state\b
+vitamin b12 => absent: \b(cobalamin|tocopherol|phylloquinone|pyridoxine|pantothenic)\b
+gemstone => absent: \b(ruby|emerald|sapphire|corundum|beryl|topaz|garnet)\b
+sweetener => absent: \b(aspartame|sucralose|saccharin|stevia|sweetener)\b
+bleach => absent: \b(hypochlorite|bleach)\b
+insulin => absent: \binsulin\b
+blood => absent: ^blood$
+washing soda => absent: \b(sodium carbonate|natron|washing soda)\b
+baking soda => absent: \b(sodium bicarbonate|sodium hydrogen ?carbonate|baking soda)\b
+beetle => absent: \b(ladybird|ladybug|weevil|stag beetle)\b

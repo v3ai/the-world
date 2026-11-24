@@ -72,17 +72,19 @@ kn.forEach(n => add({ id: 'kn:' + n.id, c: 'kn', g: 'card', t: n.title, s: first
 // places: landmarks, planets, moons, park things
 const LM_SKIP = new Set(['Your brain', 'Your heart', 'Your phone', 'Phone processor', 'CPU core', 'Your skin', 'Oxygen atom', 'Honey bee (14 mm)', 'Proton', 'Transistor', 'Logic gates']);
 const LM_CARD = { 'The Sun': ['sun'], 'Earth': ['earthPlanet', 'earth'], 'Black hole Sgr A*': ['sgr', 'sgra'], 'Milky Way': ['milkyway', 'mw'] };
-snap.landmarks.forEach(l => { if (LM_SKIP.has(l.label)) return; add({ id: 'lm:' + l.label, c: 'lm', g: 'model', t: l.label.replace(/ \(\d+ mm\)/, ''), s: 'A place on the scale', card: LM_CARD[l.label] }); });
+// the word a row shows for what it is (js/search.js describe): what the thing IS, never a guess from its subtitle
+const LM_KIND = { 'The Sun': 'Star', 'Earth': 'Planet', 'Earth & Moon': 'Planet and moon', 'Black hole Sgr A*': 'Black hole', 'Milky Way': 'Galaxy', 'Nearest stars': 'Stars', 'Local stars': 'Stars', 'Inner planets': 'Planets', 'Solar system (to Neptune)': 'Planetary system', 'Inside the Sun (cut-away)': 'Star', "The Sun's core": 'Star', 'Local Group': 'Group of galaxies', 'Cosmic web': 'Structure of the universe', 'Observable universe': 'The universe', 'Oort cloud': 'Cloud of comets', 'DNA': 'Molecule', 'Base pair (molecule)': 'Molecule', 'Oxygen nucleus': 'Nucleus', 'Skin cell': 'Cell', 'You': 'Person', 'Greenwich Park': 'Park', 'London': 'City', 'Standard Model': 'Particles', 'Pond': 'In the park', 'Soil block': 'In the park', 'European robin (14 cm)': 'In the park' };
+snap.landmarks.forEach(l => { if (LM_SKIP.has(l.label)) return; add({ id: 'lm:' + l.label, c: 'lm', g: 'model', t: l.label.replace(/ \(\d+ mm\)/, ''), s: 'A place on the scale', ko: LM_KIND[l.label] || 'Place', card: LM_CARD[l.label] }); });
 const PLANETS = ['Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto', 'Ceres', 'Eris', 'Haumea', 'Makemake'];
-PLANETS.forEach(p => { const b = solar.find(s => s.name === p); add({ id: 'pl:' + p, c: 'pl', g: 'model', t: p, s: p === 'Ceres' || p === 'Eris' || p === 'Haumea' || p === 'Makemake' || p === 'Pluto' ? 'Dwarf planet' : 'Planet', card: [p.toLowerCase()], rkm: b && b.radius_km }); });
-solar.filter(b => b.parent && b.parent !== 'Sun' && b.name !== 'Moon').forEach(b => add({ id: 'pl:' + b.name, c: 'pl', g: 'model', t: b.name, s: `Moon of ${b.parent}`, parent: b.parent, rkm: b.radius_km, card: ['moon_' + b.name] }));
-add({ id: 'pl:Moon', c: 'pl', g: 'model', t: 'The Moon', s: "Earth's Moon", card: ['moon'] });
-add({ id: 'pl:ISS', c: 'pl', g: 'model', t: 'International Space Station', s: 'A crewed laboratory orbiting Earth', card: ['iss'] });
-[['Dog', 'dog'], ['Tree', 'tree'], ['Pond', 'pond'], ['Flowers', 'flower'], ['Honeybee', 'bee'], ['Mushroom', 'mushroom'], ['Bird', 'bird'], ['Cloud', 'cloud']].forEach(([t, k]) => add({ id: 'pl:' + t, c: 'pl', g: 'model', t, s: 'In Greenwich Park', card: [k] }));
-add({ id: 'pl:Air', c: 'pl', g: 'model', t: 'Air', s: 'In Greenwich Park: what the air is made of', card: ['air'] });
-add({ id: 'pl:Soil', c: 'pl', g: 'model', t: 'Soil and rock', s: 'In Greenwich Park: down into the soil', card: ['soil'] });
+PLANETS.forEach(p => { const b = solar.find(s => s.name === p); add({ id: 'pl:' + p, c: 'pl', g: 'model', t: p, s: p === 'Ceres' || p === 'Eris' || p === 'Haumea' || p === 'Makemake' || p === 'Pluto' ? 'Dwarf planet' : 'Planet', ko: p === 'Ceres' || p === 'Eris' || p === 'Haumea' || p === 'Makemake' || p === 'Pluto' ? 'Dwarf planet' : 'Planet', card: [p.toLowerCase()], rkm: b && b.radius_km }); });
+solar.filter(b => b.parent && b.parent !== 'Sun' && b.name !== 'Moon').forEach(b => add({ id: 'pl:' + b.name, c: 'pl', g: 'model', t: b.name, s: `Moon of ${b.parent}`, ko: 'Moon', parent: b.parent, rkm: b.radius_km, card: ['moon_' + b.name] }));
+add({ id: 'pl:Moon', c: 'pl', g: 'model', t: 'The Moon', s: "Earth's Moon", ko: 'Moon', card: ['moon'] });
+add({ id: 'pl:ISS', c: 'pl', g: 'model', t: 'International Space Station', s: 'A crewed laboratory orbiting Earth', ko: 'Space station', card: ['iss'] });
+[['Dog', 'dog'], ['Tree', 'tree'], ['Flowers', 'flower'], ['Honeybee', 'bee'], ['Mushroom', 'mushroom'], ['Bird', 'bird'], ['Cloud', 'cloud']].forEach(([t, k]) => add({ id: 'pl:' + t, c: 'pl', g: 'model', t, s: 'In Greenwich Park', ko: 'In the park', card: [k] }));
+add({ id: 'pl:Air', c: 'pl', g: 'model', t: 'Air', s: 'In Greenwich Park: what the air is made of', ko: 'In the park', card: ['air'] });
+add({ id: 'pl:Soil', c: 'pl', g: 'model', t: 'Soil and rock', s: 'In Greenwich Park: down into the soil', ko: 'In the park', card: ['soil'] });
 // the galaxies the Local Group view draws at their catalogued places (js/world_space.js, FT.localgroup: within 3.1 Mpc): each can be flown to
-J('data/galaxies.json').filter(g => g.dist_mpc <= 3.1 && g.name !== 'Milky Way').forEach(g => add({ id: 'gx:' + g.name, c: 'gx', g: 'model', t: g.name, s: `A galaxy, ${g.group === 'Local Group' ? 'in the Local Group' : 'near the Local Group'}`, ra: g.ra_deg, dec: g.dec_deg, mpc: g.dist_mpc, kpc: g.diam_kpc }));
+J('data/galaxies.json').filter(g => g.dist_mpc <= 3.1 && g.name !== 'Milky Way').forEach(g => add({ id: 'gx:' + g.name, c: 'gx', g: 'model', t: g.name, ko: 'Galaxy', s: `A galaxy, ${g.group === 'Local Group' ? 'in the Local Group' : 'near the Local Group'}`, ra: g.ra_deg, dec: g.dec_deg, mpc: g.dist_mpc, kpc: g.diam_kpc }));
 add({ id: 'act:ptable', c: 'act', g: 'model', t: 'Periodic table of the elements', s: 'Choose any element and fly to its atom' });
 // trails and labs
 trails.forEach(t => add({ id: 'trail:' + t.id, c: 'trail', g: 'trail', t: t.question, kw: t.keywords || [], s: first(t.teaser), n: (t.stops || []).length, min: t.minutes }));
@@ -93,6 +95,81 @@ const FORCE_CARD = new Set();
 const forceFile = path.join(root, 'tools/search/force_card.txt');
 if (fs.existsSync(forceFile)) fs.readFileSync(forceFile, 'utf8').split('\n').map(s => s.replace(/#.*/, '').trim()).filter(Boolean).forEach(id => FORCE_CARD.add(id));
 E.forEach(e => { if (e.c === 'node' && FORCE_CARD.has(e.id.slice(5))) { e.g = 'card'; delete e.m; e.fc = 1; } });
+
+// ---------- what a flight really does ----------
+// tools/search/snapshot.py runs the app's own goToNode1 with the camera stubbed and records whether each card moves the camera (snap.flies).
+// A row's words ("Fly to ...", "No 3D model yet") are decided from that record, not from a guess about where the card is placed, and the build
+// refuses to run on a snapshot that does not know every card.
+{
+  const stale = nodes.filter(n => !/^at_el_/.test(n.id) && snap.flies && snap.flies[n.id] === undefined);
+  if (!snap.flies || stale.length) { console.error(`tools/search/snapshot.json is out of date: ${snap.flies ? stale.length + ' cards are not in it (for example ' + stale.slice(0, 3).map(n => n.id).join(', ') + ')' : 'it has no flight record'}. Run tools/search/snapshot.py against the running app, then build again.`); process.exit(1); }
+  let fixed = [];
+  E.forEach(e => {
+    if (e.c !== 'node') return; const id = e.id.slice(5), fl = snap.flies[id]; if (fl === undefined) return;
+    if (fl === -1) { console.error(`goToNode1(${id}) throws in the app`); process.exit(1); }
+    if (fl === 1 && e.g === 'card' && !e.m && !e.fc) { e.g = 'model'; e.m = 'goto'; fixed.push(id + ' flies but was listed as a card'); }
+    if (fl === 0 && e.g === 'model') { e.g = 'card'; delete e.m; delete e.wh; fixed.push(id + ' does not fly but was listed as a model'); }
+  });
+  if (fixed.length) console.log(`flight record corrected ${fixed.length} rows: ${fixed.slice(0, 4).join('; ')}`);
+}
+// things that stand somewhere other than the park (the lithium-ion cell stands in the phone): their rows say where
+{
+  const idx = J('data/things/index.json').things, where = { phone: 'your phone', body: 'the body', earth: 'a place on Earth', orbit: 'orbit' };
+  idx.forEach(t => {
+    const def = J(`data/things/${t.id}/thing.json`), pl = t.placements && t.placements[0] || {}, at = pl.in ? String(pl.in).split(':')[0] : 'park'; if (at === 'park') return;
+    const ids = new Set([def.node, ...(def.answers || []), ...def.parts.map(p => p.node), ...(def.hotspots || []).map(h => h.node)].filter(Boolean));
+    E.forEach(e => { if (e.c === 'node' && ids.has(e.id.slice(5)) && e.g === 'model' && (e.m === 'park' || e.m === 'goto')) { e.m = 'thing'; e.wh = at === 'phone' ? `your phone's ${String(def.label || def.title).toLowerCase()}` : `${String(def.title).toLowerCase()} in ${where[at] || at}`; } });
+  });
+}
+// a thing that has a stop on the scale ruler (the pond, the robin, the soil block, the bee) is ONE row, its card: choosing it flies the ruler's flight (the framing the ruler uses),
+// and the ruler's own entry is not listed a second time
+{
+  J('data/things/index.json').things.forEach(t => {
+    const def = J(`data/things/${t.id}/thing.json`); if (!def.ruler) return;
+    const e = E.find(x => x.id === 'node:' + def.node), li = E.findIndex(x => x.id === 'lm:' + def.ruler.label);
+    if (e && li >= 0) { e.rl = def.ruler.label; E.splice(li, 1); }
+  });
+}
+// tissue close-ups: the scene files, the cards that belong to them, and the part whose "look inside" leads into each.
+// A scene is {key: 'tissue2:<id>' (data/things/tissues) | 'tissue:<kind>' (js/nodes.js, FT.tissue), node: its own card, host: a card that flies to the part that leads into it}.
+// The hosts are read from the descent tables (data/descent/materials.json and assign/*.json), the human body first, then the organ views, then the things;
+// tools/search/scene_hosts.txt overrides one, tools/search/scene_cards.txt adds the cards that open a scene besides its own.
+const SCENES = [];
+{
+  const MAT = J('data/descent/materials.json'), M = MAT.materials, flies = id => snap.flies[id] === 1;
+  const TISSUE_NODE = { cardiac: 'cardiac_muscle_tissue', skeletal: 'skeletal_muscle_tissue', smooth: 'smooth_muscle_tissue', blood: 'blood_tissue', bone: 'bone_tissue', cartilage: 'cartilage_tissue', adipose: 'adipose_tissue', nervous: 'nervous_tissue', epithelium: 'epithelial_tissue' };   // as js/descent.js
+  const matScene = {};   // material -> [scene key]
+  Object.keys(M).forEach(k => (M[k].inside || []).forEach(c => {
+    const sc = typeof c.scene === 'string' ? c.scene : c.scene && c.scene.type ? c.scene.type + ':' + (c.scene.id || c.scene.kind || '') : '';
+    if (/^tissue2?:./.test(sc) && !(c.scene && c.scene.variant)) (matScene[k] = matScene[k] || []).push(sc);
+  }));
+  const hostsOf = {}; const addHost = (key, node, why) => { if (node && NODE[node] && flies(node)) (hostsOf[key] = hostsOf[key] || []).push({ node, why }); };
+  const things = J('data/things/index.json').things.map(t => t.id), partNode = {};
+  things.forEach(t => { const def = J(`data/things/${t}/thing.json`); partNode[t] = Object.fromEntries(def.parts.map(p => [p.id, p.node])); def.parts.forEach(p => { if (p.deeper && p.deeper.type === 'tissue2') addHost('tissue2:' + p.deeper.id, p.node, `${t}.${p.id} deeper`); }); });
+  ['body', 'organ'].concat(things).forEach(k => {
+    if (!exists(`data/descent/assign/${k}.json`)) return; const a = J(`data/descent/assign/${k}.json`);
+    Object.entries(a.ids || {}).forEach(([pid, m]) => (matScene[typeof m === 'string' ? m : ''] || []).forEach(sc => addHost(sc, partNode[k] ? partNode[k][pid] : pid, `${k}.${pid} -> ${m}`)));
+    Object.entries(a.nodes || {}).forEach(([nid, m]) => (matScene[typeof m === 'string' ? m : ''] || []).forEach(sc => addHost(sc, nid, `${k} node ${nid} -> ${m}`)));
+  });
+  const lines = f => exists(f) ? fs.readFileSync(path.join(root, f), 'utf8').split('\n').map(l => l.replace(/#.*/, '').trim()).filter(Boolean) : [];
+  const HOST_OVERRIDE = {}; lines('tools/search/scene_hosts.txt').forEach(l => { const [a, b] = l.split(/\s*=>\s*/); if (!NODE[b] || !flies(b)) { console.error('scene_hosts.txt: ' + b + ' is not a card that flies'); process.exit(1); } HOST_OVERRIDE[a] = b; });
+  const EXTRA = {}; lines('tools/search/scene_cards.txt').forEach(l => { const [a, b] = l.split(/\s*=>\s*/); EXTRA[a] = b.split(/[ ,]+/).filter(Boolean); EXTRA[a].forEach(c => { if (!NODE[c]) { console.error('scene_cards.txt: unknown card ' + c); process.exit(1); } }); });
+  const keys = new Set(); Object.values(matScene).forEach(l => l.forEach(k => keys.add(k)));
+  fs.readdirSync(path.join(root, 'data/things/tissues')).filter(f => /\.json$/.test(f)).forEach(f => keys.add('tissue2:' + f.replace(/\.json$/, '')));
+  [...keys].sort().forEach(key => {
+    const [type, id] = key.split(':'); let node, title;
+    if (type === 'tissue2') { const d = J(`data/things/tissues/${id}.json`); node = d.node; title = d.title; } else { node = TISSUE_NODE[id]; title = node && NODE[node] && NODE[node].title; }
+    const host = HOST_OVERRIDE[key] ? [{ node: HOST_OVERRIDE[key], why: 'scene_hosts.txt' }] : hostsOf[key] || [];
+    if (!host.length || !node || !NODE[node]) return;
+    SCENES.push({ key, title, node, host: host[0].node, why: host[0].why, cards: [node].concat(EXTRA[key] || []).filter(c => NODE[c]) });
+  });
+  console.log(`tissue close-ups: ${SCENES.length} scenes with a way in`);
+  const taken = new Set();
+  SCENES.forEach(sc => sc.cards.forEach(c => {
+    const e = E.find(x => x.id === 'node:' + c); if (!e || e.g === 'model' || taken.has(c) || c === sc.host) return;   // a card that already flies somewhere keeps that
+    taken.add(c); e.g = 'model'; e.m = 'scene'; e.sc = sc.key; e.via = sc.host; e.wh = sc.title; delete e.fc;
+  }));
+}
 const byId = new Map(E.map(e => [e.id, e]));
 if (byId.size !== E.length) { const seen = new Set(); E.forEach(e => { if (seen.has(e.id)) console.error('duplicate entity id', e.id); seen.add(e.id); }); process.exit(1); }
 

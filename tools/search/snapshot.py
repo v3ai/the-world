@@ -36,6 +36,20 @@ JS = r'''(() => {
   out.anatParts = ix ? ix.parts.filter(p => !p.parent).map(p => ({ id: p.id, name: p.name, node: nodeForMesh(p.id) })) : [];
   out.thingParts = {};
   if (typeof TH !== 'undefined') for (const k in TH.loaded) out.thingParts[k] = TH.loaded[k].parts.map(p => ({ id: p.id, name: p.name, node: p.node }));
+  // what a flight to each card really does: the app's own goToNode1 run with the camera and the card calls stubbed, counting the moves.
+  // This is the ground truth the "Fly to ..." / "No 3D model yet" words in search rows are checked against (tools/search/build.mjs).
+  out.flies = {}; out.thingIn = {};
+  const real = { flyTo: window.flyTo, jumpTo: window.jumpTo, toast: window.toast, showBodyNode: window.showBodyNode };
+  let moved = 0, shown = 0;
+  window.flyTo = () => { moved++; }; window.jumpTo = () => { moved++; }; window.toast = () => { }; window.showBodyNode = () => { shown++; return true; };
+  try {
+    for (const id of Object.keys(NODE)) {
+      moved = 0; shown = 0; try { goToNode1(id); } catch (e) { out.flies[id] = -1; continue; }
+      out.flies[id] = moved > 0 ? 1 : 0;
+      if (typeof thFindNode === 'function') { const t = thFindNode(id); if (t && t.f && t.f.opts) out.thingIn[id] = { thing: t.f.opts.thing, in: (t.f.opts.placement && t.f.opts.placement.in) || 'park' }; }
+    }
+  } finally { window.flyTo = real.flyTo; window.jumpTo = real.jumpTo; window.toast = real.toast; window.showBodyNode = real.showBodyNode; }
+  out.nodeIds = Object.keys(NODE).length;
   return out;
 })()'''
 with World() as w:
