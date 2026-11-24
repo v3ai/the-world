@@ -1,7 +1,7 @@
 """Every tissue close-up that search offers (rows marked m:"scene" in data/search/index.json) must be reachable with the real keyboard:
 types the row's title into the search field, presses Enter, waits for the flights, and checks the camera ended INSIDE the scene (a frame of that scene
 in the camera's chain) with a card open. Prints PASS/FAIL per scene; exit code 1 on any FAIL, console error or warning.
-  WT_URL=http://127.0.0.1:8195/index.html /home/rhett/projects/how/.devtools/venv/bin/python -I tools/search/test_scenes.py [look=2]
+  WT_URL=http://127.0.0.1:8195/index.html /home/rhett/projects/how/.devtools/venv/bin/python -I tools/search/test_scenes.py [look=2] [part of a row id ...]
 One browser, slow machine: about one to two minutes per scene."""
 import sys, os, json, time, re
 sys.path.insert(0, '/home/rhett/projects/how/.devtools/harness')
@@ -11,6 +11,8 @@ from wt import World
 here = os.path.dirname(os.path.abspath(__file__))
 IX = json.load(open(os.path.join(here, '..', '..', 'data', 'search', 'index.json')))['e']
 rows = [e for e in IX if e.get('m') == 'scene']
+only = [a for a in sys.argv[1:] if a != 'look=2']
+if only: rows = [e for e in rows if any(o in e['id'] for o in only)]   # e.g. test_scenes.py kidney cornea
 url = os.environ['WT_URL'] + ('?look=2' if 'look=2' in sys.argv else '')
 bad = 0
 with World(url=url) as w:

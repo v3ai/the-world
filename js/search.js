@@ -371,6 +371,21 @@
       if ((saw && since && now - since >= (still || 800)) || (!saw && now - t0 > 30000) || ++n > 6000) { clearInterval(t); try { fn(); } catch (er) { console.warn('search: close-up failed', er && er.message); } }
     }, 150);
   }
+  /* open the card of a node and keep it open for a few seconds: a scene that has just been entered settles with one more small flight, and a flight closes the card */
+  let keepTok = 0;   // a newer search, or the visitor's own hand on the view, ends the keeping
+  function keepCard(id, alive) {
+    const my = ++keepTok, stop = () => { if (keepTok === my) keepTok++; };
+    const open = () => typeof infoState !== 'undefined' && infoState && infoState.node === id && !!document.querySelector('#info.open');
+    ['pointerdown', 'wheel', 'keydown'].forEach(ev => addEventListener(ev, stop, { once: true, capture: true }));
+    try { showBodyNode(id, null); } catch (er) { return; }
+    let n = 0, still = 0; const t = setInterval(() => {
+      const now = performance.now();
+      if (keepTok !== my || ++n > 80 || (alive && !alive())) return clearInterval(t);
+      if (flying()) { still = 0; return; }
+      if (!open()) { try { showBodyNode(id, null); } catch (er) { } still = now; return; }
+      if (!still) still = now; else if (now - still >= 3500) clearInterval(t);   // the camera has been still, with the card up, for a few seconds: the scene has settled
+    }, 500);
+  }
   function sceneFlight(e) {
     const key = e.id.slice(5), [stype, sid] = String(e.sc).split(':');   // 'tissue2:<scene file>' or 'tissue:<kind>'
     const isIt = f => f.type === stype && f.opts && (stype === 'tissue2' ? f.opts.id === sid : f.opts.kind === sid);
@@ -389,7 +404,7 @@
     let tries = 0;
     const giveUp = () => { say('Could not open that close-up from here; its card is shown.'); try { showBodyNode(key, null); } catch (er) { } };
     const step = () => {
-      if (inScene()) { calm(() => { try { showBodyNode(key, null); } catch (er) { } }, 500, false); return; }
+      if (inScene()) { calm(() => keepCard(key, inScene), 700, false); return; }
       if (++tries > 4 || TOO_DEEP.has(cam.A.type)) return giveUp();
       look(); calm(step, 1500, false);
     };
@@ -398,6 +413,7 @@
   }
   /* go to a result: true when something was started, false when nothing could be (the caller says so: a row must never do nothing) */
   function go(r) {
+    keepTok++;   // a new choice ends the card-keeping of the one before
     const e = r.e || r, id = e.id, c = e.c; const key = id.slice(id.indexOf(':') + 1);
     if (typeof cancelTour === 'function') cancelTour();
     if (typeof closePops === 'function') closePops();

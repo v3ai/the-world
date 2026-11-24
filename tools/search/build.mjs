@@ -152,14 +152,14 @@ const SCENES = [];
     Object.entries(a.nodes || {}).forEach(([nid, m]) => (matScene[typeof m === 'string' ? m : ''] || []).forEach(sc => addHost(sc, nid, `${k} node ${nid} -> ${m}`)));
   });
   const lines = f => exists(f) ? fs.readFileSync(path.join(root, f), 'utf8').split('\n').map(l => l.replace(/#.*/, '').trim()).filter(Boolean) : [];
-  const HOST_OVERRIDE = {}; lines('tools/search/scene_hosts.txt').forEach(l => { const [a, b] = l.split(/\s*=>\s*/); if (!NODE[b] || !flies(b)) { console.error('scene_hosts.txt: ' + b + ' is not a card that flies'); process.exit(1); } HOST_OVERRIDE[a] = b; });
+  const HOST_OVERRIDE = {}; lines('tools/search/scene_hosts.txt').forEach(l => { const [a, b] = l.split(/\s*=>\s*/); if (b === 'none') { HOST_OVERRIDE[a] = null; return; } if (!NODE[b] || !flies(b)) { console.error('scene_hosts.txt: ' + b + ' is not a card that flies'); process.exit(1); } HOST_OVERRIDE[a] = b; });
   const EXTRA = {}; lines('tools/search/scene_cards.txt').forEach(l => { const [a, b] = l.split(/\s*=>\s*/); EXTRA[a] = b.split(/[ ,]+/).filter(Boolean); EXTRA[a].forEach(c => { if (!NODE[c]) { console.error('scene_cards.txt: unknown card ' + c); process.exit(1); } }); });
   const keys = new Set(); Object.values(matScene).forEach(l => l.forEach(k => keys.add(k)));
   fs.readdirSync(path.join(root, 'data/things/tissues')).filter(f => /\.json$/.test(f)).forEach(f => keys.add('tissue2:' + f.replace(/\.json$/, '')));
   [...keys].sort().forEach(key => {
     const [type, id] = key.split(':'); let node, title;
     if (type === 'tissue2') { const d = J(`data/things/tissues/${id}.json`); node = d.node; title = d.title; } else { node = TISSUE_NODE[id]; title = node && NODE[node] && NODE[node].title; }
-    const host = HOST_OVERRIDE[key] ? [{ node: HOST_OVERRIDE[key], why: 'scene_hosts.txt' }] : hostsOf[key] || [];
+    const host = HOST_OVERRIDE[key] === null ? [] : HOST_OVERRIDE[key] ? [{ node: HOST_OVERRIDE[key], why: 'scene_hosts.txt' }] : hostsOf[key] || [];
     if (!host.length || !node || !NODE[node]) return;
     SCENES.push({ key, title, node, host: host[0].node, why: host[0].why, cards: [node].concat(EXTRA[key] || []).filter(c => NODE[c]) });
   });
