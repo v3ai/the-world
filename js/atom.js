@@ -1204,7 +1204,7 @@ if (typeof WORLD_EXT !== 'undefined' && typeof FT !== 'undefined' && AtomCloud) 
       L.go = then => go(() => { if (cam.A !== fr && !chainOf(cam.A).includes(fr)) jumpTo(fr, new V3(), L.D); if (then) then(); });
     });
   }, 200);
-  // search registry added by the core workstream, if present: register the elements (shape not known here, so only if it is an array of plain {id,title} sources)
+  // the search registry (js/search.js), if present: register the elements (shape not known here, so only if it is an array of plain {id,title} sources)
   if (typeof SEARCH_SOURCES !== 'undefined' && Array.isArray(SEARCH_SOURCES) && !SEARCH_SOURCES._atom) {
     SEARCH_SOURCES._atom = true;
     try { SEARCH_SOURCES.push({ id: 'elements', title: 'Elements', items: () => Object.values(ELJ).map(e => ({ id: 'at_el_' + e.symbol, title: `${e.name} (${e.symbol})`, sub: `Element ${e.Z}` })) }); } catch (e) { }
