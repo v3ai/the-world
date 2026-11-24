@@ -487,7 +487,7 @@
   "summary": "Balancing a continent-sized machine.",
   "layers": {
    "basics": "Supply and demand must match every instant; wind and solar vary, so storage, flexible demand and communication help.",
-   "deeper": "Inverters feed solar into the grid; grid-forming inverters can emulate some of the frequency and voltage support that spinning generators give, drawing on stored energy or reserved headroom to do it; smart meters enable demand response.",
+   "deeper": "Inverters feed solar into the grid; grid-forming inverters can emulate some of the frequency and voltage support that spinning generators give, drawing on stored energy or reserved headroom to do it; smart metres enable demand response.",
    "expert": "Frequency control (primary, secondary), RoCoF, duck curve; synchrophasor measurement; microgrids; cybersecurity of grid control."
   },
   "facts": [],

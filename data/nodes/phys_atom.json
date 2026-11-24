@@ -1410,7 +1410,7 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "A colorless, mostly inert diatomic gas making up about 78% of air. Fixed into ammonia and nitrates, it becomes essential to proteins and DNA.",
+  "summary": "A colourless, mostly inert diatomic gas making up about 78% of air. Fixed into ammonia and nitrates, it becomes essential to proteins and DNA.",
   "layers": {
    "basics": "<p>Nitrogen is element 7: its atoms have 7 protons and, when neutral, 7 electrons. In the periodic table it is in period 2, group 15, p block; its family is nonmetals.</p><p>In its lowest-energy state the electrons are arranged [He] 2s² 2p³.</p>",
    "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (2p) comes out at about 80 pm; the electrons in the inner shells screen part of the nuclear charge (7) from it.</p><p>Natural nitrogen is a mixture of 2 isotopes. Pick an isotope in the atom view to set the neutron number of the nucleus you can zoom into.</p>",
@@ -1710,7 +1710,7 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "A colorless noble gas that glows orange-red in discharge tubes. It forms essentially no stable compounds.",
+  "summary": "A colourless noble gas that glows orange-red in discharge tubes. It forms essentially no stable compounds.",
   "layers": {
    "basics": "<p>Neon is element 10: its atoms have 10 protons and, when neutral, 10 electrons. In the periodic table it is in period 2, group 18, p block; its family is noble gases.</p><p>In its lowest-energy state the electrons are arranged [He] 2s² 2p⁶.</p>",
    "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (2p) comes out at about 52 pm; the electrons in the inner shells screen part of the nuclear charge (10) from it.</p><p>Natural neon is a mixture of 3 isotopes. Pick an isotope in the atom view to set the neutron number of the nucleus you can zoom into.</p>",
@@ -1902,7 +1902,7 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "A light, silvery metal that burns with a dazzling white flame. It sits at the center of chlorophyll and is an important ion in cells.",
+  "summary": "A light, silvery metal that burns with a dazzling white flame. It sits at the centre of chlorophyll and is an important ion in cells.",
   "layers": {
    "basics": "<p>Magnesium is element 12: its atoms have 12 protons and, when neutral, 12 electrons. In the periodic table it is in period 3, group 2, s block; its family is alkaline earth metals.</p><p>In its lowest-energy state the electrons are arranged [Ne] 3s².</p>",
    "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (3s) comes out at about 170 pm; the electrons in the inner shells screen part of the nuclear charge (12) from it.</p><p>Natural magnesium is a mixture of 3 isotopes. Pick an isotope in the atom view to set the neutron number of the nucleus you can zoom into.</p>",
@@ -1990,7 +1990,7 @@
  },
  {
   "id": "at_el_Al",
-  "title": "Aluminum (Al)",
+  "title": "Aluminium (Al)",
   "kind": "element",
   "template": "concept",
   "scale_m": null,
@@ -2004,8 +2004,8 @@
   "mesh": null,
   "summary": "A light, corrosion-resistant metal and the most abundant metal in Earth's crust. It is mostly extracted from bauxite and used in aircraft, cans and cables.",
   "layers": {
-   "basics": "<p>Aluminum is element 13: its atoms have 13 protons and, when neutral, 13 electrons. In the periodic table it is in period 3, group 13, p block; its family is poor metals.</p><p>In its lowest-energy state the electrons are arranged [Ne] 3s² 3p¹.</p>",
-   "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (3p) comes out at about 191 pm; the electrons in the inner shells screen part of the nuclear charge (13) from it.</p><p>Natural aluminum is a single isotope, Al-27, so the atom view has no isotope to choose; the nucleus you can zoom into is that one.</p>",
+   "basics": "<p>Aluminium is element 13: its atoms have 13 protons and, when neutral, 13 electrons. In the periodic table it is in period 3, group 13, p block; its family is poor metals.</p><p>In its lowest-energy state the electrons are arranged [Ne] 3s² 3p¹.</p>",
+   "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (3p) comes out at about 191 pm; the electrons in the inner shells screen part of the nuclear charge (13) from it.</p><p>Natural aluminium is a single isotope, Al-27, so the atom view has no isotope to choose; the nucleus you can zoom into is that one.</p>",
    "expert": "<p>Ground level 2P*<1/2> (NIST term symbol).</p><p>Configuration source: NIST ASD ground levels table.</p><p>Cloud sizes: non-relativistic self-consistent-field model; computed mean radii of the occupied subshells: 1s 6.41 pm, 2s 33.4 pm, 3s 136 pm, 2p 32.1 pm, 3p 191 pm.</p><p>CIAAW standard atomic weight, uncertainty in last digit(s): 3.</p><p>First ionisation energy 5.985769 eV (uncertainty 3e-06 eV); status: measured.</p>"
   },
   "facts": [
@@ -2794,7 +2794,7 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "A light, silvery transition metal that is rare and widely dispersed. A small amount strengthens aluminum alloys for aerospace and sports gear.",
+  "summary": "A light, silvery transition metal that is rare and widely dispersed. A small amount strengthens aluminium alloys for aerospace and sports gear.",
   "layers": {
    "basics": "<p>Scandium is element 21: its atoms have 21 protons and, when neutral, 21 electrons. In the periodic table it is in period 4, group 3, d block; its family is transition metals.</p><p>In its lowest-energy state the electrons are arranged [Ar] 3d¹ 4s².</p>",
    "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (4s) comes out at about 201 pm; the electrons in the inner shells screen part of the nuclear charge (21) from it.</p><p>Natural scandium is a single isotope, Sc-45, so the atom view has no isotope to choose; the nucleus you can zoom into is that one.</p>",
@@ -2994,7 +2994,7 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "A hard, silvery-gray metal that forms colorful compounds in several oxidation states. Mostly added to steel to make it tougher.",
+  "summary": "A hard, silvery-gray metal that forms colourful compounds in several oxidation states. Mostly added to steel to make it tougher.",
   "layers": {
    "basics": "<p>Vanadium is element 23: its atoms have 23 protons and, when neutral, 23 electrons. In the periodic table it is in period 4, group 5, d block; its family is transition metals.</p><p>In its lowest-energy state the electrons are arranged [Ar] 3d³ 4s².</p>",
    "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (4s) comes out at about 182 pm; the electrons in the inner shells screen part of the nuclear charge (23) from it.</p><p>Natural vanadium is a mixture of 2 isotopes. Pick an isotope in the atom view to set the neutron number of the nucleus you can zoom into.</p>",
@@ -3294,7 +3294,7 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "The most commonly used metal, magnetic and forming the core of Earth. It is the key atom in hemoglobin and the main component of steel.",
+  "summary": "The most commonly used metal, magnetic and forming the core of Earth. It is the key atom in haemoglobin and the main component of steel.",
   "layers": {
    "basics": "<p>Iron is element 26: its atoms have 26 protons and, when neutral, 26 electrons. In the periodic table it is in period 4, group 8, d block; its family is transition metals.</p><p>In its lowest-energy state the electrons are arranged [Ar] 3d⁶ 4s².</p>",
    "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (4s) comes out at about 163 pm; the electrons in the inner shells screen part of the nuclear charge (26) from it.</p><p>Natural iron is a mixture of 4 isotopes. Pick an isotope in the atom view to set the neutron number of the nucleus you can zoom into.</p>",
@@ -3394,7 +3394,7 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "A hard, blue-tinted magnetic metal. Used in alloys, battery cathodes and deep-blue pigments, and it sits at the center of vitamin B12.",
+  "summary": "A hard, blue-tinted magnetic metal. Used in alloys, battery cathodes and deep-blue pigments, and it sits at the centre of vitamin B12.",
   "layers": {
    "basics": "<p>Cobalt is element 27: its atoms have 27 protons and, when neutral, 27 electrons. In the periodic table it is in period 4, group 9, d block; its family is transition metals.</p><p>In its lowest-energy state the electrons are arranged [Ar] 3d⁷ 4s².</p>",
    "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (4s) comes out at about 158 pm; the electrons in the inner shells screen part of the nuclear charge (27) from it.</p><p>Natural cobalt is a single isotope, Co-59, so the atom view has no isotope to choose; the nucleus you can zoom into is that one.</p>",
@@ -3894,7 +3894,7 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "A brittle, shiny metalloid and semiconductor that was used in the first transistors. Today it features in fiber optics and infrared optics.",
+  "summary": "A brittle, shiny metalloid and semiconductor that was used in the first transistors. Today it features in fibre optics and infrared optics.",
   "layers": {
    "basics": "<p>Germanium is element 32: its atoms have 32 protons and, when neutral, 32 electrons. In the periodic table it is in period 4, group 14, p block; its family is metalloids.</p><p>In its lowest-energy state the electrons are arranged [Ar] 3d¹⁰ 4s² 4p².</p>",
    "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (4p) comes out at about 157 pm; the electrons in the inner shells screen part of the nuclear charge (32) from it.</p><p>Natural germanium is a mixture of 5 isotopes. Pick an isotope in the atom view to set the neutron number of the nucleus you can zoom into.</p>",
@@ -4294,7 +4294,7 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "A colorless, dense noble gas that is nearly inert. It emits bright lines of light in discharge lamps and was once used to define the meter.",
+  "summary": "A colourless, dense noble gas that is nearly inert. It emits bright lines of light in discharge lamps and was once used to define the meter.",
   "layers": {
    "basics": "<p>Krypton is element 36: its atoms have 36 protons and, when neutral, 36 electrons. In the periodic table it is in period 4, group 18, p block; its family is noble gases.</p><p>In its lowest-energy state the electrons are arranged [Ar] 3d¹⁰ 4s² 4p⁶.</p>",
    "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (4p) comes out at about 104 pm; the electrons in the inner shells screen part of the nuclear charge (36) from it.</p><p>Natural krypton is a mixture of 6 isotopes. Pick an isotope in the atom view to set the neutron number of the nucleus you can zoom into.</p>",
@@ -6090,7 +6090,7 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "A heavy, colorless noble gas that glows bright blue-white in lamps. It is used as a medical anesthetic and in ion thrusters.",
+  "summary": "A heavy, colourless noble gas that glows bright blue-white in lamps. It is used as a medical anesthetic and in ion thrusters.",
   "layers": {
    "basics": "<p>Xenon is element 54: its atoms have 54 protons and, when neutral, 54 electrons. In the periodic table it is in period 5, group 18, p block; its family is noble gases.</p><p>In its lowest-energy state the electrons are arranged [Kr] 4d¹⁰ 5s² 5p⁶.</p>",
    "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (5p) comes out at about 124 pm; the electrons in the inner shells screen part of the nuclear charge (54) from it.</p><p>Natural xenon is a mixture of 9 isotopes. Pick an isotope in the atom view to set the neutron number of the nucleus you can zoom into.</p>",
@@ -6174,7 +6174,7 @@
  },
  {
   "id": "at_el_Cs",
-  "title": "Cesium (Cs)",
+  "title": "Caesium (Cs)",
   "kind": "element",
   "template": "concept",
   "scale_m": null,
@@ -6188,8 +6188,8 @@
   "mesh": null,
   "summary": "A very soft, golden alkali metal that reacts explosively with water. Its atoms define the second in atomic clocks.",
   "layers": {
-   "basics": "<p>Cesium is element 55: its atoms have 55 protons and, when neutral, 55 electrons. In the periodic table it is in period 6, group 1, s block; its family is alkali metals.</p><p>In its lowest-energy state the electrons are arranged [Xe] 6s¹.</p>",
-   "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (6s) comes out at about 323 pm; the electrons in the inner shells screen part of the nuclear charge (55) from it.</p><p>Natural cesium is a single isotope, Cs-133, so the atom view has no isotope to choose; the nucleus you can zoom into is that one.</p><p>For heavy atoms the computed sizes leave out relativity, which shrinks s and p shells and expands d and f shells, so those clouds are approximate.</p>",
+   "basics": "<p>Caesium is element 55: its atoms have 55 protons and, when neutral, 55 electrons. In the periodic table it is in period 6, group 1, s block; its family is alkali metals.</p><p>In its lowest-energy state the electrons are arranged [Xe] 6s¹.</p>",
+   "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (6s) comes out at about 323 pm; the electrons in the inner shells screen part of the nuclear charge (55) from it.</p><p>Natural caesium is a single isotope, Cs-133, so the atom view has no isotope to choose; the nucleus you can zoom into is that one.</p><p>For heavy atoms the computed sizes leave out relativity, which shrinks s and p shells and expands d and f shells, so those clouds are approximate.</p>",
    "expert": "<p>Ground level ²S₁⁄₂ (NIST term symbol).</p><p>Configuration source: NIST ASD ground levels table.</p><p>Cloud sizes: non-relativistic self-consistent-field model; computed mean radii of the occupied subshells: 1s 1.47 pm, 2s 6.3 pm, 3s 16.6 pm, 4s 38.4 pm, 5s 96.2 pm, 6s 323 pm, 2p 5.34 pm, 3p 16.1 pm, 4p 39.8 pm, 5p 112 pm, 3d 14.5 pm, 4d 44.1 pm.</p><p>CIAAW standard atomic weight, uncertainty in last digit(s): 6.</p><p>First ionisation energy 3.8939057 eV (uncertainty 1.7e-10 eV); status: measured.</p>"
   },
   "facts": [
@@ -6686,7 +6686,7 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "A rare-earth metal that is a key ingredient in the strongest permanent magnets. Also found in some lasers and in colored glass.",
+  "summary": "A rare-earth metal that is a key ingredient in the strongest permanent magnets. Also found in some lasers and in coloured glass.",
   "layers": {
    "basics": "<p>Neodymium is element 60: its atoms have 60 protons and, when neutral, 60 electrons. In the periodic table it is in period 6, in the f block, which is the row of lanthanides drawn below the main table (it has no group number); its family is lanthanides.</p><p>In its lowest-energy state the electrons are arranged [Xe] 4f⁴ 6s².</p>",
    "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (6s) comes out at about 252 pm; the electrons in the inner shells screen part of the nuclear charge (60) from it.</p><p>Natural neodymium is a mixture of 7 isotopes. Pick an isotope in the atom view to set the neutron number of the nucleus you can zoom into.</p><p>For heavy atoms the computed sizes leave out relativity, which shrinks s and p shells and expands d and f shells, so those clouds are approximate.</p>",
@@ -7470,7 +7470,7 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "A rare-earth metal with pink compounds. Doped into optical fibers to amplify signals and used in medical lasers.",
+  "summary": "A rare-earth metal with pink compounds. Doped into optical fibres to amplify signals and used in medical lasers.",
   "layers": {
    "basics": "<p>Erbium is element 68: its atoms have 68 protons and, when neutral, 68 electrons. In the periodic table it is in period 6, in the f block, which is the row of lanthanides drawn below the main table (it has no group number); its family is lanthanides.</p><p>In its lowest-energy state the electrons are arranged [Xe] 4f¹² 6s².</p>",
    "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (6s) comes out at about 233 pm; the electrons in the inner shells screen part of the nuclear charge (68) from it.</p><p>Natural erbium is a mixture of 6 isotopes. Pick an isotope in the atom view to set the neutron number of the nucleus you can zoom into.</p><p>For heavy atoms the computed sizes leave out relativity, which shrinks s and p shells and expands d and f shells, so those clouds are approximate.</p>",
@@ -7670,7 +7670,7 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "A soft rare-earth metal. Used in precise atomic clocks, fiber lasers and as an X-ray source.",
+  "summary": "A soft rare-earth metal. Used in precise atomic clocks, fibre lasers and as an X-ray source.",
   "layers": {
    "basics": "<p>Ytterbium is element 70: its atoms have 70 protons and, when neutral, 70 electrons. In the periodic table it is in period 6, in the f block, which is the row of lanthanides drawn below the main table (it has no group number); its family is lanthanides.</p><p>In its lowest-energy state the electrons are arranged [Xe] 4f¹⁴ 6s².</p>",
    "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (6s) comes out at about 229 pm; the electrons in the inner shells screen part of the nuclear charge (70) from it.</p><p>Natural ytterbium is a mixture of 7 isotopes. Pick an isotope in the atom view to set the neutron number of the nucleus you can zoom into.</p><p>For heavy atoms the computed sizes leave out relativity, which shrinks s and p shells and expands d and f shells, so those clouds are approximate.</p>",
@@ -8966,7 +8966,7 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "A brittle, heavy, pinkish metal with surprisingly low toxicity. It forms colorful oxidized films, and it is used in pigments and medicines.",
+  "summary": "A brittle, heavy, pinkish metal with surprisingly low toxicity. It forms colourful oxidized films, and it is used in pigments and medicines.",
   "layers": {
    "basics": "<p>Bismuth is element 83: its atoms have 83 protons and, when neutral, 83 electrons. In the periodic table it is in period 6, group 15, p block; its family is poor metals.</p><p>In its lowest-energy state the electrons are arranged [Xe] 4f¹⁴ 5d¹⁰ 6s² 6p³.</p>",
    "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (6p) comes out at about 167 pm; the electrons in the inner shells screen part of the nuclear charge (83) from it.</p><p>Natural bismuth is a single isotope, Bi-209, so the atom view has no isotope to choose; the nucleus you can zoom into is that one.</p><p>For heavy atoms the computed sizes leave out relativity, which shrinks s and p shells and expands d and f shells, so those clouds are approximate.</p>",

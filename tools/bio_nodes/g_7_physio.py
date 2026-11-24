@@ -75,7 +75,7 @@ use('heart lung_l alveoli liver stomach small_intestine large_intestine villi')
 use('artery vein capillary blood red_blood_cell platelet')
 
 # ---------------- 14 Neuroscience & behavior ----------------
-section('bio_neuro', 'Neuroscience and behavior',
+section('bio_neuro', 'Neuroscience and behaviour',
  'How nervous systems sense, compute and drive behaviour.',
  'Neurons send electrical and chemical signals. Networks of neurons sense the world, store memories, make decisions and control the body.',
  'Action potentials travel along axons, synapses pass the message, and plasticity changes connections with experience. Behaviour has both proximate (mechanism) and ultimate (evolutionary) explanations.',

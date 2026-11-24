@@ -48,7 +48,7 @@ OSM191 = src('Heart anatomy (OpenStax Anatomy and Physiology 2e, 19.1)', 'https:
 # corrections to sources defined earlier (same objects are shared by many cards)
 QUIG05['title'] = 'The dog and rat olfactory receptor repertoires (Quignon et al. 2005, Genome Biology 6:R83): 1,094 dog genes, 20.3 % of them pseudogenes'
 WCOMP['title'] = 'Fine structure of the canine tapetum lucidum (Lesiuk and Braekevelt 1983, Journal of Anatomy)'; WCOMP['url'] = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC1171936/'
-MUSC_ARC['title'] = 'Fiber type and metabolic characteristics of skeletal muscle in 16 breeds of domestic dogs (Van Boom et al. 2023, Anatomical Record): mean fibre area 1,763 ± 697 µm²'
+MUSC_ARC['title'] = 'Fibre type and metabolic characteristics of skeletal muscle in 16 breeds of domestic dogs (Van Boom et al. 2023, Anatomical Record): mean fibre area 1,763 ± 697 µm²'
 SCHIMMING['title'] = 'Craniometric measurements in dogs: mesaticephalic skulls (Schimming and Pinto e Silva 2013): 25 mongrel skulls, mean length about 178 mm'
 WHEAR['title'] = 'Hearing range (Wikipedia)'
 

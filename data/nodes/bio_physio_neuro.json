@@ -350,8 +350,8 @@
   "summary": "Oxygen carriers and extreme adaptations.",
   "layers": {
    "basics": "Myoglobin stores oxygen in muscle. Diving mammals have high myoglobin, large blood volume and slow their heart rate.",
-   "deeper": "Deep-diving mammals can stay under for a very long time: a satellite-tagged Cuvier's beaked whale once dived for 137.5 min, a mammal record when it was reported in 2014. Bar-headed geese fly over the Himalayas with hemoglobin of high O₂ affinity.",
-   "expert": "Myoglobin has a hyperbolic binding curve with P₅₀ ≈ 2.8 mmHg, versus Hb ≈ 26 mmHg. Antarctic icefish have no hemoglobin at all, relying on dissolved O₂ in cold water."
+   "deeper": "Deep-diving mammals can stay under for a very long time: a satellite-tagged Cuvier's beaked whale once dived for 137.5 min, a mammal record when it was reported in 2014. Bar-headed geese fly over the Himalayas with haemoglobin of high O₂ affinity.",
+   "expert": "Myoglobin has a hyperbolic binding curve with P₅₀ ≈ 2.8 mmHg, versus Hb ≈ 26 mmHg. Antarctic icefish have no haemoglobin at all, relying on dissolved O₂ in cold water."
   },
   "facts": [
    [
@@ -753,7 +753,7 @@
  },
  {
   "id": "bio_neuro",
-  "title": "Neuroscience and behavior",
+  "title": "Neuroscience and behaviour",
   "kind": "field",
   "template": "concept",
   "scale_m": null,
@@ -1447,7 +1447,7 @@
    [
     "BIO",
     "45.7",
-    "45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior"
+    "45-7-behavioural-biology-proximate-and-ultimate-causes-of-behaviour"
    ]
   ],
   "kn": [
@@ -1495,7 +1495,7 @@
    [
     "BIO",
     "45.7",
-    "45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior"
+    "45-7-behavioural-biology-proximate-and-ultimate-causes-of-behaviour"
    ]
   ],
   "kn": [
@@ -1545,7 +1545,7 @@
    [
     "BIO",
     "45.7",
-    "45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior"
+    "45-7-behavioural-biology-proximate-and-ultimate-causes-of-behaviour"
    ]
   ],
   "where": "place:air"

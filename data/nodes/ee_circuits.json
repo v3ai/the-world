@@ -999,7 +999,7 @@
   "layers": {
    "basics": "RMS (root-mean-square) tells the DC value that would heat a resistor equally. Mains of 230 V RMS peaks at 325 V.",
    "deeper": "Average power in a resistor is V_rms·I_rms; reactive elements store and return energy without net consumption.",
-   "expert": "V_rms=√(1/T∫v²dt); for a sine Vm/√2; for non-sinusoids use true-RMS meters."
+   "expert": "V_rms=√(1/T∫v²dt); for a sine Vm/√2; for non-sinusoids use true-RMS metres."
   },
   "facts": [],
   "formula": "V_rms = Vm/√2",

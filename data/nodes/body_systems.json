@@ -179,7 +179,7 @@
   "layers": {
    "basics": "Your skeleton is a living frame. Bones hold you up, shield the brain and heart, give muscles something to pull on, and make blood cells inside their marrow.",
    "deeper": "An adult has about 206 named bones, split into the axial skeleton (skull, spine, rib cage) and the appendicular skeleton (limbs and girdles). Bone is constantly remodeled, and it is the body's main reservoir of calcium and phosphate.",
-   "expert": "Bone is a composite of type I collagen and carbonated hydroxyapatite. Remodeling couples osteoclast resorption with osteoblast formation under RANKL/OPG, PTH, calcitriol and mechanical loading (Wolff's law). Red marrow produces hematopoietic lineages; yellow marrow stores fat."
+   "expert": "Bone is a composite of type I collagen and carbonated hydroxyapatite. Remodeling couples osteoclast resorption with osteoblast formation under RANKL/OPG, PTH, calcitriol and mechanical loading (Wolff's law). Red marrow produces haematopoietic lineages; yellow marrow stores fat."
   },
   "facts": [
    [
@@ -244,7 +244,7 @@
   "layers": {
    "basics": "Muscles work by shortening. You have hundreds of skeletal muscles that you control on purpose, plus heart and smooth muscle that work automatically.",
    "deeper": "Skeletal muscles are attached to bones by tendons and act as levers across joints. They can only pull, so they work in opposing pairs (agonist and antagonist). Together they make up about 40% of body mass and also give off heat, which is most of the body's extra heat during exercise and shivering.",
-   "expert": "Force arises from cross-bridge cycling within sarcomeres, controlled by motor-unit recruitment (size principle) and rate coding. Fibers vary from slow oxidative (type I) to fast glycolytic (type IIx), with plasticity under training."
+   "expert": "Force arises from cross-bridge cycling within sarcomeres, controlled by motor-unit recruitment (size principle) and rate coding. Fibres vary from slow oxidative (type I) to fast glycolytic (type IIx), with plasticity under training."
   },
   "facts": [
    [
@@ -486,7 +486,7 @@
   "summary": "A network of vessels, nodes, organs and cells that returns fluid to blood and defends against infection.",
   "layers": {
    "basics": "Your immune system hunts invaders. Lymph vessels collect leaked fluid and filter it through lymph nodes, where defender cells check it for germs.",
-   "deeper": "It has barrier defenses, an innate response (neutrophils, macrophages, complement, inflammation) and an adaptive response (T and B lymphocytes) that remembers pathogens.",
+   "deeper": "It has barrier defences, an innate response (neutrophils, macrophages, complement, inflammation) and an adaptive response (T and B lymphocytes) that remembers pathogens.",
    "expert": "Primary lymphoid organs: bone marrow, thymus. Secondary: spleen, lymph nodes, MALT. Adaptive immunity relies on V(D)J recombination for receptor diversity, MHC presentation, clonal selection, and memory formation."
   },
   "facts": [
@@ -550,7 +550,7 @@
   "layers": {
    "basics": "You breathe to get oxygen. Air flows down the windpipe into the lungs, where oxygen slips into the blood and carbon dioxide leaves.",
    "deeper": "Muscles (mainly the diaphragm) expand the chest to draw air in. Gas exchange happens across the thin walls of tiny air sacs called alveoli.",
-   "expert": "Ventilation is driven by the pressure gradient between atmosphere and alveoli. Gas exchange follows Fick's law across the ≈ 0.5 µm blood-gas barrier; oxygen transport depends on the hemoglobin dissociation curve. Chemoreceptors regulate rate mainly via CO2/H+."
+   "expert": "Ventilation is driven by the pressure gradient between atmosphere and alveoli. Gas exchange follows Fick's law across the ≈ 0.5 µm blood-gas barrier; oxygen transport depends on the haemoglobin dissociation curve. Chemoreceptors regulate rate mainly via CO2/H+."
   },
   "facts": [
    [
@@ -596,7 +596,7 @@
   "parts": [
    "digestion",
    "mouth_pharynx",
-   "esophagus",
+   "oesophagus",
    "stomach",
    "small_intestine",
    "large_intestine",

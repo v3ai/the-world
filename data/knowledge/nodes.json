@@ -9402,7 +9402,7 @@
 "domain": "Stellar astrophysics",
 "basics": "Starlight spectra reveal temperature, composition and motion. Plotting luminosity against temperature groups stars into a main sequence, giants and white dwarfs.",
 "deeper": "Spectral types O B A F G K M run from hot to cool. Doppler shifts tell speed and binary orbits.",
-"expert": "L=4πR²σT⁴; M_V=m−5log(d/10 pc); B−V color index; spectral types O ≳30 000 K to M ≲3 500 K.",
+"expert": "L=4πR²σT⁴; M_V=m−5log(d/10 pc); B−V colour index; spectral types O ≳30 000 K to M ≲3 500 K.",
 "regime": "Metallicity and rotation modify lines.",
 "emerges_from": [
 "blackbody",
@@ -9471,7 +9471,7 @@
 ]
 ],
 "sim": [
-"neighborhood",
+"neighbourhood",
 "region"
 ]
 },

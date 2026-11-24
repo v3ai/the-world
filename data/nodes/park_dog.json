@@ -2822,7 +2822,7 @@
   ],
   "ext": [
    {
-    "title": "Fiber type and metabolic characteristics of skeletal muscle in 16 breeds of domestic dogs (Van Boom et al. 2023, Anatomical Record): mean fibre area 1,763 ± 697 µm²",
+    "title": "Fibre type and metabolic characteristics of skeletal muscle in 16 breeds of domestic dogs (Van Boom et al. 2023, Anatomical Record): mean fibre area 1,763 ± 697 µm²",
     "url": "https://repository.up.ac.za/items/4d4060c4-7be3-4de5-8c78-b6446eabbbb9"
    },
    {
@@ -3282,7 +3282,7 @@
  },
  {
   "id": "dog_esophagus",
-  "title": "Gullet (esophagus)",
+  "title": "Gullet (oesophagus)",
   "kind": "organ",
   "template": "thing",
   "scale_m": 0.5,
@@ -3293,7 +3293,7 @@
   "parts": [],
   "processes": [],
   "related": [
-   "esophagus"
+   "oesophagus"
   ],
   "summary": "The gullet is the muscular tube that carries swallowed food from the throat to the stomach.",
   "layers": {
@@ -3313,7 +3313,7 @@
    [
     "ANP",
     "23.3",
-    "23-3-the-mouth-pharynx-and-esophagus"
+    "23-3-the-mouth-pharynx-and-oesophagus"
    ]
   ],
   "ext": []
@@ -5447,7 +5447,7 @@
   ],
   "ext": [
    {
-    "title": "Fiber type and metabolic characteristics of skeletal muscle in 16 breeds of domestic dogs (Van Boom et al. 2023, Anatomical Record): mean fibre area 1,763 ± 697 µm²",
+    "title": "Fibre type and metabolic characteristics of skeletal muscle in 16 breeds of domestic dogs (Van Boom et al. 2023, Anatomical Record): mean fibre area 1,763 ± 697 µm²",
     "url": "https://repository.up.ac.za/items/4d4060c4-7be3-4de5-8c78-b6446eabbbb9"
    }
   ]
@@ -5490,7 +5490,7 @@
   ],
   "ext": [
    {
-    "title": "Fiber type and metabolic characteristics of skeletal muscle in 16 breeds of domestic dogs (Van Boom et al. 2023, Anatomical Record): mean fibre area 1,763 ± 697 µm²",
+    "title": "Fibre type and metabolic characteristics of skeletal muscle in 16 breeds of domestic dogs (Van Boom et al. 2023, Anatomical Record): mean fibre area 1,763 ± 697 µm²",
     "url": "https://repository.up.ac.za/items/4d4060c4-7be3-4de5-8c78-b6446eabbbb9"
    }
   ]
@@ -5528,7 +5528,7 @@
    [
     "ANP",
     "10.3",
-    "10-3-muscle-fiber-contraction-and-relaxation"
+    "10-3-muscle-fibre-contraction-and-relaxation"
    ]
   ],
   "ext": []

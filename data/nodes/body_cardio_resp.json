@@ -32,7 +32,7 @@
   ],
   "related": [],
   "mesh": "heart",
-  "summary": "The heart is a four-chambered muscular pump that moves about 5 liters of blood per minute.",
+  "summary": "The heart is a four-chambered muscular pump that moves about 5 litres of blood per minute.",
   "layers": {
    "basics": "Your heart is a fist-sized muscle that squeezes roughly 100,000 times a day (about 108,000 at 75 beats a minute) to push blood around your body.",
    "deeper": "It has two upper chambers (atria) and two lower chambers (ventricles). The right side sends blood to the lungs; the left side sends it to the rest of the body. Valves keep blood flowing one way.",
@@ -207,7 +207,7 @@
   "layers": {
    "basics": "This chamber pushes blood into the lungs, a short low-pressure trip.",
    "deeper": "Its wall is thin relative to the left because pulmonary pressure is low.",
-   "expert": "Crescentic shape wrapped around the septum; peak systolic pressure far below the left ventricle's; moderator band carries conduction fibers."
+   "expert": "Crescentic shape wrapped around the septum; peak systolic pressure far below the left ventricle's; moderator band carries conduction fibres."
   },
   "facts": [
    [
@@ -259,7 +259,7 @@
   "layers": {
    "basics": "The thick-walled chamber that sends blood out to the body at high pressure.",
    "deeper": "Its muscle wall is about 1 cm thick in diastole in healthy adults and generates around 120 mmHg in systole when blood pressure is a normal 120/80.",
-   "expert": "Conical with helical fiber orientation producing twist; ejection fraction normally above half of the filled volume; its inner muscle layers are perfused mostly in diastole, when relaxation lets aortic pressure drive blood into the coronary arteries."
+   "expert": "Conical with helical fibre orientation producing twist; ejection fraction normally above half of the filled volume; its inner muscle layers are perfused mostly in diastole, when relaxation lets aortic pressure drive blood into the coronary arteries."
   },
   "facts": [
    [
@@ -1176,7 +1176,7 @@
   "layers": {
    "basics": "The windpipe leads from the throat to the lungs and is kept open by rings of cartilage.",
    "deeper": "Its inner lining of ciliated cells sweeps mucus and trapped dust upward (mucociliary escalator).",
-   "expert": "16-20 C-shaped hyaline cartilage rings; posterior trachealis muscle permits esophageal expansion; bifurcates at the carina near T4-T5."
+   "expert": "16-20 C-shaped hyaline cartilage rings; posterior trachealis muscle permits oesophageal expansion; bifurcates at the carina near T4-T5."
   },
   "facts": [
    [

@@ -32,7 +32,7 @@ RIL = X('Riley, Greggers, Smith, Reynolds and Menzel 2005: The flight paths of h
 GRU = X('Gruter, Balbuena and Farina 2008: Informational conflicts created by the waggle dance (Proc. R. Soc. B 275)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2602683')
 GRF = X('Gruter and Farina 2009: The honeybee waggle dance: can we follow the steps? (Trends Ecol. Evol. 24)', 'https://doi.org/10.1016/j.tree.2008.12.007')
 RAM = X('Ramirez-Esquivel and Ravi 2023: Functional anatomy of the worker honeybee stinger (iScience 26: 107103)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10359947')
-SHO = X('Shorter and Rueppell 2012: A review on self-destructive defense behaviors in social insects (Insectes Sociaux 59: 1-10)', 'https://doi.org/10.1007/s00040-011-0210-x')
+SHO = X('Shorter and Rueppell 2012: A review on self-destructive defence behaviours in social insects (Insectes Sociaux 59: 1-10)', 'https://doi.org/10.1007/s00040-011-0210-x')
 MEN2 = X('Menzel 2012: The honeybee as a model for understanding the basis of cognition (Nature Reviews Neuroscience 13: 758-768)', 'https://doi.org/10.1038/nrn3357')
 OSB = X('Insect cuticle layers and circulation (Insect morphology, Wikipedia)', 'https://en.wikipedia.org/wiki/Insect_morphology')
 CRAIL = X('Crailsheim et al. 1992: Pollen consumption and utilization in worker honeybees (Apis mellifera carnica): dependence on individual age and function (J. Insect Physiol. 38; abstract)', 'https://agris.fao.org/search/en/records/65dff4ca6eef00c2cea35efe')
@@ -41,8 +41,8 @@ IPA = X('Bee alarm pheromone (University of Bristol, Molecule of the Month)', 'h
 def R(sec, slug, book='BIO'): return [book, sec, slug]
 R_ART = R('28.6', '28-6-superphylum-ecdysozoa-arthropods'); R_CIRC = R('40.1', '40-1-overview-of-the-circulatory-system'); R_GAS = R('39.1', '39-1-systems-of-gas-exchange')
 R_EXC = R('41.3', '41-3-excretion-systems'); R_VIS = R('36.5', '36-5-vision'); R_CNS = R('35.3', '35-3-the-central-nervous-system'); R_DIG = R('34.1', '34-1-digestive-systems')
-R_BEH = R('45.7', '45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior'); R_EUK = R('4.3', '4-3-eukaryotic-cells'); R_CARB = R('3.2', '3-2-carbohydrates'); R_ATP = R('6.4', '6-4-atp-adenosine-triphosphate')
-R_POL = R('32.2', '32-2-pollination-and-fertilization'); R_MUS = R('10.2', '10-2-skeletal-muscle', 'ANP'); R_CON = R('10.3', '10-3-muscle-fiber-contraction-and-relaxation', 'ANP')
+R_BEH = R('45.7', '45-7-behavioural-biology-proximate-and-ultimate-causes-of-behaviour'); R_EUK = R('4.3', '4-3-eukaryotic-cells'); R_CARB = R('3.2', '3-2-carbohydrates'); R_ATP = R('6.4', '6-4-atp-adenosine-triphosphate')
+R_POL = R('32.2', '32-2-pollination-and-fertilization'); R_MUS = R('10.2', '10-2-skeletal-muscle', 'ANP'); R_CON = R('10.3', '10-3-muscle-fibre-contraction-and-relaxation', 'ANP')
 MODEL = 'A model built from typical proportions, not a scan.'
 
 NODES = []

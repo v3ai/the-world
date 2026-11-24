@@ -669,7 +669,7 @@
     "3.6 residues per turn, 5.4 Å pitch"
    ],
    [
-    "Hemoglobin",
+    "Haemoglobin",
     "4 subunits (α2β2)"
    ]
   ],
@@ -882,7 +882,7 @@
  },
  {
   "id": "bio_hemoglobin_cooperativity",
-  "title": "Hemoglobin and cooperative binding",
+  "title": "Haemoglobin and cooperative binding",
   "kind": "structure",
   "template": "concept",
   "scale_m": null,
@@ -900,9 +900,9 @@
   ],
   "summary": "A protein that shows how structure changes with ligand.",
   "layers": {
-   "basics": "Hemoglobin carries oxygen in red blood cells using four heme groups. Binding of oxygen to one subunit makes it easier for the others to bind.",
-   "deeper": "This cooperativity gives a sigmoidal oxygen-binding curve, so hemoglobin loads in the lungs and unloads in tissues. H+ and CO2 shift the curve to the right (the Bohr effect), and 2,3-BPG also lowers oxygen affinity.",
-   "expert": "In the MWC model, a T (tense) to R (relaxed) quaternary transition explains cooperativity, though other models also exist; Hill coefficient ≈ 2.8. Fetal hemoglobin has higher affinity thanks to weaker 2,3-BPG binding."
+   "basics": "Haemoglobin carries oxygen in red blood cells using four heme groups. Binding of oxygen to one subunit makes it easier for the others to bind.",
+   "deeper": "This cooperativity gives a sigmoidal oxygen-binding curve, so haemoglobin loads in the lungs and unloads in tissues. H+ and CO2 shift the curve to the right (the Bohr effect), and 2,3-BPG also lowers oxygen affinity.",
+   "expert": "In the MWC model, a T (tense) to R (relaxed) quaternary transition explains cooperativity, though other models also exist; Hill coefficient ≈ 2.8. Fetal haemoglobin has higher affinity thanks to weaker 2,3-BPG binding."
   },
   "facts": [
    [
@@ -933,11 +933,11 @@
   ],
   "ext": [
    {
-    "title": "RCSB PDB: 4HHB hemoglobin",
+    "title": "RCSB PDB: 4HHB haemoglobin",
     "url": "https://www.rcsb.org/structure/4HHB"
    },
    {
-    "title": "Wikipedia: Hemoglobin",
+    "title": "Wikipedia: Haemoglobin",
     "url": "https://en.wikipedia.org/wiki/Hemoglobin"
    }
   ],
@@ -2486,11 +2486,11 @@
   },
   "facts": [
    [
-    "PSII reaction center",
+    "PSII reaction centre",
     "P680"
    ],
    [
-    "PSI reaction center",
+    "PSI reaction centre",
     "P700"
    ]
   ],

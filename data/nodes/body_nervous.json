@@ -37,7 +37,7 @@
    "brainstem"
   ],
   "mesh": "brain",
-  "summary": "The brain is the body's control center, a 1.4 kg organ of about 86 billion neurons.",
+  "summary": "The brain is the body's control centre, a 1.4 kg organ of about 86 billion neurons.",
   "layers": {
    "basics": "Your brain handles everything you sense, think, feel and do. It is soft, wrinkled and floats in protective fluid inside the skull.",
    "deeper": "It has a cerebrum (two hemispheres joined by the corpus callosum), cerebellum and brainstem. The outer folded layer, the cortex, handles complex functions; deeper structures regulate emotion, memory and body state.",
@@ -485,11 +485,11 @@
    ],
    "label": "Corpus callosum"
   },
-  "summary": "The thick band of nerve fibers that connects the brain's two hemispheres.",
+  "summary": "The thick band of nerve fibres that connects the brain's two hemispheres.",
   "layers": {
    "basics": "This bridge lets your left and right brain share information.",
    "deeper": "About 200 million axons cross here.",
-   "expert": "Callosotomy for epilepsy produces 'split-brain' effects in specific tasks. Callosal fibers are mainly homotopic."
+   "expert": "Callosotomy for epilepsy produces 'split-brain' effects in specific tasks. Callosal fibres are mainly homotopic."
   },
   "facts": [
    [
@@ -595,7 +595,7 @@
   "layers": {
    "basics": "This small region reacts fast to frightening or emotionally important things.",
    "deeper": "It links with the hypothalamus and brainstem to produce fear responses.",
-   "expert": "Basolateral and central nuclei mediate fear conditioning; roles in emotion are broader than 'fear center'."
+   "expert": "Basolateral and central nuclei mediate fear conditioning; roles in emotion are broader than 'fear centre'."
   },
   "facts": [
    [
@@ -741,7 +741,7 @@
   "layers": {
    "basics": "The brainstem runs the basic life functions you never think about.",
    "deeper": "It includes midbrain, pons and medulla and most cranial nerves.",
-   "expert": "Reticular formation regulates arousal; medullary respiratory groups (preBötzinger complex) generate rhythm; cardiovascular centers regulate pressure."
+   "expert": "Reticular formation regulates arousal; medullary respiratory groups (preBötzinger complex) generate rhythm; cardiovascular centres regulate pressure."
   },
   "facts": [
    [
@@ -837,9 +837,9 @@
   "mesh": null,
   "summary": "Cables of axons that connect the CNS to every part of the body.",
   "layers": {
-   "basics": "Nerves are bundles of long nerve fibers that carry commands out and sensations in.",
-   "deeper": "12 cranial and 31 spinal nerve pairs, and many fibers are wrapped in myelin by Schwann cells for speed, while others (such as C fibers) are unmyelinated and slow.",
-   "expert": "Fibers classified A-alpha to C by diameter and myelination; conduction velocities from under 3 m/s in unmyelinated C fibres (≈ 0.4-2.8 m/s) to about 120 m/s in the largest myelinated fibres; axons can regrow in the PNS (about 1 mm per day, often incompletely), whereas adult CNS axons regenerate very poorly."
+   "basics": "Nerves are bundles of long nerve fibres that carry commands out and sensations in.",
+   "deeper": "12 cranial and 31 spinal nerve pairs, and many fibres are wrapped in myelin by Schwann cells for speed, while others (such as C fibres) are unmyelinated and slow.",
+   "expert": "Fibres classified A-alpha to C by diameter and myelination; conduction velocities from under 3 m/s in unmyelinated C fibres (≈ 0.4-2.8 m/s) to about 120 m/s in the largest myelinated fibres; axons can regrow in the PNS (about 1 mm per day, often incompletely), whereas adult CNS axons regenerate very poorly."
   },
   "facts": [
    [
@@ -1070,11 +1070,11 @@
    ],
    "label": "Iris"
   },
-  "summary": "The colored ring that controls pupil size.",
+  "summary": "The coloured ring that controls pupil size.",
   "layers": {
    "basics": "The iris opens and closes the pupil to adjust how much light enters.",
    "deeper": "Smooth muscles contract the pupil in bright light (sphincter) or enlarge it in dark (dilator).",
-   "expert": "Eye color arises from melanin in the anterior stroma; parasympathetic via CN III, sympathetic via the superior cervical ganglion."
+   "expert": "Eye colour arises from melanin in the anterior stroma; parasympathetic via CN III, sympathetic via the superior cervical ganglion."
   },
   "facts": [
    [
@@ -1126,7 +1126,7 @@
   "layers": {
    "basics": "The lens changes shape so you can switch between near and far objects.",
    "deeper": "For near focus the ciliary muscle contracts and the lens becomes thicker and more powerful; for distance the muscle relaxes and the lens is thinner (accommodation).",
-   "expert": "Lens fibers lose their organelles and are packed with crystallin proteins; presbyopia, the loss of near focus with age, arises as the lens stiffens."
+   "expert": "Lens fibres lose their organelles and are packed with crystallin proteins; presbyopia, the loss of near focus with age, arises as the lens stiffens."
   },
   "facts": [
    [
@@ -1189,7 +1189,7 @@
     "the posterior cavity, behind the lens"
    ]
   ],
-  "did_you_know": "Floaters are shadows of vitreous fibers on your retina.",
+  "did_you_know": "Floaters are shadows of vitreous fibres on your retina.",
   "certainty": "C1",
   "refs": [
    [
@@ -1286,7 +1286,7 @@
   "summary": "The tiny pit in the retina with the sharpest vision.",
   "layers": {
    "basics": "Where you look directly, light lands on the fovea, packed with cones.",
-   "deeper": "It supplies the high-resolution color vision you use for reading.",
+   "deeper": "It supplies the high-resolution colour vision you use for reading.",
    "expert": "Peak cone density averages ≈ 2×10⁵ cones/mm² (about 1.0-3.2×10⁵ between people) and the central ≈ 0.35 mm has no rods (Curcio et al. 1990). Cones there connect mainly through the midget pathway, signals from a single cone are largely conveyed to one ON and one OFF midget bipolar cell, each of which contacts a single midget ganglion cell."
   },
   "facts": [
@@ -1339,7 +1339,7 @@
    ],
    "label": "Optic nerve"
   },
-  "summary": "The bundle of about a million fibers carrying visual signals to the brain.",
+  "summary": "The bundle of about a million fibres carrying visual signals to the brain.",
   "layers": {
    "basics": "The cable from the eye to the brain.",
    "deeper": "It leaves at the optic disc, which has no photoreceptors, creating the blind spot.",

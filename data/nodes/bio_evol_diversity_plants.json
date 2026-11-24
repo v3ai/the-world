@@ -222,7 +222,7 @@
    [
     "BIO",
     "45.7",
-    "45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior"
+    "45-7-behavioural-biology-proximate-and-ultimate-causes-of-behaviour"
    ]
   ],
   "where": "place:park"
@@ -826,7 +826,7 @@
    [
     "BIO",
     "45.7",
-    "45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior"
+    "45-7-behavioural-biology-proximate-and-ultimate-causes-of-behaviour"
    ]
   ],
   "where": "place:park",
@@ -1154,7 +1154,7 @@
   "summary": "Absorptive heterotrophs with chitin walls.",
   "layers": {
    "basics": "Fungi are mostly made of threads (hyphae) forming a mycelium. They absorb food from their surroundings after digesting it with enzymes.",
-   "deeper": "Major groups: chytrids, the former \"zygomycetes\" (now split into several lineages), ascomycetes (yeasts, molds, morels) and basidiomycetes (mushrooms). Fungi are more closely related to animals than to plants.",
+   "deeper": "Major groups: chytrids, the former \"zygomycetes\" (now split into several lineages), ascomycetes (yeasts, moulds, morels) and basidiomycetes (mushrooms). Fungi are more closely related to animals than to plants.",
    "expert": "The largest known organism by area is an Armillaria ostoyae mycelium in Oregon's Malheur National Forest (≈ 9.6 km²; at least 2,400 years old and possibly much older). Fungi reproduce both sexually and asexually, and many have long dikaryotic stages."
   },
   "facts": [

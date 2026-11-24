@@ -31,7 +31,7 @@
     "≈ 6.1×10⁹"
    ]
   ],
-  "did_you_know": "If you unwound the DNA from one human cell it would be about two meters long.",
+  "did_you_know": "If you unwound the DNA from one human cell it would be about two metres long.",
   "certainty": "C1",
   "refs": [
    [
@@ -138,7 +138,7 @@
   "layers": {
    "basics": "Ribosomes read genetic messages and string amino acids together into proteins.",
    "deeper": "They are made of RNA and protein and exist free or attached to the rough ER.",
-   "expert": "Mammalian 80S ribosome (60S + 40S) ≈ 4.3 MDa (yeast ≈ 3.3 MDa); the peptidyl transferase center is RNA-catalyzed (a ribozyme); amino acids are added at a few per second in eukaryotes (measured ≈ 3-10 per second in yeast) versus ≈ 12-21 per second in E. coli, depending on growth conditions."
+   "expert": "Mammalian 80S ribosome (60S + 40S) ≈ 4.3 MDa (yeast ≈ 3.3 MDa); the peptidyl transferase centre is RNA-catalyzed (a ribozyme); amino acids are added at a few per second in eukaryotes (measured ≈ 3-10 per second in yeast) versus ≈ 12-21 per second in E. coli, depending on growth conditions."
   },
   "facts": [
    [
@@ -440,7 +440,7 @@
   "mesh": null,
   "summary": "A scaffold of protein filaments giving cells shape and movement.",
   "layers": {
-   "basics": "Fibers inside the cell hold its shape and act as tracks for moving cargo.",
+   "basics": "Fibres inside the cell hold its shape and act as tracks for moving cargo.",
    "deeper": "Actin filaments drive crawling and shape the cell cortex; intermediate filaments are rope-like and resist stretching; microtubules are hollow tubes that grow and shrink rapidly (dynamic instability) and serve as cargo tracks and as the mitotic spindle.",
    "expert": "Actin ≈ 7 nm, intermediate ≈ 10 nm, microtubule ≈ 25 nm; motors kinesin and dynein walk on microtubules; myosin on actin."
   },
@@ -505,7 +505,7 @@
     "Z-discs move closer together; the filaments keep their length"
    ]
   ],
-  "did_you_know": "A single muscle fiber contains thousands of sarcomeres lined up end to end.",
+  "did_you_know": "A single muscle fibre contains thousands of sarcomeres lined up end to end.",
   "certainty": "C1",
   "refs": [
    [
@@ -516,7 +516,7 @@
    [
     "ANP",
     "10.3",
-    "10-3-muscle-fiber-contraction-and-relaxation"
+    "10-3-muscle-fibre-contraction-and-relaxation"
    ],
    [
     "BIO",
