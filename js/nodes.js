@@ -485,7 +485,7 @@ function showBodyNode(id, h) {
   const hb = $('#hideBtn'); if (hb) hb.onclick = () => bodyHide(BF, h.obj.userData.id);
   const lb = $('#labBtn'); if (lb) lb.onclick = () => openLab(n.lab.id, n.lab.preset, n.title);
   const wb = $('#whereBtn'); if (wb) wb.onclick = () => goToNode(id);
-  infoEl.querySelectorAll('.chip.mo').forEach(b => b.onclick = () => { placeGo('mol:' + b.dataset.mol); afterFlight(() => { const F = cam.A; if (F && F.info && F.type === 'mol') openInfoOf(F.info, F); }); });
+  infoEl.querySelectorAll('.chip.mo').forEach(b => b.onclick = () => { placeGo('mol:' + b.dataset.mol); afterFlight(() => { const F = cam.A; if (F && F.info && F.type === 'mol') { const d = new THREE.Object3D(); d.userData = { id: 'moleculecard', info: F.info, noZoom: true }; showInfoFor({ id: 'moleculecard', obj: d, frame: F, pointLocal: cam.T.clone(), noZoom: true }); } }); });
   CARD_HOOKS.forEach(fn => fn(id, h, n));
   markSeen(id);
   return true;
