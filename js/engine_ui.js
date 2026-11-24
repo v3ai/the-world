@@ -61,6 +61,7 @@ function navBack() {
   navUpdate(); if (!e) return;
   cancelTour(); navQuiet++;
   try {
+    if (e.cam && !frameAttach(e.cam.A)) e.cam = null;   // a scene left far behind was taken out of the world: put it back where it was, or (never reachable) stay
     if (e.cam) flyTo(e.cam.A, e.cam.T, e.cam.D);
     if (e.card && e.card.reopen) e.card.reopen(); else closeInfo();
   } finally { navQuiet--; }
@@ -806,7 +807,7 @@ function updateCaption() {
     if (zs) t = `Nothing new to draw here: the next level is ${fmtTimes(zs.ratio)} further in` + (zs.f ? (W > 860 ? '. Double-click jumps there.' : '. Double-tap jumps there.') : '.');
     if (g && g.textContent !== t) { g.textContent = t; g.hidden = !t; } }
   // a thing you looked inside: when the camera arrives in the new place (or the flight is over), the place takes the panel
-  if (selLeave) { const L = selLeave; if (!curCard || curCard.key !== L.key) selLeave = null; else if (chainOf(cam.A).includes(L.frame) || (!fly && performance.now() - L.t > 400)) { const arrived = chainOf(cam.A).includes(L.frame); selLeave = null; closeInfo(); if (arrived && L.note) $('#placeNote').textContent = L.note; } } // L.note: what the descent module said about the level it built (a stand-in, say)
+  if (selLeave) { const L = selLeave; if (!curCard || curCard.key !== L.key) selLeave = null; else if (chainOf(cam.A).includes(L.frame) || (!fly && performance.now() - L.t > 400)) { const arrived = chainOf(cam.A).includes(L.frame); selLeave = null; if (arrived) { closeInfo(); if (L.note) $('#placeNote').textContent = L.note; } } }   // a flight that was cancelled on the way (a drag, Escape, another click) keeps the card: the visitor is still where it is about // L.note: what the descent module said about the level it built (a stand-in, say)
   panelSync(performance.now());
 }
 /* "1,000 times", "30 million times", "10²⁶ times": how much further in, to one figure */

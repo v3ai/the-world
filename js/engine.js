@@ -220,18 +220,43 @@ class Frame {
     let c = this.pos; if (this.center) { c = _cc.copy(this.center).multiplyScalar(this.unit / this.parent.unit).applyQuaternion(this.quat).add(this.pos); }
     return p.distanceTo(c) <= this.radius * this.unit / this.parent.unit * 1.02;
   }
+  /* Everything the scene put on the graphics card goes: geometries, materials, the textures they use (a material's dispose leaves its textures: every atom's
+     cloud left its ring texture behind), the scene's own background and environment maps; its geometries leave the pick-tree queue, and the frame lets go
+     of its pick list, names and materials, so that nothing holds the old objects (disposed-scenes-leak). A texture or geometry shared with a scene still
+     shown is only sent to the card again when that scene next draws it. ensure() builds it all afresh. */
   dispose() {
     if (!this.built) return;
-    this.root.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m.dispose()); });
+    const tex = new Set(), mine = new Set();
+    const texOf = m => { for (const k in m) { const v = m[k]; if (v && v.isTexture) tex.add(v); } const u = m.uniforms; if (u) for (const k in u) { const v = u[k] && u[k].value; if (v && v.isTexture) tex.add(v); else if (Array.isArray(v)) v.forEach(x => { if (x && x.isTexture) tex.add(x); }); } };
+    this.root.traverse(o => {
+      mine.add(o); if (o.geometry) { mine.add(o.geometry); o.geometry.dispose(); if (o.geometry.boundsTree) o.geometry.boundsTree = null; }
+      if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { texOf(m); m.dispose(); });
+    });
+    if (this.scene) { for (const k of ['background', 'environment']) { const v = this.scene[k]; if (v && v.isTexture) tex.add(v); else if (v && v.isWebGLRenderTarget) v.dispose(); } }
+    /* not a render target's texture (its image is a bare {width, height}: the look's sky and environment maps, shared by every scene and owned by js/look.js,
+       whose framebuffer would be left pointing at a deleted texture); userData.keep: a texture that must stay on the card */
+    const rtTex = t => { const i = t.image; return !!i && !Array.isArray(i) && typeof i === 'object' && !i.data && !(i instanceof EventTarget) && (typeof ImageBitmap === 'undefined' || !(i instanceof ImageBitmap)) && !i.nodeType; };
+    tex.forEach(t => { if (!(t.userData && t.userData.keep) && !rtTex(t)) t.dispose(); });
+    if (PK.queue.length) { const q = PK.queue.filter(x => !mine.has(x)); if (q.length !== PK.queue.length) { PK.queue.length = 0; PK.queue.push(...q); } }
     (this.labels || []).forEach(l => l.el.remove()); (this.uiEls || []).forEach(e => e.remove());
     if (this.onDispose) this.onDispose();
     if (this.root.parent) this.root.parent.remove(this.root); mergedSet.delete(this); this._merged = false; // it may be sitting in its parent's scene
     this.built = false; this.scene = null; this.root = null; this._drawnOnce = false; this._pkB = null;
+    this.pickables = []; this.labels = []; this.uiEls = []; this.mats = null; this.update = null; this._lt = null; this._ltN = -1;
   }
 }
 let ROOT = null;
 function forEachFrame(fn, f = ROOT) { if (!f) return; fn(f); f.children.forEach(c => forEachFrame(fn, c)); }
 function chainOf(f) { const a = []; while (f) { a.push(f); f = f.parent; } return a; }
+/* a frame made on the way down is taken out of its parent once the camera has left it far behind (reanchor). Back, an address or a card's Look inside may
+   still name it: frameAttach puts it, and any of its parents also taken out, back where they were (their positions were kept), so that the camera can
+   enter it again; it is disposed again in the usual way once it is left. false: it cannot be reached from the root. */
+function frameAttached(f) { for (let x = f; x; x = x.parent) { if (!x.parent) return x === ROOT; if (!x.parent.children.includes(x)) return false; } return false; }
+function frameAttach(f) {
+  if (!f) return false; const now = performance.now();
+  for (let x = f; x && x.parent; x = x.parent) if (!x.parent.children.includes(x)) { x.parent.children.push(x); x.entered = false; x.keep = now + 60000; }
+  return frameAttached(f);
+}
 // --- point/direction transforms (float64) ---
 const _q = new THREE.Quaternion();
 function toParentP(f, p) { return p.multiplyScalar(f.unit / f.parent.unit).applyQuaternion(f.quat).add(f.pos); }
@@ -1044,6 +1069,7 @@ canvas.addEventListener('wheel', e => {
   e.preventDefault(); let d = e.deltaY; if (e.deltaMode === 1) d *= 16; d = clamp(d, -240, 240);
   const now = performance.now(), sg = Math.sign(d);
   whBoost = sg && sg === whSign && now - whT < 200 ? Math.min(WHEEL_BOOST_MAX, whBoost + Math.abs(d) * .004) : 1; whT = now; whSign = sg;
+  dropClickFraming();   // a scroll after a click: the zoom, not the framing the click would have started 300 ms later (that flight dropped the scroll's aim: a hitch)
   zoomBy(d * WHEEL_K * whBoost * (e.shiftKey ? 4 : 1), e.clientX, e.clientY);
 }, { passive: false });
 /* A wheel turned over a scene's own controls (the atom's options box, a layer toolbar, the zoom buttons, the field-of-view line) zooms the scene. These boxes
@@ -1070,11 +1096,11 @@ canvas.addEventListener('pointerdown', e => {
   lastInput = performance.now(); closePops();
 });
 canvas.addEventListener('pointermove', e => {
-  mouse.x = e.clientX; mouse.y = e.clientY; mouse.has = true; mouse.dirty = true; mouse.t = lastInput = performance.now();
+  mouse.x = e.clientX; mouse.y = e.clientY; mouse.has = true; mouse.dirty = true; mouse.t = lastInput = performance.now(); mouse.touch = e.pointerType === 'touch';   // the hover follows the pointer that is moving (a mouse on a touch laptop got no hover until it clicked)
   if (Math.abs(mouse.x - mouse.tipX) > 5 || Math.abs(mouse.y - mouse.tipY) > 5) tipEl.classList.remove('show'); // the tooltip belongs to where the pointer rested: it does not trail behind a moving pointer
   const p = pointers.get(e.pointerId); if (!p) return;
   const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
-  if (pointers.size === 1) { if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 6) dragMoved = true; if (dragMoved) { orbit(dx, dy); fly = null; cancelTour(); ztDrop('drag'); } }
+  if (pointers.size === 1) { if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 6) dragMoved = true; if (dragMoved) { orbit(dx, dy); fly = null; cancelTour(); ztDrop('drag'); dropClickFraming(); } }
   else if (pointers.size === 2) { const [a, b] = [...pointers.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (pinchD > 0 && d > 0) zoomBy(Math.log(pinchD / d), (a.x + b.x) / 2, (a.y + b.y) / 2); pinchD = d; }
   lastInput = performance.now();
 });
@@ -1111,8 +1137,10 @@ addEventListener('keydown', e => {
   if (k === '+' || k === '=') zoomStep(-1, .5);
   else if (k === '-' || k === '_') zoomStep(1, .5);
   else if (k === 'Escape') { const vm = document.getElementById('vizModal'); if (vm && vm.classList.contains('open')) { vm.classList.remove('open'); return; } closeInfo(); closePops(); fly = null; cancelTour(); $('#help').classList.add('hide'); }
-  else if (k === 'ArrowLeft') orbit(-25, 0); else if (k === 'ArrowRight') orbit(25, 0);
-  else if (k === 'ArrowUp') orbit(0, -17); else if (k === 'ArrowDown') orbit(0, 17);
+  else if (/^Arrow(Left|Right|Up|Down)$/.test(k)) {   // turning the view by hand ends a tour and the zoom's aim, as a drag does
+    cancelTour(); ztDrop('keys'); fly = null;
+    if (k === 'ArrowLeft') orbit(-25, 0); else if (k === 'ArrowRight') orbit(25, 0); else if (k === 'ArrowUp') orbit(0, -17); else orbit(0, 17);
+  }
   else return;
   lastInput = performance.now();
 });
@@ -1504,7 +1532,7 @@ function onClick(x, y, touch, ts) {
   if (near && lc.h && h && h.obj === lc.h.obj && since < lms) { // a slow double click: the framing flight has only just begun, and the same thing is still under the pointer
     if (clickPend) { clearTimeout(clickPend.timer); clickPend = null; } lastClick = null; lookInside(selHit && selHit.obj === h.obj ? selHit : lc.h); return;
   }
-  flushClick();
+  if (h) flushClick(); else dropClickFraming();   // a click on nothing does not first fly to the thing the click before it selected (it is deselected now)
   const lcN = lastClick = { h, x, y, t: now, touch };
   if (!h) { deselect(); lcN.done = performance.now(); return; }
   clickThing(h, dms); lcN.done = performance.now();
@@ -1519,10 +1547,12 @@ function pickPast(h, x, y) {
   return h2 && h2.frame === h.frame && !isBackdrop(h2) ? h2 : h;
 }
 function flushClick() { const cp = clickPend; if (!cp) return; clearTimeout(cp.timer); clickPend = null; if (selHit === cp.h) frameSelected(cp.h); }
-function onLabelClick(h, x, y, ts) {
-  const now = ts || performance.now(), lc = lastClick;
-  if (lc && lc.h && lc.h.obj === h.obj && now - lc.t < DBL_MS) { if (clickPend) { clearTimeout(clickPend.timer); clickPend = null; } lastClick = null; lookInside(lc.h); return; }
-  flushClick(); lastClick = { h, x, y, t: now }; clickThing(h);
+/* the framing a single click waits to start (so that a double click never starts two flights) is dropped when other input comes first: the selection and its card stay */
+function dropClickFraming() { const cp = clickPend; if (!cp) return; clearTimeout(cp.timer); clickPend = null; }
+function onLabelClick(h, x, y, ts, touch) {   // touch: a finger's double tap is slower than a mouse's double click, on a name as on the picture (DBL_MS_TOUCH)
+  const now = ts || performance.now(), lc = lastClick, dms = touch ? DBL_MS_TOUCH : DBL_MS;
+  if (lc && lc.h && lc.h.obj === h.obj && now - lc.t < dms) { if (clickPend) { clearTimeout(clickPend.timer); clickPend = null; } lastClick = null; lookInside(lc.h); return; }
+  flushClick(); lastClick = { h, x, y, t: now, touch }; clickThing(h, dms);
 }
 function clickThing(h, dms) {
   cancelTour(); lastPick = h;
@@ -1657,7 +1687,8 @@ function cutOpenOf(h, peek) {
 function selLeaveFor(frame, note) { selLeave = { frame, key: typeof curCard !== 'undefined' && curCard ? curCard.key : null, t: performance.now(), note: note || '' }; }
 function lookInside(h) {
   cancelTour(); if (typeof panelHintDone === 'function') panelHintDone();
-  if (!h || !h.obj || !h.frame || !h.frame.built) return lastInside = { how: 'none' };
+  if (!h || !h.obj || !h.frame) return lastInside = { how: 'none' };
+  if (!h.frame.built) return lookInsideGone(h);
   if (selHit !== h && !(selHit && selHit.obj === h.obj)) selectHit(h); // the card of what you are looking into, until the new place takes over
   const ud = h.obj.userData, f = h.frame, fly0 = fly;
   const went = (how, note) => { const moved = fly && fly !== fly0; if (moved && fly.frame !== f) selLeaveFor(fly.frame, note); return lastInside = { how, frame: moved ? fly.frame : f }; };
@@ -1676,6 +1707,20 @@ function lookInside(h) {
     return lastInside = { how: 'not-built', frame: f };
   }
   return insideFallback(h, went);
+}
+/* "Look inside" on a card whose scene has been closed since (the camera went far out, or the card came back with Back): the thing's objects are gone. The
+   camera goes back to it, the scene is built again, and the same thing, found again at the same point, is looked into. It used to do nothing at all. */
+function lookInsideGone(h) {
+  const f = h.frame, id = h.id, p = h.pointLocal.clone();
+  if (!frameAttach(f)) { if (typeof message === 'function') message('That scene has been closed. Find the thing again to look inside it.'); return lastInside = { how: 'gone', frame: f }; }
+  let D = h.framed ? h.framed.D : 0; if (!D) { let e = null; try { e = hitExtent(h); } catch (err) { e = null; } D = e && e.r ? fitD(f, e.r) : Math.max(f.spawnD || 0, f.floorD || 0, MIN_D * 10) * 3; }
+  cancelTour(); f.ensure();
+  flyKeep(f, p, D, () => {
+    if (!f.built || !f.cam) return;
+    const v = p.clone().sub(f.C).project(f.cam), x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H, h2 = pickAt(x, y);
+    if (h2 && h2.frame === f && (id == null || h2.id === id)) lookInside(h2); else lookInsideEmpty(x, y);
+  });
+  return lastInside = { how: 'return', frame: f };
 }
 /* The next level down without the descent module: today's entry points, called as they are. */
 function insideFallback(h, went) {
@@ -1820,7 +1865,7 @@ function addLabelTo(f, obj, text, o = {}) {
     /* ... and a name that stands for nothing with a card (a crystal's "One unit cell" names an outline, not a thing) is no click target either: the click goes to what is
        drawn under it (a double click there selected the outline, and the panel showed "No description has been written for this yet") */
     if (!target.userData.id && typeof hasCard === 'function' && !hasCard(target, null)) { onClick(ev.clientX, ev.clientY, false, ev.timeStamp); return; }
-    const h = { frame: f, obj: target, id: target.userData.id, pointLocal: target.getWorldPosition(new V3()).add(f.C), hit: null }; onLabelClick(h, ev.clientX, ev.clientY, ev.timeStamp);
+    const h = { frame: f, obj: target, id: target.userData.id, pointLocal: target.getWorldPosition(new V3()).add(f.C), hit: null }; onLabelClick(h, ev.clientX, ev.clientY, ev.timeStamp, ev.pointerType === 'touch' || !!mouse.touch);
   });
   return L;
 }
@@ -1860,8 +1905,43 @@ const _lv = new V3(), _lo = new V3();
 const LBL_STEM = 9;   // length of the stem under a name, px (css/look.css .lbl::before)
 let _lkLbl = false;
 function lblSize(el) { const k = el.textContent + '|' + document.fonts.status; if (el._lsk !== k) { el._lsk = k; el._lsw = { w: el.offsetWidth, h: el.offsetHeight }; } return el._lsw; }
+/* A name whose point lies behind a solid thing of another model is not drawn over that thing (labels-over-wrong-object): the bee's and the buttercup's names
+   sat on the dog's back in the start view. A ray from the eye to the point the name is anchored on, through the models that share the depth buffer with
+   it (its frame's group, as the picture draws them), finds whether something opaque of another frame is in front. A few names are looked at per frame,
+   the longest unchecked first, and each keeps its answer until it is checked again; the label's own model never hides its name. */
+const LBL_OCC_PER_TICK = 4, _loRc = new THREE.Raycaster(), _loP = new V3(), _loQ = new V3(), _loHits = [];
+let _lblGroup = new Map();
+function lblGroups() { _lblGroup = new Map(); let g = -1; for (const f of drawn) { if (!f._share) g++; _lblGroup.set(f, g); } }
+function lblOccluded(L, f) {
+  const gid = _lblGroup.get(f); if (gid === undefined || !L.obj) return false;
+  L.obj.getWorldPosition(_loP).add(f.C);   // the anchor, in f's coordinates
+  for (const g of drawn) {
+    if (g === f || _lblGroup.get(g) !== gid || !g.pickables || !g.cam || g.alpha < .9 || g._culled) continue;
+    _loQ.copy(_loP); convertP(_loQ, f, g); _loQ.sub(g.C);
+    const o = g.cam.position, dir = _loQ.sub(o), dist = dir.length(); if (!(dist > 0)) continue;
+    _loRc.set(o, dir.divideScalar(dist)); _loRc.near = 0; _loRc.far = dist * .97; _loRc.params.Points = { threshold: 0 }; _loRc.params.Line = { threshold: 0 };
+    _loHits.length = 0;
+    for (const p of g.pickables) if (visibleChain(p) && !p.userData.backdrop && !p.userData.noPick) pkWalk(p, _loRc, _loHits);
+    for (const h of _loHits) {
+      const ob = h.object, m = ob && ob.material; if (!ob || !ob.isMesh || h.distance > _loRc.far || !m || Array.isArray(m)) continue;
+      if (m.visible === false || m.depthTest === false || (m.transparent && (m.opacity ?? 1) < .6) || !visibleChain(ob)) continue;
+      let u = ob; while (u && !u.userData.id && !u.userData.resolve) u = u.parent; if (u && (isBackdrop({ obj: u, id: u.userData.id }) || u.userData.noPick)) continue;
+      return true;
+    }
+  }
+  /* ... and the name of a thing too small to see from here (a bee, a buttercup a few pixels across) is not set over a model that stands behind it: the bee's
+     name on the dog's back named the dog. Where its box falls on another model of the picture, it waits until the view has moved off it. */
+  {   // where the name's box is drawn (updateLabels), worked out from its anchor, so that the answer does not depend on whether it is shown now
+    const v = _loQ.copy(_loP).sub(f.C).project(f.cam), x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H, bh = (L.el._lsw && L.el._lsw.h) || 16;
+    const other = h => h && h.frame !== f && h.frame.coRender && !isBackdrop(h) && !chainOf(f).includes(h.frame) && h.hit && h.hit.object && h.hit.object.isMesh;
+    const hb = pickAt(x, _lkLbl ? y - LBL_STEM - bh / 2 : y - bh * .7);
+    if (other(hb)) { const ha = pickAt(x, y); if (!ha || ha.frame !== f) return true; }   // the box on another model, and what is seen at the name's own point is not its thing
+  }
+  return false;
+}
 function updateLabels() {
   _lkLbl = typeof LOOK !== 'undefined' && !!LOOK.on;
+  lblGroups(); const occQ = [], now = performance.now();
   const shown = new Set(), topY = W <= 860 ? freeArea().t / H : 0;   // on a phone the top of the screen belongs to the buttons: a name is not drawn under them (the Search button sat on "Storage" in the battery view)
   for (const f of drawn) {
     if (f.alpha < .6 || !f.labels || f._culled) continue;
@@ -1873,6 +1953,7 @@ function updateLabels() {
       if (_lv.z > 1 || Math.abs(_lv.x) > 1.05 || Math.abs(_lv.y) > 1.05) continue;
       if (topY && (-_lv.y * .5 + .5) < topY + 22 / H) continue;
       if (L.minSizeFn && !L.minSizeFn(f)) continue;
+      if (!L.always) { occQ.push([L, f]); if (L._occ) continue; }   // behind another model: not drawn (checked below, a few per tick)
       shown.add(L.el);
       L.el.style.display = 'block';
       if (_lkLbl) {   /* the new look: whole device pixels, centred by the measured width, so the letters are not set at a half pixel; the stem ends on the point the name is anchored to */
@@ -1882,6 +1963,7 @@ function updateLabels() {
       L.el.style.transform = `translate(${(_lv.x * .5 + .5) * W}px,${(-_lv.y * .5 + .5) * H}px) translate(-50%,-120%)`;
     }
   }
+  if (occQ.length) { occQ.sort((a, b) => (a[0]._occT || 0) - (b[0]._occT || 0)); for (let i = 0; i < Math.min(LBL_OCC_PER_TICK, occQ.length); i++) { const [L, f] = occQ[i]; let r = false; try { r = lblOccluded(L, f); } catch (e) { r = false; } L._occ = r; L._occT = now; } }
   for (const el of labelLayer.children) if (!shown.has(el)) el.style.display = 'none';
   declutterLabels(performance.now());
 }
