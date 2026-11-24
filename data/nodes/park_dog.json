@@ -3293,7 +3293,7 @@
   "parts": [],
   "processes": [],
   "related": [
-   "oesophagus"
+   "esophagus"
   ],
   "summary": "The gullet is the muscular tube that carries swallowed food from the throat to the stomach.",
   "layers": {
@@ -3313,7 +3313,7 @@
    [
     "ANP",
     "23.3",
-    "23-3-the-mouth-pharynx-and-oesophagus"
+    "23-3-the-mouth-pharynx-and-esophagus"
    ]
   ],
   "ext": []
@@ -5528,7 +5528,7 @@
    [
     "ANP",
     "10.3",
-    "10-3-muscle-fibre-contraction-and-relaxation"
+    "10-3-muscle-fiber-contraction-and-relaxation"
    ]
   ],
   "ext": []
