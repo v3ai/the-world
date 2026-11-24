@@ -380,11 +380,11 @@
     try { showBodyNode(id, null); } catch (er) { return; }
     let n = 0, still = 0; const t = setInterval(() => {
       const now = performance.now();
-      if (keepTok !== my || ++n > 80 || (alive && !alive())) return clearInterval(t);
+      if (keepTok !== my || ++n > 160 || (alive && !alive())) return clearInterval(t);
       if (flying()) { still = 0; return; }
       if (!open()) { try { showBodyNode(id, null); } catch (er) { } still = now; return; }
       if (!still) still = now; else if (now - still >= 3500) clearInterval(t);   // the camera has been still, with the card up, for a few seconds: the scene has settled
-    }, 500);
+    }, 250);
   }
   function sceneFlight(e) {
     const key = e.id.slice(5), [stype, sid] = String(e.sc).split(':');   // 'tissue2:<scene file>' or 'tissue:<kind>'
