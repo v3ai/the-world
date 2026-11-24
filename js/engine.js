@@ -1089,15 +1089,26 @@ canvas.addEventListener('pointerleave', () => { mouse.has = false; setHover(null
 canvas.addEventListener('dblclick', e => e.preventDefault()); // a double click is recognised in onClick (two clicks close together, mouse or touch); the browser's own event is not used
 ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(t => addEventListener(t, () => { lastInput = performance.now(); }, { capture: true, passive: true })); // any input, anywhere on the page, ends the resting frame rate at once
 let holdZoom = 0, holdT = 0;
+/* The + and - buttons. A press is one step at once (twice as near, or twice as far: a tap on a phone used to do nothing you could see, as the button only
+   zoomed while it was held); held past HOLD_MS the zoom runs on and speeds up (the loop, js/engine_ui.js). Either way the zoom closes on the middle of the
+   free area (viewCentre), where the camera's target is drawn, not on the middle of the screen, which lies under the panel's edge when the panel is open. */
+const HOLD_MS = 280;
+function zoomStep(dir, k) { const c = viewCentre(); zoomBy(dir * (k || Math.LN2), dir < 0 ? c.x : undefined, dir < 0 ? c.y : undefined); }
 function bindHold(el, dir) {
-  const start = e => { e.preventDefault(); holdZoom = dir; }, stop = () => { holdZoom = 0; };
-  el.addEventListener('pointerdown', start); el.addEventListener('pointerup', stop); el.addEventListener('pointerleave', stop); el.addEventListener('pointercancel', stop);
+  let t = 0;
+  const stop = () => { clearTimeout(t); t = 0; holdZoom = 0; };
+  el.addEventListener('pointerdown', e => {
+    if (e.button > 0) return; e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (_) { }
+    stop(); zoomStep(dir); t = setTimeout(() => { t = 0; holdT = 0; holdZoom = dir; }, HOLD_MS);
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(k => el.addEventListener(k, stop));
+  el.addEventListener('click', e => { if (e.detail === 0) zoomStep(dir); });   // Enter or Space on the focused button: one step
 }
 addEventListener('keydown', e => {
   if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey || !cam.A) return;
   const k = e.key;
-  if (k === '+' || k === '=') zoomBy(-.5, W / 2, H / 2);
-  else if (k === '-' || k === '_') zoomBy(.5);
+  if (k === '+' || k === '=') zoomStep(-1, .5);
+  else if (k === '-' || k === '_') zoomStep(1, .5);
   else if (k === 'Escape') { const vm = document.getElementById('vizModal'); if (vm && vm.classList.contains('open')) { vm.classList.remove('open'); return; } closeInfo(); closePops(); fly = null; cancelTour(); $('#help').classList.add('hide'); }
   else if (k === 'ArrowLeft') orbit(-25, 0); else if (k === 'ArrowRight') orbit(25, 0);
   else if (k === 'ArrowUp') orbit(0, -17); else if (k === 'ArrowDown') orbit(0, 17);

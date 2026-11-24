@@ -829,10 +829,13 @@ function loop(now) {
   const dtMs = now - lastT, pk0 = PERF.acc.pick;
   if (!PERF.idle && !restedLast) rsFeed(dtMs); restedLast = PERF.idle; // the render scale follows the frame time (engine.js, RENDER SCALE)
   const dt = Math.min(.05, dtMs / 1000); lastT = now; clock += dt;
+  /* the camera's own motion (a zoom easing in, a flight, a held zoom button) follows the wall clock down to 10 frames a second: with the 50 ms cap of the
+     scene's animations a wheel step eased at half its speed and a flight took 1.7 times as long on a busy phone */
+  const dtCam = Math.min(.1, dtMs / 1000);
   simTime += dt * 1000 * timeSpeed;
-  if (holdZoom) { holdT += dt; zoomBy(holdZoom * dt * Math.min(6, 2.2 + holdT * 2.4), holdZoom < 0 ? W / 2 : undefined, H / 2); } else holdT = 0; // a held + or - starts gently and speeds up
-  if (fly) stepFly(dt);
-  applyZoom(dt);
+  if (holdZoom) { holdT += dtCam; const c = viewCentre(); zoomBy(holdZoom * dtCam * Math.min(6, 2.2 + holdT * 2.4), holdZoom < 0 ? c.x : undefined, holdZoom < 0 ? c.y : undefined); } else holdT = 0; // a held + or - starts gently and speeds up
+  if (fly) stepFly(dtCam);
+  applyZoom(dtCam);
   if (!pointers.size && !fly) levelUp(dt);
   orthoUp();
   reanchor();
