@@ -259,7 +259,7 @@ const cam = { A: null, T: new V3(), D: 10, dir: new V3(0, .4, 1).normalize(), up
 const anchored = [];  // extra points that live in anchor coords and must follow re-anchoring: {p}
 function rotAnchored(fn) { fn(cam.T, 'p'); fn(cam.dir, 'd'); fn(cam.up, 'd'); anchored.forEach(a => fn(a.p, 'p')); }
 function ascend() { const f = cam.A; rotAnchored((v, k) => k === 'p' ? toParentP(f, v) : toParentD(f, v)); cam.A = f.parent; }
-function descend(c) { rotAnchored((v, k) => k === 'p' ? fromParentP(c, v) : fromParentD(c, v)); cam.A = c; c.entered = true; }
+function descend(c) { rotAnchored((v, k) => k === 'p' ? fromParentP(c, v) : fromParentD(c, v)); cam.A = c; c.entered = true; if (!fly) c._direct = false; }
 let camHold = null; // the frame the last flight was sent to: its children are not entered on landing (only by scrolling in, or by being on a flight's path)
 let lastZoomHit = null; // {frame, obj, point (frame-local), normal (frame-local)}
 let _fp = null;
@@ -987,6 +987,7 @@ function flyTo(frame, pointLocal, Dgoal, then, dir) {
   zoom.pending = 0; zoom.pivot = null; anchored.length = 0; camHold = null; ztDrop('flight');
   chainOf(frame).reverse().forEach(f => { f.ensure(); if (f.place) f.place(); }); // the whole path must exist and be in position
   fly = { frame, p: pointLocal.clone(), Dg: Dgoal, then, t: 0, dir: dir ? dir.clone().normalize() : null };
+  frame._direct = !!(frame.parent && cam.A && !chainOf(cam.A).includes(frame.parent));   // flown to from outside its parent (search, a card, the ruler, a trail), not entered from the parent: the atom's "You came here from a molecule" note (js/atom.js)
   camHold = frame; // a flight lands in the frame it names, not in a child that happens to sit under the landing point; scrolling in again lifts this
 }
 /* A frame that is one-sided ground (the skin patch, a landscape or map tile) has `faceUp`: a flight must not end with the camera under it, looking up at its back

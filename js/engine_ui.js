@@ -195,8 +195,24 @@ function crumbGo(f) {
   flyTo(f, f.center ? f.center.clone() : new V3(), frameOverviewD(f)); // no landmark: a little outside its content (the whole body, not 27 m away)
 }
 /* The path as the panel shows it: root ... the frame you are in. The patch of skin (and the cell, DNA and atoms in it) sits on the person standing in the park: say so, and let "You" be a way out. */
+/* A model that only hangs on a frame for its position is not part of it, and the path must not say it is (crumb-false-parents): the atom frame sits in
+   the base pair, which holds only H, C, N, O (and P in its backbone), so an iron atom chosen in the periodic table or found by search is not "in" it;
+   the cell frame sits in the skin, which has no plant cells or bacteria; a molecule or crystal opened from search or a card is placed in the park only to
+   have somewhere to be. Any frame can also say so itself with f.alone = true or a function. Such a model is shown on its own: the root, then the model. */
+const CRUMB_BP_EL = /^(H|C|N|O|P)$/;
+function crumbAlone(f) {
+  if (!f || !f.parent) return false;
+  if (f.alone !== undefined) return typeof f.alone === 'function' ? !!f.alone(f) : !!f.alone;
+  if (typeof FR === 'undefined') return false;
+  if (f === FR.atom) return !CRUMB_BP_EL.test((f.at && f.at.el) || (f.opts && f.opts.el) || 'O');
+  if (f === FR.cell) return !!(f.opts && f.opts.type && f.opts.type !== 'animal');
+  if (f.parent === FR.park && f.dynamic && !f.dz && f._for === undefined && /^(mol|crystal|liquid|gas)$/.test(f.type)) return true;
+  return false;
+}
 function crumbChain(cur) {
-  const chain = chainOf(cur).reverse();
+  const ch0 = chainOf(cur); let k = ch0.findIndex(crumbAlone);   // chainOf: the frame first, the root last
+  if (k >= 0) { const r = ch0[ch0.length - 1]; return [r].concat(ch0.slice(0, k + 1).reverse()); }
+  const chain = ch0.reverse();
   const i = typeof FR !== 'undefined' && FR.skin ? chain.indexOf(FR.skin) : -1; if (i > 0 && FR.body && !chain.includes(FR.body)) chain.splice(i, 0, FR.body);
   return chain;
 }
@@ -236,8 +252,9 @@ function updateCrumbs(cur) {
   const ol = $('#crumbList'); if (!ol) return;
   const chain = crumbChain(cur), n = chain.length; // root ... current
   const show = n > 4 ? [0, -1, n - 2, n - 1] : chain.map((f, i) => i), hidden = n > 4 ? n - 3 : 0;
+  const lone = chain.findIndex(crumbAlone);   // a model shown on its own: say so on its step
   ol.innerHTML = show.map(i => i < 0 ? `<li><button class="crumb more" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="crumbMenu" title="Show the whole path">${hidden} more</button></li>`
-    : `<li>${i === n - 1 ? `<span class="crumb cur" aria-current="location" title="${humanName(chain[i])}">${crumbShort(chain[i])}</span>` : `<button class="crumb" type="button" data-i="${i}" title="Fly out to ${humanName(chain[i])}">${crumbShort(chain[i])}</button>`}</li>`).join('');
+    : `<li>${i === n - 1 ? `<span class="crumb cur" aria-current="location" title="${humanName(chain[i])}${i === lone ? ': a model shown on its own, not part of a bigger scene' : ''}">${crumbShort(chain[i])}${i === lone ? '<small class="alone" style="font-weight:400;opacity:.72"> on its own</small>' : ''}</span>` : `<button class="crumb" type="button" data-i="${i}" title="Fly out to ${humanName(chain[i])}">${crumbShort(chain[i])}</button>`}</li>`).join('');
   ol.querySelectorAll('.crumb[data-i]').forEach(b => b.onclick = () => { crumbMenuClose(); crumbGo(chain[+b.dataset.i]); });
   const mo = ol.querySelector('.more'); if (mo) mo.onclick = () => { const m = crumbMenuEl(); if (!m.hidden) crumbMenuClose(); else crumbMenuOpen(chain); };
   if (crumbMenuFor && crumbMenuFor !== cur) crumbMenuClose();
@@ -760,14 +777,18 @@ function humanName(f) {
 /* The place card (#place) and the one-line field of view (#fov). The card names the frame the camera is in, with its one-paragraph
    description and the honest note on what is to scale and what is illustrative (F.blurb, F.note; F.timeNote says what moves).
    When a thing is selected the same block shrinks to the place's name and note under the thing's card. */
+/* the path is drawn again when a name in it changes in place (the periodic table turns the oxygen atom into hydrogen without a new frame) or when the
+   model's standing changes; atom.js writes the caption's name itself, so comparing the caption text alone missed it (crumb-names-wrong-atom) */
+let capSig = '';
+function crumbSig(f) { return crumbChain(f).map(x => x.name).join('|'); }
 function updateCaption() {
   let f = active[active.length - 1];
   if (active.includes(cam.A)) f = cam.A; // the place and the path name the frame the camera is in as soon as it is the anchor, not once it has faded in
   else for (let i = active.length - 1; i >= 0; i--) if (active[i].alpha > .6) { f = active[i]; break; }
   const view = cam.D * 2 * Math.tan(25 * Math.PI / 180);
-  const nm = humanName(f);
-  if (f !== capFrame || $('#capN').textContent !== nm) {
-    capFrame = f; updateCrumbs(f);
+  const nm = humanName(f), cs = crumbSig(f);
+  if (f !== capFrame || $('#capN').textContent !== nm || cs !== capSig) {
+    capFrame = f; capSig = cs; updateCrumbs(f);
     $('#capN').textContent = nm;
     $('#capD').textContent = f.blurb || '';
     $('#capNote').textContent = f.note || '';
