@@ -29,6 +29,8 @@ with World(url=url) as w:
             if not w.js("!!fly"): break
             w.wait_fly(240)
         inn = w.js("chainOf(cam.A).some(f => f.type === '%s' && f.opts && (%s))" % (stype, ("f.opts.id === '%s'" % sid) if stype == 'tissue2' else ("f.opts.kind === '%s'" % sid)))
+        t1 = time.time()
+        while time.time() - t1 < 12 and not w.js("!!(document.querySelector('#info.open h2')||{}).textContent"): w.settle(0.6)   # the card is put back a moment after the camera is still
         card = w.js("(document.querySelector('#info.open h2')||{}).textContent||''")
         ok = bool(inn) and bool(card) and first and e['t'].lower()[:12] in first.lower()
         bad += 0 if ok else 1
