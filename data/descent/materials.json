@@ -564,7 +564,7 @@
     {
      "name": "the water it holds",
      "material": "water",
-     "note": "The matrix of cartilage is a gel: collagen fibres and large sugar-rich molecules that hold a great deal of water. Shown: the water. The collagen and the sugar-rich molecules are not shown."
+     "note": "The matrix of cartilage is a gel: collagen fibres and large sugar-rich molecules that hold a great deal of water. Shown: the water. The sugar-rich molecules are not shown, and the collagen has only a stand-in, a short protein chain (see Collagen)."
     }
    ],
    "src": "card cartilage_tissue (\"matrix rich in collagen II and proteoglycans\", \"aggrecan holds water\")"
