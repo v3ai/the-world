@@ -1,5 +1,5 @@
 # Writes data/things/tissues/cornea_layers.json and data/nodes/tissue_cornea_layers.json.  Run from the repo root.
-# Sources: see .devtools/notes/tissues/cornea_layers.md.  Lengths in micrometres.
+# Sources are listed in this file.  Lengths in micrometres.
 import json, math
 import tissue_material as TM
 M = dict(epi=52.5, bow=17.7, strom=459.1, desc=7.0, endo=5.0,   # IOVS 2011 (OCT), Indian J Ophthalmol 2018

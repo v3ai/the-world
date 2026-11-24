@@ -1,5 +1,5 @@
 # Writes data/nodes/park_dog.json and data/viz/park_dog.json.  Run from the repo root:
-#   /home/rhett/projects/how/.devtools/venv/bin/python tools/things/content/dog_nodes.py
+#   python3 tools/things/content/dog_nodes.py
 import json, os, sys, glob
 sys.path.insert(0, os.path.dirname(__file__))
 import dog_lib

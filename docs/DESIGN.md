@@ -1,6 +1,6 @@
 # Design system
 
-This is how The World looks and why. It is written so that someone who has never seen the app can apply it, and so that a reviewer can check a screen against it. The first rule of the app stands above everything here: it tells the truth. Design serves that rule. A picture that looks better and says something false is a fault.
+This is how The World looks and why. It is written so that someone who has never seen the app can apply it, and so that anyone can check a screen against it. The first rule of the app stands above everything here: it tells the truth. Design serves that rule. A picture that looks better and says something false is a fault.
 
 The system exists in two forms today:
 
@@ -133,7 +133,7 @@ One neutral family (porcelain and ink), one accent, one index. Every other colou
 | `--vellum` | paper at 92% | paper at 92% | controls that float on the scene |
 | `--tip` | ink at 92% | paper at 94% | tooltips and toasts |
 
-**Contrast, computed** (WCAG 2 relative luminance; the script is in the workstream notes):
+**Contrast, computed** (WCAG 2 relative luminance; the formula is the standard one):
 
 | pair | light | dark | needed |
 |---|---|---|---|
@@ -508,7 +508,7 @@ Vendored now, used only with `?look=2` (all CC0; lines in `assets/ATTRIBUTION.md
 
 **Budget:** 25 MB of look assets in the repository for the first pass; at most 4 MB fetched for any one default view at the high level and nothing at the low level; every set loaded only when a scene that uses it is built. 512 px on phones is not built yet. No new CDN: everything is served from the repository.
 
-More sets, each checked by a second reader, wait in `/home/rhett/projects/how/.devtools/assets_staging/` (skies, ground, bark and rock, water, planets, deep space, models), with a manifest and licence quotes per file.
+More sets (skies, ground, bark and rock, water, planets, deep space, models) are not yet in the repository; each will be added with a manifest and a licence quote per file.
 
 ### 3.15 Quality levels and flags
 
@@ -520,7 +520,7 @@ More sets, each checked by a second reader, wait in `/home/rhett/projects/how/.d
 
 Every part has a switch (`?look=2&lookoff=tex,sss,env,sky,tone,rig,shadow,glow,pbr,ui,labels`), so each can be judged alone on a real graphics card; the meter (Shift+P) has a toggle per part and rows for quality, sky and exposure. The existing switches (`shadows`, `bloom`, `dpr`, `outline`, `fx`) keep their meaning.
 
-**Measured and expected.** The test machine draws in software. Measured there: counts (scenes, passes, draw calls, triangles) and CPU time. Not measured: anything about a graphics card. Expected on one: the standard material costs more per fragment than the toon material it replaces (a specular term, two environment look-ups, one `pow`); bark and rock add six texture reads; the 880 thousand triangles of the dog's fur and the oaks' leaves are where that is paid most, because they overdraw. The first thing to look at on the owner's machine is the frame time at the dog and under an oak with `?look=2` against `?look=2&lookq=low`.
+**Measured and expected.** The test machine draws in software. Measured there: counts (scenes, passes, draw calls, triangles) and CPU time. Not measured: anything about a graphics card. Expected on one: the standard material costs more per fragment than the toon material it replaces (a specular term, two environment look-ups, one `pow`); bark and rock add six texture reads; the 880 thousand triangles of the dog's fur and the oaks' leaves are where that is paid most, because they overdraw. The first thing to look at on a machine with a graphics card is the frame time at the dog and under an oak with `?look=2` against `?look=2&lookq=low`.
 
 ### 3.16 What must never be done
 

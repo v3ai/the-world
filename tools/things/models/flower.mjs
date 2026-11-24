@@ -2,7 +2,7 @@
 // Parts: fibrous roots and short stock, basal rosette leaves, branching hairy stem with stem leaves, buds, open flowers (five sepals, five
 // glossy petals each with a nectary pit and scale, many spirally arranged stamens, many separate carpels on a domed receptacle), fruiting heads
 // of achenes, and a longitudinal half-flower (the classic botanical view) with the cut faces drawn as flat sections.
-// Reconstruction from typical values, not a scan. Facts and sources: tools/things/content/flower_nodes.py, /home/rhett/projects/how/.devtools/notes/flower.md
+// Reconstruction from typical values, not a scan. Facts and sources: tools/things/content/flower_nodes.py
 import * as L from '../lib/index.mjs';
 
 const TAU = Math.PI * 2, GA = L.GOLDEN_ANGLE;

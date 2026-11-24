@@ -1,5 +1,5 @@
 # Writes data/things/tissues/lung_alveoli.json and data/nodes/tissue_lung_alveoli.json.  Run from the repo root.
-# All lengths are micrometres. Sources are listed in .devtools/notes/tissues/lung_alveoli.md.
+# All lengths are micrometres. Sources are listed in this file.
 import json, math
 M = {
   'alveolus': 200,        # OpenStax A&P 2e 22.1: "approximately 200 um in diameter"

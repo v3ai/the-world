@@ -1,5 +1,5 @@
 # Writes the pond's tissue-style scenes (data/things/tissues/pond_*.json).  Run from the repo root:
-#   /home/rhett/projects/how/.devtools/venv/bin/python tools/things/content/pond_tissues.py
+#   python3 tools/things/content/pond_tissues.py
 # All lengths are micrometres.  Sizes with a source are named in the scene note (shown on screen); everything else is declared illustrative there.
 import json
 import tissue_material as TM

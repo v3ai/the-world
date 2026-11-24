@@ -1,5 +1,5 @@
 # Source of the meadow buttercup cards (data/nodes/park_flower.json) and their figures (data/viz/park_flower.json).
-# Run from the repo root:  /home/rhett/projects/how/.devtools/venv/bin/python tools/things/content/flower_nodes.py
+# Run from the repo root:  python3 tools/things/content/flower_nodes.py
 # Every sentence is written for this project. Facts come from the sources named in each card's `ext` list.
 import json, os
 

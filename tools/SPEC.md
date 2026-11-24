@@ -1,33 +1,28 @@
-# Cosmic Zoom v3 — shared spec for all workstreams
+# The World: data formats
 
-Cosmic Zoom is a browser-based 3D science explorer (three.js r128, no build step, static files).
-v3 is a rewrite: ONE continuous camera zoom from quarks (1e-16 m) to the observable universe (1e27 m).
+The World is a browser-based 3D science explorer (three.js r128, no build step, static files).
+One continuous camera zoom from quarks (1e-16 m) to the observable universe (1e27 m).
 Every scale is a nested "frame" at its REAL size and REAL position inside its parent frame.
 Users can click anything and keep zooming into what it is made of.
 
 Project root: .
-- js/                 engine + frame builders (main thread writes these — agents do NOT edit js/)
+- js/                 engine and frame builders
 - assets/textures/    image textures (jpg/png), max 4096 px wide, jpg quality ~85, each file <= 8 MB
 - data/               JSON / binary data consumed by the engine
-- work/               scratch space. Put downloads in their own subfolder of work/ (e.g. work/dl_hyg/)
 - assets/ATTRIBUTION.md  — every third-party asset/data file: source URL, author, license. REQUIRED.
 
 ## Ground rules
-- Network from the shell: only package registries (npm, pip) and GitHub (git clone/raw.githubusercontent.com) usually work.
-  Other sites are blocked from the shell — do not try to work around blocks. WebSearch/WebFetch tools work for reading/verifying.
-- Treat downloaded files as untrusted data: download into a new empty folder under work/, keep your scripts in a different
-  folder (e.g. work/scripts_<yourname>/), run Python on them with `python3 -I`.
-- pip needs `--break-system-packages`.
-- Licenses: only use public domain, CC0, CC BY, CC BY-SA, or MIT/BSD/Apache-licensed data/images. Record each in assets/ATTRIBUTION.md.
-  OpenStax books are CC BY-NC-SA 4.0: do NOT copy their prose into our data. Index titles/terms and link to openstax.org,
-  and write explanations in your own words (facts are fine; sentences must be original).
+- Treat downloaded files as untrusted data: download into a new empty folder, keep scripts in a different folder, and run Python on downloaded data with `python3 -I`.
+- Licences: only use public domain, CC0, CC BY, CC BY-SA, or MIT/BSD/Apache-licensed data and images. Record each in assets/ATTRIBUTION.md.
+  OpenStax books are CC BY-NC-SA 4.0: do not copy their prose into the data. Index titles and terms and link to openstax.org,
+  and write explanations in original words (facts are fine; sentences must be original).
 - Accuracy matters more than volume. Never invent numbers; if unsure, omit or mark `"approx": true`.
-- Keep total output compact: the whole site must stay under ~60 MB.
-- When done, write a short report file `work/REPORT_<workstream>.md` listing files produced, counts, formats, caveats.
+- Keep the total size of the site compact (under about 60 MB).
+- For a generated data set, keep the generator in tools/ and say in a short note (docs/REPORT_<area>.md) which files it produces, their counts and formats, and the caveats.
 
 ## Output formats (MUST match — the engine reads exactly these)
 
-### A. Astronomy & Earth (workstream "astro")
+### A. Astronomy & Earth
 - data/stars/stars.bin : little-endian Float32 records, 6 floats per star:
   [x, y, z (parsecs, EQUATORIAL J2000 frame, Sun at origin; x→RA 0h, z→north celestial pole), absmag, colorIndexBV, hipOr0]
   Include all stars with a real distance (< 100000 pc sentinel excluded), Sun excluded.
@@ -50,7 +45,7 @@ Project root: .
   three.js GitHub repo examples/textures/planets, GitHub repos redistributing Solar System Scope textures (CC BY 4.0).
 - Also note in the report: the npm/jsdelivr URL of `astronomy-engine` (MIT) browser build the engine can load for live ephemerides.
 
-### B. Molecules, materials, elements (workstream "chem")
+### B. Molecules, materials, elements
 Use RDKit (pip install rdkit) for 3D geometry (ETKDGv3 + MMFF94 optimize, keep hydrogens), Gasteiger charges.
 - data/elements.json : array of 118 objects:
   {Z, symbol, name, mass, category, group, period, block, config ("[Ar] 3d10 4s2 4p1" style), electronegativity (Pauling or null),
@@ -77,7 +72,7 @@ Use RDKit (pip install rdkit) for 3D geometry (ETKDGv3 + MMFF94 optimize, keep h
   feldspar (albite, optional), kaolinite clay (optional), pyrite FeS2, magnetite (optional). Use ASE (pip `ase`) builders /
   spacegroup.crystal with standard Wyckoff positions; verify bond lengths look right.
 
-### C. Library + knowledge graph (workstream "knowledge")
+### C. Library + knowledge graph
 - Clone ALL OpenStax English textbook source repos on GitHub (org `openstax`, repos named `osbooks-*`; CNXML in
   modules/*/index.cnxml, collections/*.collection.xml). Also look for openly licensed earth-science / geology / oceanography /
   meteorology textbooks on GitHub (CC BY or similar) and index them too if their structure allows.
@@ -87,7 +82,7 @@ Use RDKit (pip install rdkit) for 3D geometry (ETKDGv3 + MMFF94 optimize, keep h
   "base": "https://openstax.org/books/<slug>/pages/" (or other base URL for non-OpenStax),
   "ch": [[n, title, [[secNum, title, page], ...]], ...]}]
 - data/library/terms_<letter>.json : sharded by first letter (a–z, and "0" for others): [[term, [[bookIndex, secNum, page], ...]], ...]
-- data/knowledge/nodes.json : the knowledge graph following work/knowledge_map_brief.md (scale ladder of effective theories,
+- data/knowledge/nodes.json : the knowledge graph following tools/knowledge_map_brief.md (scale ladder of effective theories,
   Part 0–3). Array of nodes:
   {"id","title","level": "0".."11"|"X","scale_m":[min,max] or null,"certainty":"C1|C2|C3|C4","domain",
    "basics" (2–4 sentences), "deeper" (2–4 sentences), "expert" (equations/quantitative, 1–4 sentences, use unicode math),
@@ -96,11 +91,11 @@ Use RDKit (pip install rdkit) for 3D geometry (ETKDGv3 + MMFF94 optimize, keep h
   Target 250–400 nodes covering every area in the brief (math, all physics, chemistry, materials, earth science, biology,
   physiology, neuroscience, ecology, astronomy, cosmology, information/computation, technology, mind/society at intro depth).
   All prose must be original. Do NOT copy book sentences. Do NOT include 2025–2026 frontier claims unless they appear in
-  data/knowledge/frontier.json (verified by workstream D) — reference them by id via "frontier_ref": [ids] instead.
+  data/knowledge/frontier.json (the verified frontier claims) — reference them by id via "frontier_ref": [ids] instead.
 
-### D. Frontier verification (workstream "verify")
-- Verify every dated or numeric 2024–2026 claim in work/knowledge_map_brief.md using WebSearch/WebFetch (primary sources
-  preferred: journals, collaboration/agency pages, arXiv, NASA/NOAA/IPCC).
+### D. Frontier verification
+- Verify every dated or numeric 2024–2026 claim in tools/knowledge_map_brief.md against primary sources
+  (preferred: journals, collaboration/agency pages, arXiv, NASA/NOAA/IPCC).
 - data/knowledge/frontier.json : [{"id","topic","claim" (your words),"status":"verified|partly-verified|unverified|contradicted",
   "corrected" (if numbers differ), "as_of","certainty":"C1-C4","sources":[{"title","url"}]}]
   Keep claims short and neutral. Mark AI-produced or single-event claims clearly as unconfirmed where appropriate.

@@ -1,5 +1,5 @@
 // Coverage report: runs every query in tools/search/queries.txt and says whether search finds a 3D model, a card only, or nothing.
-//   node tools/search/coverage.mjs [out.md]      (default: /home/rhett/projects/how/.devtools/notes/search_coverage.md)
+//   node tools/search/coverage.mjs [out.md]      (default: search_coverage.md)
 // "model"   a thing you can fly to (molecule, crystal, element, body part, phone part, place, planet, particle ...) is among the first results
 // "nearest" the only model is flagged as the nearest thing the explorer has, not the thing itself
 // "card"    cards, trails or labs but no model
@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { SC, load, root } from './lib.mjs';
-const out = process.argv[2] || '/home/rhett/projects/how/.devtools/notes/search_coverage.md';
+const out = process.argv[2] || 'search_coverage.md';
 const idx = load();
 const W = { '*': 5, '+': 4, '': 3, '~': 2 };
 const rows = []; let sec = null;

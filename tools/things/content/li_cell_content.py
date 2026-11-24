@@ -5,7 +5,7 @@ Run from the repository root:  python3 tools/things/content/li_cell_content.py
 Writes  data/nodes/thing_li_cell.json, data/viz/thing_li_cell.json (and lists both in their manifests),
         data/things/tissues/licell_{anode,cathode,separator}.json, data/descent/assign/li_cell.json,
         and adds rows (replacing its own earlier ones) to data/crystals.json and data/descent/materials.json.
-Every number is from a source opened for this work; the list, with what each supports, is in SRC below and in the workstream notes.
+Every number is from a source opened for this work; the list, with what each supports, is in SRC below .
 """
 import json, os, math
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))

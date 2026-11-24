@@ -2,7 +2,7 @@
 """Generate data/nodes/phys_atom.json (topic cards for the atom view and one card per element) and data/viz/atom.json
 (one figure per card). Run from the repo root:  python3 tools/atom/build_nodes.py
 Element cards are generated from data/elements.json and data/atomic/*.json, so every number on them is the sourced one.
-Concept cards are written here; their numbers are computed or come from the sources listed in .devtools notes / sources.json."""
+Concept cards are written here; their numbers are computed or come from the sources listed in sources.json."""
 import json, math, os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 J = lambda p: json.load(open(os.path.join(ROOT, p), encoding='utf-8'))

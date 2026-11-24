@@ -1,5 +1,5 @@
 # Source of the fly agaric cards (data/nodes/park_mushroom.json) and their figures (data/viz/park_mushroom.json).
-# Run from the repo root:  /home/rhett/projects/how/.devtools/venv/bin/python tools/things/content/mushroom_nodes.py
+# Run from the repo root:  python3 tools/things/content/mushroom_nodes.py
 import json, math
 
 W_AM = {'title': 'Amanita muscaria (Wikipedia)', 'url': 'https://en.wikipedia.org/wiki/Amanita_muscaria'}

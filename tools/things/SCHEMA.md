@@ -138,9 +138,9 @@ Meshes are procedural reconstructions, not scans: say so in `model_note`.
    write only the missing ones, with sourced facts, `≈` for typical values, `certainty`, `open_questions`, plain basics then deeper then expert.
    The cards of this thing show `model_note` automatically.
 5. **Place it**: add an entry to `data/things/index.json`. Nothing else: `WORLD_EXT` in `js/things.js` creates the frames.
-6. **Replace the old primitive version** in `BUILD.life` (levels_v2.js, the part this workstream owns) only when the data version exists and is better, and make
+6. **Replace the old primitive version** in `BUILD.life` (levels_v2.js, the primitive builders) only when the data version exists and is better, and make
    sure the old click target is gone so each click opens exactly one right card.
-7. **Test in the app** with the harness: `jumpTo(FR.thing_<id>, new V3(0, h, 0), D)`, then click every part, check zero console errors, screenshots at
+7. **Test in the app** in the browser console: `jumpTo(FR.thing_<id>, new V3(0, h, 0), D)`, then click every part, check zero console errors, screenshots at
    desktop and phone width, and the frame rate with all placements.
 8. **Write notes** with sources, what is approximate, and what is not done.
 
@@ -223,10 +223,10 @@ Example target: **a dog**. The same steps give a bee, a flower, a mushroom or a 
    Check the whole path in the browser: click the part, press its button, click a cell, press its button, until you reach a molecule.
 8. **Place it**: add `{id, placements:[{at:[x,z], y?, rot, scale, seed}]}` to `data/things/index.json` (`y` to stand above the ground; `on` to stand on another thing; section 9). Nothing else is needed for it to appear, hide, be clicked and have layer buttons.
 9. **Remove the old primitive** (`makeDog` etc. in `BUILD.life`) and its `PN` row, only after the data version is better. Make sure there is exactly one click target per object and that it opens the right card.
-10. **Test** with the harness: `jumpTo(FR.thing_dog, new V3(0, 0.5, 0), 3)`; `FR.thing_dog.T.setMode('skeleton')` (settle a few seconds after jumpTo first: `T` exists once the frame has been drawn once);
+10. **Test** in the browser console: `jumpTo(FR.thing_dog, new V3(0, 0.5, 0), 3)`; `FR.thing_dog.T.setMode('skeleton')` (settle a few seconds after jumpTo first: `T` exists once the frame has been drawn once);
     scan with `pickAt` for each part id, click it, read `#info h2`; `renderer.info.render` for triangles and `performance.now()` around two `requestAnimationFrame`s for frame time. Screenshots at 1280x800 and 390x844.
     Software rendering takes tens of seconds per frame with many things: hide other placements (`FR.things.forEach(f => f !== FR.thing_dog && f.T && (f.T.holder.visible = false))`) and pass `timeout=180000` to the screenshot.
-11. **Write notes** (`/home/rhett/projects/how/.devtools/notes/<workstream>.md`): files, how to see it, every source with what it supported, what is approximate and where the screen says so, known gaps.
+11. **Write notes**: in the commit message or a comment at the top of the content script, list the files, how to see it, every source with what it supported, what is approximate and where the screen says so, and known gaps.
 
 Animation is data (section 9): declare `anim` for a breeze, a tail wag, a wing beat, a heartbeat, and say on screen which of them are slowed or illustrative. Declare `layers` so Auto, the core sample, "Hide this" and "Peel to here" know your layers.
 
@@ -316,7 +316,7 @@ The worked example is the lithium-ion cell in the phone: `tools/things/models/li
 6. **Down to atoms**: give every part a `deeper` or a `material`; add the materials to `data/descent/materials.json` (a crystal, a molecule, or an honest `stop` sentence when nothing true can be shown), the crystals to `data/crystals.json` with the structure from a source, and write `data/descent/assign/<id>.json` and list it under `assign`. Run `node tools/descent/check.mjs`.
 7. **Cards and figures** from a content script (`tools/things/content/<id>_content.py`): one card per part, three depths, facts with units, certainty tags, open questions that are really open; figures only from sourced or calculated numbers; write to new files `data/nodes/thing_<id>.json` and `data/viz/thing_<id>.json` and list them in the two manifests. Do not reuse the id of an existing card: give the thing its own and name the old one under `answers`.
 8. **Bake, place, find**: `node tools/things/bake.mjs <id>`; add the placement to `data/things/index.json`; add everyday words to `tools/search/aliases_src_things.txt` and run `node tools/search/build.mjs`.
-9. **Test**: `harness/core/t_things_anywhere.py` is the pattern (placement and true size, tiers, click, double click down to an atom, `goToNode` of every card, search, disposal, budgets). Take screenshots at 1280 x 800 and 390 x 844 of every view and look at them.
+9. **Test**: the pattern is a browser test of (placement and true size, tiers, click, double click down to an atom, `goToNode` of every card, search, disposal, budgets). Take screenshots at 1280 x 800 and 390 x 844 of every view and look at them.
 
 ## 11. The realistic look (?look=2): kinds, tone, surfaces, occlusion
 

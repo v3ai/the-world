@@ -1,6 +1,6 @@
 # Writes data/things/tissues/dense_connective.json and data/nodes/tissue_dense_connective.json.  Run from the repo root.
 import json, math
-S = {  # sizes in micrometres; see .devtools/notes/tissues/dense_connective.md for sources
+S = {  # sizes in micrometres; sources are in this file
     'fascicle_w': 288, 'fibre_d': 22, 'pitch': 32, 'crimp_len': 100, 'crimp_deg': 10, 'seg': 50,
     'tenocyte': [8, 27, 8], 'fibril_d': 0.2, 'elastic_d': 1.5, 'capillary_d': 10,
 }

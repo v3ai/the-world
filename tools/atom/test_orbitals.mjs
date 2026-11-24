@@ -1,5 +1,5 @@
 // Numerical proof of the orbital mathematics in js/atom.js (the AQ object).
-// Run:  /home/rhett/projects/how/.devtools/venv/bin/node tools/atom/test_orbitals.mjs
+// Run:  node tools/atom/test_orbitals.mjs
 import fs from 'node:fs';
 import vm from 'node:vm';
 import path from 'node:path';

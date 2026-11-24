@@ -1,7 +1,7 @@
 # Human-body nodes report
 Total nodes: 230. By kind: {'organ': 75, 'structure': 76, 'cell': 27, 'organelle': 9, 'process': 16, 'organism': 1, 'system': 11, 'tissue': 15}. Certainty: {'C1': 225, 'C2': 4, 'C3': 1}.
 Files (data/nodes/): body_systems, body_skeletal, body_muscles, body_nervous, body_cardio_resp, body_viscera, body_tissues, body_cells, body_organelles, body_processes, body_extra.
-Scripts: work/scripts_nodes/run_all.sh (runs g_*.py generators, then finalize.py which adds reciprocal parts, patches links and validates).
+Scripts: tools/nodes/run_all.sh (runs g_*.py generators, then finalize.py which adds reciprocal parts, patches links and validates).
 Validation: unique ids; all parents/parts/made_of/processes/related/hotspot/focus ids resolve; all refs match books.json (code, section, slug); molecule ids exist in molecules_all.json or data/proteins; kn ids exist; every node reachable from human_body via parts/made_of/processes. Errors: 0. Unreachable: 0.
 Mesh coverage: all 71 requested mesh ids present. Hotspots: 58.
 Gaps / notes:

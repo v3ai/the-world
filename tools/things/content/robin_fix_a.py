@@ -1,6 +1,6 @@
 # Rewrites of the thin or duplicated part cards (legs, jaws, spine, shoulder, hand, nerves, air sacs, organs, eye parts).
 # Run after robin_cards_*.py (robin_nodes.py imports it). Every statement is from a source named in `ext`: the Bird anatomy,
-# Bird feet and legs, Bird vision, Gizzard, Furcula, Pygostyle and Cloaca pages (Wikipedia, read as raw text this session),
+# Bird feet and legs, Bird vision, Gizzard, Furcula, Pygostyle and Cloaca pages (Wikipedia, read as raw text),
 # Webster and Goff, and the open-access papers named below. "Drawn" sentences say what the model shows, not what the animal has.
 from robin_lib import *
 

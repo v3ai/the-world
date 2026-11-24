@@ -1,11 +1,11 @@
 """Browser test for search: types 12 representative queries, presses Enter, and checks that the camera ends at the right
 model with the right card open, with zero console errors or warnings.
-  WT_URL=http://127.0.0.1:8154/index.html /home/rhett/projects/how/.devtools/venv/bin/python -I tools/search/test_browser.py > out.txt
+  WT_URL=http://127.0.0.1:8154/index.html python3 -I tools/search/test_browser.py > out.txt
 One browser, slow machine: allow several minutes. Writes screenshots to $WT_SHOTS."""
 import sys, os, time, json
-sys.path.insert(0, '/home/rhett/projects/how/.devtools/harness')
+sys.path.insert(0, __import__('os').environ.get('WT_HARNESS', '.'))
 os.environ.setdefault('WT_URL', 'http://127.0.0.1:8154/index.html')
-os.environ.setdefault('WT_SHOTS', '/home/rhett/projects/how/.devtools/shots/search')
+os.environ.setdefault('WT_SHOTS', 'shots/search')
 from wt import World
 
 # query, expected camera anchor frame types (any of), expected card title contains, extra check JS (optional)

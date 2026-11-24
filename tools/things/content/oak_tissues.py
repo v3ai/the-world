@@ -1,5 +1,5 @@
 # Writes the oak's mycorrhizal root-tip scene: data/things/tissues/oak_ecm_tip.json  (all lengths in micrometres).
-# Run from the repo root:  /home/rhett/projects/how/.devtools/venv/bin/python tools/things/content/oak_tissues.py
+# Run from the repo root:  python3 tools/things/content/oak_tissues.py
 # Sources opened: Wikipedia "Ectomycorrhiza" (the sheathing mantle can be up to 40 um thick; the fungus suppresses root-hair development;
 # in angiosperms the Hartig net is mostly confined to the outer root layer); Howarth, "Ectomycorrhizas" (davidmoore.org.uk: infected roots are shorter and wider
 # than uninfected ones; the sheath suppresses root hairs); a fungal thread is about 5 um wide (see mushroom_tissues.py). Tip length and width, the number of

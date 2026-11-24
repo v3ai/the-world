@@ -1,5 +1,5 @@
 # Source of the oak cards (data/nodes/park_tree.json) and their figures (data/viz/park.json).
-# Run:  /home/rhett/projects/how/.devtools/venv/bin/python tools/things/content/oak_nodes.py   (from the repo root)
+# Run:  python3 tools/things/content/oak_nodes.py   (from the repo root)
 import json, os
 
 W_RHD = {'title': 'Quercus robur (Wikipedia)', 'url': 'https://en.wikipedia.org/wiki/Quercus_robur'}

@@ -1,5 +1,5 @@
 # Writes data/things/tissues/oak_bark.json and data/nodes/tissue_oak_bark.json.  Run from the repo root.
-# Sizes in micrometres.  S = sourced (see .devtools/notes/tissues/oak_bark.md), I = illustrative.
+# Sizes in micrometres.  S = sourced (sources are listed in this file), I = illustrative.
 import json
 # ---- numbers ----
 CORK_W = 40       # S: phellem cell ~40 um in tangential direction (Quercus suber, Sci Rep 2019)

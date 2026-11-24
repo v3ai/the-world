@@ -1,5 +1,5 @@
 # Writes the robin tissue scenes (data/things/tissues/robin_*.json). Run from the repo root:
-#   /home/rhett/projects/how/.devtools/venv/bin/python tools/things/content/robin_tissues.py
+#   python3 tools/things/content/robin_tissues.py
 # All lengths are micrometres. Only the barbule spacing (8 to 16 um, J. R. Soc. Interface 2025) is a published size; every other size is declared illustrative in each scene's note.
 import json
 import tissue_material as TM

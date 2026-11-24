@@ -1,5 +1,5 @@
 # Writes data/things/tissues/loose_connective_fat.json and data/nodes/tissue_loose_connective_fat.json.  Run from the repo root.
-# Sources and the illustrative list: .devtools/notes/tissues/loose_connective_fat.md
+# Sources and the illustrative list are in this file.
 import json, math, random
 R = random.Random(11)
 def pop(id, name, node, shape, size, color, opacity, arrange, material=None, deeper=None, extra=None):

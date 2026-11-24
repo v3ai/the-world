@@ -34,7 +34,7 @@ the downloaded NIST table.
 
 - `js/atom.js` part 1 (`AQ`): hydrogen-like wavefunctions, tabulated inverse-CDF samplers, the probability current,
   superpositions. Part 2 (`AtomCloud`): the three.js dot-cloud renderer. Part 3: `FT.atomq`, a test frame for the engine.
-- `node tools/atom/test_orbitals.mjs` (use the venv node, `/home/rhett/projects/how/.devtools/venv/bin/node`): about
+- `node tools/atom/test_orbitals.mjs` (needs Node): about
   1000 numerical checks (normalisation, <r>, nodes, orthogonality, spherical harmonics, KS tests of the samplers, the
   current, equivariance of the superposition). Takes about 40 s. Must print "all N checks passed".
 - `tools/atom/orbital_test.html` (serve the repo root, open `/tools/atom/orbital_test.html`): any Z, n, l, m, real or

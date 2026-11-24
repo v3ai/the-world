@@ -1,5 +1,5 @@
 # Source of the honey bee cards (data/nodes/park_bee.json) and their figures (data/viz/park_bee.json).
-# Run from the repo root:  /home/rhett/projects/how/.devtools/venv/bin/python tools/things/content/bee_nodes.py
+# Run from the repo root:  python3 tools/things/content/bee_nodes.py
 # Every number below comes from a source named in `ext`, or from arithmetic shown on the card. Typical values carry a ≈.
 import json, os
 
