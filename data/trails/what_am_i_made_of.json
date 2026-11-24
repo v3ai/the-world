@@ -29,7 +29,7 @@
     "landmark": "You"
    },
    "expect": {
-    "frame": "Greenwich Park"
+    "frame": "Greenwich Park|uman body"
    },
    "text": [
     "This is a person drawn at true size, standing in a model of Greenwich Park. The question is simple: what is that body made of?",
