@@ -1433,6 +1433,9 @@ function pickAt(x, y, forZoom) {
       let behind = null; for (const c of G) if (c !== best && !pickWeak(c) && (!behind || c.meters < behind.meters)) behind = c;
       if (behind && pickThin(best, x, y, forZoom)) best = behind;
     }
+    /* a scene the camera is inside of, with an opaque surround (stellar plasma, an atom's backdrop, the park's sky), hides what lies outside it: a click there is
+       on that scene, never on a star of the larger picture showing faintly through while the scene fades in (a double click in Sirius's plasma flew to another star) */
+    if (!best) { let wall = false; for (let k = j; k <= i; k++) { const f = drawn[k]; if (f.env && f.env.opaque && f.alpha > .3 && active.includes(f)) wall = true; } if (wall) break; }
     i = j - 1;
   }
   if (pickWeak(best)) { const n = pickNear(x, y, forZoom, best); if (n) best = n; }
@@ -1495,7 +1498,7 @@ function onClick(x, y, touch, ts) {
   const since = lc ? now - Math.max(lc.t, lc.done || 0) : Infinity;
   if (near && since < dms) { // the second click of a double click: the thing the first click found
     if (clickPend) { clearTimeout(clickPend.timer); clickPend = null; } lastClick = null;
-    if (lc.h) lookInside(lc.h); else lookInsideNear(lc.x, lc.y); return;
+    if (lc.h) lookInside(lc.h); else lookInsideEmpty(lc.x, lc.y); return;
   }
   const h0 = pickPast(pickAt(x, y), x, y), h = h0 && !isBackdrop(h0) ? h0 : null;
   if (near && lc.h && h && h.obj === lc.h.obj && since < lms) { // a slow double click: the framing flight has only just begun, and the same thing is still under the pointer
@@ -1733,6 +1736,36 @@ function lookInsideNear(x, y) {
   if (!c) return none;
   c.ensure(); selLeaveFor(c); flyKeep(c, c.center ? c.center.clone() : new V3(), frameOverviewD(c)); return lastInside = { how: 'descent', frame: c };
 }
+/* A double click on no thing (a gap between the cells of a tissue, the sky, the dark between the particles of a plasma): what the wheel would reach there,
+   at once. First an attractor of the frame (lookInsideNear); then the sky or another backdrop, where the materials table names what it is (the park's sky
+   is air); then the next level the frame itself makes at that point, or what its space is filled with (the same calls as the wheel's descent, trySpawn);
+   and if there is nothing, it says so: a double click never does nothing without a word (the tissue gaps did). */
+function lookInsideEmpty(x, y) {
+  const r0 = lookInsideNear(x, y); if (r0.how !== 'none') return r0;
+  const A = cam.A; if (!A || !A.built) return r0;
+  const hb = pickAt(x, y), DZ = typeof DESCENT !== 'undefined' && DESCENT ? DESCENT : null;
+  if (hb && isBackdrop(hb) && DZ && DZ.has && DZ.has(hb.frame, DZ.queryOf(hb.frame, { obj: hb.obj, id: hb.id, hit: hb.hit }))) return lookInside(hb);
+  const F = hb && isBackdrop(hb) && hb.frame.built ? hb.frame : A;   // on the sky: the place the sky belongs to (the park, whose air is above the ground), not the person the camera is anchored in
+  const P = convertP(pivotAt(x, y).clone(), A, F);
+  let c = F.children.find(k => k.dynamic && !k.enterOnly && k.containsP(P)) || null;
+  if (!c) {
+    try {   // the order of the wheel's descent (trySpawn), for a point on nothing
+      if (DZ && DZ.fills && DZ.fills(F)) c = DZ.spawn(F, P.clone(), null);   // a scene that is one material throughout: that material
+      if (!c && F.spawn) c = F.spawn(P.clone(), null);
+      if (!c && DZ) c = DZ.spawn(F, P.clone(), null);
+    } catch (e) { c = null; }
+    if (c) { c.dynamic = true; c._for = null; c.keep = performance.now() + 60000; F.addChild(c); }
+  }
+  if (c) {
+    cancelTour(); c.ensure(); selLeaveFor(c);
+    const vd = DZ && DZ.viewD ? DZ.viewD(c) : frameOverviewD(c);
+    flyKeep(c, c.center ? c.center.clone() : new V3(), vd); frameShownSoon(c, true);
+    return lastInside = { how: 'descent', frame: c };
+  }
+  const why = (F._dzStop && F._dzStop.text) || 'Nothing is under the pointer to look into here. Double-click a thing, or scroll in to go further.';
+  if (typeof message === 'function') message(why);
+  return lastInside = { how: 'nothing', frame: F };
+}
 function lookInsidePlace() {
   const c = viewCentre(), h0 = pickAt(c.x, c.y), h = h0 && !isBackdrop(h0) ? h0 : null;
   if (h) return lookInside(h);
@@ -1797,7 +1830,14 @@ function addLabelTo(f, obj, text, o = {}) {
 const _lblRange = document.createRange();
 /* as for a click (above): a name over a model of the park (the bee's name over the dog's back) is an annotation, and the wheel goes to the model */
 function lblOverModel(x, y) { const u = pickAt(x, y); return !!(u && u.frame.coRender && !pickWeak(u)); }
-function onLabelText(el, x, y) { if (!el || !el._lblHit || !el.firstChild) return false; _lblRange.selectNodeContents(el); for (const r of _lblRange.getClientRects()) if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return true; return false; }
+/* on the name's text, or on its dot: the dot (the label's left padding, .lbl::before) is drawn on the point the name belongs to, and is where a pointer rests to
+   mean that thing. Without it a wheel on Sirius's dot went to whichever faint star the pick found nearest the pointer, 2,400 light-years further out
+   (wheel-ignores-pointer-thing); a click on the dot already selected Sirius. */
+function onLabelText(el, x, y) {
+  if (!el || !el._lblHit || !el.firstChild) return false; _lblRange.selectNodeContents(el); let tl = Infinity;
+  for (const r of _lblRange.getClientRects()) { if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return true; tl = Math.min(tl, r.left); }
+  const b = el.getBoundingClientRect(); return tl < Infinity && tl - b.left >= 6 && x >= b.left && x < tl && y >= b.top && y <= b.bottom;
+}
 labelLayer.addEventListener('wheel', e => { e.preventDefault(); e.stopImmediatePropagation(); const el = e.target && e.target.closest ? e.target.closest('.lbl') : null; zoomLabel = el && e.deltaY < 0 && onLabelText(el, e.clientX, e.clientY) && !lblOverModel(e.clientX, e.clientY) ? { h: el._lblHit(), t: performance.now() } : null; canvas.dispatchEvent(new WheelEvent('wheel', { deltaX: e.deltaX, deltaY: e.deltaY, deltaMode: e.deltaMode, clientX: e.clientX, clientY: e.clientY, shiftKey: e.shiftKey, bubbles: true, cancelable: true })); }, { passive: false });
 // where labels collide, the one with the higher data-pri stays (then the upper one); the rest hide until there is room. Re-evaluated every 160 ms, in every scene.
 let lblClashT = 0;

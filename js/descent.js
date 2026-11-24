@@ -197,7 +197,7 @@ const DESCENT = (() => {
     lastFloor = { f: F, t: now }; if (typeof message === 'function') message(F.floorNote || 'No closer view has been built here yet: this picture ends at this distance.');   // floorNote: a frame's own sentence for its floor (the Standard Model: nothing smaller is known)
   };
   Z.materialOf = (F, hint) => { const r = Z.ready ? materialOf(F, queryOf(F, hint)) : null; return r ? r.id : null; };
-  Z.resolve = resolve; Z.queryOf = queryOf; Z.nameOf = f => nameOf(f);   // the name a waiting scene will have (the scale line names what an empty stretch leads to)
+  Z.resolve = resolve; Z.queryOf = queryOf; Z.nameOf = f => nameOf(f); Z.viewD = f => viewD(f);   // the name a waiting scene will have (the scale line names what an empty stretch leads to)
 
   /* ---------- the contract ---------- */
   const hintOf = h => ({ frame: h.frame, obj: h.obj, point: (h.pointLocal || h.point || new V3()).clone(), normal: h.normalLocal || null, id: h.id, hit: h.hit || null });
