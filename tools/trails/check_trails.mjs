@@ -82,6 +82,7 @@ for (const t of trails) {
       else if (d.type === 'tissue') { if (!nodeIds.has(d.id)) err(S, 'unknown tissue node ' + d.id); if (d.organ !== undefined && !nodeIds.has(d.organ)) err(S, 'unknown organ ' + d.organ); }
       else if (d.type === 'crystal') { if (!crystals.has(d.id)) err(S, 'unknown crystal ' + d.id); }
       else if (d.type === 'micro') { if (!(d.kind || d.id)) err(S, 'micro needs kind'); }
+      else if (d.type === 'cell') { if (!d.cell || !(fs.existsSync(path.join(root, 'data/cells', d.cell + '.json')) || ['plant', 'animal', 'fungal'].includes(d.cell))) err(S, 'unknown cell type ' + d.cell); }   // a cell type of data/cells, or a generic stand-in
       else err(S, 'unknown deep type ' + d.type);
       if (!Array.isArray(d.at) || d.at.length !== 3) err(S, 'deep.at must be [x,y,z]'); if (!(d.D > 0)) err(S, 'deep.D must be positive');
     }

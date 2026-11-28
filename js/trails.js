@@ -10,7 +10,7 @@
        {node: "sm_top"}                              goToNode(id)
        {place: "mol:chlorophyll_a"}                  placeGo(key): place:park, place:leaf, mol:<id>, crystal:<id> ...
        {view: {frame, point:[x,y,z], D, dir?}}       flyTo(FR[frame], point, D); frame is an FR key or a thing id
-       {deep: {in, type, id, at, D}}                 a tissue, micro or crystal scene built inside frame `in` (thDeepFrame)
+       {deep: {in, type, id, at, D}}                 a tissue, micro or crystal scene built inside frame `in` (thDeepFrame); type cell with `cell`: a cell type of data/cells
        {sm: {focus?}}                                the Standard Model view
        {scene: "sun_plasma"}                         named scene launcher
      do: [ actions run when the camera has arrived ]
@@ -161,7 +161,7 @@ const TRAILS = {
     }
     if (w.deep) {
       const d = w.deep, parent = frameOfKey(d.in); if (!parent) throw new Error('no frame ' + d.in);
-      parent.ensure(); const f = thDeepFrame({ type: d.type, id: d.id, kind: d.kind, organ: d.organ }, V(d.at)); if (!f) throw new Error('no deep scene ' + d.type + ':' + d.id);
+      parent.ensure(); const f = thDeepFrame({ type: d.type, id: d.id, kind: d.kind, organ: d.organ, cell: d.cell }, V(d.at)); if (!f) throw new Error('no deep scene ' + d.type + ':' + d.id);
       f.dynamic = true; f.keep = performance.now() + 120000; parent.addChild(f); f.ensure(); flyTo(f, new V3(), d.D, fin); return;
     }
     if (w.sm) { PX.goSM(w.sm.focus || null, null, fin); return; }

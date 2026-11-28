@@ -114,23 +114,20 @@
   },
   {
    "title": "A plant cell and its chloroplasts",
-   "scale": "about 40 micrometres",
+   "scale": "about 90 micrometres tall",
    "where": {
-    "view": {
-     "frame": "cell",
-     "point": [
-      0,
-      0,
-      0
+    "deep": {
+     "in": "oak",
+     "type": "cell",
+     "cell": "palisade_cell",
+     "at": [
+      0.25,
+      9.88,
+      0.84
      ],
-     "D": 0.00004
+     "D": 0.00016
     }
    },
-   "do": [
-    {
-     "press": "Plant cell"
-    }
-   ],
    "expect": {
     "frame": "ell"
    },

@@ -1687,7 +1687,7 @@ function thDeepFrame(d, T0, dflt, pu = 1e-6) {
   if (d.type === 'micro') return microFrame(d.kind, T0);
   if (d.type === 'tissue') return tissueFrame(d.id, T0, d.organ);
   if (d.type === 'tissue2') return tissue2Frame(d.id, T0);
-  if (d.type === 'cell') return thCellFrame(d.cell || dflt || 'plant', T0, pu);
+  if (d.type === 'cell') return typeof CELLS !== 'undefined' && d.cell && CELLS.has(d.cell) ? CELLS.frame(d.cell, T0) : thCellFrame(d.cell || dflt || 'plant', T0, pu);   // a cell type with its own spec (data/cells: the leaf's palisade cell), else the generic stand-in
   if (d.type === 'liquid') return new Frame({ type: 'liquid', name: d.name || 'Liquid water', unit: 1e-10, radius: 18, r1: 2e-8, spawnD: 1e-9, pos: T0.clone() });   // the 3 nm ball of liquid water (a tissue scene's water, a film of pond water)
   if (d.type === 'mol') return new Frame({ type: 'mol', name: d.name || d.mol, unit: 1e-10, radius: 30, r1: 2e-8, spawnD: 1e-9, pos: T0.clone(), opts: { mol: d.mol, fixed: false } });
   return null;
