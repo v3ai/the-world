@@ -1,5 +1,5 @@
 # Source of the fly agaric cards (data/nodes/park_mushroom.json) and their figures (data/viz/park_mushroom.json).
-# Run from the repo root:  /home/rhett/projects/how/.devtools/venv/bin/python tools/things/content/mushroom_nodes.py
+# Run from the repo root:  python3 tools/things/content/mushroom_nodes.py
 import json, math
 
 W_AM = {'title': 'Amanita muscaria (Wikipedia)', 'url': 'https://en.wikipedia.org/wiki/Amanita_muscaria'}
@@ -11,7 +11,7 @@ W_FUN = {'title': 'Fungus (Wikipedia)', 'url': 'https://en.wikipedia.org/wiki/Fu
 W_MUSC = {'title': 'Muscimol (Wikipedia)', 'url': 'https://en.wikipedia.org/wiki/Muscimol'}
 INCHEM = {'title': 'INCHEM poisons information monograph: Amanita muscaria and A. pantherina', 'url': 'https://inchem.org/documents/pims/fungi/pimg026.htm'}
 MMWR = {'title': 'CDC 2019: Notes from the field, acute intoxications from Amanita muscaria, Minnesota 2018', 'url': 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6542478/'}
-MOSS = {'title': 'Moss and Hendrickson 2019: Toxicity of muscimol and ibotenic acid containing mushrooms reported to a regional poison control center 2002-2016 (Clinical Toxicology)', 'url': 'https://pubmed.ncbi.nlm.nih.gov/30073844/'}
+MOSS = {'title': 'Moss and Hendrickson 2019: Toxicity of muscimol and ibotenic acid containing mushrooms reported to a regional poison control centre 2002-2016 (Clinical Toxicology)', 'url': 'https://pubmed.ncbi.nlm.nih.gov/30073844/'}
 DOG = {'title': 'Fatal Amanita muscaria poisoning in a dog confirmed by PCR identification of mushrooms (J Vet Diagn Invest 2019)', 'url': 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6838700'}
 HOBBIE = {'title': 'Hobbie and Hobbie 2006: 15N in symbiotic fungi and plants estimates nitrogen and carbon flux rates in Arctic tundra (Ecology 87)', 'url': 'https://harvardforest1.fas.harvard.edu/publications/pdfs/Hobbie_Ecology_2006.pdf'}
 BRUN = {'title': 'Brundrett and Tedersoo 2018: Evolutionary history of mycorrhizal symbioses and global host plant diversity (New Phytologist)', 'url': 'https://doi.org/10.1111/nph.14976'}

@@ -394,7 +394,7 @@
   "layers": {
    "basics": "Phospholipids have a polar head and two fatty-acid tails. In water they assemble into bilayers with tails hidden inside.",
    "deeper": "Head groups (choline, ethanolamine, serine) and tail saturation tune membrane charge and fluidity. Sphingolipids are enriched in the outer leaflet and in nerve myelin.",
-   "expert": "The critical micelle concentration of bilayer-forming lipids is extremely low (≈ 10^-10 M), so bilayers are stable. Flip-flop between leaflets is slow without scramblases or flippases."
+   "expert": "The critical micelle concentration of bilayer-forming lipids is extremely low (≈ 10⁻¹⁰ M), so bilayers are stable. Flip-flop between leaflets is slow without scramblases or flippases."
   },
   "facts": [
    [
@@ -669,7 +669,7 @@
     "3.6 residues per turn, 5.4 Å pitch"
    ],
    [
-    "Hemoglobin",
+    "Haemoglobin",
     "4 subunits (α2β2)"
    ]
   ],
@@ -882,7 +882,7 @@
  },
  {
   "id": "bio_hemoglobin_cooperativity",
-  "title": "Hemoglobin and cooperative binding",
+  "title": "Haemoglobin and cooperative binding",
   "kind": "structure",
   "template": "concept",
   "scale_m": null,
@@ -900,9 +900,9 @@
   ],
   "summary": "A protein that shows how structure changes with ligand.",
   "layers": {
-   "basics": "Hemoglobin carries oxygen in red blood cells using four heme groups. Binding of oxygen to one subunit makes it easier for the others to bind.",
-   "deeper": "This cooperativity gives a sigmoidal oxygen-binding curve, so hemoglobin loads in the lungs and unloads in tissues. H+ and CO2 shift the curve to the right (the Bohr effect), and 2,3-BPG also lowers oxygen affinity.",
-   "expert": "In the MWC model, a T (tense) to R (relaxed) quaternary transition explains cooperativity, though other models also exist; Hill coefficient ≈ 2.8. Fetal hemoglobin has higher affinity thanks to weaker 2,3-BPG binding."
+   "basics": "Haemoglobin carries oxygen in red blood cells using four heme groups. Binding of oxygen to one subunit makes it easier for the others to bind.",
+   "deeper": "This cooperativity gives a sigmoidal oxygen-binding curve, so haemoglobin loads in the lungs and unloads in tissues. H+ and CO2 shift the curve to the right (the Bohr effect), and 2,3-BPG also lowers oxygen affinity.",
+   "expert": "In the MWC model, a T (tense) to R (relaxed) quaternary transition explains cooperativity, though other models also exist; Hill coefficient ≈ 2.8. Fetal haemoglobin has higher affinity thanks to weaker 2,3-BPG binding."
   },
   "facts": [
    [
@@ -933,11 +933,11 @@
   ],
   "ext": [
    {
-    "title": "RCSB PDB: 4HHB hemoglobin",
+    "title": "RCSB PDB: 4HHB haemoglobin",
     "url": "https://www.rcsb.org/structure/4HHB"
    },
    {
-    "title": "Wikipedia: Hemoglobin",
+    "title": "Wikipedia: Haemoglobin",
     "url": "https://en.wikipedia.org/wiki/Hemoglobin"
    }
   ],
@@ -1151,20 +1151,20 @@
    "bio_reaction_kinetics",
    "bio_protein_structure"
   ],
-  "summary": "Proteins that speed reactions up by factors from about a million to more than 10^17.",
+  "summary": "Proteins that speed reactions up by factors from about a million to more than 10¹⁷.",
   "layers": {
    "basics": "Enzymes bind a substrate at the active site and turn it into product. They are not used up and make reactions fast enough for life.",
    "deeper": "They lower activation energy by orienting substrates, straining bonds and providing acid–base or covalent catalysis. Enzymes are usually specific for a substrate or reaction type, but many accept related substrates.",
-   "expert": "Rate enhancements range from 10^6 to > 10^17 (orotidine decarboxylase). Catalytic proficiency reflects transition-state binding much tighter than substrate binding."
+   "expert": "Rate enhancements range from 10⁶ to > 10¹⁷ (orotidine decarboxylase). Catalytic proficiency reflects transition-state binding much tighter than substrate binding."
   },
   "facts": [
    [
     "Orotidine decarboxylase speed-up",
-    "≈ 10^17"
+    "≈ 10¹⁷"
    ],
    [
     "Carbonic anhydrase kcat",
-    "≈ 10^6 s⁻¹"
+    "≈ 10⁶ s⁻¹"
    ]
   ],
   "certainty": "C1",
@@ -1327,7 +1327,7 @@
   "layers": {
    "basics": "At low substrate, rate rises in proportion to substrate; at high substrate the enzyme saturates and the rate levels off at Vmax.",
    "deeper": "Km is the substrate level giving half-maximal rate; a low Km does not by itself prove tight binding, because Km approximates the dissociation constant of the enzyme–substrate complex only when catalysis is slow compared with dissociation. kcat is the turnover number per enzyme per second.",
-   "expert": "Derived from E + S ⇌ ES → E + P with the steady-state assumption: Km = (k₋₁ + kcat)/k₁. The ratio kcat/Km (≤ 10^8–10^9 M⁻¹s⁻¹, diffusion limit) measures catalytic efficiency."
+   "expert": "Derived from E + S ⇌ ES → E + P with the steady-state assumption: Km = (k₋₁ + kcat)/k₁. The ratio kcat/Km (≤ 10⁸–10⁹ M⁻¹s⁻¹, diffusion limit) measures catalytic efficiency."
   },
   "facts": [
    [
@@ -2486,11 +2486,11 @@
   },
   "facts": [
    [
-    "PSII reaction center",
+    "PSII reaction centre",
     "P680"
    ],
    [
-    "PSI reaction center",
+    "PSI reaction centre",
     "P700"
    ]
   ],

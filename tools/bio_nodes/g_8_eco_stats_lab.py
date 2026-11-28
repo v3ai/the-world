@@ -19,7 +19,7 @@ n('bio_population_structure','Population size, density and demography','concept'
 n('bio_exponential_logistic_growth','Exponential and logistic growth','law','bio_population_structure','Unlimited and limited growth.',
  'Without limits, populations grow exponentially. Real populations level off near the carrying capacity K.',
  'Exponential growth: dN/dt = rN. Logistic: dN/dt = rN(1 − N/K). Real populations often overshoot, cycle or crash.',
- 'Solution of logistic: N(t) = K/(1 + ((K − N₀)/N₀)e^(−rt)). Time delays cause oscillations (May\'s chaos in the discrete logistic map for r > ≈ 3).',
+ 'Solution of logistic: N(t) = K/(1 + ((K − N₀)/N₀)e<sup>−rt</sup>). Time delays cause oscillations (May\'s chaos in the discrete logistic map for r > ≈ 3).',
  'Exponential equation|dN/dt = rN;Max growth at|N = K/2', 'BIO:45.3 COB:19.2', f='dN/dt = r·N·(1 − N/K)', k='population_dynamics dynamical_chaos', w='place:park', lab='population:exponential_logistic', rel='ode_first_order')
 n('bio_life_history_regulation','Life-history strategies and population regulation','concept','bio_exponential_logistic_growth','Trade-offs between growth, reproduction and survival.',
  'r-selected species make many offspring with little care; K-selected species make few offspring with more care. Density-dependent factors (disease, competition) regulate population size.',
@@ -170,7 +170,7 @@ n('bio_ode_models_biology','Differential-equation models in biology','technique'
  'Rates of change in biology are modelled with differential equations: growth dN/dt, enzyme reactions, drug decay and epidemics.',
  'First-order decay dC/dt = −kC gives half-life t½ = ln2/k. Michaelis–Menten and logistic models are nonlinear ODEs.',
  'Equilibria and stability come from linearisation (eigenvalues of the Jacobian). Systems such as the SIR model, Lotka–Volterra and gene-circuit toggles show oscillations, bistability and bifurcations; numeric solvers (RK4) handle cases without closed form.',
- 'Half-life|t½ = ln 2/k;Drug dosing steady-state|≈ 5 half-lives', 'CA2:4.2 CA2:4.3', f='dC/dt = −k·C → C = C₀e^(−kt)', k='ode_pde dynamical_chaos', w='', rel='ode_solvers', lab='population:ode_playground')
+ 'Half-life|t½ = ln 2/k;Drug dosing steady-state|≈ 5 half-lives', 'CA2:4.2 CA2:4.3', f='dC/dt = −k·C → C = C₀e<sup>−kt</sup>', k='ode_pde dynamical_chaos', w='', rel='ode_solvers', lab='population:ode_playground')
 n('bio_matrix_population_models','Matrix population models','technique','matrices_systems bio_population_structure','Leslie matrices for structured populations.',
  'A matrix tracks how many individuals are in each age or stage class and projects them forward one step at a time.',
  'The dominant eigenvalue λ gives the long-term growth rate: λ > 1 growth, λ < 1 decline.',

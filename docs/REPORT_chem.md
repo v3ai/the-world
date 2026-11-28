@@ -1,6 +1,6 @@
-# REPORT: chem workstream (molecules, materials, elements)
+# Molecules, materials, elements: notes
 
-Scripts: work/scripts_chem/ (run order: elements.py, build_mols.py, fix_mols.py, basepairs.py, index_mols.py, crystals.py, proteins.py; check_mols.py is the bond/clash checker).
+Scripts: tools/chem/ (run order: elements.py, build_mols.py, fix_mols.py, basepairs.py, index_mols.py, crystals.py, proteins.py; check_mols.py is the bond/clash checker).
 Attribution appended to assets/ATTRIBUTION.md. mendeleev 1.3.0 is MIT-licensed (RDKit BSD, ASE LGPL used as a tool only).
 
 ## Files

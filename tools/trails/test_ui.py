@@ -2,10 +2,10 @@
 wander and 'Return to this stop', Escape, resume, 'Asked here' on a card, phone layout. Writes screenshots to --shots.
 Usage: python tools/trails/test_ui.py [--phone]"""
 import sys, os, json, argparse
-sys.path.insert(0, '/home/rhett/projects/how/.devtools/harness')
+sys.path.insert(0, __import__('os').environ.get('WT_HARNESS', '.'))
 os.environ.setdefault('WT_URL', 'http://127.0.0.1:8153/index.html')
 ap = argparse.ArgumentParser(); ap.add_argument('--phone', action='store_true')
-ap.add_argument('--shots', default='/home/rhett/projects/how/.devtools/shots/trails/ui'); a = ap.parse_args()
+ap.add_argument('--shots', default='shots/trails/ui'); a = ap.parse_args()
 os.environ['WT_SHOTS'] = a.shots
 from wt import World
 INSTANT = """(() => { window.flyTo = function (f, p, D, then) { jumpTo(f, p, D); fly = null; camHold = f; setTimeout(() => safeThen(then), 80); }; })()"""

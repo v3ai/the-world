@@ -2,7 +2,7 @@
 Run: WT_URL=http://127.0.0.1:8154/index.html python3 -I tools/search/snapshot.py   (venv python with playwright)
 Writes tools/search/snapshot.json. Needs the app served; takes about a minute."""
 import sys, os, json
-sys.path.insert(0, '/home/rhett/projects/how/.devtools/harness')
+sys.path.insert(0, __import__('os').environ.get('WT_HARNESS', '.'))
 os.environ.setdefault('WT_URL', 'http://127.0.0.1:8154/index.html')
 from wt import World
 JS = r'''(() => {

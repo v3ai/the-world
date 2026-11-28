@@ -5,13 +5,13 @@ Usage: python tools/trails/test_trails.py [--shard i/n] [--trail id,id] [--real]
 Asserts per stop: the player arrives, the camera chain matches expect.frame (regex on frame names/types), expect.thing's frame
 is drawn, no console errors, no player errors. One browser at a time. Output: one JSON line per stop in --out."""
 import sys, os, json, re, time, argparse
-sys.path.insert(0, '/home/rhett/projects/how/.devtools/harness')
+sys.path.insert(0, __import__('os').environ.get('WT_HARNESS', '.'))
 os.environ.setdefault('WT_URL', 'http://127.0.0.1:8153/index.html')
 ap = argparse.ArgumentParser()
 ap.add_argument('--shard', default='0/1'); ap.add_argument('--trail', default='')
 ap.add_argument('--real', action='store_true'); ap.add_argument('--cold', action='store_true')
-ap.add_argument('--shots', default='/home/rhett/projects/how/.devtools/shots/trails/stops')
-ap.add_argument('--out', default='/home/rhett/projects/how/.devtools/tmp/trails/test_out.jsonl')
+ap.add_argument('--shots', default='shots/trails/stops')
+ap.add_argument('--out', default='tmp/trails/test_out.jsonl')
 ap.add_argument('--stops', default='')
 a = ap.parse_args()
 os.environ['WT_SHOTS'] = a.shots

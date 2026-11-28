@@ -78,8 +78,7 @@
    "day": "earth_day.jpg",
    "night": "earth_night.jpg",
    "clouds": "earth_clouds.png",
-   "water_mask": "earth_water_mask.png",
-   "bump": "earth_bump.jpg"
+   "water_mask": "earth_water_mask.png"
   }
  },
  {

@@ -26,7 +26,7 @@ def sub(id, layer, old, new):
     assert old in d[key], (id, layer, old[:50])
     d[key] = d[key].replace(old, new)
 
-# ---- new sources (each was opened this session; the report says what each supported)
+# ---- new sources (each was opened; the comments say what each supported)
 HB = X('Hu and Bush 2010: The hydrodynamics of water-walking arthropods (J. Fluid Mech. 644: 5-33)', 'https://thales.mit.edu/bush/wp-content/uploads/2012/04/striders-JFM.pdf')
 MITN = X('Water strider locomotion (MIT News, on Hu, Chan and Bush 2003, Nature 424: 663)', 'https://news.mit.edu/2003/robostrider')
 BUSHL = X('Water strider locomotion: paradox lost (Bush lab, MIT)', 'https://thales.mit.edu/bush/index.php/2003/04/14/water-strider-locomotion-paradox-lost')

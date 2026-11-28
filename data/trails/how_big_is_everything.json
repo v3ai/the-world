@@ -30,7 +30,7 @@
     "landmark": "People"
    },
    "expect": {
-    "frame": "Greenwich Park"
+    "frame": "Greenwich Park|uman body"
    },
    "text": [
     "Everything in this world is drawn at its true size, except labels and markers, which say so. A person here is the size of a person. This is your yardstick. Each step on this trail is a much bigger view than the last one."

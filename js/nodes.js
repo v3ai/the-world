@@ -527,6 +527,7 @@ function showBodyNode(id, h) {
   const mo = h && h.frame && h.frame.cardMadeOf ? h.frame.cardMadeOf(h, n) : undefined; // a frame may replace the made-of button (things: the part's own `deeper`)
   const tw = (typeof TEAR !== 'undefined' && (TEAR[id] || (n.where && TEAR[n.where]))) || (n.where && /^(place|mol|crystal):/.test(n.where));
   const ls = BF && typeof layerNext === 'function' ? layerNext(h) : null;   // in Auto, "Look inside" goes one layer in at this spot: the part's own tissue then gets a button of its own
+  const keyMols = (n.molecules || []).filter(m => typeof DESCENT !== 'undefined' && DESCENT.molName[m]);   // a heading only when there is something under it
   const spec = {
     tag: kindLine(n), title: n.title, figure: '<div class="vzh" id="vizHost"></div>', core: BF && h.stack ? coreHtml(BF, h) : '', track: trackNav(id),
     basics, deeper: L.deeper, expert: L.expert, facts: n.facts,
@@ -538,7 +539,7 @@ function showBodyNode(id, h) {
     how: n.processes && n.processes.length ? chips(n.processes, 'chip pr', 'data-p') : '',
     more: (n.related && n.related.some(i => NODE[i]) ? `<div class="refs"><div class="rh">Compare with</div>${chips(n.related.filter(i => NODE[i]))}</div>` : '')
       + (n.needs && n.needs.length ? `<div class="refs"><div class="rh">Builds on</div>${chips(n.needs)}</div>` : '')
-      + (n.molecules && n.molecules.length ? `<div class="refs"><div class="rh">Key molecules</div>${chips(n.molecules.map(m => NODE[m] ? m : null))}</div>` : '')
+      + (keyMols.length ? `<div class="refs"><div class="rh">Key molecules</div>${chipsHtml(keyMols.map(m => `<button class="chip mo" data-mol="${m}">${DESCENT.molName[m]}</button>`))}</div>` : '')
       + (n.ext && n.ext.length ? `<div class="refs"><div class="rh">Further reading</div>${n.ext.map(e => `<a class="ref" href="${e.url}" target="_blank" rel="noopener"><b>${e.title}</b></a>`).join('')}</div>` : ''),
     books: n.refs && n.refs.length ? n.refs.map(r => bookRef(r[0], r[1])).join('') : '',
     open: n.open_questions && n.open_questions.length ? `<ul class="ev">${n.open_questions.map(q => `<li>${q}</li>`).join('')}</ul>` : '',
@@ -556,6 +557,7 @@ function showBodyNode(id, h) {
   const hb = $('#hideBtn'); if (hb) hb.onclick = () => bodyHide(BF, h.obj.userData.id);
   const lb = $('#labBtn'); if (lb) lb.onclick = () => openLab(n.lab.id, n.lab.preset, n.title);
   const wb = $('#whereBtn'); if (wb) wb.onclick = () => goToNode(id);
+  infoEl.querySelectorAll('.chip.mo').forEach(b => b.onclick = () => { placeGo('mol:' + b.dataset.mol); afterFlight(() => { const F = cam.A; if (F && F.info && F.type === 'mol') { const d = new THREE.Object3D(); d.userData = { id: 'moleculecard', info: F.info, noZoom: true }; showInfoFor({ id: 'moleculecard', obj: d, frame: F, pointLocal: cam.T.clone(), noZoom: true }); } }); });
   CARD_HOOKS.forEach(fn => fn(id, h, n));
   markSeen(id);
   return true;

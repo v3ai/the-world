@@ -129,7 +129,7 @@ const ids = Object.keys(M), stops = ids.filter(i => M[i].stop), standIns = ids.f
 console.log(`${ids.length} materials (${ids.length - stops.length} lead on, ${stops.length} honest stops, ${standIns.length} use a stand-in); ${onDisk.length} assignment files; ${Object.keys(TISSUE2).length} tissue scenes.`);
 const unused = ids.filter(i => !used.has(i));
 if (unused.length) console.log(`Not used by any assignment, tissue scene or other material (${unused.length}): ${unused.join(', ')}`);
-if (deadPops.length) console.log(`Tissue-scene structures with neither deeper nor material (${deadPops.length}): ${deadPops.join(', ')}`);
+if (deadPops.length) { console.error(`ERROR: tissue-scene structures with neither deeper nor material, so a double click on them ends at "No closer view" (${deadPops.length}): ${deadPops.join(', ')}`); errors.push('dead-end structures'); }
 for (const w of warns) console.log('warning: ' + w);
 if (errors.length) { for (const e of [...new Set(errors)]) console.error('ERROR: ' + e); console.error(`${new Set(errors).size} error(s).`); process.exit(1); }
 console.log('OK: every material resolves to a molecule, crystal, liquid, gas, plasma or atom, or is an honest stop; no cycle, no dangling id, no missing scene.');

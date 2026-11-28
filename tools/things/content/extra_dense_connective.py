@@ -1,7 +1,7 @@
 # Writes data/things/tissues/dense_connective.json and data/nodes/tissue_dense_connective.json.  Run from the repo root.
 import json, math
 import tissue_material as TM
-S = {  # sizes in micrometres; see .devtools/notes/tissues/dense_connective.md for sources
+S = {  # sizes in micrometres; sources are in this file
     'fascicle_w': 288, 'fibre_d': 22, 'pitch': 32, 'crimp_len': 100, 'crimp_deg': 10, 'seg': 50,
     'tenocyte': [8, 27, 8], 'fibril_d': 0.2, 'elastic_d': 1.5, 'capillary_d': 10,
 }
@@ -71,7 +71,7 @@ cards = [
   [{'title': 'Review of tendon hierarchy: fibrils 50-500 nm, fibres 10-50 um, fascicles 100-500 um', 'url': 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6454883'}]),
  card('dc_fibre', 'Collagen fibre', 'A collagen fibre is a wavy bundle of fibrils, 10 to 50 micrometres across.',
   'Each rod is a collagen fibre, a bundle of many thinner fibrils. Collagen is very strong when pulled and hardly stretches. The fibres here lie side by side along the pull of the tendon, and they zig-zag a little.',
-  'The zig-zag is called crimp. When a tendon is first stretched the crimp straightens before the collagen itself takes the load, which gives a soft start. In the mouse-tail tendon the crimp wavelength grew from about 14 micrometres at birth to nearly 100 micrometres at six weeks (it depends strongly on age); the drawn wavelength of about 100 micrometres copies the six-week value. Fibre width of 22 micrometres is a choice inside the reported range.',
+  'The zig-zag is called crimp. When a tendon is first stretched the crimp straightens before the collagen itself takes the load, which gives a soft start. In the mouse-tail tendon the crimp wavelength grew from about 14 micrometres at birth to nearly 100 micrometres at six weeks (it depends strongly on age); the drawn wavelength of about 100 micrometres copies the six-week value. The fibre width drawn, 22 micrometres, is a choice inside the range reported.',
   'In the sclera and the dermis the fibres are not parallel but branch and intertwine, so the same fibre is drawn there with a wider spread of directions. The lean of the crimp in the picture (10 degrees) is illustrative. Crimp numbers in a tendon fall by nearly half on stretching in one reported case.',
   [('Fibre width', '10-50 um (drawn: 22 um)'), ('Crimp wavelength, mouse tail tendon at 6 weeks', '≈ 100 um'), ('Crimp lean drawn', '10 degrees (illustrative)')], 'C2',
   ['How much does crimp length differ between human tendons?'], [R43], related=('tendon',),
@@ -79,7 +79,7 @@ cards = [
  card('dc_fibril', 'Collagen fibril', 'A fibril is a thread of collagen molecules, hundreds of times thinner than a fibre.',
   'The finest threads in the tendon are fibrils. Hundreds of them make one fibre. At the true width they are far too thin to see at this zoom, so the few drawn here look like hairlines. Zoom in to see them.',
   'Fibrils are built of rope-like collagen molecules that overlap in a staggered pattern repeating every 67 nanometres. In tendon the fibrils are wide, 50 to 500 nanometres across; in the clear cornea they are narrow and uniform, about 25 to 31 nanometres, while in the sclera they range from 25 to 230 nanometres. Mouse tendon switches from thin fibrils (about 35 nm) to a mix of thin and thick (35 to 400 nm) soon after birth.',
-  'Sclera fibrils vary widely in width and the bundles are interwoven, so they scatter light and the sclera looks white. Cornea fibrils are narrow and even, and the cornea is clear. Drawn fibrils are 200 nanometres wide, a choice within the reported range; their number, 37, is illustrative: a real fibre holds a very large number.',
+  'Sclera fibrils vary widely in width and the bundles are interwoven, so they scatter light and the sclera looks white. Cornea fibrils are narrow and even, and the cornea is clear. Drawn fibrils are 200 nanometres wide, a choice within the range reported; their number, 37, is illustrative: a real fibre holds a very large number.',
   [('Fibril width, tendon', '50-500 nm'), ('Axial repeat', '≈ 67 nm'), ('Fibril width, human sclera', '25-230 nm'), ('Fibril width, human cornea', '≈ 25-31 nm')], 'C2',
   [], [R43], ('dc_fibre',), (),
   [{'title': 'Collagen structure of tendon relates to function: D-period about 67 nm', 'url': 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5901217/'},
@@ -106,7 +106,7 @@ cards = [
  card('dc_capillary', 'Small blood vessel', 'A capillary: tendons have far less blood supply than muscle.',
   'One small blood vessel is drawn among the fibres (its position is illustrative). A tendon is poorly supplied with blood compared with muscle, so it heals slowly. The skin dermis and the eye wall are different: the dermis is well supplied, and parts of the eye tissue are not.',
   'A capillary is a tube about 5 to 10 micrometres across, just wide enough for one red blood cell at a time, with a wall of one cell layer and a thin base layer. The number of vessels in the scene is illustrative.',
-  'Where the vessel lies in a real tendon is not given by the sources used for this card; position is illustrative. The drawn width of 10 micrometres is the outer width, with the wall not drawn separately.',
+  'Where the vessel lies in a real tendon varies; the position drawn is illustrative. The drawn width of 10 micrometres is the outer width, with the wall not drawn separately.',
   [('Capillary lumen', '5-10 um (drawn outer width: 10 um)')], 'C2', [], [R43, ('ANP', '5.1', '5-1-layers-of-the-skin')], related=('capillary',),
   ext=[{'title': 'Anatomical review of tendon: blood supply less than muscle', 'url': 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2408985'}]),
 ]

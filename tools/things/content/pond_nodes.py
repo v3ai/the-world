@@ -1,5 +1,5 @@
 # Writes data/nodes/park_pond.json (the pond's cards) and data/viz/park_pond.json (their figures).
-# Run from the repo root:  /home/rhett/projects/how/.devtools/venv/bin/python tools/things/content/pond_nodes.py
+# Run from the repo root:  python3 tools/things/content/pond_nodes.py
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from pond_lib import NODES, FIGS

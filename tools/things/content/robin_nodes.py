@@ -1,5 +1,5 @@
 # Entry point for the robin cards and figures. Run from the repo root:
-#   /home/rhett/projects/how/.devtools/venv/bin/python tools/things/content/robin_nodes.py
+#   python3 tools/things/content/robin_nodes.py
 # Writes data/nodes/park_bird.json (the robin's cards and the park-level card `park_bird`) and data/viz/park_robin.json; checks every link.
 import json, glob, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

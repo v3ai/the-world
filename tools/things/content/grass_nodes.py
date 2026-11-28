@@ -1,5 +1,5 @@
 # Writes data/nodes/park_scene.json (keeps every existing card, replaces grass_* cards) and data/viz/park_grass.json.
-# Run from the repo root:  /home/rhett/projects/how/.devtools/venv/bin/python tools/things/content/grass_nodes.py
+# Run from the repo root:  python3 tools/things/content/grass_nodes.py
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from grass_lib import NODES, FIGS, scrub

@@ -127,7 +127,7 @@
   ],
   "related": [],
   "mesh": null,
-  "summary": "The synapse where a motor neuron commands a muscle fiber.",
+  "summary": "The synapse where a motor neuron commands a muscle fibre.",
   "layers": {
    "basics": "This is where nerve meets muscle, using the chemical acetylcholine.",
    "deeper": "A nerve impulse reaching the terminal opens calcium channels, vesicles of acetylcholine release their contents, and the acetylcholine opens receptors on the muscle fibre. The resulting local depolarisation (the end-plate potential) triggers an action potential in the fibre.",

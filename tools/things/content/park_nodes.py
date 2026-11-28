@@ -51,7 +51,7 @@ files = {
   N('park_sun', 'The Sun', 'star', 1.39e9, ['park_scene'],
     'The Sun is the star that lights and warms the Earth.',
     'Nearly all the energy that living things use arrives as sunlight. Plants and algae turn some of it into sugar, and animals eat the plants. The Sun in the sky of the park is a drawn disc, not to scale.',
-    'Light takes about 8 minutes to cross the 150 million kilometres between the Sun and the Earth (a result of dividing one astronomical unit, 1.496 × 10^11 m, by the speed of light, 2.998 × 10^8 m/s: ≈ 499 s).',
+    'Light takes about 8 minutes to cross the 150 million kilometres between the Sun and the Earth (a result of dividing one astronomical unit, 1.496 × 10¹¹ m, by the speed of light, 2.998 × 10⁸ m/s: ≈ 499 s).',
     'The Sun\'s diameter is about 109 Earth diameters; use the Solar system view for the real thing. The disc shown in the park is a glowing sprite whose size is chosen for the look of the scene.',
     [['Light travel time to Earth', '≈ 499 s ≈ 8.3 min (calculated)']], cert='C1'),
   N('park_sky', 'Sky and air', 'phenomenon', 1e4, ['park_scene'],

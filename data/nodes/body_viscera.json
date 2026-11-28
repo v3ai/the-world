@@ -22,7 +22,7 @@
   "layers": {
    "basics": "Teeth grind food and saliva begins breaking down starch. Your tongue pushes the food to the throat to swallow.",
    "deeper": "Salivary glands release about 1-1.5 L of saliva daily containing amylase and lipase. Swallowing is a reflex coordinated by the brainstem.",
-   "expert": "Swallowing has oral, pharyngeal and esophageal phases; the epiglottis diverts food from the airway; adults have 32 teeth, and enamel is ≈ 96% mineral (hydroxyapatite)."
+   "expert": "Swallowing has oral, pharyngeal and oesophageal phases; the epiglottis diverts food from the airway; adults have 32 teeth, and enamel is ≈ 96% mineral (hydroxyapatite)."
   },
   "facts": [
    [
@@ -53,7 +53,7 @@
  },
  {
   "id": "esophagus",
-  "title": "Esophagus",
+  "title": "Oesophagus",
   "kind": "organ",
   "template": "anatomy",
   "scale_m": 0.25,
@@ -75,7 +75,7 @@
   "layers": {
    "basics": "The food pipe pushes your food down by waves of squeezing, so you can even swallow upside down.",
    "deeper": "Upper third is skeletal muscle, lower third smooth muscle, with sphincters at both ends.",
-   "expert": "Peristalsis driven by the vagus and enteric plexuses; lower esophageal sphincter prevents reflux; stratified squamous epithelium."
+   "expert": "Peristalsis driven by the vagus and enteric plexuses; lower oesophageal sphincter prevents reflux; stratified squamous epithelium."
   },
   "facts": [
    [
@@ -347,8 +347,8 @@
   "summary": "The wide tube that absorbs water and salts and houses most gut microbes.",
   "layers": {
    "basics": "The large intestine turns leftovers into stool and hosts trillions of helpful bacteria.",
-   "deeper": "It includes cecum, colon and rectum. Gut microbes ferment fiber into useful fatty acids.",
-   "expert": "Colonic transit is far slower than the 3-5 hours chyme spends in the small intestine; microbial fermentation gives short-chain fatty acids (acetate, propionate, butyrate) used by colonocytes; microbial density in colon contents is very high, on the order of 10^11 bacterial cells per millilitre of content (roughly per gram)."
+   "deeper": "It includes cecum, colon and rectum. Gut microbes ferment fibre into useful fatty acids.",
+   "expert": "Colonic transit is far slower than the 3-5 hours chyme spends in the small intestine; microbial fermentation gives short-chain fatty acids (acetate, propionate, butyrate) used by colonocytes; microbial density in colon contents is very high, on the order of 10¹¹ bacterial cells per millilitre of content (roughly per gram)."
   },
   "facts": [
    [
@@ -361,7 +361,7 @@
    ],
    [
     "Microbes",
-    "≈ 4×10^13 (whole body)"
+    "≈ 4×10¹³ (whole body)"
    ]
   ],
   "did_you_know": "Bacteria make up a large share of stool, and the share depends on diet.",
@@ -395,18 +395,18 @@
   "mesh": null,
   "summary": "The community of trillions of microbes living mainly in the large intestine.",
   "layers": {
-   "basics": "Your gut hosts bacteria, archaea, fungi and viruses that help digest fiber, train the immune system and make vitamins.",
+   "basics": "Your gut hosts bacteria, archaea, fungi and viruses that help digest fibre, train the immune system and make vitamins.",
    "deeper": "Their composition varies between people and over time, shaped by diet, age and environment.",
    "expert": "Metagenomic sequencing of 124 Europeans (2010) found at least 160 bacterial species in each person and 1,000-1,150 prevalent species across the whole group; causal links to obesity, mood or disease are actively researched, and many associations remain correlational."
   },
   "facts": [
    [
     "Bacterial cells (70 kg reference man)",
-    "≈ 4×10^13 (≈ 25% uncertainty); human cells ≈ 3×10^13"
+    "≈ 4×10¹³ (≈ 25% uncertainty); human cells ≈ 3×10¹³"
    ],
    [
     "Gene catalogue (pooled across people)",
-    "≈ 3.3×10^6 (2010 study, 124 people)"
+    "≈ 3.3×10⁶ (2010 study, 124 people)"
    ]
   ],
   "did_you_know": "The ratio of microbial to human cells is closer to 1:1 than the older 10:1 estimate.",
@@ -470,7 +470,7 @@
    ],
    [
     "Hepatocytes",
-    "≈ 1.5×10^11 (from ≈ 10^8 per gram, range 0.65-1.85×10^8)"
+    "≈ 1.5×10¹¹ (from ≈ 10⁸ per gram, range 0.65-1.85×10⁸)"
    ]
   ],
   "did_you_know": "The liver can regenerate to full size from as little as a quarter of its mass.",
@@ -678,7 +678,7 @@
   "facts": [
    [
     "Islets",
-    "≈ 10^6"
+    "≈ 10⁶"
    ],
    [
     "Diameter",
@@ -743,7 +743,7 @@
    ],
    [
     "Nephrons",
-    "≈ 10^6"
+    "≈ 10⁶"
    ]
   ],
   "did_you_know": "Each kidney is only about the size of a fist, but together they receive about a quarter of the blood the heart pumps at rest.",
@@ -801,7 +801,7 @@
    ],
    [
     "Nephrons",
-    "≈ 10^6"
+    "≈ 10⁶"
    ]
   ],
   "did_you_know": "Each kidney is only about the size of a fist, but together they receive about a quarter of the blood the heart pumps at rest.",
@@ -1023,7 +1023,7 @@
    ],
    [
     "Per kidney",
-    "≈ 10^6"
+    "≈ 10⁶"
    ]
   ],
   "did_you_know": "Each kidney holds more than a million of these filter-and-tube units, all working side by side.",
@@ -1375,7 +1375,7 @@
   "layers": {
    "basics": "The bladder fills like a balloon and signals when it's time to go.",
    "deeper": "It can hold up to about 500-600 mL; the first urge is sensed at about 150 mL and is easily overridden, and control becomes hard to keep as the volume nears 300-400 mL.",
-   "expert": "Detrusor smooth muscle and transitional epithelium (urothelium); micturition reflex coordinated by sacral cord (S2-S4) and pontine micturition center; internal and external sphincters."
+   "expert": "Detrusor smooth muscle and transitional epithelium (urothelium); micturition reflex coordinated by sacral cord (S2-S4) and pontine micturition centre; internal and external sphincters."
   },
   "facts": [
    [
@@ -1839,7 +1839,7 @@
   "layers": {
    "basics": "Lymph nodes swell when you're sick because defender cells multiply there.",
    "deeper": "Lymph drains through them on its way back to the blood.",
-   "expert": "Afferent lymph enters via the subcapsular sinus; B-cell follicles and T-cell paracortex organize germinal centers."
+   "expert": "Afferent lymph enters via the subcapsular sinus; B-cell follicles and T-cell paracortex organize germinal centres."
   },
   "facts": [
    [
@@ -2049,7 +2049,7 @@
    ],
    "label": "Dermis"
   },
-  "summary": "The thick middle layer with fibers, vessels and nerves.",
+  "summary": "The thick middle layer with fibres, vessels and nerves.",
   "layers": {
    "basics": "It gives skin its strength and stretch.",
    "deeper": "Contains collagen, elastin, blood vessels, nerve endings and glands.",
@@ -2264,7 +2264,7 @@
    ],
    [
     "Sperm made",
-    "≈ 10^8 per day (≈ 45-300 million, both testes, healthy adult)"
+    "≈ 10⁸ per day (≈ 45-300 million, both testes, healthy adult)"
    ]
   ],
   "did_you_know": "Sperm production works best a few degrees below core body temperature.",

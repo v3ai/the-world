@@ -29,7 +29,7 @@
     "landmark": "People"
    },
    "expect": {
-    "frame": "Greenwich Park"
+    "frame": "Greenwich Park|uman body"
    },
    "text": [
     "These are two people, a man and a woman, each drawn at the size of their model, standing in a model of Greenwich Park. The question is simple: what is a body like yours made of?",

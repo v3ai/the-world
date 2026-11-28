@@ -21,8 +21,8 @@ n('bio_themes_of_life','Unifying themes of biology','concept','bio_scientific_me
 n('bio_levels_organization','Levels of biological organization','concept','bio_themes_of_life','From atoms and molecules up to the biosphere.',
  'Life is nested: atoms form molecules, molecules form organelles and cells, cells form tissues and organs, organs form organisms, and organisms form populations, communities and ecosystems.',
  'Each level has emergent properties that its parts lack. A heartbeat is not a property of a single cardiomyocyte, and a food web is not a property of one species.',
- 'Reductionism explains higher levels by lower ones, but explanation often runs both ways: gene expression depends on the cellular and organismal context. Scales span about 20 orders of magnitude, from atoms (0.1 nm) to the biosphere (10^7 m).',
- 'Scale span|≈ 10^-10 m to 10^7 m;Cell|smallest unit generally called alive', 'BIO:1.2 COB:1.1', k='dimensional_scaling', w='place:cell', rel='human_body')
+ 'Reductionism explains higher levels by lower ones, but explanation often runs both ways: gene expression depends on the cellular and organismal context. Scales span about 20 orders of magnitude, from atoms (0.1 nm) to the biosphere (10⁷ m).',
+ 'Scale span|≈ 10⁻¹⁰ m to 10⁷ m;Cell|smallest unit generally called alive', 'BIO:1.2 COB:1.1', k='dimensional_scaling', w='place:cell', rel='human_body')
 n('bio_characteristics_life','Characteristics of life','concept','bio_themes_of_life','The checklist biologists use to call something alive.',
  'Living things are organised, take in and use energy, grow and develop, reproduce, respond to stimuli, maintain internal balance and evolve across generations.',
  'No single trait is enough: fire grows and uses energy, crystals grow and are ordered. Life is the combination, and each trait has borderline cases such as viruses.',
@@ -105,7 +105,7 @@ n('bio_solutions_concentration','Solutions, solutes and osmolarity','concept','b
  'Plasma osmolarity|≈ 290 mOsm/L;Normal saline|0.9% NaCl (≈ 154 mM)', 'CHE:3.3 CHE:11.4 BIO:5.2', f='Π = iMRT', k='chemistry_solutions', w='place:cell')
 n('bio_acids_bases_ph','Acids, bases and pH','concept','bio_water_properties','The scale for hydrogen-ion concentration.',
  'Acids donate hydrogen ions (H+) and bases accept them. pH is −log10[H+], so each pH unit is a ten-fold change in H+.',
- 'Pure water has [H+] = 10^-7 M (pH 7). Stomach acid is near pH 1.5–3.5; blood is held within about 0.05 units of 7.40.',
+ 'Pure water has [H+] = 10⁻⁷ M (pH 7). Stomach acid is near pH 1.5–3.5; blood is held within about 0.05 units of 7.40.',
  'Strong acids dissociate fully; weak acids set pKa and equilibrium. Proteins\' ionisable groups change charge with pH, shifting shape, binding and enzyme activity.',
  'Blood pH|7.35–7.45;pH of pure water at 25 °C|7.0', 'BIO:2.2 CHE:14.2 ANP:2.4', f='pH = −log₁₀[H⁺]', k='chemistry_equilibrium', w='mol:hydroxide', mol='hydroxide ammonium')
 n('bio_buffers','Buffers and Henderson–Hasselbalch','concept','bio_acids_bases_ph','Resisting changes in pH.',
@@ -114,10 +114,10 @@ n('bio_buffers','Buffers and Henderson–Hasselbalch','concept','bio_acids_bases
  'Henderson–Hasselbalch links pH to pKa and the base/acid ratio. Buffers work best within ±1 unit of pKa; blood bicarbonate has pKa ≈ 6.1 but is effective because the lungs control CO2.',
  'Blood bicarbonate|≈ 24 mM;Effective range|pKa ± 1', 'CHE:14.6 ANP:26.4 ORG:20.3', f='pH = pKa + log([A⁻]/[HA])', w='mol:bicarbonate', mol='bicarbonate carbonate phosphate')
 n('bio_mole_molarity','Moles, molarity and dilutions','technique','bio_solutions_concentration','Bookkeeping for amounts of molecules.',
- 'A mole is 6.022×10^23 particles. Molarity (M) is moles per litre, and you can dilute a stock using C1V1 = C2V2.',
+ 'A mole is 6.022×10²³ particles. Molarity (M) is moles per litre, and you can dilute a stock using C1V1 = C2V2.',
  'Biologists prepare buffers and media from molecular weights: mass = molarity × volume × MW. Serial dilutions (e.g. 1:10) cover many orders of magnitude.',
  'Real solutions are not ideal at high ionic strength; activity differs from concentration. In cell culture and enzyme assays, final concentrations after mixing are the numbers that matter.',
- 'Avogadro constant|6.022×10^23 mol⁻¹;MW of glucose|180.16 g/mol', 'CHE:3.1 CHE:3.3', f='C₁V₁ = C₂V₂', k='chemistry_solutions', w='')
+ 'Avogadro constant|6.022×10²³ mol⁻¹;MW of glucose|180.16 g/mol', 'CHE:3.1 CHE:3.3', f='C₁V₁ = C₂V₂', k='chemistry_solutions', w='')
 n('bio_reaction_equilibrium','Chemical reactions and equilibrium','concept','bio_acids_bases_ph','Reactions run both ways until forward and reverse balance.',
  'A reaction can run forward and backward. At equilibrium the forward and reverse rates are equal and concentrations stop changing.',
  'The equilibrium constant K = [products]/[reactants] says where the balance lies. Le Châtelier\'s principle: a stress shifts the balance to oppose it.',
@@ -126,8 +126,8 @@ n('bio_reaction_equilibrium','Chemical reactions and equilibrium','concept','bio
 n('bio_reaction_kinetics','Reaction rates and activation energy','concept','bio_reaction_equilibrium','How fast reactions go, and what catalysts do.',
  'Reactions must overcome an energy barrier, the activation energy. Heat, concentration and catalysts speed them up.',
  'Rate laws express speed as a function of concentrations. Catalysts, including enzymes, lower the barrier without changing the final balance.',
- 'Arrhenius: k = A·e^(−Ea/RT), so rates roughly double for a 10 °C rise in many reactions (Q10 ≈ 2–3). Transition-state theory ties catalysis to stabilising the transition state.',
- 'Q10 typical|≈ 2–3;Enzymes speed up|10^6–10^17 fold', 'BIO:6.2 CHE:12.3 CHE:12.7', f='k = A·e^(−Ea/RT)', k='reaction_kinetics', w='')
+ 'Arrhenius: k = A·e<sup>−Ea/RT</sup>, so rates roughly double for a 10 °C rise in many reactions (Q10 ≈ 2–3). Transition-state theory ties catalysis to stabilising the transition state.',
+ 'Q10 typical|≈ 2–3;Enzymes speed up|10⁶–10¹⁷ fold', 'BIO:6.2 CHE:12.3 CHE:12.7', f='k = A·e<sup>−Ea/RT</sup>', k='reaction_kinetics', w='')
 n('bio_thermo_laws','Laws of thermodynamics in living systems','law','bio_reaction_kinetics','Energy is conserved, and disorder tends to increase.',
  'Energy cannot be created or destroyed, only changed in form. Every conversion loses some energy as heat and increases disorder overall.',
  'Cells are open systems: they stay ordered by taking in energy (light or food) and exporting heat and waste. Life does not violate the second law.',
@@ -157,8 +157,8 @@ n('bio_electrolytes_ions','Electrolytes and ion gradients','concept','bio_soluti
 n('bio_carbon_chemistry','Carbon: the backbone of life','concept','bio_ionic_covalent','Why carbon builds the molecules of life.',
  'Carbon makes four stable bonds, forming chains, rings and branches with itself and with H, O, N, P and S.',
  'These skeletons carry functional groups that give each biomolecule its chemistry. Isomers with the same formula can behave very differently.',
- 'Carbon–carbon bonds are strong yet reactive enough for metabolism, and carbon\'s tendency to form stable ring and chain structures underlies the huge variety of organic chemistry (> 10^8 known compounds).',
- 'Bonds per carbon|4;Known organic compounds|> 10^8', 'BIO:2.3 ORG:1.6', k='organic_functional_groups', w='mol:methane', mol='methane benzene cyclohexane')
+ 'Carbon–carbon bonds are strong yet reactive enough for metabolism, and carbon\'s tendency to form stable ring and chain structures underlies the huge variety of organic chemistry (> 10⁸ known compounds).',
+ 'Bonds per carbon|4;Known organic compounds|> 10⁸', 'BIO:2.3 ORG:1.6', k='organic_functional_groups', w='mol:methane', mol='methane benzene cyclohexane')
 n('bio_macromolecule_synthesis','Dehydration synthesis and hydrolysis','technique','bio_carbon_chemistry','How monomers are joined and split.',
  'Cells build polymers by joining monomers with the loss of a water molecule (dehydration synthesis) and break them apart by adding water (hydrolysis).',
  'This one idea makes starch, proteins and DNA from sugars, amino acids and nucleotides. Enzymes catalyse both directions.',
@@ -225,8 +225,8 @@ n('bio_acyl_substitution','Nucleophilic acyl substitution','concept','bio_carbon
 n('bio_phosphoryl_transfer','Phosphoryl transfer','concept','bio_acyl_substitution','The chemistry behind ATP, kinases and DNA backbones.',
  'Phosphate groups are moved from one molecule to another, such as from ATP to a protein. Kinases add phosphate; phosphatases remove it.',
  'Phosphoryl transfer drives signalling and energy coupling. DNA and RNA backbones are phosphodiesters, and nucleotide synthesis relies on activated triphosphates.',
- 'Transfers occur via associative or dissociative transition states, often with Mg2+ stabilising the leaving group. Phosphodiester bonds are remarkably stable (hydrolysis half-life ≈ 10^8 years for DNA at neutral pH in water).',
- 'Human kinases|≈ 500;DNA phosphodiester stability|half-life ≈ 10^8 y', 'ORG:21.8 ORG:28.1', w='mol:atp', mol='atp adp phosphate')
+ 'Transfers occur via associative or dissociative transition states, often with Mg2+ stabilising the leaving group. Phosphodiester bonds are remarkably stable (hydrolysis half-life ≈ 10⁸ years for DNA at neutral pH in water).',
+ 'Human kinases|≈ 500;DNA phosphodiester stability|half-life ≈ 10⁸ y', 'ORG:21.8 ORG:28.1', w='mol:atp', mol='atp adp phosphate')
 n('bio_redox_organic','Organic oxidation and reduction','concept','bio_carbonyl_chemistry','Moving hydrogen and electrons in carbon compounds.',
  'Oxidation of an alcohol gives an aldehyde or ketone; reduction reverses it. Cells use NAD+/NADH to carry out these steps by hydride transfer.',
  'Dehydrogenases move a hydride (H−) between substrate and NAD+. Lactate dehydrogenase interconverts pyruvate and lactate this way.',

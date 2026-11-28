@@ -180,7 +180,7 @@
      "name": "a short chain of amino acids",
      "scene": "mol:polyglycine_5",
      "standIn": true,
-     "note": "{What}: one protein chain, hundreds of amino acids of twenty kinds joined in a row and folded into the shape the structure shows. The whole chain is not built here. Shown: five units of the simplest amino acid, glycine, joined the way every protein chain is joined.",
+     "note": "{What}: one protein chain, hundreds of amino acids of twenty kinds joined in a row and folded into the shape the structure shows. The whole chain is not shown. Shown: five units of the simplest amino acid, glycine, joined the way every protein chain is joined.",
      "title": "A five-unit chain of glycine (stands in for the protein chain)"
     }
    ],
@@ -195,7 +195,7 @@
      "name": "a short chain of amino acids",
      "scene": "mol:polyglycine_5",
      "standIn": true,
-     "note": "{What}: made of protein, a chain of hundreds of amino acids of twenty kinds, folded into its own shape. No whole protein is built yet. Shown: five units of the simplest amino acid, glycine, joined the way every protein chain is joined.",
+     "note": "{What}: made of protein, a chain of hundreds of amino acids of twenty kinds, folded into its own shape. No whole protein is shown. Shown: five units of the simplest amino acid, glycine, joined the way every protein chain is joined.",
      "title": "A five-unit chain of glycine (stands in for a protein)"
     }
    ],
@@ -240,7 +240,7 @@
      "name": "cellotriose, a short piece of cellulose",
      "scene": "mol:cellotriose",
      "standIn": true,
-     "note": "{What}: mostly plant cell wall, and cell walls are woven from cellulose, chains of thousands of glucose units. Shown: cellotriose, three units of such a chain. The other materials of the wall (in wood, lignin) are not built yet.",
+     "note": "{What}: mostly plant cell wall, and cell walls are woven from cellulose, chains of thousands of glucose units. Shown: cellotriose, three units of such a chain. The other materials of the wall (in wood, lignin) are not shown.",
      "title": "Cellotriose (three units of a cellulose chain)"
     }
    ],
@@ -314,7 +314,7 @@
      "name": "phosphate, one building block of the mineral",
      "scene": "mol:phosphate",
      "standIn": true,
-     "note": "{What}: made hard by tiny crystals of a calcium phosphate mineral, hydroxyapatite. In bone the crystals are set in collagen fibres. Neither the crystal nor any collagen is built yet. Shown: one phosphate ion, a building block of the mineral, without its calcium.",
+     "note": "{What}: made hard by tiny crystals of a calcium phosphate mineral, hydroxyapatite. In bone the crystals are set in collagen fibres. Neither the crystal nor any collagen is shown. Shown: one phosphate ion, a building block of the mineral, without its calcium.",
      "title": "Phosphate ion (a building block of bone mineral)"
     }
    ],
@@ -329,7 +329,7 @@
      "name": "a short chain of amino acids",
      "scene": "mol:polyglycine_5",
      "standIn": true,
-     "note": "{What}: made mostly of collagen, three protein chains wound into a tight triple helix, with glycine at every third place along each chain. No protein is built yet. Shown: five units of glycine joined the way a protein chain is joined.",
+     "note": "{What}: made mostly of collagen, three protein chains wound into a tight triple helix, with glycine at every third place along each chain. No protein is shown. Shown: five units of glycine joined the way a protein chain is joined.",
      "title": "A five-unit chain of glycine (stands in for collagen)"
     }
    ],
@@ -378,7 +378,7 @@
       "cell": "fungal"
      },
      "standIn": true,
-     "note": "No fungal-cell scene is built yet: the generic animal-type cell stands in. A fungal cell also has a nucleus and mitochondria, but it is a long thread inside a rigid wall of chitin, which is not drawn. Some fungal threads have no cross-walls, so many nuclei share one thread; the picture has one nucleus."
+     "note": "No fungal-cell scene is shown: the generic animal-type cell stands in. A fungal cell also has a nucleus and mitochondria, but it is a long thread inside a rigid wall of chitin, which is not drawn. Some fungal threads have no cross-walls, so many nuclei share one thread; the picture has one nucleus."
     }
    ],
    "src": "card fa_hypha, fa_chitin; Wikipedia \"Hypha\" (https://en.wikipedia.org/wiki/Hypha: aseptate or coenocytic hyphae)"
@@ -561,7 +561,7 @@
      "note": "Schematic. The cell volumes and densities are measured in healthy human knee cartilage; the same plan holds in windpipe, rib and nose cartilage, whose own sizes are not given here."
     }
    ],
-   "src": "card cartilage_tissue; notes/tissues/hyaline_cartilage.md"
+   "src": "card cartilage_tissue"
   },
   "cartilage_matrix": {
    "title": "Cartilage matrix",
@@ -571,7 +571,7 @@
     {
      "name": "the water it holds",
      "material": "water",
-     "note": "The matrix of cartilage is a gel: collagen fibres and large sugar-rich molecules that hold a great deal of water. Shown: the water. The collagen and the sugar-rich molecules are not built yet."
+     "note": "The matrix of cartilage is a gel: collagen fibres and large sugar-rich molecules that hold a great deal of water. Shown: the water. The sugar-rich molecules are not shown, and the collagen has only a stand-in, a short protein chain (see Collagen)."
     }
    ],
    "src": "card cartilage_tissue (\"matrix rich in collagen II and proteoglycans\", \"aggrecan holds water\")"
@@ -644,7 +644,7 @@
      "note": "Schematic. The air sac size (about 200 micrometres) and the thinness of the wall (about 0.6 micrometres) are for people; a dog's lung has the same plan, with sizes not given here."
     }
    ],
-   "src": "card alveoli; notes/tissues/lung_alveoli.md"
+   "src": "card alveoli"
   },
   "nervous_tissue": {
    "title": "Nervous tissue",
@@ -670,7 +670,7 @@
      "note": "Schematic. Sizes are for lean adults (a fat cell about 78 micrometres across); the droplet takes about 90 percent of each cell. Other animals' fat cells differ in size."
     }
    ],
-   "src": "card adipose_tissue, adipocyte; notes/tissues/loose_connective_fat.md"
+   "src": "card adipose_tissue, adipocyte"
   },
   "blood": {
    "title": "Blood",
@@ -722,7 +722,7 @@
      "note": "Schematic. The size of the filter (glomerulus, about 200 micrometres) is the human mean; the tubes are drawn at sizes measured in a mouse."
     }
    ],
-   "src": "cards kidney_r, nephron; Wikipedia \"Nephron\" (https://en.wikipedia.org/wiki/Nephron: a healthy adult has 1 to 1.5 million nephrons in each kidney; no counts for other species were found, so none is given); notes/tissues/kidney_cortex.md"
+   "src": "cards kidney_r, nephron; Wikipedia \"Nephron\" (https://en.wikipedia.org/wiki/Nephron: a healthy adult has 1 to 1.5 million nephrons in each kidney; no counts for other species were found, so none is given)"
   },
   "lens_protein": {
    "title": "Lens of the eye",
@@ -1087,7 +1087,7 @@
      "name": "a silicate unit",
      "scene": "mol:silicate_orthosilicate",
      "standIn": true,
-     "note": "A clay particle is a stack of sheets of silicon, aluminium and oxygen atoms. The sheet is not built yet. Shown: one silicon atom with its four oxygens, the unit the silicon layer is made of.",
+     "note": "A clay particle is a stack of sheets of silicon, aluminium and oxygen atoms. The sheet is not shown. Shown: one silicon atom with its four oxygens, the unit the silicon layer is made of.",
      "title": "A silicate unit (one building block of a clay sheet)"
     }
    ],
@@ -1197,7 +1197,7 @@
     {
      "name": "copper",
      "material": "copper",
-     "note": "{What}: copper on a board of glass fibre and epoxy resin. Shown: the copper. The board material and the solder are not built yet."
+     "note": "{What}: copper on a board of glass fibre and epoxy resin. Shown: the copper. The board material and the solder are not shown."
     }
    ],
    "src": "cards phone_pcb (\"copper layers connect the processor, memory and radios\"), phone_speaker (\"A coil in a magnetic field\"), phone_antenna"
@@ -1238,14 +1238,14 @@
    "title": "Glass",
    "desc": "Silicon and oxygen, with other oxides mixed in, frozen without any regular crystal order.",
    "card": "phone_touchscreen",
-   "stop": "Not built yet: glass. A phone's cover glass is an aluminosilicate glass: silicon, aluminium and oxygen atoms linked into a network with no regular order, toughened by swapping sodium ions near the surface for larger potassium ions. With no crystal order there is no lattice to show; quartz would be wrong in just the way that matters.",
+   "stop": "Glass is not modelled here. A phone's cover glass is an aluminosilicate glass: silicon, aluminium and oxygen atoms linked into a network with no regular order, toughened by swapping sodium ions near the surface for larger potassium ions. With no crystal order there is no lattice to show; quartz would be wrong in just the way that matters.",
    "src": "card phone_touchscreen; Wikipedia \"Gorilla Glass\" (alkali-aluminosilicate, chemically strengthened; fallback source)"
   },
   "oled": {
    "title": "OLED display",
    "desc": "A stack of very thin layers on a glass or plastic backing: transistors, then carbon-based molecules that give off light.",
    "card": "phone_display",
-   "stop": "Not built yet: the layers of an OLED display. Each pixel is a stack of thin films of carbon-based (organic) molecules between two electrodes, on a backing with a transistor circuit. The backing is glass in a rigid screen and a flexible plastic film in a bendable one. None of these molecules is in the collection yet.",
+   "stop": "The layers of an OLED display are not modelled here. Each pixel is a stack of thin films of carbon-based (organic) molecules between two electrodes, on a backing with a transistor circuit. The backing is glass in a rigid screen and a flexible plastic film in a bendable one. None of these molecules is among the models in this explorer.",
    "src": "card phone_display; Wikipedia \"OLED\" (https://en.wikipedia.org/wiki/OLED: flexible OLEDs on plastic films, rigid ones on glass)"
   },
   "marker": {
@@ -1325,7 +1325,7 @@
      "note": "Schematic. A young stem with one layer of cork; the sizes are from oaks measured by others, the cork cell from the cork oak. Old bark of the English oak is thicker and more cracked."
     }
    ],
-   "src": "cards oak_bark, oak_cork; Pereira 2013, BioResources 8(2) (cork: suberin about 40%, lignin 22%); notes/tissues/oak_bark.md"
+   "src": "cards oak_bark, oak_cork; Pereira 2013, BioResources 8(2) (cork: suberin about 40%, lignin 22%)"
   },
   "camera_sensor": {
    "title": "Camera module",
@@ -1335,7 +1335,7 @@
     {
      "name": "the silicon of the image sensor",
      "material": "silicon",
-     "note": "A camera module is a stack of small lenses over an image sensor, a silicon chip of millions of light-sensing pixels. Shown: the silicon crystal of the sensor. The lenses are not built yet."
+     "note": "A camera module is a stack of small lenses over an image sensor, a silicon chip of millions of light-sensing pixels. Shown: the silicon crystal of the sensor. The lenses are not shown."
     }
    ],
    "src": "card phone_camera"
@@ -1369,13 +1369,13 @@
    "title": "Metal of a chip's wiring and gates",
    "desc": "Thin metal lines and gates laid down on the silicon.",
    "card": null,
-   "stop": "Not built yet: the metal of {what}. Chips use several metals for their gates and wires, depending on the layer and the maker, and this model does not say which."
+   "stop": "The metal of {what} is not modelled here. Chips use several metals for their gates and wires, depending on the layer and the maker, and this explorer does not say which."
   },
   "not_built": {
-   "title": "Not built yet",
+   "title": "No closer view",
    "desc": "A part with no closer view.",
    "card": null,
-   "stop": "No closer view of {what} has been built yet. Its card says what is known about it."
+   "stop": "There is no closer view of {what}. Its card says what is known about it."
   },
   "cell_nucleus": {
    "title": "Cell nucleus",
@@ -1445,14 +1445,14 @@
    "title": "Leaf cuticle",
    "desc": "The thin waxy coat that waterproofs a leaf.",
    "card": "oak_leaf_epidermis",
-   "stop": "Not built yet: the leaf's waxy coat. It is made of cutin and wax; neither is in the collection of molecules yet.",
+   "stop": "The leaf's waxy coat is not modelled here. It is made of cutin and wax; neither is among the molecules in this explorer.",
    "src": "card oak_leaf_epidermis"
   },
   "insect_wax": {
    "title": "Outer film of the cuticle",
    "desc": "The thin waxy skin on top of an insect's cuticle, which keeps water in.",
    "card": "bee_cuticle",
-   "stop": "Not built yet: the waxy outer film of the cuticle. None of the molecules of its waxes is in the collection yet.",
+   "stop": "The waxy outer film of the cuticle is not modelled here. None of the molecules of its waxes is among the models in this explorer.",
    "src": "card bee_cuticle (\"with a waxy skin on top\")"
   },
   "debris": {
@@ -1692,7 +1692,7 @@
    "title": "A spacecraft",
    "desc": "A machine, drawn here as a marker.",
    "card": null,
-   "stop": "{What}: drawn as a marker. No model of the spacecraft itself has been built."
+   "stop": "{What}: drawn as a marker. The spacecraft itself is not modelled."
   },
   "silicate_rock": {
    "title": "Silicate rock",
@@ -1703,7 +1703,7 @@
      "name": "forsterite, a silicate mineral",
      "scene": "crystal:forsterite",
      "standIn": true,
-     "note": "Shown: forsterite, a magnesium silicate, the nearest crystal available here. It stands for silicate rock in general, not for the commonest minerals of the body you came from, which are not built yet (the Moon's highlands, for example, are rich in feldspar)."
+     "note": "Shown: forsterite, a magnesium silicate, the nearest crystal available here. It stands for silicate rock in general, not for the commonest minerals of the body you came from, which are not shown (the Moon's highlands, for example, are rich in feldspar)."
     }
    ],
    "src": "data/crystals.json forsterite; OpenStax Astronomy 2e 9.2, 9.5"
@@ -1754,7 +1754,7 @@
      "name": "a nitrogen molecule",
      "scene": "mol:nitrogen",
      "standIn": true,
-     "note": "Frozen nitrogen is a crystal of N₂ molecules, which is not built yet. Shown: one nitrogen molecule.",
+     "note": "Frozen nitrogen is a crystal of N₂ molecules, which is not shown. Shown: one nitrogen molecule.",
      "title": "Nitrogen, N₂ (one molecule of the ice)"
     }
    ],
@@ -1769,7 +1769,7 @@
      "name": "a methane molecule",
      "scene": "mol:methane",
      "standIn": true,
-     "note": "Frozen methane is a crystal of CH₄ molecules, which is not built yet. Shown: one methane molecule.",
+     "note": "Frozen methane is a crystal of CH₄ molecules, which is not shown. Shown: one methane molecule.",
      "title": "Methane, CH₄ (one molecule of the ice)"
     }
    ],
@@ -1784,7 +1784,7 @@
      "name": "a sulfur dioxide molecule",
      "scene": "mol:sulfur_dioxide",
      "standIn": true,
-     "note": "The frost is a crystal of SO₂ molecules, which is not built yet. Shown: one sulfur dioxide molecule.",
+     "note": "The frost is a crystal of SO₂ molecules, which is not shown. Shown: one sulfur dioxide molecule.",
      "title": "Sulfur dioxide, SO₂ (one molecule of the frost)"
     }
    ],
@@ -2300,7 +2300,7 @@
    "title": "Touchscreen",
    "desc": "A glass cover over a thin transparent layer that senses touch.",
    "card": "phone_touchscreen",
-   "stop": "Not built yet: a touchscreen. It is a sheet of glass coated with a thin transparent conducting layer (often indium tin oxide, sometimes silver) that senses a finger, and the display lies under it. The cover glass is an aluminosilicate glass with no crystal order, so there is no lattice to show.",
+   "stop": "A touchscreen is not modelled here. It is a sheet of glass coated with a thin transparent conducting layer (often indium tin oxide, sometimes silver) that senses a finger, and the display lies under it. The cover glass is an aluminosilicate glass with no crystal order, so there is no lattice to show.",
    "src": "Wikipedia \"Touchscreen\" (https://en.wikipedia.org/wiki/Touchscreen: an insulator such as glass coated with a transparent conductor such as indium tin oxide; some use silver); Wikipedia \"Gorilla Glass\""
   },
   "insect_air_tube": {
@@ -2455,7 +2455,7 @@
     {
      "name": "aluminium foil, the middle layer",
      "material": "aluminium",
-     "note": "{What}: a film of three layers, nylon outside, aluminium foil in the middle and polypropylene inside. Shown: the aluminium, which is what keeps air and moisture out. The two plastic layers are not built yet."
+     "note": "{What}: a film of three layers, nylon outside, aluminium foil in the middle and polypropylene inside. Shown: the aluminium, which is what keeps air and moisture out. The two plastic layers are not shown."
     },
     {
      "name": "nylon (polyamide), the outer layer"
@@ -2470,7 +2470,7 @@
    "title": "Tab of a cell",
    "desc": "A metal strip welded to the foils of one electrode.",
    "card": "licell_tabs",
-   "stop": "Not built: the metal of {what}. Battery tabs are usually aluminium (positive) and nickel-plated copper (negative), as a 2025 review of tab welding gives it, but no source opened for this model names the tabs of a phone cell, so no crystal is shown."
+   "stop": "The metal of {what} is not modelled here. Battery tabs are usually aluminium (positive) and nickel-plated copper (negative), as a 2025 review of tab welding gives it, but no source names the tabs of a particular phone cell, so no crystal is shown."
   },
   "lithiated_graphite": {
    "title": "Graphite with lithium in it",
@@ -2507,7 +2507,7 @@
      "name": "graphite, a stand-in for the carbon",
      "material": "graphite",
      "standIn": true,
-     "note": "{What}: carbon added to carry the electrons (carbon nanotubes were seen in a phone cell). A nanotube is a sheet of carbon rings rolled into a tube; shown instead: flat sheets of the same rings, as in graphite. No nanotube model has been built."
+     "note": "{What}: carbon added to carry the electrons (carbon nanotubes were seen in a phone cell). A nanotube is a sheet of carbon rings rolled into a tube; shown instead: flat sheets of the same rings, as in graphite. No nanotube is modelled."
     }
    ],
    "src": "card licell_cathode (Loveridge et al. 2018: carbon nanotubes on the Note 7 cathode)"
@@ -2522,7 +2522,7 @@
      "scene": "mol:polyethylene_c20",
      "standIn": true,
      "title": "Polyethylene (20 carbons of a chain thousands long)",
-     "note": "{What}: polyethylene, chains of thousands of CH2 units. Shown: a piece 20 carbons long. Some separators are polypropylene or layers of both, and many carry a ceramic coating, which is not built."
+     "note": "{What}: polyethylene, chains of thousands of CH2 units. Shown: a piece 20 carbons long. Some separators are polypropylene or layers of both, and many carry a ceramic coating, which is not shown."
     }
    ],
    "src": "card licell_separator (Li et al. 2021 review); data/molecules_all.json polyethylene_c20"
@@ -2531,7 +2531,7 @@
    "title": "Electrolyte of a lithium-ion cell",
    "desc": "A lithium salt dissolved in organic carbonate solvents.",
    "card": "licell_electrolyte",
-   "stop": "Not built yet: the molecules of the electrolyte. It is a lithium salt (lithium hexafluorophosphate, LiPF6, about one mole per litre) dissolved in organic carbonates such as ethylene carbonate; no models of these molecules exist here yet."
+   "stop": "The molecules of the electrolyte are not modelled here. It is a lithium salt (lithium hexafluorophosphate, LiPF6, about one mole per litre) dissolved in organic carbonates such as ethylene carbonate; this explorer has no model of these molecules."
   },
   "lithium_ion_marker": {
    "title": "A lithium ion",
@@ -2570,7 +2570,7 @@
      "note": "Schematic. The sizes of the fibrils, fibres and fascicles are from tendon in general; the wavy crimp and the cell sizes come from a mouse tail tendon, a small tendon of another animal."
     }
    ],
-   "src": "notes/tissues/dense_connective.md (PMC6454883, PMC2408985, PMC4438642)"
+   "src": "PMC6454883, PMC2408985, PMC4438642"
   },
   "tendon_bird": {
    "title": "Tendon of a bird",
@@ -2585,7 +2585,7 @@
      "title": "A tendon in general (stands in for {what})"
     }
    ],
-   "src": "notes/tissues/dense_connective.md; no bird source opened"
+   "src": "no bird tendon source was found"
   },
   "adipose_mammal": {
    "title": "Fat tissue of a mammal",
@@ -2600,7 +2600,7 @@
      "title": "Human-sized fat tissue (stands in for {what})"
     }
    ],
-   "src": "notes/tissues/loose_connective_fat.md"
+   "src": "the sources named on the scene card"
   },
   "cornea": {
    "title": "Cornea (human)",
@@ -2613,7 +2613,7 @@
      "note": "Schematic. The human cornea in a slice about 0.5 millimetres thick; the layer thicknesses are measured in people."
     }
    ],
-   "src": "notes/tissues/cornea_layers.md"
+   "src": "the sources named on the scene card"
   },
   "cornea_stand_in": {
    "title": "Cornea (other mammal)",
@@ -2628,7 +2628,7 @@
      "title": "The human cornea (stands in for {what})"
     }
    ],
-   "src": "notes/tissues/cornea_layers.md"
+   "src": "the sources named on the scene card"
   },
   "kidney_tissue_other": {
    "title": "Kidney tissue",
@@ -2656,7 +2656,7 @@
      "title": "Kidney cortex (stands in for {what})"
     }
    ],
-   "src": "notes/tissues/kidney_cortex.md"
+   "src": "the sources named on the scene card"
   },
   "alveolar_septum": {
    "title": "Wall between air sacs",
@@ -2670,7 +2670,7 @@
      "note": "{What}: the wall between air sacs holds thin cells, blood capillaries and a thin web of fibres, among them collagen. Shown: collagen, one of those fibres."
     }
    ],
-   "src": "notes/tissues/lung_alveoli.md"
+   "src": "the sources named on the scene card"
   },
   "blood_air_barrier": {
    "title": "Blood-air barrier",
@@ -2684,7 +2684,7 @@
      "note": "{What}: the barrier is made of the thin cell that lines the air sac, a basement membrane and the wall of the capillary cell. Shown: the lipid of a cell membrane, which stands for the membranes."
     }
    ],
-   "src": "notes/tissues/lung_alveoli.md"
+   "src": "the sources named on the scene card"
   },
   "cork_wall": {
    "title": "Cork",
@@ -2695,7 +2695,7 @@
      "name": "cellulose",
      "material": "cellulose",
      "standIn": true,
-     "note": "{What}: cork cells are dead, their walls mostly suberin, a waxy polyester, with lignin. Neither is built yet. Shown instead: cellulose, the material of ordinary plant cell walls."
+     "note": "{What}: cork cells are dead, their walls mostly suberin, a waxy polyester, with lignin. Neither is shown. Shown instead: cellulose, the material of ordinary plant cell walls."
     }
    ],
    "src": "Pereira 2013, BioResources 8(2) (cork: suberin about 40%, lignin 22%)"
@@ -2711,7 +2711,7 @@
      "note": "Schematic. The cell sizes are from stingless bees and a bumble bee (not measured in the honey bee); the peritrophic matrix thickness is from a silkworm."
     }
    ],
-   "src": "notes/tissues/insect_gut_wall.md"
+   "src": "the sources named on the scene card"
   },
   "red_blood_cell_dog": {
    "title": "Red blood cell (dog)",

@@ -30,7 +30,7 @@ n('bio_diffusion_osmosis','Diffusion and osmosis','concept','bio_fluid_mosaic bi
 n('bio_facilitated_transport','Channels and carriers (facilitated diffusion)','concept','bio_diffusion_osmosis','Proteins that help specific molecules cross.',
  'Channel and carrier proteins let ions and polar molecules cross membranes without energy, always downhill.',
  'Ion channels can be gated by voltage, ligand or force. GLUT transporters move glucose into cells.',
- 'Channels conduct up to 10^7–10^8 ions/s while carriers cycle at 10²–10⁴ s⁻¹. Selectivity filters (K+ channel) discriminate by dehydration and coordination geometry.',
+ 'Channels conduct up to 10⁷–10⁸ ions/s while carriers cycle at 10²–10⁴ s⁻¹. Selectivity filters (K+ channel) discriminate by dehydration and coordination geometry.',
  'K+ channel selectivity|≈ 1000:1 over Na+;GLUT1 rate|≈ 10³ s⁻¹', 'BIO:5.2 ANP:3.1', w='cell_membrane')
 n('bio_active_transport','Active transport and the Na⁺/K⁺ pump','process','bio_facilitated_transport bio_atp_energy_coupling','Pumping against gradients with ATP.',
  'The sodium-potassium pump uses ATP to push 3 Na+ out and 2 K+ in. It builds and maintains the ion gradients.',

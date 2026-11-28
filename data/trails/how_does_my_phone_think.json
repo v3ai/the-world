@@ -107,6 +107,7 @@
    "expect": {
     "frame": "Logic gates"
    },
+   "model": "Schematic: the gates are drawn as simple labelled blocks of switches, not the real arrangement of transistors on a chip.",
    "text": [
     "Inside a chip, 0 and 1 are two voltage levels, low and high. Down here the arithmetic is built from tiny circuits called logic gates. A NAND gate gives the answer 0 only when both of its inputs are 1, and every other logic function can be built from NAND gates. Chain enough of them together and you can add numbers, compare them and move them around."
    ],

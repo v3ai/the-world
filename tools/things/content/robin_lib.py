@@ -32,9 +32,9 @@ def R(sec, slug, book='BIO'): return [book, sec, slug]
 R_BIRD = R('29.5', '29-5-birds'); R_REPT = R('29.4', '29-4-reptiles'); R_GAS = R('39.1', '39-1-systems-of-gas-exchange'); R_BREATH = R('39.3', '39-3-breathing'); R_CIRC = R('40.1', '40-1-overview-of-the-circulatory-system')
 R_DIG = R('34.1', '34-1-digestive-systems'); R_VIS = R('36.5', '36-5-vision'); R_CNS = R('35.3', '35-3-the-central-nervous-system'); R_SKEL = R('38.1', '38-1-types-of-skeletal-systems'); R_BONE = R('38.2', '38-2-bone')
 R_JOINT = R('38.3', '38-3-joints-and-skeletal-movement'); R_MUSC = R('38.4', '38-4-muscle-contraction-and-locomotion'); R_ATP = R('6.4', '6-4-atp-adenosine-triphosphate'); R_OX = R('7.4', '7-4-oxidative-phosphorylation')
-R_EXC = R('41.3', '41-3-excretion-systems'); R_BEH = R('45.7', '45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior'); R_PRO = R('3.4', '3-4-proteins'); R_HOM = R('33.3', '33-3-homeostasis'); R_ANTISSUE = R('33.2', '33-2-animal-primary-tissues')
+R_EXC = R('41.3', '41-3-excretion-systems'); R_BEH = R('45.7', '45-7-behavioural-biology-proximate-and-ultimate-causes-of-behaviour'); R_PRO = R('3.4', '3-4-proteins'); R_HOM = R('33.3', '33-3-homeostasis'); R_ANTISSUE = R('33.2', '33-2-animal-primary-tissues')
 R_NEUR = R('35.2', '35-2-how-neurons-communicate'); R_EUK = R('4.3', '4-3-eukaryotic-cells'); R_SENS = R('36.1', '36-1-sensory-processes'); R_HEAR = R('36.4', '36-4-hearing-and-vestibular-sensation'); R_REPR = R('43.1', '43-1-reproduction-methods')
-R_AMUS = R('10.2', '10-2-skeletal-muscle', 'ANP'); R_ACON = R('10.3', '10-3-muscle-fiber-contraction-and-relaxation', 'ANP'); R_ABONE = R('6.3', '6-3-bone-structure', 'ANP'); R_ARESP = R('22.1', '22-1-organs-and-structures-of-the-respiratory-system', 'ANP'); R_ADIG = R('23.1', '23-1-overview-of-the-digestive-system', 'ANP')
+R_AMUS = R('10.2', '10-2-skeletal-muscle', 'ANP'); R_ACON = R('10.3', '10-3-muscle-fibre-contraction-and-relaxation', 'ANP'); R_ABONE = R('6.3', '6-3-bone-structure', 'ANP'); R_ARESP = R('22.1', '22-1-organs-and-structures-of-the-respiratory-system', 'ANP'); R_ADIG = R('23.1', '23-1-overview-of-the-digestive-system', 'ANP')
 R_CHORD = R('29.1', '29-1-chordates'); R_PHYL = R('20.2', '20-2-determining-evolutionary-relationships')
 MODEL = 'A model built from typical proportions, not a scan.'
 

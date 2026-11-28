@@ -1,5 +1,5 @@
 # Writes the three tissue scenes of the fly agaric: data/things/tissues/mushroom_{gill,flesh,ecm}.json  (all lengths in micrometres).
-# Run from the repo root:  /home/rhett/projects/how/.devtools/venv/bin/python tools/things/content/mushroom_tissues.py
+# Run from the repo root:  python3 tools/things/content/mushroom_tissues.py
 import json, math, random
 import tissue_material as TM
 HALF = math.pi / 2

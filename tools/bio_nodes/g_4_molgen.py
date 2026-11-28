@@ -123,7 +123,7 @@ n('bio_alleles_genotype','Alleles, genotype and phenotype','concept','bio_mendel
 n('bio_genetics_probability','Probability rules in genetics','technique','bio_alleles_genotype','Product, sum and conditional rules.',
  'Probabilities of independent events multiply ("and") and probabilities of mutually exclusive outcomes add ("or").',
  'The chance that two heterozygous parents have an aa child is 1/4; for three independent children all aa it is (1/4)³. Binomial formulas count outcomes for families.',
- 'Bayesian reasoning updates carrier risk from pedigree and test information. The binomial probability of k affected among n offspring is C(n,k)p^k(1−p)^(n−k).',
+ 'Bayesian reasoning updates carrier risk from pedigree and test information. The binomial probability of k affected among n offspring is C(n,k)p^k(1−p)<sup>n−k</sup>.',
  'P(aa) from Aa × Aa|1/4;P(carrier) from Aa × Aa unaffected|2/3', 'IST:3.2 IST:3.3 IST:4.3 BIO:12.3', f='P(A and B) = P(A)·P(B);  P(A or B) = P(A) + P(B)', k='probability bayes_stats', w='', lab='genetics:probability_rules')
 n('bio_punnett_squares','Punnett squares and test crosses','technique','bio_genetics_probability','A grid for predicting offspring.',
  'A Punnett square lists parental gametes on its sides and shows all possible offspring genotypes in the grid.',
@@ -214,5 +214,5 @@ n('bio_inbreeding_conservation_genetics','Inbreeding and genetic load','concept'
  'Mating between relatives raises homozygosity and exposes harmful recessive alleles, a problem called inbreeding depression.',
  'Small endangered populations, such as Florida panthers and cheetahs, suffer from low diversity; introducing new individuals (genetic rescue) can help.',
  'Inbreeding coefficient F is the probability two alleles are identical by descent; offspring of first cousins have F = 1/16. Deleterious load can also be purged in long-inbred populations.',
- 'F of first-cousin offspring|1/16;Florida panther rescue|1995 Texas pumas', 'BIO:19.2 BIO:47.4', f='F = Σ(½)^(n₁+n₂+1)', k='biodiversity_conservation', w='place:park')
+ 'F of first-cousin offspring|1/16;Florida panther rescue|1995 Texas pumas', 'BIO:19.2 BIO:47.4', f='F = Σ(½)<sup>n₁+n₂+1</sup>', k='biodiversity_conservation', w='place:park')
 save('bio_molecular_genetics')

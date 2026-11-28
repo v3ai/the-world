@@ -1,6 +1,6 @@
 # Rewrites of the thin or duplicated part cards (legs, jaws, spine, shoulder, hand, nerves, air sacs, organs, eye parts).
 # Run after robin_cards_*.py (robin_nodes.py imports it). Every statement is from a source named in `ext`: the Bird anatomy,
-# Bird feet and legs, Bird vision, Gizzard, Furcula, Pygostyle and Cloaca pages (Wikipedia, read as raw text this session),
+# Bird feet and legs, Bird vision, Gizzard, Furcula, Pygostyle and Cloaca pages (Wikipedia, read as raw text),
 # Webster and Goff, and the open-access papers named below. "Drawn" sentences say what the model shows, not what the animal has.
 from robin_lib import *
 
@@ -300,7 +300,7 @@ fix('robin_oesophagus', summary='The tube from the throat to the stomach. Many b
   basics='Food goes from the throat to the stomach down the gullet, behind the windpipe. In many birds a crop, a muscular pouch, softens and stores food on the way. The model draws the gullet as a tube without a crop.',
   deeper='A crop is an enlarged part of the oesophagus, and not all birds have one. Doves and pigeons make crop milk in it to feed their young.',
   expert='The model\'s choice of no crop is a modelling decision. Whether a robin has a crop or only a slight widening of the gullet is a matter for an avian anatomy text that this card did not open; the question is not known to be unsettled in science.',
-  cert='C2', openq=[], facts=[['Crop', 'present in many birds, absent in owls; not drawn here for the robin']], ext=[CROP, WBA], related=['esophagus'])
+  cert='C2', openq=[], facts=[['Crop', 'present in many birds, absent in owls; not drawn here for the robin']], ext=[CROP, WBA], related=['oesophagus'])
 fix('robin_trachea', basics='The windpipe carries air from the throat to the lungs, down the front of the neck. It is held open by rings of cartilage. At its lower end it splits in two at the syrinx.',
   deeper='A bird\'s windpipe is dead space: the oxygen-poor air in it at the end of a breath is the first air to re-enter the lungs and air sacs. In a bird this dead space is on average 4.5 times larger than in a mammal of the same size.',
   expert='The tracheal rings are mostly complete rings, and the bronchi have C-shaped rings. The model draws a smooth tube; the rings show in the cut-open syrinx.', ext=[SYR, WBA], related=['trachea', 'robin_syrinx'])

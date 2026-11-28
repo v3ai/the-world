@@ -66,10 +66,10 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "A flexible packing tissue with fibers and cells in a gel-like matrix.",
+  "summary": "A flexible packing tissue with fibres and cells in a gel-like matrix.",
   "layers": {
    "basics": "It fills spaces between organs and holds structures in place.",
-   "deeper": "Fibroblasts make collagen and elastin fibers in a ground substance of hydrated proteoglycans.",
+   "deeper": "Fibroblasts make collagen and elastin fibres in a ground substance of hydrated proteoglycans.",
    "expert": "Areolar tissue is rich in fibroblasts, mast cells and macrophages; extracellular matrix composition determines mechanics."
   },
   "facts": [
@@ -78,7 +78,7 @@
     "fibroblast"
    ],
    [
-    "Fibers",
+    "Fibres",
     "collagen, elastic and reticular, loosely woven"
    ]
   ],
@@ -113,10 +113,10 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "Tough, fiber-packed tissue forming tendons, ligaments and capsules.",
+  "summary": "Tough, fibre-packed tissue forming tendons, ligaments and capsules.",
   "layers": {
    "basics": "Very strong and rope-like tissue that links muscle to bone and bone to bone.",
-   "deeper": "Dense regular tissue has parallel collagen fibers (tendon); dense irregular tissue has collagen bundles running in many directions (dermis, organ capsules), so it resists pull from any direction.",
+   "deeper": "Dense regular tissue has parallel collagen fibres (tendon); dense irregular tissue has collagen bundles running in many directions (dermis, organ capsules), so it resists pull from any direction.",
    "expert": "Type I collagen fibrils bundled into fascicles; sparse fibroblasts (tenocytes); poor blood supply slows healing."
   },
   "facts": [
@@ -301,20 +301,20 @@
   "layers": {
    "basics": "Blood is a liquid tissue. Its fluid part, plasma, carries proteins and dissolved substances; floating in it are red cells that carry oxygen, white cells that defend you, and platelets that help blood clot.",
    "deeper": "Cells include red cells, white cells and platelets; plasma carries proteins and solutes.",
-   "expert": "Hematopoiesis from HSCs; erythrocytes ≈ 4.5-5.5×10^12/L, leukocytes ≈ 4-11×10^9/L, platelets ≈ 150-400×10^9/L."
+   "expert": "Hematopoiesis from HSCs; erythrocytes ≈ 4.5-5.5×10¹²/L, leukocytes ≈ 4-11×10⁹/L, platelets ≈ 150-400×10⁹/L."
   },
   "facts": [
    [
     "Red cells",
-    "≈ 5×10^12/L"
+    "≈ 5×10¹²/L"
    ],
    [
     "White cells",
-    "≈ 7×10^9/L"
+    "≈ 7×10⁹/L"
    ],
    [
     "Platelets",
-    "≈ 2.5×10^11/L"
+    "≈ 2.5×10¹¹/L"
    ]
   ],
   "did_you_know": "Red blood cells outnumber white cells about 700 to 1.",
@@ -349,21 +349,21 @@
   "mesh": null,
   "summary": "Striped muscle tissue under voluntary control.",
   "layers": {
-   "basics": "Muscles are bundles of long fibers that shorten when told to.",
-   "deeper": "Each muscle fiber is a giant multinucleated cell packed with striped contractile units.",
-   "expert": "Fibers bundled into fascicles with endomysium, perimysium, epimysium; each fiber holds many myofibrils built of repeating sarcomeres, in which myosin heads pull on actin filaments; satellite cells repair; motor-unit organization."
+   "basics": "Muscles are bundles of long fibres that shorten when told to.",
+   "deeper": "Each muscle fibre is a giant multinucleated cell packed with striped contractile units.",
+   "expert": "Fibres bundled into fascicles with endomysium, perimysium, epimysium; each fibre holds many myofibrils built of repeating sarcomeres, in which myosin heads pull on actin filaments; satellite cells repair; motor-unit organization."
   },
   "facts": [
    [
-    "Fiber length",
+    "Fibre length",
     "from a few mm to many cm, depending on the muscle"
    ],
    [
-    "Fiber diameter",
+    "Fibre diameter",
     "≈ 50-100 µm"
    ]
   ],
-  "did_you_know": "A muscle fiber can have hundreds of nuclei in one cell.",
+  "did_you_know": "A muscle fibre can have hundreds of nuclei in one cell.",
   "certainty": "C1",
   "refs": [
    [
@@ -486,7 +486,7 @@
   "summary": "Tissue of neurons and supporting glial cells.",
   "layers": {
    "basics": "Neurons send signals; glial cells feed, insulate and protect them.",
-   "deeper": "Gray matter is cell-body rich and white matter holds myelinated fibers.",
+   "deeper": "Gray matter is cell-body rich and white matter holds myelinated fibres.",
    "expert": "Neurons, astrocytes, oligodendrocytes, microglia (CNS); Schwann cells (PNS); the glia:neuron ratio is ≈ 1:1 across the whole human brain but differs between regions (about 85 billion non-neuronal cells to 86 billion neurons in one count)."
   },
   "facts": [
@@ -610,8 +610,8 @@
   "mesh": null,
   "summary": "Many layers of cells that resist wear, like skin.",
   "layers": {
-   "basics": "Layered flat cells tough enough for the skin, mouth and esophagus.",
-   "deeper": "Keratinized in skin (and parts of the mouth such as gums and hard palate), non-keratinized in the cheek lining, floor of the mouth and esophagus.",
+   "basics": "Layered flat cells tough enough for the skin, mouth and oesophagus.",
+   "deeper": "Keratinized in skin (and parts of the mouth such as gums and hard palate), non-keratinized in the cheek lining, floor of the mouth and oesophagus.",
    "expert": "Basal stem cells renew the layers; differentiation moves cells to the surface."
   },
   "facts": [

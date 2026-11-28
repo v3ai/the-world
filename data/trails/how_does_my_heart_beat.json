@@ -160,7 +160,7 @@
   },
   {
    "title": "The contracting machine",
-   "scale": "about 2 micrometres",
+   "scale": "view still about 0.4 mm; a sarcomere is about 2 micrometres",
    "where": {
     "deep": {
      "in": "body",
@@ -177,7 +177,7 @@
    },
    "do": [
     {
-     "card": "muscle_contraction"
+     "card": "sarcomere"
     }
    ],
    "expect": {
@@ -186,7 +186,7 @@
    "text": [
     "Inside each cell are chains of units called sarcomeres, each about 2 micrometres long at rest in heart muscle. In each one, protein motors called myosin pull thin filaments past thick ones, and each pull moves a filament about 5 to 10 nanometres. A signal makes calcium flood the cell, and millions of these pulls at once shorten the cell, and so squeeze the heart."
    ],
-   "notice": "Read the card: each little motor needs ATP to pull.",
+   "notice": "Open the card and watch the model sarcomere: the thin filaments slide past the thick ones, and each motor needs ATP to pull.",
    "deeper": [
     {
      "label": "Sarcomere",
@@ -196,7 +196,8 @@
      "label": "Muscle contraction",
      "node": "muscle_contraction"
     }
-   ]
+   ],
+   "model": "The view has not changed: it still shows the plain rods of the last step, because a sarcomere is far too small to draw in it. The picture on the card is a simple model of one sarcomere, not a micrograph."
   },
   {
    "title": "The fuel",

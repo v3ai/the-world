@@ -24,9 +24,9 @@
   "mesh": null,
   "summary": "A nerve cell that sends electrical and chemical signals.",
   "layers": {
-   "basics": "Neurons collect signals with branches (dendrites), decide whether to fire, and send pulses along a long fiber (axon).",
+   "basics": "Neurons collect signals with branches (dendrites), decide whether to fire, and send pulses along a long fibre (axon).",
    "deeper": "The soma holds the nucleus; the axon may be wrapped in insulating myelin; synapses at the tips release neurotransmitters.",
-   "expert": "Resting potential ≈ -70 mV; action potential via voltage-gated Na+/K+ channels; axon lengths up to ≈ 1 m; ≈ 10^3-10^4 synapses per cortical neuron."
+   "expert": "Resting potential ≈ -70 mV; action potential via voltage-gated Na+/K+ channels; axon lengths up to ≈ 1 m; ≈ 10³-10⁴ synapses per cortical neuron."
   },
   "facts": [
    [
@@ -39,7 +39,7 @@
    ],
    [
     "Synapses",
-    "≈ 10^3-10^4"
+    "≈ 10³-10⁴"
    ]
   ],
   "did_you_know": "Some neurons in your leg are about a meter long, the longest cells in the body.",
@@ -134,11 +134,11 @@
   ],
   "related": [],
   "mesh": null,
-  "summary": "A disc-shaped cell packed with hemoglobin to carry oxygen.",
+  "summary": "A disc-shaped cell packed with haemoglobin to carry oxygen.",
   "layers": {
-   "basics": "Red blood cells carry oxygen from lungs to tissues. They have no nucleus, so there's more room for hemoglobin.",
+   "basics": "Red blood cells carry oxygen from lungs to tissues. They have no nucleus, so there's more room for haemoglobin.",
    "deeper": "Their biconcave shape gives a large surface and flexibility to squeeze through capillaries. They live ≈ 120 days.",
-   "expert": "≈ 270 million hemoglobin molecules per cell; glycolysis only (no mitochondria); spectrin-actin skeleton; removed by splenic macrophages; ≈ 2×10^6 made per second."
+   "expert": "≈ 270 million haemoglobin molecules per cell; glycolysis only (no mitochondria); spectrin-actin skeleton; removed by splenic macrophages; ≈ 2×10⁶ made per second."
   },
   "facts": [
    [
@@ -150,8 +150,8 @@
     "≈ 120 days"
    ],
    [
-    "Hemoglobin per cell",
-    "≈ 2.7×10^8 molecules"
+    "Haemoglobin per cell",
+    "≈ 2.7×10⁸ molecules"
    ]
   ],
   "did_you_know": "Each second your marrow releases about two million new red blood cells.",
@@ -359,7 +359,7 @@
   "layers": {
    "basics": "When a B cell recognizes a germ, it multiplies and its descendants release antibodies.",
    "deeper": "Memory B cells make later responses faster and stronger.",
-   "expert": "BCR diversity from V(D)J recombination; somatic hypermutation and class switching in germinal centers; plasma cells secrete antibodies at a very high rate that varies widely between cells and methods."
+   "expert": "BCR diversity from V(D)J recombination; somatic hypermutation and class switching in germinal centres; plasma cells secrete antibodies at a very high rate that varies widely between cells and methods."
   },
   "facts": [
    [
@@ -406,7 +406,7 @@
   "layers": {
    "basics": "Platelets stick to wounds and to each other to form a plug and start a clot.",
    "deeper": "They are pieces of giant marrow cells (megakaryocytes) and last about a week.",
-   "expert": "Activated via collagen/GPVI and thrombin; α- and dense granules; integrin αIIbβ3 binds fibrinogen; ≈ 150-400×10^9/L."
+   "expert": "Activated via collagen/GPVI and thrombin; α- and dense granules; integrin αIIbβ3 binds fibrinogen; ≈ 150-400×10⁹/L."
   },
   "facts": [
    [
@@ -490,7 +490,7 @@
  },
  {
   "id": "skeletal_muscle_fiber",
-  "title": "Skeletal muscle fiber",
+  "title": "Skeletal muscle fibre",
   "kind": "cell",
   "template": "cell",
   "scale_m": 5e-05,
@@ -510,9 +510,9 @@
   "mesh": null,
   "summary": "A long multi-nucleated cell packed with contractile units.",
   "layers": {
-   "basics": "A muscle fiber is a single giant cell that shortens when stimulated.",
+   "basics": "A muscle fibre is a single giant cell that shortens when stimulated.",
    "deeper": "Formed by fusion of many precursor cells, it has hundreds of nuclei lined along the edge.",
-   "expert": "Contains myofibrils of repeating sarcomeres; T-tubule/SR triads; fiber types I, IIa, IIx; satellite cells enable regeneration."
+   "expert": "Contains myofibrils of repeating sarcomeres; T-tubule/SR triads; fibre types I, IIa, IIx; satellite cells enable regeneration."
   },
   "facts": [
    [
@@ -524,7 +524,7 @@
     "≈ 4–20 cm in human sartorius and gracilis (fibres often end within the muscle)"
    ]
   ],
-  "did_you_know": "A single muscle fiber is a giant cell that can be many centimetres long, though in long muscles it is often shorter than the muscle itself.",
+  "did_you_know": "A single muscle fibre is a giant cell that can be many centimetres long, though in long muscles it is often shorter than the muscle itself.",
   "certainty": "C1",
   "refs": [
    [
@@ -1002,7 +1002,7 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "The cell that builds the connective-tissue fibers.",
+  "summary": "The cell that builds the connective-tissue fibres.",
   "layers": {
    "basics": "Fibroblasts make collagen and repair wounds.",
    "deeper": "When a wound forms they divide, migrate in, lay down collagen and pull the edges together; the repaired tissue is denser and less organized than the original.",
@@ -1050,12 +1050,12 @@
   "layers": {
    "basics": "Rods let you see at night, but only in shades of gray.",
    "deeper": "They contain a light-catching pigment (rhodopsin) stacked in discs.",
-   "expert": "≈ 9.2×10^7 per eye (78–107 million; Curcio et al. 1990); single-photon sensitivity; rhodopsin with 11-cis-retinal; phototransduction via transducin-PDE6 cascade; hyperpolarizes in light."
+   "expert": "≈ 9.2×10⁷ per eye (78–107 million; Curcio et al. 1990); single-photon sensitivity; rhodopsin with 11-cis-retinal; phototransduction via transducin-PDE6 cascade; hyperpolarizes in light."
   },
   "facts": [
    [
     "Number",
-    "≈ 9.2×10^7 per eye"
+    "≈ 9.2×10⁷ per eye"
    ],
    [
     "Length",
@@ -1097,23 +1097,23 @@
   ],
   "related": [],
   "mesh": null,
-  "summary": "A retinal cell for color and sharp daylight vision.",
+  "summary": "A retinal cell for colour and sharp daylight vision.",
   "layers": {
-   "basics": "Cones detect color and fine detail in bright light.",
+   "basics": "Cones detect colour and fine detail in bright light.",
    "deeper": "Three kinds respond best to short (blue-violet), medium (green) and long (yellow-green) wavelengths; the long kind is often called \"red\", which is a simplification. The brain compares the three signals to see all colours, including red.",
-   "expert": "≈ 4.6×10^6 per eye (4.1–5.3 million; Curcio et al. 1990), concentrated at the fovea; S, M, L opsins; faster, less sensitive than rods."
+   "expert": "≈ 4.6×10⁶ per eye (4.1–5.3 million; Curcio et al. 1990), concentrated at the fovea; S, M, L opsins; faster, less sensitive than rods."
   },
   "facts": [
    [
     "Number",
-    "≈ 4.6×10^6 per eye"
+    "≈ 4.6×10⁶ per eye"
    ],
    [
     "Types",
     "3 (S, M, L)"
    ]
   ],
-  "did_you_know": "Many people with color-vision deficiency lack one of the three cone pigments or have a shifted one.",
+  "did_you_know": "Many people with colour-vision deficiency lack one of the three cone pigments or have a shifted one.",
   "certainty": "C1",
   "refs": [
    [
@@ -1202,7 +1202,7 @@
   "facts": [
    [
     "Size compared with sperm",
-    "a sperm cell has about 1/85,000 of the egg's volume"
+    "a sperm cell has roughly 1/10,000 to 1/100,000 of the egg's volume (it depends on what is counted)"
    ],
    [
     "Chromosomes",
@@ -1242,7 +1242,7 @@
   "layers": {
    "basics": "Stem cells in your marrow are the source of every blood cell.",
    "deeper": "They spend most of their time dormant. A leading idea is that rare division limits copying errors and damage, but that is a hypothesis.",
-   "expert": "Defined by function (long-term self-renewal and engraftment), not by markers; CD34+ CD38- enriches them but most such cells are not long-term stem cells; niches in marrow; transplant therapy; clonal hematopoiesis rises with age."
+   "expert": "Defined by function (long-term self-renewal and engraftment), not by markers; CD34+ CD38- enriches them but most such cells are not long-term stem cells; niches in marrow; transplant therapy; clonal haematopoiesis rises with age."
   },
   "facts": [
    [

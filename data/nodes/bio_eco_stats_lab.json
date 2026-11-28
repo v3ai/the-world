@@ -184,7 +184,7 @@
   "layers": {
    "basics": "Without limits, populations grow exponentially. Real populations level off near the carrying capacity K.",
    "deeper": "Exponential growth: dN/dt = rN. Logistic: dN/dt = rN(1 − N/K). Real populations often overshoot, cycle or crash.",
-   "expert": "Solution of logistic: N(t) = K/(1 + ((K − N₀)/N₀)e^(−rt)). The discrete-time logistic map (May, 1976) settles to a fixed point for growth parameter r < 3, doubles its period from r = 3, and is chaotic beyond r ≈ 3.57. Time delays in continuous models can also produce oscillations."
+   "expert": "Solution of logistic: N(t) = K/(1 + ((K − N₀)/N₀)e<sup>−rt</sup>). The discrete-time logistic map (May, 1976) settles to a fixed point for growth parameter r < 3, doubles its period from r = 3, and is chaotic beyond r ≈ 3.57. Time delays in continuous models can also produce oscillations."
   },
   "facts": [
    [
@@ -1909,7 +1909,7 @@
     "≈ 5 half-lives"
    ]
   ],
-  "formula": "dC/dt = −k·C → C = C₀e^(−kt)",
+  "formula": "dC/dt = −k·C → C = C₀e<sup>−kt</sup>",
   "certainty": "C1",
   "refs": [
    [

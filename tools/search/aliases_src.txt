@@ -8,7 +8,7 @@
 #   and filler words (a, the, what is, how does ... work), so "whats water made of" and "water" are the same phrase.
 # Rule: an alias must be TRUE. A common name goes to the thing it really is; if the explorer only has a near relative, say so with near:.
 
-@src pubchem | PubChem compound records (NCBI), names and synonyms. The PubChem site refused automated fetches in this session (reCAPTCHA); baking soda = sodium hydrogencarbonate NaHCO3 (IUPAC name; baking soda and bicarbonate of soda are common names) was confirmed by web search of Wikipedia's sodium bicarbonate entry | https://pubchem.ncbi.nlm.nih.gov/
+@src pubchem | PubChem compound records (NCBI), names and synonyms. The PubChem site refused automated fetches (reCAPTCHA); baking soda = sodium hydrogencarbonate NaHCO3 (IUPAC name; baking soda and bicarbonate of soda are common names) was confirmed by web search of Wikipedia's sodium bicarbonate entry | https://pubchem.ncbi.nlm.nih.gov/
 @src iupac | IUPAC Gold Book and Nomenclature of Inorganic Chemistry (names, symbols and the Latin origin of symbols) | https://goldbook.iupac.org/
 @src iupac-elements | IUPAC periodic table of the elements: names and symbols | https://iupac.org/what-we-do/periodic-table-of-elements/
 @src nist | NIST Chemistry WebBook, synonyms listed for the compound | https://webbook.nist.gov/chemistry/
@@ -245,5 +245,5 @@ gas, gases, air pressure => kn:states_of_matter, kn:kinetic_theory, kn:gas_air_p
 solid, liquid, states of matter, melting, freezing, boiling, phase, phase change => kn:states_of_matter, kn:phase_transitions // src: openstax-chem
 plasma, fourth state of matter => kn:plasma_physics, kn:quark_gluon_plasma // src: openstax-chem
 molecule, molecules => kn:chemical_bonding, kn:molecular_shapes, mol:water, mol:methane, mol:caffeine // src: openstax-chem
-@src nist-honey | National Honey Board composition figures (about 38.5% fructose, 31% glucose, 17% water on average), found by web search in this session; the Board's brochure itself was not opened | https://www.honey.com/
+@src nist-honey | National Honey Board composition figures (about 38.5% fructose, 31% glucose, 17% water on average), found by web search; the Board's brochure itself was not opened | https://www.honey.com/
 @src openstax-chem-rust | Chemguide rusting page and Wikipedia Iron(III) oxide: rust is hydrated iron(III) oxide, Fe2O3.xH2O, of variable water content (an ill-defined mixture of iron oxides and hydroxides), seen via web search | https://www.chemguide.co.uk/14to16/metals/rusting.html

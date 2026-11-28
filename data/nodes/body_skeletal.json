@@ -341,7 +341,7 @@
   "processes": [],
   "related": [],
   "mesh": "sternum",
-  "summary": "The breastbone, a flat bone at the center of the chest.",
+  "summary": "The breastbone, a flat bone at the centre of the chest.",
   "layers": {
    "basics": "The sternum is the flat bone in the middle of your chest that most of your ribs attach to.",
    "deeper": "It has three parts: the manubrium, body, and the xiphoid process. It protects the heart and holds bone marrow suitable for sampling.",
@@ -1395,12 +1395,12 @@
   "layers": {
    "basics": "Red marrow makes blood cells; yellow marrow stores fat. In adults the shaft cavity of a long bone holds yellow marrow, while red marrow fills the spaces in spongy bone, such as at the bone ends.",
    "deeper": "Hematopoietic stem cells in marrow niches give rise to red cells, white cells and platelets.",
-   "expert": "Adults produce more than 2 million red cells per second (≈ 2×10^11 a day) along with platelets and white cells; niches involve CXCL12-abundant reticular cells and osteoblasts."
+   "expert": "Adults produce more than 2 million red cells per second (≈ 2×10¹¹ a day) along with platelets and white cells; niches involve CXCL12-abundant reticular cells and osteoblasts."
   },
   "facts": [
    [
     "Red cells made per day",
-    "≈ 2×10^11"
+    "≈ 2×10¹¹"
    ]
   ],
   "did_you_know": "Your marrow makes more than 2 million red blood cells every second.",

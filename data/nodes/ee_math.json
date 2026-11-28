@@ -259,7 +259,7 @@
   "layers": {
    "basics": "Near a point, almost any smooth function looks like a polynomial; more terms give a better match.",
    "deeper": "Engineers truncate Taylor series to linearize a transistor curve or to derive sin x ≈ x for small angles; e^x and sin/cos are exactly their series.",
-   "expert": "For an analytic f within its radius of convergence, f(x)=Σ f⁽ⁿ⁾(a)(x−a)ⁿ/n!. Smooth is not enough: e^(−1/x²) (with f(0)=0) has a Taylor series at 0 that is identically zero. Remainder bounds quantify truncation error. Radius of convergence is set by the nearest complex singularity."
+   "expert": "For an analytic f within its radius of convergence, f(x)=Σ f⁽ⁿ⁾(a)(x−a)ⁿ/n!. Smooth is not enough: e<sup>−1/x²</sup> (with f(0)=0) has a Taylor series at 0 that is identically zero. Remainder bounds quantify truncation error. Radius of convergence is set by the nearest complex singularity."
   },
   "facts": [],
   "formula": "eˣ = Σ xⁿ/n!",
@@ -680,7 +680,7 @@
   "layers": {
    "basics": "First-order equations, like dv/dt = −v/RC, describe exponential approach to a final value: charging, cooling, decay.",
    "deeper": "Separable and linear first-order equations have closed forms; the integrating factor handles driven cases.",
-   "expert": "y′+p(t)y=q(t) has y=e^{−∫p}[∫q e^{∫p}dt+C]. Time constant τ sets 63% rise in 1τ and ~99% in 5τ."
+   "expert": "y′+p(t)y=q(t) has y=e<sup>−∫p</sup>[∫q e<sup>∫p</sup>dt+C]. Time constant τ sets 63% rise in 1τ and ~99% in 5τ."
   },
   "facts": [],
   "formula": "y′ + y/τ = u/τ",
@@ -777,7 +777,7 @@
   "layers": {
    "basics": "Multi-capacitor and multi-inductor circuits give several linked equations, written as one matrix equation.",
    "deeper": "Eigenvalues of the system matrix are the circuit’s natural frequencies; eigenvectors are its modes.",
-   "expert": "ẋ=Ax+Bu with x(t)=e^{At}x₀+∫e^{A(t−τ)}Bu dτ. This is state-space form, shared by circuits, mechanics and control."
+   "expert": "ẋ=Ax+Bu with x(t)=e<sup>At</sup>x₀+∫e<sup>A(t−τ)</sup>Bu dτ. This is state-space form, shared by circuits, mechanics and control."
   },
   "facts": [],
   "formula": "ẋ = A x + B u",
@@ -822,7 +822,7 @@
   "layers": {
    "basics": "The Laplace transform converts calculus problems about time into algebra in a new variable s, then converts back.",
    "deeper": "Derivatives become multiplication by s, so a circuit ODE becomes an algebraic equation, with initial conditions built in.",
-   "expert": "F(s)=∫₀⁻^∞ f(t)e^{−st}dt (lower limit 0⁻ so impulses at t=0 count); L{f′}=sF−f(0); the final-value theorem lim f(t)=lim s→0 sF(s) holds only when every pole of sF(s) lies in the open left half-plane (it fails for sustained oscillation or growth), and the initial-value theorem gives f(0⁺); inverse via partial fractions or the Bromwich integral."
+   "expert": "F(s)=∫₀⁻^∞ f(t)e<sup>−st</sup>dt (lower limit 0⁻ so impulses at t=0 count); L{f′}=sF−f(0); the final-value theorem lim f(t)=lim s→0 sF(s) holds only when every pole of sF(s) lies in the open left half-plane (it fails for sustained oscillation or growth), and the initial-value theorem gives f(0⁺); inverse via partial fractions or the Bromwich integral."
   },
   "facts": [],
   "formula": "L{f′} = sF(s) − f(0)",
@@ -1305,10 +1305,10 @@
   "layers": {
    "basics": "Complex numbers a+jb live on a plane; engineers write j so as not to confuse it with current i.",
    "deeper": "Multiplying by j rotates by 90°. Magnitude and phase make sinusoids easy to add.",
-   "expert": "Polar form re^{jθ}; conjugate z*; |z|²=zz*; the complex plane is the natural home of impedances, poles and spectra."
+   "expert": "Polar form re<sup>jθ</sup>; conjugate z*; |z|²=zz*; the complex plane is the natural home of impedances, poles and spectra."
   },
   "facts": [],
-  "formula": "z = a + jb = r e^{jθ}",
+  "formula": "z = a + jb = r e<sup>jθ</sup>",
   "certainty": "C1",
   "refs": [
    [
@@ -1342,14 +1342,14 @@
    "complex_numbers",
    "taylor_series"
   ],
-  "summary": "e^{jθ} = cosθ + j sinθ.",
+  "summary": "e<sup>jθ</sup> = cosθ + j sinθ.",
   "layers": {
    "basics": "Euler’s formula ties exponentials to sines and cosines and turns trigonometry into multiplication.",
-   "deeper": "Proven by comparing Taylor series. cosωt = Re{e^{jωt}} is the basis of phasors.",
-   "expert": "cosθ=(e^{jθ}+e^{−jθ})/2; Euler identity e^{jπ}=−1; generalises to complex exponentials as eigenfunctions of LTI systems."
+   "deeper": "Proven by comparing Taylor series. cosωt = Re{e<sup>jωt</sup>} is the basis of phasors.",
+   "expert": "cosθ=(e<sup>jθ</sup>+e<sup>−jθ</sup>)/2; Euler identity e<sup>jπ</sup>=−1; generalises to complex exponentials as eigenfunctions of LTI systems."
   },
   "facts": [],
-  "formula": "e^{jθ} = cosθ + j sinθ",
+  "formula": "e<sup>jθ</sup> = cosθ + j sinθ",
   "certainty": "C1",
   "refs": [],
   "ext": [
@@ -1381,7 +1381,7 @@
   "layers": {
    "basics": "A phasor captures the size and phase of a sinusoid at a known frequency, so adding waves means adding arrows.",
    "deeper": "Differentiation becomes multiplication by jω, which is why AC circuits behave like algebraic DC ones.",
-   "expert": "v(t)=Re{V e^{jωt}} with V=|V|∠φ. Valid for steady-state linear systems at a single frequency; superpose across frequencies."
+   "expert": "v(t)=Re{V e<sup>jωt</sup>} with V=|V|∠φ. Valid for steady-state linear systems at a single frequency; superpose across frequencies."
   },
   "facts": [],
   "formula": "d/dt → jω",
@@ -1591,7 +1591,7 @@
   "layers": {
    "basics": "Permutations and combinations count the ways things can be ordered or chosen.",
    "deeper": "Used to count code words, bit patterns and error events, and in probability.",
-   "expert": "C(n,k)=n!/(k!(n−k)!); binomial pmf P(k errors)=C(n,k)pᵏ(1−p)^{n−k}; the number of binary words of length n is 2ⁿ."
+   "expert": "C(n,k)=n!/(k!(n−k)!); binomial pmf P(k errors)=C(n,k)pᵏ(1−p)<sup>n−k</sup>; the number of binary words of length n is 2ⁿ."
   },
   "facts": [],
   "formula": "C(n,k) = n!/(k!(n−k)!)",
@@ -1791,7 +1791,7 @@
    "expert": "Convergence (Dirichlet conditions); Gibbs overshoot of about 9% of the jump size at a jump discontinuity (it does not shrink as more terms are added); Parseval’s theorem equates energy in time and frequency."
   },
   "facts": [],
-  "formula": "x(t)=Σ cₖ e^{jkω₀t}",
+  "formula": "x(t)=Σ cₖ e<sup>jkω₀t</sup>",
   "certainty": "C1",
   "refs": [],
   "kn": [

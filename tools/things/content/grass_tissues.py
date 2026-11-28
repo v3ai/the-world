@@ -1,5 +1,5 @@
 # Writes the grass tissue scenes (data/things/tissues/grass_*.json). Run from the repo root:
-#   /home/rhett/projects/how/.devtools/venv/bin/python tools/things/content/grass_tissues.py
+#   python3 tools/things/content/grass_tissues.py
 # All lengths are micrometres. Sizes with a source are named in each scene note (shown on screen); everything else is declared illustrative there.
 import json, math, random
 import tissue_material as TM

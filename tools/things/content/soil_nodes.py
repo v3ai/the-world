@@ -1,5 +1,5 @@
 # Writes data/nodes/park_soil.json (the soil's cards) and data/viz/park_soil.json (their figures).
-# Run from the repo root:  /home/rhett/projects/how/.devtools/venv/bin/python tools/things/content/soil_nodes.py
+# Run from the repo root:  python3 tools/things/content/soil_nodes.py
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from soil_lib import *

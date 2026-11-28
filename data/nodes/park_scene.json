@@ -2414,13 +2414,13 @@
   "summary": "The tall, slender, jointed stem that some shoots send up in early summer to carry the flower spike.",
   "layers": {
    "basics": "Most of the shoots in a lawn stay short and make only leaves. Some, left unmown, stretch up a hollow, jointed stem. The stem has a few leaves along it, each with a long sheath round the stem, and ends in the flower spike. Mowing regularly cuts these stems down before the flowers open, which is why a lawn rarely flowers.",
-   "deeper": "Flowering stems of perennial ryegrass are 30-90 cm tall; floras give 10-50 cm up to 90 cm. When a shoot flowers its stem lengthens and lifts the growing point; after that the shoot makes no more leaves. The stem leaves are shorter than the leaves at the base.",
+   "deeper": "Floras give the height of the flowering stems of perennial ryegrass as 10 to 90 cm. When a shoot flowers its stem lengthens and lifts the growing point; after that the shoot makes no more leaves. The stem leaves are shorter than the leaves at the base.",
    "expert": "The three flowering stems of the model are 41-52 cm tall and lean slightly; the two nodes drawn on each are within the 'one or two (when visible)' that the flora gives. Counts and curvature are choices."
   },
   "facts": [
    [
     "Height of flowering stems",
-    "30-90 cm"
+    "10-90 cm"
    ],
    [
     "After flowering starts",

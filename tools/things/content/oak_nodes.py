@@ -1,5 +1,5 @@
 # Source of the oak cards (data/nodes/park_tree.json) and their figures (data/viz/park.json).
-# Run:  /home/rhett/projects/how/.devtools/venv/bin/python tools/things/content/oak_nodes.py   (from the repo root)
+# Run:  python3 tools/things/content/oak_nodes.py   (from the repo root)
 import json, os
 
 W_RHD = {'title': 'Quercus robur (Wikipedia)', 'url': 'https://en.wikipedia.org/wiki/Quercus_robur'}
@@ -16,7 +16,7 @@ ROIBU = {'title': 'Roibu et al. 2021: The Suceava oak chronology (sapwood ring c
 VEN = {'title': 'Venturas, Sperry and Hacke 2017: Plant xylem hydraulics (J. Integrative Plant Biology)', 'url': 'https://sperry.biology.utah.edu/publications/Venturas_et_al_2017_JIPB.pdf'}
 ZAJ = {'title': 'Zajaczkowska et al.: sap flow in the veteran oak Bartek (Silva Fennica)', 'url': 'https://silvafennica.fi/article/10561'}
 VIVAS = {'title': 'Vivas et al. 2004: ellagitannins in Quercus petraea and Q. robur wood (Comptes Rendus Chimie)', 'url': 'https://doi.org/10.1016/j.crci.2004.06.004'}
-TAYLOR = {'title': 'Taylor, Gartner and Morrell 2002: Heartwood formation and natural durability, a review (Wood and Fiber Science 34)', 'url': 'https://wfs.swst.org/index.php/wfs/article/view/539'}
+TAYLOR = {'title': 'Taylor, Gartner and Morrell 2002: Heartwood formation and natural durability, a review (Wood and Fibre Science 34)', 'url': 'https://wfs.swst.org/index.php/wfs/article/view/539'}
 KNOB = {'title': 'Knoblauch et al. 2016: Testing the Muench hypothesis of long distance phloem transport (eLife)', 'url': 'https://doi.org/10.7554/eLife.15341'}
 HANLEY = {'title': 'Hanley, Cook and Fenner 2019: Climate variation, reproductive frequency and acorn yield in English oaks (J. Plant Ecology)', 'url': 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7787049'}
 MET = {'title': 'Met Office 2017: Earlier budburst linked to warmer springs', 'url': 'https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2017/phenology-report'}
@@ -143,7 +143,7 @@ N('oak_leaf', 'Oak leaf', 'organ', .11, ['oak_english'],
   'The leaf is a thin, flat solar panel and chemical factory: it takes in carbon dioxide and light and makes sugar. Click Look inside to see its layers.',
   'An oak leaf is shaped like a long paddle with rounded lobes along each side. It is about 10 cm long and held on a very short stalk. Its flat shape catches light. Its green colour comes from chlorophyll, the molecule that captures sunlight. Inside, the leaf is only a fraction of a millimetre thick. Choose "Look inside the leaf" to go there.',
   'The leaf takes in carbon dioxide through tiny pores, mostly on its underside, and uses light energy to join the carbon to water, making sugar and releasing oxygen. A network of veins brings water in and carries sugar out. The lobes of the English oak\'s leaf are rounded and cut in no deeper than halfway to the midrib. It drops its leaves in autumn.',
-  'English oak leaves are about 10–12 cm long and 7–8 cm wide, with 3–6 rounded lobes, and a leaf stalk (petiole) of only 2–3 mm. The leaf is hypostomatous, meaning the stomata are on the underside; one study of 17 genotypes counted 530–791 per square millimetre. The model has about 18,700 leaves; that count is illustrative, not a count of a real tree.',
+  'English oak leaves are about 10–12 cm long and 7–8 cm wide, with 3–6 rounded lobes, and a leaf stalk (petiole) of only 2–3 mm. The leaf is hypostomatous, meaning the stomata are on the underside; one study of 17 genotypes counted 530–791 per square millimetre. The model has about 18,700 leaves; that count is illustrative, not a count of a real tree (estimates for a real mature oak run from about 200,000 to 500,000).',
   [['Leaf size', '≈ 10–12 cm long, 7–8 cm wide'], ['Leaf stalk', '≈ 2–3 mm'], ['Lobes', '3–6, rounded, cut no deeper than halfway'], ['Stomata (underside)', '≈ 530–791 per mm² (study of 17 genotypes)']],
   refs=[R304, R81], ext=[W_RHD, W_LEAF, STOM], parts=['bio_leaf_structure_gas_exchange', 'oak_leaf_epidermis', 'oak_leaf_palisade', 'oak_leaf_spongy', 'oak_leaf_stoma', 'oak_leaf_vein', 'bio_chloroplasts_plastids', 'bio_photosynthesis_overview'])
 

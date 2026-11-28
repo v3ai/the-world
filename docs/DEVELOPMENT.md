@@ -51,7 +51,7 @@ Styles are all in `css/app.css`. Design tokens are at the top: porcelain panels,
 - **Going to a part of a thing** (`thFindNode`, `thFlyToNode`, js/things.js). The flight aims at the part's centre (a point on the part when its centre is off the surface; the middle of its paths for a flow part), or, for an instanced part (a leaf, a petal, a hair), at ONE representative instance chosen the same way every time (`thRepInstance`: within reach, outermost). The nearest it goes is `part.fly_m`, else 0.4 m scaled with the thing but at most 4 radii of a small part. `F.spawnHold` stops a flight that ends very close from diving into what the part is made of until you zoom in further. On landing a cut or pivoted view is turned to face the camera, and `thClearView` looks from another side if something of another frame (or, a moment later, a solid part of the thing's own) hides the target. A card about something inside a thing that has no visible marker peels what is in front of the nearest inner part. `noPick` on an object's `userData` makes it unpickable (the park's ground and grass while a thing has made them see-through); `auto.ground_see_through` lets the ray-based Auto do that.
 - **Things anywhere** (js/things.js, "placing things: in the park, and anywhere else"; `tools/things/SCHEMA.md` section 10). A placement in `data/things/index.json` may name where the thing stands with `in`: `phone` (with `part`, the teardown part it replaces), `body`, `organ:<id>`, `earth` (`lat`, `lon`), `orbit`, `floating`, or any key of `FR`. A resolver (`TH_HOSTS.<name>`) turns the placement into a host frame and a position; `thPlace` makes the frame. The rule: a thing's frame takes its host's unit (`T.s = k / unit` scales the model, which stays in metres) and is co-rendered with the host, so tiers, layers, cuts, picking, flights and the descent are the same code as in the park. The host's plain stand-in is the frame's `proxy` (hidden by the engine while the thing is shown). `FT.phone` opens up, fades its other parts and stops drawing the hand while the camera is in a thing inside it (`F.inK`). A `floating` thing stands on `FT.thstage` (neutral ground, scale bar, a note that it is out of context, a zoom-out stop). A thing outside the park is disposed after 25 s without being drawn (`thSweep`) and built again on return. `harness/core/t_things_anywhere.py` covers the cell in the phone and each kind of place.
 - **Flights to parts, three rules** (js/things.js). A hotspot marker is never drawn wider than about 12 pixels (`TH_HOT_PX`, in `ThingObj.update`). A flight to a part of a thing that stands on a ground never ends beneath the ground (`thAboveGround`, used by `thFlyToNode`, `thModeView` and `thClearView`); with a view cut along a fixed plane the camera stands in front of the cut face. A part made of several separate small pieces is flown to at one piece (`thRepPiece`), and the distance to one of a crowd is about six of its own sizes (`thOneD`), not a quarter of a metre.
-- **Tests:** `/home/rhett/projects/how/.devtools/harness/core/` (`t_things_anywhere.py`, `t_body_core.py`, `t_body_cards.py`, `t_organ_views.py`, `t_tours.py`, `t_all_landmarks.py`, `run_landmarks_parallel.py`, `t_descent.py`, `t_goto_all.py`, `run_goto_parallel.py`, `t_review_fixes.py`). Run with the venv Python; `base.py` sets `WT_URL` and `WT_SHOTS`.
+- **Tests:** the browser tests (things anywhere, body cards, organ views, tours, every landmark, descent, every go-to, review fixes) drive a headless browser and are kept outside this repository; they take the page address from `WT_URL` and a screenshot folder from `WT_SHOTS`. The data checks under `tools/` need only Node and Python.
 
 ## What everything is made of (the descent)
 
@@ -149,7 +149,7 @@ When the camera descends at a point and the frame it is in has nothing more spec
 
 ### 7. The crawler: the acceptance test
 
-`/home/rhett/projects/how/.devtools/harness/descent/` (`dc.js`, `recipes.js`, `crawl.py`, `build.py`, `analyze.py`, `validate.py`) starts on every pickable thing of every frame and scrolls down with the engine's own zoom, recording each frame entered. `DC_TMP=<dir> WT_URL=<url> python crawl.py --all --budget 470` is resumable; `python build.py` classifies each start (reaches quarks, nucleus, atom, molecule; stops at a cell, a tissue, a floor) and lists wrong turns. `harness/core/t_descent_cover.py` runs a fixed sample of about 150 starts from all areas and fails if coverage drops; `tmp/descent2/scripts/wheel.py` does the same descents with real wheel events and measures how far the target moves on screen per frame.
+A browser crawler (kept outside this repository) starts on every pickable thing of every frame and scrolls down with the engine's own zoom, recording each frame entered. It is resumable, classifies each start (reaches quarks, nucleus, atom, molecule; stops at a cell, a tissue, a floor) and lists wrong turns. A fixed sample of about 150 starts from all areas runs as a regression test and fails if coverage drops; a second run uses real wheel events and measures how far the target moves on screen per frame.
 
 ## Co-rendering, fades, extension hooks
 
@@ -173,7 +173,7 @@ There is one place to read: the panel on the right (`#panel` in `index.html`, `O
   When the answer is another frame, the card stays for the flight and the place takes the panel on arrival (`selLeave`); flights that belong to the selection go through `flyKeep` / `flyKeepDo`.
 - **"See it from further out"** (`goFurtherOut`) is `DESCENT.up()` when the descent module is loaded, else the step before the last one in the path (`crumbGo`).
 - **Touch.** A tap is a click and a double tap looks inside; the canvas has `touch-action: none` and the viewport does not scale, so the browser does not zoom on a double tap.
-- **Tests:** `harness/core/t_ui_clicks.py` (click and double-click in each scene of `ui_scenes.py`; `--phone`), `t_ui_panel.py` (the panel rules; `--phone`).
+- **Tests:** browser tests (kept outside this repository) click and double-click in each scene, on desktop and phone, and check the panel rules.
 
 ## Cards, orientation and search (`js/engine_ui.js`)
 
@@ -182,7 +182,7 @@ There is one place to read: the panel on the right (`#panel` in `index.html`, `O
 - **No silent clicks.** An id with no card data opens a minimal card ("No description has been written for this yet") and logs `console.warn('No card for pickable id', ...)` once. `auditPickables()` (console) lists, for every drawn frame, the pickable ids with no card; `harness/core/run_audit.py` runs it at every landmark.
 - **Where am I.** `updateCrumbs` draws the camera's frame chain in the panel's head, on one line (the root, the last four steps and a way to show the rest); a step flies out (`crumbGo`: the widest landmark of that frame, else a little outside its content, `frameOverviewD`). `navStack` holds earlier camera and card states (pushed when a card opens and when a flight starts); Back (`#navBack`) pops it. The skin patch (and the cell, DNA and atoms in it) sits on the person in the park, so its chain shows "You" before it. On a phone the ruler strip has no names: tapping it opens a short list of the places on the scale around the tap (`openScalePop`; the one you are at is in bold) and choosing one flies there; the panel is a sheet that starts at about a third of the screen and is dragged up by its handle; the tours are in the Library panel (`#tourIn2`, `#tourOut2`); hints that need a keyboard are `.kb` and hidden on touch.
 - **Search.** `SEARCH_SOURCES.push(source)`; a source is a function `q => [{title, sub, go, rank?, prio?}]`, or an object `{id, label, search(q)}` (js/particles.js), or `{id, title, items()}` (js/atom.js; items `{id, title, sub, go?}`, called once; an item without `go` whose id is a `NODE` id opens that node, otherwise it is ignored). `q` is lower case; `go()` takes the user somewhere. A source that throws or is malformed is reported once, never per keystroke. Ranking: exact name, then starts with or a word starts with, then contains; within those, places you can fly to (`prio` 0: landmarks, planets, the Sun, the Moon, park objects) before topics, elements, molecules; an element symbol typed exactly ("Fe") is an exact match. Built in: landmarks, elements, molecules, explorer topics, `bodyPlaces()` (planets and the Sun and Moon from `FR`, park objects from `INFO`). With no match the panel says so and offers the topics nearest to the words typed (`noMatchHtml`). Results that go somewhere are listed first, then the knowledge map (title matches first, then whole-word matches in the summary), key terms and textbook sections. `/` (or Ctrl/Cmd+K) focuses the one search field (js/search.js) from anywhere; Enter takes the first result. The Library panel is for browsing (knowledge map, places, tours, textbooks) and has a button that jumps to the field; `SEARCH_SOURCES` is the older source list and now feeds nothing visible. The field has a reserved row in css/app.css (`--srch-row`; on a phone `--srch-btn-w` is the Search button's width).
-- **Debug and tests** in `/home/rhett/projects/how/.devtools/harness/core/`: `t_c2_nav.py` (crumbs, Back, search, minimal card, `/`), `t_c2_phone.py` (phone: bottom sheet, pinch, ruler strip, overlaps), `t_c2_fade.py`, `t_regions.py`, `t_audit.py` / `run_audit.py`.
+- **Debug and tests** (browser tests kept outside this repository): navigation (crumbs, Back, search, minimal card, `/`), phone (bottom sheet, pinch, ruler strip, overlaps), fades, regions, and an audit of every card.
 
 ## Labels, place notes and destinations (engine)
 
@@ -196,7 +196,7 @@ There is one place to read: the panel on the right (`#panel` in `index.html`, `O
 
 ## Performance
 
-The target is 60 frames a second on a mid-range laptop GPU and a usable frame rate on a phone. The rules below are what keeps it there; `harness/core/t_perf_budget.py` fails when the start view breaks its budget.
+The target is 60 frames a second on a mid-range laptop GPU and a usable frame rate on a phone. The rules below are what keeps it there; a performance-budget browser test fails when the start view breaks its budget.
 
 ### Measure first: the meter and the switches (`js/perf.js`)
 
@@ -268,7 +268,7 @@ A new scene should cost no more than the cell does: one scene, under 225 draw ca
 
 ### Performance tests
 
-Run with the venv Python from `harness/core/`:
+These browser tests are kept outside this repository. They cover:
 
 - `t_perf_budget.py`: the budgets above; fails if the start view (or another listed view) exceeds them.
 - `t_perf_pick.py`: the pointer moving for five seconds while zooming, in three places; worst single pick, most picking in one frame, and that the zoom pivot is re-used.

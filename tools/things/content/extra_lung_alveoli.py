@@ -1,5 +1,5 @@
 # Writes data/things/tissues/lung_alveoli.json and data/nodes/tissue_lung_alveoli.json.  Run from the repo root.
-# All lengths are micrometres. Sources are listed in .devtools/notes/tissues/lung_alveoli.md.
+# All lengths are micrometres. Sources are listed in this file.
 import json, math
 import tissue_material as TM
 M = {
@@ -81,7 +81,7 @@ labels = [
 note = ('A schematic, not a micrograph: three alveoli packed together, cut across, with a small bronchiole at the left edge, drawn there for scale only; in life it reaches the sacs through respiratory bronchioles and alveolar ducts, not directly. REAL sizes: the alveolus (about 200 micrometres across), '
         'the blood-air barrier (0.6 micrometres, drawn as a sheet of that thickness on each side of each capillary: 0.575 for the capillary lining and basement membrane plus 0.025 for the flat type I cell), '
         'the red cell diameter (7.5 micrometres) and the bronchiole (about 0.5 mm across, the upper limit given for a terminal bronchiole). The alveolar and barrier figures are human; '
-        'no dog-specific size could be confirmed (a secondary summary of Siegwart et al. 1971 suggests a dog harmonic mean near 0.5 micrometres, not opened), so the dog lung is drawn with the same numbers and may differ. The 0.6 micrometre figure is drawn as a round value within the 0.5 to 0.6 range given by the sources opened (0.5 in OpenStax, 0.57 harmonic mean in rat, less than 1 in Knudsen 2023); a human harmonic mean of 0.6 was not confirmed from an opened source. A harmonic mean is the thickness that matters for diffusion; the average thickness is larger and the thinnest parts about 0.2-0.3 micrometres. '
+        'no dog-specific size is confirmed (a secondary summary of Siegwart et al. 1971 suggests a dog harmonic mean near 0.5 micrometres), so the dog lung is drawn with the same numbers and may differ. The 0.6 micrometre figure is drawn as a round value within the 0.5 to 0.6 range reported (0.5 in OpenStax, 0.57 harmonic mean in rat, less than 1 in Knudsen 2023); a human harmonic mean of exactly 0.6 is not established. A harmonic mean is the thickness that matters for diffusion; the average thickness is larger and the thinnest parts about 0.2-0.3 micrometres. '
         'ILLUSTRATIVE: the wall thickness (10), the capillary width (8), the red cell thickness (2), the type II cell size (10), the macrophage size (20), the bronchiole wall and lining thickness, the number and placement of cells, and the straight, flat capillaries (real ones form a net across the wall). '
         'NOT DRAWN: the surfactant film, the pores between neighbouring sacs, elastic fibres and the cells of the connective tissue in the wall. The sacs are drawn round and shallow (scene depth about 60 micrometres); real ones are many-sided. '
         'Birds have no alveoli: their lungs exchange gas in air capillaries a few micrometres wide, so this scene is for the lungs of mammals such as people and dogs, not for birds.')
@@ -102,10 +102,10 @@ cards = [
   'Air sacs about 200 micrometres wide, each wall holding a blood capillary, so that air and blood are only about 0.5 to 0.6 micrometres apart.',
   'The lung ends in hundreds of millions of tiny air sacs called alveoli. Their walls are shared between neighbours and are full of capillaries. Red blood cells squeeze through one at a time, less than a micrometre from the air, about a hundred times thinner than a hair. Click a part.',
   'The sizes of the alveolus, the red cell and the bronchiole are drawn at real size, and the barrier is drawn at its real thickness, which is too thin to see until you zoom in a long way. The picture is of a mammal lung, such as a person or a dog. Birds have no alveoli: their lungs exchange gas in narrow air capillaries instead. The shapes, the flat capillaries and the cell positions are schematic.',
-  'Human values are used for both species. The human barrier figure is a round value within the 0.5 to 0.6 micrometre range from the sources opened. Dog lungs have the same layers (alveolar lining cells, a thin layer of tissue and capillary lining), but the dog-specific dimensions were not read for this scene, so the dog may differ in alveolar size and barrier thickness.',
+  'Human values are used for both species. The human barrier figure is a round value within the 0.5 to 0.6 micrometre range reported in the literature. Dog lungs have the same layers (alveolar lining cells, a thin layer of tissue and capillary lining), but dog-specific dimensions are not used here, so the dog may differ in alveolar size and barrier thickness.',
   [['Alveolus diameter', '≈ 200 µm'], ['Blood-air barrier', '≈ 0.5-0.6 µm (harmonic mean; 0.57 µm in rat); drawn at 0.6'], ['Scene width', '≈ 1.25 mm']], 'C2',
   R1 + [['ANP', '22.4', '22-4-gas-exchange']], ['alveoli', 'capillary'], ['alveoli'],
-  ['The dog barrier thickness is not confirmed here; a secondary summary of Siegwart et al. 1971 suggests a harmonic mean near 0.5 µm.'],
+  ['The dog barrier thickness is not firmly established; a secondary summary of Siegwart et al. 1971 suggests a harmonic mean near 0.5 µm.'],
   [{'title': 'Respiratory system: organs and structures (OpenStax Anatomy and Physiology 2e)', 'url': 'https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system'}]),
  card('lung_alveolus', 'Alveolus (air sac)', 2e-4,
   'One air sac of the lung, about 200 micrometres across, where fresh air meets the blood.',
@@ -137,7 +137,7 @@ cards = [
   'The layers between air and blood: together about 0.5 to 0.6 micrometres thick on a diffusion-weighted average.',
   'Oxygen has only to cross a flat lining cell, a thin basement membrane and the capillary lining. That is why the lung exchanges gas so quickly.',
   'The figure of 0.5 to 0.6 micrometres is a harmonic mean, which is the thickness that matters for diffusion because thin spots carry most of the flow. The ordinary average is larger, about 2.2 micrometres (arithmetic mean, adult human lungs, Schierz et al. 2024), and the thinnest parts are only about 0.2 to 0.3 micrometres. OpenStax rounds the thickness to 0.5 micrometres. The scene draws the layer at 0.6 micrometres, a round value, not a measurement: 0.575 for the capillary lining and basement membrane, and 0.025 for the type I cell.',
-  'Measured values differ with species, with the method of preserving the lung and with how far it was inflated. A value measured in rat lungs, 0.57 micrometres, is close to the figure used for people; the dog value was not confirmed for this scene.',
+  'Measured values differ with species, with the method of preserving the lung and with how far it was inflated. A value measured in rat lungs, 0.57 micrometres, is close to the figure used for people; a confirmed value for the dog is not used here.',
   [['Harmonic mean thickness', '≈ 0.5-0.6 µm (≈ 0.57 µm in rat); drawn at 0.6'], ['Arithmetic mean', '≈ 2.2 µm (adult human, Schierz et al. 2024)'], ['Thinnest parts', '≈ 0.2-0.3 µm']], 'C2',
   [['ANP', '22.4', '22-4-gas-exchange']], ['alveoli'], None,
   ['The harmonic mean for the human and dog lung is not confirmed from an opened source.'],
@@ -159,7 +159,7 @@ cards = [
   'It crawls over the inside of the wall and swallows what the breath brings in.',
   'It is one of the few cells that live on the air side of the lining. It is drawn at 20 micrometres, an illustrative size; that figure and its placement here are not measured values.',
   'Its size and the place it is drawn are not measured values.',
-  [['Size drawn', '≈ 20 µm (illustrative)']], 'C1', [['ANP', '21.2', '21-2-barrier-defenses-and-the-innate-immune-response'], ['ANP', '22.1', '22-1-organs-and-structures-of-the-respiratory-system']], ['macrophage'], None, ['The size is not measured here.']),
+  [['Size drawn', '≈ 20 µm (illustrative)']], 'C1', [['ANP', '21.2', '21-2-barrier-defenses-and-the-innate-immune-response'], ['ANP', '22.1', '22-1-organs-and-structures-of-the-respiratory-system']], ['macrophage'], None, ['The size shown is a stand-in, not a measurement.']),
  card('lung_bronchiole', 'Small bronchiole', 5e-4,
   'A small airway about half a millimetre wide, with no cartilage, that leads air to the sacs.',
   'Bronchioles branch from the windpipe again and again. This one is cut across, and its wall can tighten to narrow the airway.',

@@ -22,10 +22,10 @@
   "layers": {
    "basics": "The DFT turns N samples into N frequency values; it is what computers calculate.",
    "deeper": "The DTFT of a sequence is continuous in frequency and repeats every 2π. The N-point DFT of a length-N sequence equals the DTFT sampled at N evenly spaced frequencies. Because of this, multiplying DFTs gives circular rather than linear convolution; zero-pad both signals to avoid wrap-around.",
-   "expert": "X[k]=Σx[n]e^{−j2πkn/N}; zero-padding interpolates the spectrum, it does not improve resolution; leakage is absent only if the N-sample window holds a whole number of periods of every component; otherwise energy spreads into neighbouring bins."
+   "expert": "X[k]=Σx[n]e<sup>−j2πkn/N</sup>; zero-padding interpolates the spectrum, it does not improve resolution; leakage is absent only if the N-sample window holds a whole number of periods of every component; otherwise energy spreads into neighbouring bins."
   },
   "facts": [],
-  "formula": "X[k] = Σ_{n=0}^{N−1} x[n] e^{−j2πkn/N},  k = 0, 1, …, N−1",
+  "formula": "X[k] = Σ_{n=0}<sup>N−1</sup> x[n] e<sup>−j2πkn/N</sup>,  k = 0, 1, …, N−1",
   "certainty": "C1",
   "refs": [],
   "lab": {

@@ -1,7 +1,7 @@
 """Writes tools/trails/registry.json from the running app (landmark labels, frame keys, INFO card ids, ...).
 Run when landmarks or frames change:  WT_URL=http://127.0.0.1:8153/index.html python tools/trails/dump_registry.py"""
 import sys, os, json
-sys.path.insert(0, '/home/rhett/projects/how/.devtools/harness')
+sys.path.insert(0, __import__('os').environ.get('WT_HARNESS', '.'))
 os.environ.setdefault('WT_URL', 'http://127.0.0.1:8153/index.html')
 from wt import World
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'registry.json')

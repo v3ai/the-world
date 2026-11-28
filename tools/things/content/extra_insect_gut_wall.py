@@ -1,5 +1,5 @@
 # Writes data/things/tissues/insect_gut_wall.json and data/nodes/tissue_insect_gut_wall.json.  Run from the repo root.
-# Sizes in micrometres.  S = sourced (see .devtools/notes/tissues/insect_gut_wall.md), I = illustrative.
+# Sizes in micrometres.  S = sourced (sources are listed in this file), I = illustrative.
 import json
 # ---- numbers ----
 EP_H = 40        # S: epithelium height 40 um (stingless bee Friesella) and 38 um (bumble bee Bombus morio); not measured on Apis

@@ -1,5 +1,5 @@
 // A European robin (Erithacus rubecula), typical adult size (about 14 cm), standing alert on a boulder.
-// Everything is modelled in MILLIMETRES and scaled to metres at the end. See /home/rhett/projects/how/.devtools/notes/robin.md for sources.
+// Everything is modelled in MILLIMETRES and scaled to metres at the end. Sources are listed in tools/things/content/robin_nodes.py.
 import fs from 'fs';
 import { L, MM, fin, S2, D2R, add, cross } from './robin_lib.mjs';
 import { headLocal, WING } from './robin_shape.mjs';

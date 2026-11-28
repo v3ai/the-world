@@ -35,7 +35,7 @@ LEAF_MASK = 'bark_rock_wood/ambientcg_leafset016_2k/LeafSet016_2K-JPG_Opacity.jp
 
 
 def main():
-    src = sys.argv[1] if len(sys.argv) > 1 else '/home/rhett/projects/how/.devtools/assets_staging'
+    src = sys.argv[1] if len(sys.argv) > 1 else 'assets_staging'
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'look')
     for s, d, px, kind in SETS:
         im = Image.open(os.path.join(src, s))

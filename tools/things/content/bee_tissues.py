@@ -1,5 +1,5 @@
 # Writes the bee tissue scenes (data/things/tissues/bee_*.json).  Run from the repo root:
-#   /home/rhett/projects/how/.devtools/venv/bin/python tools/things/content/bee_tissues.py
+#   python3 tools/things/content/bee_tissues.py
 # All lengths are micrometres.  Only the facet width (25.2 um, Streinzer et al. 2013) is a measured size; every other size is declared illustrative in each scene's note.
 import json
 import tissue_material as TM

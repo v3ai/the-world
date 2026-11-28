@@ -48,7 +48,7 @@ OSM191 = src('Heart anatomy (OpenStax Anatomy and Physiology 2e, 19.1)', 'https:
 # corrections to sources defined earlier (same objects are shared by many cards)
 QUIG05['title'] = 'The dog and rat olfactory receptor repertoires (Quignon et al. 2005, Genome Biology 6:R83): 1,094 dog genes, 20.3 % of them pseudogenes'
 WCOMP['title'] = 'Fine structure of the canine tapetum lucidum (Lesiuk and Braekevelt 1983, Journal of Anatomy)'; WCOMP['url'] = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC1171936/'
-MUSC_ARC['title'] = 'Fiber type and metabolic characteristics of skeletal muscle in 16 breeds of domestic dogs (Van Boom et al. 2023, Anatomical Record): mean fibre area 1,763 ± 697 µm²'
+MUSC_ARC['title'] = 'Fibre type and metabolic characteristics of skeletal muscle in 16 breeds of domestic dogs (Van Boom et al. 2023, Anatomical Record): mean fibre area 1,763 ± 697 µm²'
 SCHIMMING['title'] = 'Craniometric measurements in dogs: mesaticephalic skulls (Schimming and Pinto e Silva 2013): 25 mongrel skulls, mean length about 178 mm'
 WHEAR['title'] = 'Hearing range (Wikipedia)'
 
@@ -220,12 +220,12 @@ BY['dog_baculum']['refs'] = []
 # hearing: no true human counterpart card for the ear parts; say so in words
 for i, t in [('dog_ear', 'In people the outer ear is a smaller, fixed flap; few people can move it. The human explorer has no card for the ear yet.'),
              ('dog_ear_canal', 'In people the canal is shorter and almost straight. The human explorer has no card for the ear yet.'),
-             ('dog_eardrum', 'In people: the same part. The human explorer has no card for the ear yet.'),
+             ('dog_eardrum', ' The human explorer has no card for the ear yet.'),
              ('dog_bulla', 'In people: the same chain of three bones; there is no bulla bulge. The human explorer has no card for the ear yet.'),
              ('dog_cochlea', 'In people: the same inner ear, with a narrower range of hearing. The human explorer has no card for the ear yet.')]:
     n = BY[i]
     d = n['layers']['deeper']
-    for old in ['In people the outer ear is a smaller, fixed flap; few people can move it.', 'In people the canal is shorter and almost straight.', 'In people: the same part.', 'In people: the same chain of three bones; there is no bulla bulge.', 'In people: the same inner ear; the range of hearing is narrower.']:
+    for old in ['In people the outer ear is a smaller, fixed flap; few people can move it.', 'In people the canal is shorter and almost straight.', '', 'In people: the same chain of three bones; there is no bulla bulge.', 'In people: the same inner ear; the range of hearing is narrower.']:
         d = d.replace(' ' + old, '')
     n['layers']['deeper'] = (d.rstrip() + ' ' + t).strip(); n['related'] = []
 # muscles: only true counterparts are linked

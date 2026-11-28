@@ -69,7 +69,7 @@
   "layers": {
    "basics": "Bigger animals have lower surface-area-to-volume ratios, so they lose less heat per gram and need special structures for exchange.",
    "deeper": "Metabolic rate rises with mass, but less than proportionally: a shrew burns far more energy per gram than an elephant.",
-   "expert": "Kleiber's law: across mammals, BMR scales roughly as M^0.75. Both the exact exponent (reported values depend on the data and method, and some analyses favour 2/3 or group-specific values) and its origin (fractal supply networks vs other models) are debated. Resting heart rate falls with body mass roughly as a quarter power (reported exponents vary), so smaller mammals have much faster hearts; a human lifetime holds about 2–3 billion heartbeats."
+   "expert": "Kleiber's law: across mammals, BMR scales roughly as M<sup>0.75</sup>. Both the exact exponent (reported values depend on the data and method, and some analyses favour 2/3 or group-specific values) and its origin (fractal supply networks vs other models) are debated. Resting heart rate falls with body mass roughly as a quarter power (reported exponents vary), so smaller mammals have much faster hearts; a human lifetime holds about 2–3 billion heartbeats."
   },
   "facts": [
    [
@@ -81,7 +81,7 @@
     "several hundred bpm or more, many times a human's"
    ]
   ],
-  "formula": "B ∝ M^(3/4)",
+  "formula": "B ∝ M<sup>3/4</sup>",
   "certainty": "C2",
   "open_questions": [
    "The mechanistic origin and universality of the 3/4 exponent are still debated."
@@ -350,8 +350,8 @@
   "summary": "Oxygen carriers and extreme adaptations.",
   "layers": {
    "basics": "Myoglobin stores oxygen in muscle. Diving mammals have high myoglobin, large blood volume and slow their heart rate.",
-   "deeper": "Deep-diving mammals can stay under for a very long time: a satellite-tagged Cuvier's beaked whale once dived for 137.5 min, a mammal record when it was reported in 2014. Bar-headed geese fly over the Himalayas with hemoglobin of high O₂ affinity.",
-   "expert": "Myoglobin has a hyperbolic binding curve with P₅₀ ≈ 2.8 mmHg, versus Hb ≈ 26 mmHg. Antarctic icefish have no hemoglobin at all, relying on dissolved O₂ in cold water."
+   "deeper": "Deep-diving mammals can stay under for a very long time: a satellite-tagged Cuvier's beaked whale once dived for 137.5 min, a mammal record when it was reported in 2014. Bar-headed geese fly over the Himalayas with haemoglobin of high O₂ affinity.",
+   "expert": "Myoglobin has a hyperbolic binding curve with P₅₀ ≈ 2.8 mmHg, versus Hb ≈ 26 mmHg. Antarctic icefish have no haemoglobin at all, relying on dissolved O₂ in cold water."
   },
   "facts": [
    [
@@ -753,7 +753,7 @@
  },
  {
   "id": "bio_neuro",
-  "title": "Neuroscience and behavior",
+  "title": "Neuroscience and behaviour",
   "kind": "field",
   "template": "concept",
   "scale_m": null,

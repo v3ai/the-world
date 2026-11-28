@@ -54,6 +54,16 @@
    "over": {
     "rbc": "red_blood_cell_dog"
    }
+  },
+  "dense_connective": {
+   "over": {
+    "ground": "water"
+   }
+  },
+  "dog_olfactory_epithelium": {
+   "over": {
+    "mucus": "water"
+   }
   }
  }
 }

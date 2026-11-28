@@ -150,7 +150,7 @@
   "layers": {
    "basics": "Gauss’s law for E and B, Faraday’s law and Ampère–Maxwell law describe how charges and currents make fields and how changing fields make each other.",
    "deeper": "The displacement current term lets the equations predict waves travelling at c=1/√(μ₀ε₀).",
-   "expert": "Macroscopic form, with ρ and J the free charge and current densities: ∇·D=ρ, ∇·B=0, ∇×E=−∂B/∂t, ∇×H=J+∂D/∂t; in vacuum D=ε₀E and B=μ₀H. Boundary conditions and constitutive relations close the system; covariant form F^{μν}."
+   "expert": "Macroscopic form, with ρ and J the free charge and current densities: ∇·D=ρ, ∇·B=0, ∇×E=−∂B/∂t, ∇×H=J+∂D/∂t; in vacuum D=ε₀E and B=μ₀H. Boundary conditions and constitutive relations close the system; covariant form F<sup>μν</sup>."
   },
   "facts": [],
   "formula": "∇×E = −∂B/∂t;  ∇×H = J + ∂D/∂t",
@@ -198,7 +198,7 @@
   "layers": {
    "basics": "In free space, E and B oscillate perpendicular to each other and to the direction of travel at c.",
    "deeper": "Polarisation describes the E-field’s orientation: linear, circular or elliptical.",
-   "expert": "E=E₀e^{j(ωt−kz)}; η₀=√(μ₀/ε₀)≈377 Ω; Poynting S=E×H; in a good conductor (σ ≫ ωε) the field falls off over the skin depth δ=√(2/ωμσ); in general lossy media δ=1/α, where α is the attenuation constant."
+   "expert": "E=E₀e<sup>j(ωt−kz)</sup>; η₀=√(μ₀/ε₀)≈377 Ω; Poynting S=E×H; in a good conductor (σ ≫ ωε) the field falls off over the skin depth δ=√(2/ωμσ); in general lossy media δ=1/α, where α is the attenuation constant."
   },
   "facts": [
    [
@@ -638,11 +638,11 @@
   "summary": "Many antennas steer a beam.",
   "layers": {
    "basics": "Combining several antennas with chosen phases forms a narrow, steerable beam.",
-   "deeper": "Array factor AF=Σe^{jnψ}; ψ=kd cosθ+β; phased arrays steer electronically without moving.",
+   "deeper": "Array factor AF=Σe<sup>jnψ</sup>; ψ=kd cosθ+β; phased arrays steer electronically without moving.",
    "expert": "Grating lobes (extra main beams) appear when the element spacing d is large enough, d ≥ λ for a broadside beam and d > λ/(1+|sinθ₀|) for a beam steered to θ₀, so spacing of λ/2 or less keeps them out at any scan angle; beamforming weights from DSP; massive MIMO in 5G."
   },
   "facts": [],
-  "formula": "AF = Σ aₙ e^{jnψ}",
+  "formula": "AF = Σ aₙ e<sup>jnψ</sup>",
   "certainty": "C1",
   "refs": [],
   "lab": {

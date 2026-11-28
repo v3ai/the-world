@@ -11,11 +11,11 @@ plot 92, blocks 33 (17 hub maps + 16 pipelines/protocols), geometry 28 (schemati
 ## Renderer quirks found (js/viz.js not edited)
 - `plot` curves: `fns[].color` given as a name (`"accent"`) is not resolved (the raw string overrides the resolved colour, so the line draws black). The generator therefore writes hex colours for plot fns. Other elements (points, vlines, shapes) accept names fine.
 - `plot` `ylabel` is drawn on top of the first legend entry. The build step folds the unit into the first legend label instead (e.g. `power [mW]`).
-- `bits` breaks for n ≥ 32 (`1 << n`), and 16 boxes crowd the weight labels, so I used 8-bit figures.
+- `bits` breaks for n ≥ 32 (`1 << n`), and 16 boxes crowd the weight labels, so the figures are 8-bit.
 - `fsm` uses a circle layout that clips a self-loop on the top state; the latch figure sets explicit `x`/`y` on its states to avoid that.
-- Readout/label numbers are shown to 3 significant digits (e.g. 2¹⁰ shows as 1020), so I chose defaults such as n = 8 where that matters.
+- Readout/label numbers are shown to 3 significant digits (e.g. 2¹⁰ shows as 1020), so defaults such as n = 8 are chosen where that matters.
 
-## Not done as well as I would like
+## Known limits
 - Several schematics (KVL, nodal, mesh, series/parallel, two-port, GPIO) and the pipeline Gantt exceed the ~2 KB per spec guideline (up to ~9 KB for `pipelining_hazards`) because they are drawn from many small shapes.
 - Some figures are honest simplifications: `oscillators_ee` (start-up growth rate is illustrative), `feedback_stability_margins` (uses the ζ ≈ PM/100 rule of thumb), `bjt_amplifiers` (idealised gains), `stokes_theorem` and `gauss_law_ee` (sketch/curve, not a 3D surface), `latches` (SR latch drawn as a 2-state FSM).
 - Hubs are static structural maps (animated flow) without sliders; `bonding_materials` shows orders of magnitude above copper because log bars of sub-1 values rendered poorly.
