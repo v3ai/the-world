@@ -3,3 +3,4 @@
 # One node id per line.
 photodetectors_solar
 bio_genetic_code
+doping_pn_material

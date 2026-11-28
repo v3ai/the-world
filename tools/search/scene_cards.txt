@@ -1,0 +1,4 @@
+# Cards that open a tissue close-up besides the close-up's own card (tools/search/build.mjs).
+# Format: <scene key> => <card id>, <card id> ...      The key is tissue2:<file of data/things/tissues> or tissue:<kind> (js/descent.js).
+tissue2:dense_connective => tendon, dense_connective_tissue
+tissue2:hyaline_cartilage => cartilage_tissue

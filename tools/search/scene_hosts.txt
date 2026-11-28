@@ -1,0 +1,10 @@
+# Which card to fly to (and then look inside) to reach a tissue close-up, where the descent tables do not name a part that flies (tools/search/build.mjs).
+# Format: <scene key> => <card id>.  Every line is checked in the browser by tools/search/test_scenes.py.
+tissue:bone => femur_r
+tissue:skeletal => biceps_brachii
+tissue:cardiac => left_ventricle
+# Scenes whose way in could not be made reliable: flying to the part and looking inside ended in another scene, so search does not offer them as close-ups
+# (their cards stay cards and say so). Found with tools/search/test_scenes.py and the search harness, review 3.
+tissue:epithelium => none        # the skin: looking inside the middle of the body view went on into the colon's smooth muscle
+tissue:skeletal => none          # biceps: the middle of the view was the diaphragm and then the liver lobule
+tissue2:flower_leaf => none      # the buttercup's basal leaf: the look went into the leaf stalk's plant cell

@@ -48,10 +48,16 @@ const T = [
   ['dna replication', 'node:dna_replication'], ['helicase', 'node:rep_cmg'], ['dna polymerase', 'node:rep_pol_delta'], ['okazaki fragment', 'node:rep_okazaki'], ['how does dna copy itself', 'node:dna_replication'],
   ['dna', 'lm:DNA'], ['cell', 'lm:Skin cell'], ['mitochondria', 'node:mitochondrion'], ['heartbeat', ['node:heart', 'trail:how_does_my_heart_beat']],
   // park, Earth, space
-  ['dog', 'pl:Dog'], ['bee', 'node:park_bee'], ['a bee', 'node:park_bee'], ['buttercup', 'node:rn_acris'], ['the genetic code', 'lm:DNA'], ['tree', 'pl:Tree'], ['mushroom', 'pl:Mushroom'], ['flower', 'pl:Flowers'], ['pond', 'pl:Pond'], ['cloud', 'pl:Cloud'], ['soil', 'pl:Soil'],
+  ['dog', 'pl:Dog'], ['bee', 'node:park_bee'], ['a bee', 'node:park_bee'], ['buttercup', 'node:rn_acris'], ['the genetic code', 'lm:DNA'], ['tree', 'pl:Tree'], ['mushroom', 'pl:Mushroom'], ['flower', 'pl:Flowers'], ['pond', 'node:park_pond'], ['cloud', 'pl:Cloud'], ['soil', 'pl:Soil'],
   ['mars', 'pl:Mars'], ['jupiter', 'pl:Jupiter'], ['saturn', 'pl:Saturn'], ['titan', 'pl:Titan'], ['the moon', 'pl:Moon'], ['sun', 'lm:The Sun'], ['earth', 'lm:Earth'], ['milky way', 'lm:Milky Way'], ['iss', 'pl:ISS'], ['pluto', 'pl:Pluto'],
   ['volcano', 'kn:volcanism'], ['earthquake', 'kn:seismology'], ['lightning', 'kn:hurricanes_storms'], ['rainbow', 'kn:optics_geometric'], ['ocean', 'kn:oceans_circulation'], ['climate change', 'kn:climate_system'], ['aurora', 'kn:space_weather'],
   ['proton', 'node:sm_proton'], ['electron', 'node:sm_electron'], ['quark', 'node:sm_up'], ['higgs', 'node:sm_higgs'], ['standard model', 'lm:Standard Model'], ['photon', 'node:sm_photon'],
+  // review 3: natural wordings that found nothing, the ruler's own labels, one row for one thing
+  ['phone processor', 'node:phone_soc'], ['Phone processor', 'node:phone_soc'], ['oak bark', 'node:oak_bark'], ['bee wing', 'node:bee_wings'], ['bee wings', 'node:bee_wings'], ['operational amplifier', 'node:opamp_ideal'], ['op amp', 'node:opamp_ideal'],
+  ['p-n junction diode', 'node:pn_junction_ee'], ['pn junction', 'node:pn_junction_ee'], ['band diagram', 'node:energy_bands_ee'], ['photosynthesis equation', 'node:bio_photosynthesis_overview'], ['dog femur', 'node:dog_femur'], ['femur', 'node:femur_r'],
+  ['robin heart', 'node:robin_heart'], ['oak', 'node:oak_english'], ['oak tree', 'node:oak_english'], ['Honey bee (14 mm)', 'node:park_bee'], ['soil block', 'node:soil_block'], ['a pond in the park', 'node:park_pond'], ['European robin', 'node:robin'],
+  ['tendon', 'node:tendon'], ['cartilage', 'node:cartilage_tissue'], ['cardiac muscle', 'node:cardiac_muscle_tissue'], ['inside fat and loose connective tissue', 'node:lcf_scene'], ['separator', 'node:licell_separator'], ['electrolyte', 'node:licell_electrolyte'], ['graphite coating', 'node:licell_anode'],
+  ['band diagrams', 'node:energy_bands_ee'], ['colour blindness', 'node:retina'], ['haemoglobin', 'node:bio_hemoglobin_cooperativity'], ['p-n junction', 'node:pn_junction_ee'], ['heart picture', 'node:heart'], ['vitamin b', 'mol:thiamine'], ['dragonfly', 'node:pond_dragonfly_larva'], ['frog', 'node:pond_tadpole'],
   // symbols with context, cases and spacing
   ['  sugar  ', 'mol:sucrose'], ['SUGAR', 'mol:sucrose'], ['Sugár', 'mol:sucrose'], ['sugar!!', 'mol:sucrose'],
 ];
@@ -70,6 +76,39 @@ const al = JSON.parse(fs.readFileSync(new URL('../../data/search/aliases.json', 
 checks.push(['every alias names a source that exists', al.aliases.every(a => a.src && a.src.length && a.src.every(s => al.sources[s]))]);
 checks.push(['every alias target is an indexed thing', al.aliases.every(a => a.t.every(t => idx.byId.has(t)))]);
 checks.push(['near-targets are among the targets', al.aliases.every(a => (a.near || []).every(n => a.t.includes(n)))]);
+const SNAP = JSON.parse(fs.readFileSync(new URL('./snapshot.json', import.meta.url))), SOLAR = JSON.parse(fs.readFileSync(new URL('../../data/solar.json', import.meta.url)));
+// every row's words are true: the kind word of every body, star, galaxy and thing, checked against the data it comes from
+{
+  const kindOf = e => SC.describe({ e })[0], bad2 = [];
+  idx.E.filter(e => e.c === 'pl').forEach(e => { const b = SOLAR.find(x => x.name === e.id.slice(3)); if (!b) return;
+    const want = e.id === 'pl:Moon' ? 'Moon' : b.parent && b.parent !== 'Sun' ? 'Moon' : /^(Pluto|Ceres|Eris|Haumea|Makemake)$/.test(b.name) ? 'Dwarf planet' : 'Planet';
+    if (kindOf(e) !== want) bad2.push(`${e.id} is called "${kindOf(e)}", should be "${want}"`); });
+  checks.push(['every planet, dwarf planet and moon is called by its own word (' + idx.E.filter(e => e.c === 'pl' && SOLAR.find(x => x.name === e.id.slice(3))).length + ' bodies)' + (bad2.length ? ': ' + bad2.slice(0, 4).join('; ') : ''), !bad2.length]);
+  // an index made before the kind words existed is read from the subtitle: "Planet 4" must not become a moon
+  checks.push(['an old index row "Planet 4" is a planet, not a moon', SC.describe({ e: { c: 'pl', id: 'pl:Mars', t: 'Mars', s: 'Planet' } })[0] === 'Planet' && SC.describe({ e: { c: 'pl', id: 'pl:Mars', t: 'Mars', s: 'Planet 4' } })[0] === 'Planet' && SC.describe({ e: { c: 'pl', id: 'pl:Io', t: 'Io', s: 'Moon of Jupiter' } })[0] === 'Moon']);
+  checks.push(['the Sun, galaxies and black hole have the right word', ['The Sun', 'Star'] && kindOf(idx.E[idx.byId.get('lm:The Sun')]) === 'Star' && kindOf(idx.E[idx.byId.get('lm:Milky Way')]) === 'Galaxy' && kindOf(idx.E[idx.byId.get('lm:Black hole Sgr A*')]) === 'Black hole' && idx.E.filter(e => e.c === 'gx').every(e => kindOf(e) === 'Galaxy')]);
+  // a row never says "No 3D model" about something that flies, and never says "Fly" about a card that stays: against the flight record in snapshot.json (the app's own goToNode1)
+  const lies = []; idx.E.filter(e => e.c === 'node').forEach(e => { const id = e.id.slice(5), fl = SNAP.flies[id], act = SC.describe({ e })[1]; if (fl === undefined) return;
+    const sayFly = /^Fly|look inside/.test(act), sayNo = /^No 3D model/.test(act);
+    if (e.m === 'scene') return;   // its flight is the two steps of search.js sceneFlight (checked in the browser by tools/search/test_scenes.py), not goToNode
+    if (e.fc) { if (sayFly) lies.push(id + ' (forced card) says ' + act); return; }
+    if (fl === 1 && sayNo && !/it also flies to/.test(act)) lies.push(id + ' flies but says "' + act + '"'); if (fl === 0 && sayFly) lies.push(id + ' does not fly but says "' + act + '"'); });
+  checks.push(['the words of every topic row agree with what its flight does (' + idx.E.filter(e => e.c === 'node').length + ' rows)' + (lies.length ? ': ' + lies.slice(0, 5).join('; ') : ''), !lies.length]);
+  checks.push(['the flight record knows every card the app has', JSON.parse(fs.readFileSync(new URL('../../data/nodes/manifest.json', import.meta.url))).every(f => JSON.parse(fs.readFileSync(new URL('../../data/nodes/' + f, import.meta.url))).every(n => /^at_el_/.test(n.id) || SNAP.flies[n.id] !== undefined))]);
+  // the ruler's own labels find their thing
+  const miss = SNAP.landmarks.filter(l => !SC.query(idx, l.label).results.slice(0, 3).length).map(l => l.label);
+  checks.push(['every label on the scale ruler finds something' + (miss.length ? ': ' + miss.join(', ') : ''), !miss.length]);
+  // tissue close-ups: every scene row names a card that exists and a part that flies
+  const sc = idx.E.filter(e => e.m === 'scene'); checks.push([`${sc.length} tissue close-up rows each name a part that flies`, sc.length >= 10 && sc.every(e => SNAP.flies[e.via] === 1 && e.sc && /^tissue2?:/.test(e.sc))]);
+  checks.push(['the first rows for tendon, cartilage and cardiac muscle are tissue close-ups', ['tendon', 'cartilage', 'cardiac muscle'].every(q => { const r = SC.query(idx, q).results[0]; return r && r.e.m === 'scene'; })]);
+  // no hand-written blurb says a thing does not exist when it does (tools/search/claims.txt: each claim names the titles that would disprove it)
+  const cl = fs.readFileSync(new URL('./claims.txt', import.meta.url), 'utf8').split('\n').map(l => l.replace(/#.*/, '').trim()).filter(Boolean), wrong = [];
+  cl.forEach(l => { const [phr, rest] = l.split(/\s*=>\s*absent:\s*/), [re, ex] = rest.split(/\s*!except:\s*/); const rx = new RegExp(re, 'i'), rex = ex ? new RegExp(ex) : null;
+    const hit = idx.E.filter(e => e.g === 'model' && /^(mol|crystal|node|lm|pl):/.test(e.id) && rx.test(e.t) && !(rex && rex.test(e.id))); if (hit.length) wrong.push(`"${phr}" says nothing like /${re}/ exists, but ${hit.slice(0, 2).map(e => e.id).join(', ')} is a model`); });
+  checks.push([`${cl.length} "there is no model of ..." claims in the blurbs hold` + (wrong.length ? ': ' + wrong.join('; ') : ''), !wrong.length]);
+  // the owner's example: the battery blurb does not deny the battery
+  const bb = SC.query(idx, 'a battery').results[0]; checks.push(['"a battery": the blurb does not say there is no cut-open model', !/no model of a battery/i.test(bb.note) && !/cut open yet/i.test(JSON.stringify(al))]);
+}
 checks.push(['"sugar" says there are several sugars', /several/.test(SC.query(idx, 'sugar').hint || '')]);
 checks.push(['"rust" results say nearest', SC.query(idx, 'rust').results[0].near === true]);
 checks.push(['"rust" note says hydrated iron(III) oxide', /hydrated iron\(III\) oxide/.test(SC.query(idx, 'rust').results[0].note)]);

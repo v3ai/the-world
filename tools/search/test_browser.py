@@ -11,7 +11,7 @@ from wt import World
 # query, expected camera anchor frame types (any of), expected card title contains, extra check JS (optional)
 CASES = [
   ('sugar',               ['mol'],              'Sucrose'),
-  ('a battery',           ['phone'],            'Battery'),
+  ('a battery',           ['phone', 'thing'],   'Battery'),   # the phone's battery is the lithium-ion cell, a thing in the phone
   ('salt',                ['crystal'],          'Halite'),
   ('Fe',                  ['atom'],             'Iron'),
   ('my heart',            ['organ'],            'Heart'),

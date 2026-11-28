@@ -1853,13 +1853,14 @@ function thFindNode(id0) {
     const id = (def.answers || []).includes(id0) ? def.node : id0;   // `answers`: other cards this thing is the model of (the phone's short battery card): going to one of them leads to the thing, with its own card
     const hit = def.parts.find(p => p.node === id && p.lod !== 'far') || def.parts.find(p => p.node === id), hs = (def.hotspots || []).find(h => h.node === id);
     const fc = hit && hit.flow ? thFlowCentre(def, hit) : null;
+    const own = id === def.node && !!(hit && hit.instances);   // the thing's own card frames the whole thing, not one instance of its main part (the realistic oak's crown is instanced: search framed one leaf cluster at 5 m instead of the tree at 30 m)
     const pcs = hit && !fc && hit.mesh && hit.lod !== 'far' ? thRepPiece(def, hit) : null;   // a part made of several separate small pieces: one of them
     const sp = hit && !fc && !pcs && !hit.instances && (hit.radius || 0) * x.k > .03 ? thSurfacePoint(def, hit) : null;   // only for parts of a hand's size or more: a tiny part's centre is on it
     const at = fc ? fc.c : pcs ? pcs.p : sp ? sp : hit ? hit.center : hs ? hs.at : id === def.node ? (def.parts.find(p => p.id === def.main_part) || {}).center : null;
     if (!at) continue;
-    const u = thUnit(def, x.k), rep = hit && hit.instances && hit.lod !== 'far' ? thRepInstance(def, pl, hit) : null, p = thLocalToFrame(def, pl, rep ? rep.p : at);
+    const u = thUnit(def, x.k), rep = hit && !own && hit.instances && hit.lod !== 'far' ? thRepInstance(def, pl, hit) : null, p = thLocalToFrame(def, pl, rep ? rep.p : at);
     const D = rep ? thOneD(def, x, hit, rep.size) : pcs ? thOneD(def, x, hit, pcs.size) : Math.max((fc ? fc.r : (hit && hit.radius) || (def.radius_m || 1) * .5) * x.k * 3.2, thMinFly(hit, x.k, u));
-    return { id, f, p, pc: hit && !hit.instances && !pcs ? thLocalToFrame(def, pl, hit.center) : null, D, part: hit || null, hs: hs && !hit ? hs : null, def, pl, inst: !!(hit && hit.instances && hit.lod !== 'far'), rep, piece: pcs, one: !!(rep || pcs) };
+    return { id, f, p, pc: hit && !hit.instances && !pcs ? thLocalToFrame(def, pl, hit.center) : null, D, part: hit || null, hs: hs && !hit ? hs : null, def, pl, inst: !!(hit && hit.instances && hit.lod !== 'far'), rep, piece: pcs, one: !!(rep || pcs), own };
   }
   return null;
 }
@@ -1920,7 +1921,7 @@ function thFlyToNode(id, t) {
   flyTo(F, t.p, t.D, () => { if (F.T && (F.T.cutActive || (F.T.curMode && F.T.curMode.pivot))) F.T.faceCut(); /* the cut was aimed when the flight began, from far away: aim it again from where the camera has landed */ const t0 = performance.now(), tries = [350, 1100, 2000, 3200, 4500]; let k = 0; const again = () => { if (cam.A !== F || fly || lastInput > t0 + 200 || !(infoState && infoState.node === id)) return; thClearView(F, id, k >= 1); if (++k < tries.length) setTimeout(again, tries[k] - tries[k - 1]); }; /* every time: the picking trees of a crowd are built in idle time, so an early look can miss what is in front */ setTimeout(again, tries[0]); }); camHold = F;
   F.ready.then(() => {
     const T = F.T; if (!T) return;
-    if (t.part && !t.one && fly && fly.frame === F) {   // the meshes had not arrived when the flight began: now one instance, or one piece, can be chosen
+    if (t.part && !t.one && !t.own && fly && fly.frame === F) {   // the meshes had not arrived when the flight began: now one instance, or one piece, can be chosen
       const x = thPlacement(t.def, t.pl), r = t.inst ? thRepInstance(t.def, t.pl, t.part) : t.part.mesh && t.part.lod !== 'far' ? thRepPiece(t.def, t.part) : null;
       if (r) { fly.p.copy(thLocalToFrame(t.def, t.pl, r.p)); fly.Dg = thOneD(t.def, x, t.part, r.size); t.p = fly.p.clone(); t.one = true; if (F.opts.ground) { const dv = cam.dir.clone(); convertD(dv, cam.A, F); dv.normalize(); const y0 = dv.y; fly.Dg = thAboveGround(F, fly.p, fly.Dg, dv); if (dv.y !== y0) look(dv); } F.spawnHold = fly.Dg; }
     }

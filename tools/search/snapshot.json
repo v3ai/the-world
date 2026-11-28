@@ -1036,6 +1036,2109 @@
 "node": "eye_r"
 }
 ],
+"flies": {
+"action_potential": 0,
+"active_filters": 0,
+"active_load": 0,
+"adc_basics": 0,
+"adders_arithmetic": 1,
+"adipocyte": 0,
+"adipose_tissue": 0,
+"adrenal_glands": 1,
+"algorithms_complexity": 0,
+"aliasing": 0,
+"alu_design": 1,
+"alveoli": 1,
+"amp_specs": 0,
+"amygdala": 1,
+"analog_modulation": 0,
+"antenna_arrays": 0,
+"antenna_fundamentals": 1,
+"aorta": 1,
+"aortic_valve": 1,
+"artery": 0,
+"assembly_language": 0,
+"astrocyte": 0,
+"at_atom": 0,
+"at_cloud_sizes": 0,
+"at_configuration": 0,
+"at_el_Ac": 0,
+"at_el_Ag": 0,
+"at_el_Al": 0,
+"at_el_Am": 0,
+"at_el_Ar": 0,
+"at_el_As": 0,
+"at_el_At": 0,
+"at_el_Au": 0,
+"at_el_B": 0,
+"at_el_Ba": 0,
+"at_el_Be": 0,
+"at_el_Bh": 0,
+"at_el_Bi": 0,
+"at_el_Bk": 0,
+"at_el_Br": 0,
+"at_el_C": 0,
+"at_el_Ca": 0,
+"at_el_Cd": 0,
+"at_el_Ce": 0,
+"at_el_Cf": 0,
+"at_el_Cl": 0,
+"at_el_Cm": 0,
+"at_el_Cn": 0,
+"at_el_Co": 0,
+"at_el_Cr": 0,
+"at_el_Cs": 0,
+"at_el_Cu": 0,
+"at_el_Db": 0,
+"at_el_Ds": 0,
+"at_el_Dy": 0,
+"at_el_Er": 0,
+"at_el_Es": 0,
+"at_el_Eu": 0,
+"at_el_F": 0,
+"at_el_Fe": 0,
+"at_el_Fl": 0,
+"at_el_Fm": 0,
+"at_el_Fr": 0,
+"at_el_Ga": 0,
+"at_el_Gd": 0,
+"at_el_Ge": 0,
+"at_el_H": 0,
+"at_el_He": 0,
+"at_el_Hf": 0,
+"at_el_Hg": 0,
+"at_el_Ho": 0,
+"at_el_Hs": 0,
+"at_el_I": 0,
+"at_el_In": 0,
+"at_el_Ir": 0,
+"at_el_K": 0,
+"at_el_Kr": 0,
+"at_el_La": 0,
+"at_el_Li": 0,
+"at_el_Lr": 0,
+"at_el_Lu": 0,
+"at_el_Lv": 0,
+"at_el_Mc": 0,
+"at_el_Md": 0,
+"at_el_Mg": 0,
+"at_el_Mn": 0,
+"at_el_Mo": 0,
+"at_el_Mt": 0,
+"at_el_N": 0,
+"at_el_Na": 0,
+"at_el_Nb": 0,
+"at_el_Nd": 0,
+"at_el_Ne": 0,
+"at_el_Nh": 0,
+"at_el_Ni": 0,
+"at_el_No": 0,
+"at_el_Np": 0,
+"at_el_O": 0,
+"at_el_Og": 0,
+"at_el_Os": 0,
+"at_el_P": 0,
+"at_el_Pa": 0,
+"at_el_Pb": 0,
+"at_el_Pd": 0,
+"at_el_Pm": 0,
+"at_el_Po": 0,
+"at_el_Pr": 0,
+"at_el_Pt": 0,
+"at_el_Pu": 0,
+"at_el_Ra": 0,
+"at_el_Rb": 0,
+"at_el_Re": 0,
+"at_el_Rf": 0,
+"at_el_Rg": 0,
+"at_el_Rh": 0,
+"at_el_Rn": 0,
+"at_el_Ru": 0,
+"at_el_S": 0,
+"at_el_Sb": 0,
+"at_el_Sc": 0,
+"at_el_Se": 0,
+"at_el_Sg": 0,
+"at_el_Si": 0,
+"at_el_Sm": 0,
+"at_el_Sn": 0,
+"at_el_Sr": 0,
+"at_el_Ta": 0,
+"at_el_Tb": 0,
+"at_el_Tc": 0,
+"at_el_Te": 0,
+"at_el_Th": 0,
+"at_el_Ti": 0,
+"at_el_Tl": 0,
+"at_el_Tm": 0,
+"at_el_Ts": 0,
+"at_el_U": 0,
+"at_el_V": 0,
+"at_el_W": 0,
+"at_el_Xe": 0,
+"at_el_Y": 0,
+"at_el_Yb": 0,
+"at_el_Zn": 0,
+"at_el_Zr": 0,
+"at_interpretations": 0,
+"at_ions": 0,
+"at_isotopes": 0,
+"at_model_bohr": 0,
+"at_models": 0,
+"at_orbital": 0,
+"at_probability_current": 0,
+"at_quantum_numbers": 0,
+"at_spectra": 0,
+"at_spin_pauli": 0,
+"at_superposition": 0,
+"at_trends": 0,
+"at_wavefunction": 0,
+"at_zeff": 0,
+"atomic_structure_ee": 0,
+"av_node": 1,
+"band_pass_filter": 0,
+"basal_ganglia": 1,
+"batteries_electrochem": 1,
+"battery_storage_systems": 1,
+"bee_abdomen": 1,
+"bee_air_sacs": 1,
+"bee_antenna": 1,
+"bee_antenna_cleaner": 1,
+"bee_brain": 1,
+"bee_chitin": 0,
+"bee_colony": 0,
+"bee_compound_eye": 1,
+"bee_crop": 1,
+"bee_cuticle": 0,
+"bee_facet": 0,
+"bee_flight": 0,
+"bee_flight_fibre": 0,
+"bee_flight_muscles": 1,
+"bee_foot": 1,
+"bee_hairs": 1,
+"bee_hamuli": 1,
+"bee_head": 1,
+"bee_heart": 1,
+"bee_hindgut": 1,
+"bee_honey": 0,
+"bee_hypopharyngeal_gland": 1,
+"bee_leg": 1,
+"bee_lifespan": 0,
+"bee_malpighian": 1,
+"bee_mandibles": 1,
+"bee_midgut": 1,
+"bee_mitochondria": 0,
+"bee_mushroom_bodies": 1,
+"bee_nasonov": 1,
+"bee_nectar": 0,
+"bee_nerve_cord": 1,
+"bee_ocelli": 1,
+"bee_oesophagus": 1,
+"bee_ommatidium": 0,
+"bee_other_muscles": 1,
+"bee_ovaries": 1,
+"bee_photoreceptor": 0,
+"bee_pollen_basket": 1,
+"bee_pollen_load": 1,
+"bee_proboscis": 1,
+"bee_proventriculus": 1,
+"bee_rhabdom": 0,
+"bee_spiracles": 1,
+"bee_sting": 1,
+"bee_thorax": 1,
+"bee_tracheae": 1,
+"bee_venom_sac": 1,
+"bee_vision": 0,
+"bee_waggle_dance": 0,
+"bee_wax_glands": 1,
+"bee_wing_hinge": 1,
+"bee_wings": 1,
+"bench_power_supply": 0,
+"beta_cell": 0,
+"biceps_brachii": 1,
+"biliary_tree": 1,
+"bio_acid_base_organic": 1,
+"bio_acid_base_physiology": 1,
+"bio_acids_bases_ph": 1,
+"bio_actin_intermediate": 0,
+"bio_action_potential_channels": 0,
+"bio_active_site_induced_fit": 1,
+"bio_active_transport": 0,
+"bio_acyl_substitution": 1,
+"bio_adaptive_radiation": 1,
+"bio_advanced_endocrinology": 1,
+"bio_algae_green_origin": 1,
+"bio_alleles_genotype": 1,
+"bio_allostery": 1,
+"bio_amino_acid_catabolism": 1,
+"bio_amino_acids": 1,
+"bio_animal_features": 1,
+"bio_animal_form_scaling": 0,
+"bio_animal_phys": 0,
+"bio_anova": 0,
+"bio_antibiotic_resistance": 1,
+"bio_antibiotics": 1,
+"bio_antibody_diversity": 0,
+"bio_antigen_presentation_mhc": 0,
+"bio_apoptosis": 1,
+"bio_arachnids_crustaceans": 1,
+"bio_archaea": 1,
+"bio_astrobiology": 1,
+"bio_atoms_isotopes": 1,
+"bio_atp_energy_coupling": 1,
+"bio_autonomic_reflexes": 1,
+"bio_autophagy": 0,
+"bio_axis_symmetry_breaking": 1,
+"bio_b_cells_antibodies": 0,
+"bio_bacterial_diversity": 1,
+"bio_bacterial_structure": 1,
+"bio_bacteriophages": 1,
+"bio_bayesian_inference_bio": 0,
+"bio_behavior_proximate_ultimate": 1,
+"bio_beta_oxidation": 1,
+"bio_biochem": 0,
+"bio_biodiversity_crisis": 1,
+"bio_bioethics_society": 0,
+"bio_biofilms_quorum": 1,
+"bio_biogeochemical_cycles_concept": 1,
+"bio_biogeography_island": 1,
+"bio_bioinformatics_advanced": 1,
+"bio_bioinformatics_data_analysis": 0,
+"bio_biomes": 1,
+"bio_biophysics_elective": 1,
+"bio_biostats": 0,
+"bio_blast_databases": 0,
+"bio_blood_pressure_control": 1,
+"bio_brain_organization": 1,
+"bio_bryophytes_seedless": 1,
+"bio_buffers": 1,
+"bio_bulk_transport": 0,
+"bio_calibration_standard_curves": 0,
+"bio_calvin_cycle": 1,
+"bio_cancer_gene_regulation": 1,
+"bio_cancer_hallmarks": 1,
+"bio_cancer_immunotherapy": 0,
+"bio_carbon_chemistry": 1,
+"bio_carbonyl_chemistry": 1,
+"bio_cell_biology": 0,
+"bio_cell_culture_aseptic": 0,
+"bio_cell_cycle": 1,
+"bio_cell_cycle_control": 1,
+"bio_cell_junctions": 0,
+"bio_cell_size_limits": 1,
+"bio_cell_theory": 1,
+"bio_cell_wall_ecm": 0,
+"bio_central_dogma": 1,
+"bio_centrifugation_separation": 0,
+"bio_chaperones_proteostasis": 1,
+"bio_characteristics_life": 1,
+"bio_chem_life": 0,
+"bio_chemiosmosis_atp_synthase": 1,
+"bio_chi_square_tests": 0,
+"bio_chirality": 1,
+"bio_chloroplasts_plastids": 1,
+"bio_chromatin_packaging": 1,
+"bio_chromatin_remodeling_histone_code": 1,
+"bio_chromosomal_aberrations": 1,
+"bio_chromosome_theory": 1,
+"bio_cleavage_blastula": 1,
+"bio_climate_change_biology": 1,
+"bio_cofactors_coenzymes": 1,
+"bio_community_structure": 1,
+"bio_comparative_circulation": 1,
+"bio_comparative_digestion": 0,
+"bio_comparative_human_genomics": 1,
+"bio_comparative_respiration": 0,
+"bio_competition_predation": 1,
+"bio_complement_system": 0,
+"bio_confidence_intervals": 0,
+"bio_conformations": 1,
+"bio_conservation_genomics": 1,
+"bio_conservation_strategies": 1,
+"bio_countercurrent_exchange": 1,
+"bio_covalent_regulation": 1,
+"bio_crispr_cas9": 1,
+"bio_crop_domestication": 1,
+"bio_cytokines_chemokines": 0,
+"bio_cytokinesis_prokaryotic_division": 1,
+"bio_descriptive_statistics": 0,
+"bio_deuterostome_protostome": 1,
+"bio_development": 0,
+"bio_developmental_signaling": 1,
+"bio_diffusion_osmosis": 1,
+"bio_dihybrid_assortment": 0,
+"bio_disaccharides": 1,
+"bio_distributions_biology": 0,
+"bio_diversity": 0,
+"bio_dna_damage_repair": 1,
+"bio_dna_fingerprinting_blotting": 0,
+"bio_dna_structure": 1,
+"bio_dominance_extensions": 1,
+"bio_drift_flow_selection_pop": 1,
+"bio_echinoderms_chordates": 1,
+"bio_ecology": 0,
+"bio_ecology_scope": 1,
+"bio_ecosystem_services": 1,
+"bio_ecosystem_stability": 1,
+"bio_electives": 0,
+"bio_electrolytes_ions": 1,
+"bio_electron_microscopy": 0,
+"bio_electron_shells": 1,
+"bio_electron_transport_chain": 1,
+"bio_emerging_viruses": 1,
+"bio_endocrine_comparative": 0,
+"bio_endosymbiosis": 1,
+"bio_energy_budgets_nutrition": 0,
+"bio_entomology_insects": 1,
+"bio_enzyme_catalysis": 1,
+"bio_enzyme_conditions": 0,
+"bio_enzyme_inhibition": 1,
+"bio_epidemic_modeling": 0,
+"bio_epidemiology": 0,
+"bio_epigenetics": 1,
+"bio_epistasis_pleiotropy": 1,
+"bio_eukaryotic_gene_regulation": 1,
+"bio_evidence_for_evolution": 1,
+"bio_evolution": 0,
+"bio_evolution_misconceptions": 0,
+"bio_evolution_of_flight": 1,
+"bio_excretion_nitrogen": 1,
+"bio_exercise_physiology": 0,
+"bio_experimental_basics": 0,
+"bio_experimental_design_stats": 0,
+"bio_experimental_evolution": 1,
+"bio_exponential_logistic_growth": 1,
+"bio_facilitated_transport": 0,
+"bio_fatty_acid_synthesis": 1,
+"bio_fatty_acids_fats": 1,
+"bio_fermentation": 1,
+"bio_fertilization": 0,
+"bio_field_methods": 1,
+"bio_fischer_cyclic_sugars": 1,
+"bio_fishes_amphibians": 1,
+"bio_flow_cytometry": 0,
+"bio_fluid_mosaic": 0,
+"bio_fluorescence_microscopy": 0,
+"bio_food_webs_energy_flow": 1,
+"bio_foundations": 0,
+"bio_functional_groups": 1,
+"bio_fungal_ecology": 1,
+"bio_fungi_basics": 1,
+"bio_gastrulation_germ_layers": 1,
+"bio_gel_electrophoresis": 1,
+"bio_gene_therapy": 1,
+"bio_genetic_code": 1,
+"bio_genetic_counseling_screening": 1,
+"bio_genetic_screens": 1,
+"bio_genetics": 0,
+"bio_genetics_probability": 0,
+"bio_genome_assembly": 1,
+"bio_genome_organization": 1,
+"bio_genomics": 0,
+"bio_geologic_time": 1,
+"bio_gfp_reporters": 1,
+"bio_gibbs_free_energy": 1,
+"bio_gluconeogenesis": 1,
+"bio_glycoconjugates": 0,
+"bio_glycolysis": 1,
+"bio_gmo_transgenics": 1,
+"bio_gpcr_signaling": 0,
+"bio_gwas": 1,
+"bio_hardy_weinberg": 1,
+"bio_hearing_chemosense": 1,
+"bio_hematopoiesis": 1,
+"bio_hemoglobin_cooperativity": 1,
+"bio_history_of_biology": 0,
+"bio_homeostasis_concept": 0,
+"bio_horizontal_gene_transfer": 1,
+"bio_hox_developmental_genes": 1,
+"bio_human_evolution": 1,
+"bio_human_microbiome": 0,
+"bio_human_prenatal_development": 1,
+"bio_hypersensitivity_autoimmunity": 0,
+"bio_hypothesis_testing": 0,
+"bio_immune_memory_clonal": 0,
+"bio_immuno": 0,
+"bio_immunoassays": 0,
+"bio_immunodeficiency_transplant": 0,
+"bio_inbreeding_conservation_genetics": 1,
+"bio_innate_immunity": 0,
+"bio_ionic_covalent": 1,
+"bio_isomers": 1,
+"bio_kin_selection_behavior_evo": 1,
+"bio_krebs_cycle": 1,
+"bio_lab": 0,
+"bio_lab_notebook_reports": 0,
+"bio_lab_safety_biosafety": 0,
+"bio_lac_operon": 1,
+"bio_leaf_structure_gas_exchange": 1,
+"bio_learning_social_behavior": 1,
+"bio_levels_organization": 1,
+"bio_lichens_fungal_biotech": 1,
+"bio_life_history_regulation": 1,
+"bio_light_microscopy": 0,
+"bio_light_reactions": 1,
+"bio_lineweaver_burk": 0,
+"bio_linkage_mapping": 1,
+"bio_literature_scientific_writing": 0,
+"bio_locomotion_skeletons": 0,
+"bio_lophotrochozoans": 1,
+"bio_macroevolution_evodevo": 1,
+"bio_macromolecule_synthesis": 1,
+"bio_mammals_primates": 1,
+"bio_marine_biology": 1,
+"bio_mass_extinctions": 1,
+"bio_matrix_population_models": 0,
+"bio_meiosis_variation": 1,
+"bio_membrane_lipids": 1,
+"bio_membrane_potential": 0,
+"bio_mendel_laws": 1,
+"bio_metabolic_integration": 1,
+"bio_metabolic_regulation": 1,
+"bio_metabolism_overview": 1,
+"bio_metagenomics": 1,
+"bio_metapopulations_human_growth": 1,
+"bio_michaelis_menten": 1,
+"bio_microbial_control": 0,
+"bio_microbial_ecology_elective": 1,
+"bio_microbial_growth": 1,
+"bio_microbial_metabolism": 1,
+"bio_microbiology": 0,
+"bio_microtubules_motors": 0,
+"bio_migration_navigation": 1,
+"bio_mitochondrial_genome": 0,
+"bio_model_organisms": 1,
+"bio_mole_molarity": 0,
+"bio_molecular": 0,
+"bio_molecular_clock": 1,
+"bio_monosaccharides": 1,
+"bio_morphogens_gradients": 1,
+"bio_multiple_testing_pvalues": 0,
+"bio_mutations": 1,
+"bio_natural_selection": 1,
+"bio_nematodes_arthropods": 1,
+"bio_nervous_disorders": 1,
+"bio_neuro": 0,
+"bio_neuro_methods": 1,
+"bio_neuron_glia": 0,
+"bio_neurulation_organogenesis": 1,
+"bio_neutral_theory_drift": 1,
+"bio_ngs": 1,
+"bio_noncoding_rna": 1,
+"bio_noncovalent_forces": 1,
+"bio_nuclear_organization": 0,
+"bio_nuclear_receptors": 1,
+"bio_nucleophile_electrophile": 1,
+"bio_nucleotides": 1,
+"bio_ode_models_biology": 0,
+"bio_organoids_regeneration": 1,
+"bio_orgchem": 0,
+"bio_origin_of_life": 1,
+"bio_osmoregulation": 1,
+"bio_oxygen_transport_diving": 1,
+"bio_parasites_helminths": 1,
+"bio_pathogenesis": 1,
+"bio_pcr": 1,
+"bio_pedigree_analysis": 0,
+"bio_pentose_phosphate_pathway": 1,
+"bio_peptide_bond": 1,
+"bio_pharmacology_adme": 1,
+"bio_phloem_transport": 1,
+"bio_phosphoryl_transfer": 1,
+"bio_photosynthesis_overview": 1,
+"bio_photosynthetic_adaptations": 1,
+"bio_phylogenetic_methods": 1,
+"bio_phylogeny_cladistics": 1,
+"bio_pipetting_solutions": 0,
+"bio_plant_body_tissues": 1,
+"bio_plant_development_flower": 1,
+"bio_plant_embryogenesis_note": 1,
+"bio_plant_hormones": 1,
+"bio_plant_nutrition_soil": 1,
+"bio_plant_pathogens_defense": 1,
+"bio_plant_polyploidy": 1,
+"bio_plant_reproduction": 1,
+"bio_plant_responses": 1,
+"bio_plant_secondary_metabolites": 1,
+"bio_plant_stress_drought": 1,
+"bio_plants": 0,
+"bio_polarity_hbonds": 1,
+"bio_pollination_networks": 1,
+"bio_polysaccharides": 1,
+"bio_population_genetics": 1,
+"bio_population_structure": 1,
+"bio_post_transcriptional_control": 1,
+"bio_primary_production_decomposition": 1,
+"bio_processes": 0,
+"bio_prokaryote_eukaryote": 1,
+"bio_protein_analysis": 0,
+"bio_protein_folding": 1,
+"bio_protein_structure": 1,
+"bio_protein_targeting_secretory": 0,
+"bio_proteomics_omics": 0,
+"bio_protists": 1,
+"bio_punnett_squares": 0,
+"bio_pyruvate_oxidation": 1,
+"bio_quantitative_traits": 1,
+"bio_reaction_equilibrium": 0,
+"bio_reaction_kinetics": 0,
+"bio_recombinant_expression": 1,
+"bio_recombination_transposons": 1,
+"bio_redox_biology": 1,
+"bio_redox_organic": 1,
+"bio_regression_correlation": 0,
+"bio_replication_machinery": 1,
+"bio_reproduction_strategies": 0,
+"bio_reptiles_birds": 1,
+"bio_research_ethics": 0,
+"bio_resonance_aromatic": 1,
+"bio_restriction_cloning": 1,
+"bio_retroviruses_hiv": 0,
+"bio_riboswitches_ribozymes": 1,
+"bio_rna_processing": 1,
+"bio_rna_types": 1,
+"bio_rna_world_luca": 1,
+"bio_roots_mycorrhiza": 1,
+"bio_rtk_cascades": 0,
+"bio_sampling_clt": 0,
+"bio_sanger_sequencing": 1,
+"bio_scientific_method": 1,
+"bio_second_messengers": 1,
+"bio_seed_plants": 1,
+"bio_selection_modes": 1,
+"bio_sensory_transduction": 0,
+"bio_sequence_alignment": 0,
+"bio_sex_determination_development": 1,
+"bio_sex_linkage": 1,
+"bio_sexual_selection": 1,
+"bio_signaling_overview": 0,
+"bio_single_gene_disorders": 1,
+"bio_sleep_circadian": 1,
+"bio_soil_ecology": 1,
+"bio_solutions_concentration": 1,
+"bio_speciation_mechanisms": 1,
+"bio_species_concepts": 1,
+"bio_spectrophotometry": 0,
+"bio_spectroscopy_structure": 0,
+"bio_spemann_induction": 1,
+"bio_sponges_cnidarians": 1,
+"bio_stem_cells_differentiation": 0,
+"bio_steroids_terpenoids": 1,
+"bio_substitution_elimination": 1,
+"bio_succession_disturbance": 1,
+"bio_symbiosis": 1,
+"bio_synapse_neurotransmitters": 0,
+"bio_synaptic_plasticity_memory": 1,
+"bio_synthetic_biology": 1,
+"bio_systems_biology_networks": 0,
+"bio_t_cell_immunity": 0,
+"bio_t_tests": 0,
+"bio_taxonomy_intro": 1,
+"bio_telomeres_senescence": 1,
+"bio_themes_of_life": 0,
+"bio_thermo_laws": 1,
+"bio_thermoregulation_animals": 1,
+"bio_torpor_hibernation": 1,
+"bio_toxicology": 1,
+"bio_transcription_eukaryotic": 1,
+"bio_transcription_prokaryotic": 1,
+"bio_transcriptomics": 1,
+"bio_translation_regulation_ptm": 0,
+"bio_translation_steps": 0,
+"bio_trna_translation_machinery": 0,
+"bio_twin_family_studies": 1,
+"bio_ubiquitin_proteasome": 1,
+"bio_vaccines": 0,
+"bio_viral_life_cycles": 1,
+"bio_viroids_prions": 1,
+"bio_virology_advanced": 1,
+"bio_viruses_structure": 1,
+"bio_vision_photoreception": 1,
+"bio_water_properties": 1,
+"bio_water_transport": 1,
+"bio_western_blot_elisa_protocols": 0,
+"bio_x_inactivation_imprinting": 1,
+"bio_zoology_taxonomy_methods": 1,
+"biology_degree": 0,
+"biomedical_instrumentation": 0,
+"bjt_amplifiers": 0,
+"bjt_biasing": 0,
+"bjt_physics_deep": 0,
+"bjt_regions": 0,
+"bjt_small_signal": 0,
+"bjt_switch_node": 0,
+"bladder": 1,
+"block_diagrams_mason": 0,
+"blood": 0,
+"blood_clotting": 0,
+"blood_tissue": 0,
+"blood_vessels": 1,
+"bode_nyquist_margins": 0,
+"bonding_materials": 0,
+"bone_marrow": 1,
+"bone_remodeling": 0,
+"bone_tissue": 0,
+"boolean_algebra_digital": 0,
+"boost_buckboost": 0,
+"boulder": 1,
+"boulder_debris": 1,
+"brain": 1,
+"brainstem": 1,
+"breadboarding": 0,
+"breast": 1,
+"breathing": 0,
+"broad_ligament": 1,
+"bronchi": 1,
+"bronchioles": 1,
+"bronchopulmonary_segment": 0,
+"buck_converter": 0,
+"buck_converter_node": 1,
+"c_language": 0,
+"cache_memory": 1,
+"calvin_cycle_process": 1,
+"can_bus": 0,
+"capacitance_physics": 0,
+"capacitor_ee": 1,
+"capillary": 0,
+"carbon_cycle_process": 1,
+"cardiac_cycle": 0,
+"cardiac_muscle_tissue": 0,
+"cardiac_veins": 1,
+"cardiomyocyte": 0,
+"cardiovascular_system": 0,
+"carotid_arteries": 1,
+"carrier_statistics": 0,
+"cartilage_tissue": 0,
+"cell_adipocyte": 0,
+"cell_adipocyte_droplet": 0,
+"cell_adipocyte_nucleus": 0,
+"cell_alveolar_macrophage": 0,
+"cell_alveolar_macrophage_phagosome": 0,
+"cell_alveolar_macrophage_pseudopod": 0,
+"cell_animal_cell_generic": 0,
+"cell_animal_cell_generic_cytosol": 0,
+"cell_animal_cell_generic_nucleolus": 0,
+"cell_apocrine_cell_dog": 0,
+"cell_apocrine_granule_dog": 0,
+"cell_apocrine_microvilli_dog": 0,
+"cell_astrocyte": 0,
+"cell_astrocyte_endfoot": 0,
+"cell_bipolar_cell_dog": 0,
+"cell_bipolar_dog_axon": 0,
+"cell_bipolar_dog_dendrite": 0,
+"cell_bipolar_dog_terminal": 0,
+"cell_bowman_gland_cell_dog": 0,
+"cell_bowman_gland_cell_dog_granule": 0,
+"cell_cardiomyocyte": 0,
+"cell_cardiomyocyte_disc": 0,
+"cell_chondrocyte": 0,
+"cell_chondrocyte_lacuna": 0,
+"cell_choroid_cells_dog": 0,
+"cell_choroid_cells_dog_melanosome": 0,
+"cell_cone_cell_dog": 0,
+"cell_cone_outer_segment_dog": 0,
+"cell_cone_pedicle_dog": 0,
+"cell_corneal_basal_cell": 0,
+"cell_corneal_endothelial_cell": 0,
+"cell_corneal_endothelial_junctions": 0,
+"cell_corneal_endothelial_pump": 0,
+"cell_corneal_epithelial_cell": 0,
+"cell_corneal_epithelial_junctions": 0,
+"cell_corneal_keratocyte": 0,
+"cell_corneal_surface_cell": 0,
+"cell_corneocyte": 0,
+"cell_corneocyte_envelope": 0,
+"cell_corneocyte_keratin": 0,
+"cell_corneocyte_lipids": 0,
+"cell_dog_desmosome": 0,
+"cell_dog_lamellar_body": 0,
+"cell_endothelial_caveola": 0,
+"cell_endothelial_cell": 0,
+"cell_endothelial_glycocalyx": 0,
+"cell_endothelial_junction": 0,
+"cell_enterocyte": 0,
+"cell_enterocyte_brush_border": 0,
+"cell_enterocyte_glycocalyx": 0,
+"cell_enterocyte_tight_junction": 0,
+"cell_fibroblast": 0,
+"cell_fibroblast_golgi": 0,
+"cell_fibroblast_nucleus": 0,
+"cell_hair_matrix_cell_dog": 0,
+"cell_hepatocyte": 0,
+"cell_keratinocyte_dog": 0,
+"cell_keratocyte_crystallins": 0,
+"cell_keratocyte_process": 0,
+"cell_kidney_dct_cell": 0,
+"cell_kidney_pct_brush_border": 0,
+"cell_kidney_pct_cell": 0,
+"cell_lining_surface_cell": 0,
+"cell_lymphocyte_b": 0,
+"cell_lymphocyte_b_receptor": 0,
+"cell_lymphocyte_t": 0,
+"cell_lymphocyte_t_microvilli": 0,
+"cell_lymphocyte_t_tcr": 0,
+"cell_macrophage": 0,
+"cell_macrophage_lysosome": 0,
+"cell_macrophage_nucleus": 0,
+"cell_macrophage_surface": 0,
+"cell_mast_cell": 0,
+"cell_mast_cell_granule": 0,
+"cell_mast_cell_surface": 0,
+"cell_membrane": 0,
+"cell_motor_axon": 0,
+"cell_motor_axon_dog": 0,
+"cell_motor_axon_dog_myelin": 0,
+"cell_motor_axon_dog_node": 0,
+"cell_motor_axon_dog_terminal": 0,
+"cell_motor_dendrite": 0,
+"cell_neuron_motor": 0,
+"cell_neutrophil": 0,
+"cell_neutrophil_granules": 0,
+"cell_neutrophil_nucleus": 0,
+"cell_node_of_ranvier": 0,
+"cell_olfactory_basal_cell_dog": 0,
+"cell_olfactory_hemidesmosome": 0,
+"cell_olfactory_neuron_dog": 0,
+"cell_olfactory_neuron_dog_axon": 0,
+"cell_olfactory_neuron_dog_dendrite": 0,
+"cell_osteocyte": 0,
+"cell_platelet": 0,
+"cell_platelet_alpha_granules": 0,
+"cell_platelet_canalicular": 0,
+"cell_platelet_dense_granules": 0,
+"cell_platelet_marginal_band": 0,
+"cell_red_blood_cell_dog": 0,
+"cell_red_blood_cell_dog_haemoglobin": 0,
+"cell_retinal_ganglion_cell_dog": 0,
+"cell_retinal_ganglion_cell_dog_axon": 0,
+"cell_retinal_ganglion_cell_dog_dendrites": 0,
+"cell_rpe_apical_processes": 0,
+"cell_rpe_cell_dog": 0,
+"cell_rpe_melanosome": 0,
+"cell_rpe_tight_junction": 0,
+"cell_sebocyte_dog": 0,
+"cell_sebocyte_droplet": 0,
+"cell_skeletal_muscle_fibre_dog": 0,
+"cell_smf_dog_nucleus": 0,
+"cell_smf_dog_sarcomere": 0,
+"cell_smooth_muscle_cell": 0,
+"cell_smooth_muscle_filaments": 0,
+"cell_sustentacular_cell_dog": 0,
+"cell_sustentacular_cell_dog_junctions": 0,
+"cell_sustentacular_cell_dog_microvilli": 0,
+"cell_sustentacular_cell_dog_wrapping": 0,
+"cell_tapetal_cell_dog": 0,
+"cell_tapetal_rodlet_dog": 0,
+"cell_tenocyte": 0,
+"cell_tenocyte_junction": 0,
+"cell_tenocyte_processes": 0,
+"cell_type2_lamellar_body": 0,
+"cell_type2_pneumocyte": 0,
+"cellular_respiration": 0,
+"cerebellum": 1,
+"cerebral_cortex": 1,
+"cervical_spine": 1,
+"cervix": 1,
+"chip_fabrication": 0,
+"chondrocyte": 0,
+"clavicle_l": 1,
+"clavicle_r": 1,
+"clippers_clampers": 0,
+"cmos_inverter": 1,
+"cmos_logic_gates": 1,
+"coccyx": 1,
+"collecting_duct": 1,
+"combinatorics_ee": 0,
+"compact_bone": 1,
+"comparator_node": 0,
+"complex_numbers": 0,
+"complex_power": 0,
+"computer_networks_iot": 0,
+"cone_cell": 0,
+"connective_tissue_loose": 0,
+"contour_integration": 0,
+"controllability_observability": 0,
+"convolution": 0,
+"core_alu": 1,
+"core_branch_predictor": 1,
+"core_decode": 1,
+"core_fetch": 1,
+"core_l1_cache": 1,
+"core_pipeline": 1,
+"core_registers": 1,
+"cornea": 1,
+"cornea_bowman": 0,
+"cornea_descemet": 0,
+"cornea_endothelium": 0,
+"cornea_epithelium": 0,
+"cornea_keratocyte": 0,
+"cornea_layers_scene": 0,
+"cornea_stroma": 0,
+"coronary_arteries": 1,
+"corpus_callosum": 1,
+"coulombs_law_ee": 0,
+"cpu_core": 1,
+"crispr_editing_process": 1,
+"crystal_structure_ee": 1,
+"current_divider": 0,
+"current_mirror": 0,
+"current_resistance_physics": 0,
+"cytoskeleton": 0,
+"dac_basics": 0,
+"damping_regimes": 0,
+"data_structures": 0,
+"datapath_control": 1,
+"dc_capillary": 0,
+"dc_elastic": 0,
+"dc_fibre": 0,
+"dc_fibril": 0,
+"dc_ground": 0,
+"dc_machines": 0,
+"dc_tenocyte": 0,
+"dct_basolateral_folds": 0,
+"dct_ncc_carrier": 0,
+"dct_sodium_potassium_pump": 0,
+"deltoid": 1,
+"dense_connective_scene": 0,
+"dense_connective_tissue": 0,
+"dependent_sources": 0,
+"deposition_processes": 0,
+"derivative": 0,
+"dermis": 1,
+"determinants": 0,
+"device_drivers": 0,
+"diaphragm": 1,
+"differential_amp": 0,
+"differentiator_node": 0,
+"digestion": 0,
+"digestive_system": 0,
+"digital_control": 0,
+"digital_modulation": 1,
+"diode_models": 0,
+"dipole_antennas": 1,
+"dirac_delta": 0,
+"distal_tubule": 1,
+"distribution_transformer": 0,
+"divergence_curl": 0,
+"divergence_theorem": 0,
+"dna_replication": 1,
+"dna_replication_process": 1,
+"dog": 1,
+"dog_arteries": 1,
+"dog_axons": 1,
+"dog_baculum": 1,
+"dog_basal": 1,
+"dog_bladder": 1,
+"dog_bowman": 1,
+"dog_brain": 1,
+"dog_bronchi": 1,
+"dog_bulbs": 1,
+"dog_bulla": 1,
+"dog_carpus": 1,
+"dog_caudal": 1,
+"dog_cervical": 1,
+"dog_choroid": 1,
+"dog_claws": 1,
+"dog_coat": 1,
+"dog_coat_group": 1,
+"dog_cochlea": 1,
+"dog_cone": 1,
+"dog_cornea": 1,
+"dog_costal": 1,
+"dog_dewclaw": 1,
+"dog_diaphragm": 1,
+"dog_ear": 1,
+"dog_ear_canal": 1,
+"dog_eardrum": 1,
+"dog_esophagus": 1,
+"dog_eye": 1,
+"dog_femur": 1,
+"dog_fill": 1,
+"dog_follicle": 1,
+"dog_fur": 1,
+"dog_gait": 1,
+"dog_gland": 1,
+"dog_heart": 1,
+"dog_humerus": 1,
+"dog_iris": 1,
+"dog_kidneys": 1,
+"dog_la": 1,
+"dog_large_intestine": 1,
+"dog_larynx": 1,
+"dog_lens": 1,
+"dog_liver": 1,
+"dog_lumbar": 1,
+"dog_lungs": 1,
+"dog_lv": 1,
+"dog_m_adductors": 1,
+"dog_m_back_extensors": 1,
+"dog_m_biceps": 1,
+"dog_m_biceps_femoris": 1,
+"dog_m_brachiocephalicus": 1,
+"dog_m_chest_wall": 1,
+"dog_m_deltoid": 1,
+"dog_m_external_oblique": 1,
+"dog_m_face_muscles": 1,
+"dog_m_fore_extensors": 1,
+"dog_m_fore_flexors": 1,
+"dog_m_fore_tendons": 1,
+"dog_m_gastrocnemius": 1,
+"dog_m_gluteals": 1,
+"dog_m_hamstrings": 1,
+"dog_m_hind_tendons": 1,
+"dog_m_latissimus": 1,
+"dog_m_masseter": 1,
+"dog_m_neck_dorsal": 1,
+"dog_m_neck_ventral": 1,
+"dog_m_pectorals": 1,
+"dog_m_quadriceps": 1,
+"dog_m_rectus_abdominis": 1,
+"dog_m_shin_muscles": 1,
+"dog_m_supraspinatus": 1,
+"dog_m_tail_muscles": 1,
+"dog_m_temporalis": 1,
+"dog_m_tensor": 1,
+"dog_m_trapezius": 1,
+"dog_m_triceps": 1,
+"dog_mandible": 1,
+"dog_metacarpals": 1,
+"dog_metatarsals": 1,
+"dog_muscle_fibre": 1,
+"dog_muscle_scene": 1,
+"dog_muscles": 1,
+"dog_nerves_fore": 1,
+"dog_nerves_hind": 1,
+"dog_nmj": 1,
+"dog_nose": 1,
+"dog_olfactory_epithelium": 1,
+"dog_optic": 1,
+"dog_organs": 1,
+"dog_osn": 1,
+"dog_pads": 1,
+"dog_patella": 1,
+"dog_pelvis": 1,
+"dog_phalanges": 1,
+"dog_ra": 1,
+"dog_radius_ulna": 1,
+"dog_retina": 1,
+"dog_retina_scene": 1,
+"dog_ribs": 1,
+"dog_rod": 1,
+"dog_rpe": 1,
+"dog_rv": 1,
+"dog_sacrum": 1,
+"dog_scapula": 1,
+"dog_sclera": 1,
+"dog_skeleton": 1,
+"dog_skin_dermis": 1,
+"dog_skin_epidermis": 1,
+"dog_skin_scene": 1,
+"dog_skull": 1,
+"dog_small_intestine": 1,
+"dog_spinal_cord": 1,
+"dog_spleen": 1,
+"dog_sternum": 1,
+"dog_stomach": 1,
+"dog_sustentacular": 1,
+"dog_tapetal_cells": 1,
+"dog_tapetum": 1,
+"dog_tarsus": 1,
+"dog_teeth": 1,
+"dog_thoracic": 1,
+"dog_tibia": 1,
+"dog_tongue": 1,
+"dog_trachea": 1,
+"dog_turb_olf": 1,
+"dog_turb_resp": 1,
+"dog_undercoat": 1,
+"dog_vagus": 1,
+"dog_valves": 1,
+"dog_veins": 1,
+"dog_vitreous": 1,
+"doping_implantation": 0,
+"doping_pn_material": 1,
+"drift_diffusion_ee": 0,
+"dsp_applications": 0,
+"dtft_dft": 0,
+"ee_architecture": 0,
+"ee_circuits": 0,
+"ee_comm": 0,
+"ee_control": 0,
+"ee_devices": 0,
+"ee_digital": 0,
+"ee_dsp": 0,
+"ee_electives": 0,
+"ee_electronics": 0,
+"ee_em": 0,
+"ee_labs": 0,
+"ee_math": 0,
+"ee_physics": 0,
+"ee_power": 0,
+"ee_programming": 0,
+"ee_signals": 0,
+"egg_cell": 0,
+"eigen": 0,
+"electric_potential_ee": 0,
+"electric_power_grid": 0,
+"electrical_basics": 0,
+"electrical_engineering": 0,
+"electrostatics_dielectrics": 0,
+"embedded_c": 0,
+"emi_emc": 0,
+"endocrine_system": 0,
+"endometrium": 0,
+"endoplasmic_reticulum": 0,
+"energy_bands_ee": 1,
+"energy_momentum": 0,
+"enterocyte": 0,
+"epidermis": 1,
+"epithelial_tissue": 0,
+"error_analysis": 0,
+"error_correcting_codes": 1,
+"esophagus": 1,
+"estimation_theory": 0,
+"etching_process": 0,
+"euler_formula": 0,
+"ev_motor_control": 0,
+"expectation_variance": 0,
+"external_obliques": 0,
+"extraocular_muscles": 1,
+"eye_l": 1,
+"eye_r": 1,
+"fa_button": 1,
+"fa_cap": 1,
+"fa_cap_flesh": 1,
+"fa_chitin": 0,
+"fa_cut_half": 1,
+"fa_cuticle": 1,
+"fa_ecm": 1,
+"fa_expanding": 1,
+"fa_gill_inside": 1,
+"fa_gills": 1,
+"fa_hartig": 0,
+"fa_host_root": 1,
+"fa_hypha": 0,
+"fa_mantle": 0,
+"fa_mycelium": 1,
+"fa_poisoning": 0,
+"fa_ring": 1,
+"fa_spores": 0,
+"fa_stipe": 1,
+"fa_toxins": 0,
+"fa_trade": 1,
+"fa_volva": 1,
+"fa_warts": 1,
+"fa_ways_of_life": 0,
+"fabrication_lithography": 0,
+"fabrication_overview": 0,
+"faraday_lenz": 0,
+"fault_analysis": 0,
+"feedback_optocoupler": 0,
+"feedback_stability_margins": 0,
+"femur_l": 1,
+"femur_r": 1,
+"fft_algorithm": 0,
+"fiber_optics_photonics": 0,
+"fibroblast": 0,
+"field_solvers": 0,
+"finfet_transistor": 1,
+"finite_state_machines": 0,
+"fir_filters": 0,
+"fixed_vs_float": 0,
+"flash_memory": 1,
+"flip_flops": 0,
+"flyback_transformer": 0,
+"foot_bones_l": 1,
+"foot_bones_r": 1,
+"forearm_muscles": 1,
+"fourier_math": 0,
+"fourier_series_ee": 0,
+"fourier_transform_ee": 0,
+"fovea": 1,
+"frequency_response_bode": 0,
+"frontal_lobe": 1,
+"function_generator": 0,
+"gallbladder": 1,
+"gastric_pits": 1,
+"gastrocnemius": 1,
+"gastrulation_process": 1,
+"gauss_law_ee": 0,
+"generator": 0,
+"glomerulus": 1,
+"gluteus_maximus": 1,
+"glycolysis_process": 1,
+"golgi_apparatus": 0,
+"gpio": 0,
+"gradient_directional": 0,
+"graph_theory_ee": 0,
+"grass_anther": 1,
+"grass_auricle": 1,
+"grass_base_growth": 0,
+"grass_below_ground": 0,
+"grass_blade": 1,
+"grass_blade_under": 1,
+"grass_blade_upper": 1,
+"grass_bulliform": 1,
+"grass_bundle": 1,
+"grass_bundle_sheath": 1,
+"grass_c3_c4": 0,
+"grass_crown": 1,
+"grass_culm": 1,
+"grass_dead_leaf": 1,
+"grass_epidermis": 1,
+"grass_filament": 1,
+"grass_fructan": 0,
+"grass_glume": 1,
+"grass_growth_zone": 1,
+"grass_guard_cell": 0,
+"grass_hay_fever": 0,
+"grass_lawn": 0,
+"grass_leaf_primordium": 0,
+"grass_lemma": 1,
+"grass_ligule": 1,
+"grass_lodicule": 1,
+"grass_meristem": 1,
+"grass_mesophyll": 1,
+"grass_monocot": 0,
+"grass_node": 1,
+"grass_ovary": 1,
+"grass_palea": 1,
+"grass_plant": 1,
+"grass_pollen": 0,
+"grass_rachis": 1,
+"grass_root_cap": 0,
+"grass_root_hairs": 1,
+"grass_root_tip": 1,
+"grass_roots": 1,
+"grass_sclerenchyma": 1,
+"grass_sheath": 1,
+"grass_silica_body": 1,
+"grass_silica_defence": 0,
+"grass_soil": 1,
+"grass_spike": 0,
+"grass_spikelet": 1,
+"grass_stigma": 1,
+"grass_stoma": 1,
+"grass_subsidiary_cell": 0,
+"grass_tiller": 0,
+"grass_tillering": 0,
+"grass_wind_pollination": 0,
+"greens_theorem": 0,
+"grid_renewables_smart": 0,
+"growth_plate": 1,
+"hair_follicle": 1,
+"hamstrings": 1,
+"hand_bones_l": 1,
+"hand_bones_r": 1,
+"hardware_security": 0,
+"hc_capillary": 0,
+"hc_chondrocyte": 0,
+"hc_fibroblast": 0,
+"hc_group": 0,
+"hc_lacuna": 0,
+"hc_matrix": 0,
+"hc_perichondrium": 0,
+"hc_scene": 0,
+"hdl_design_flow": 0,
+"hdl_verilog_vhdl": 0,
+"heart": 1,
+"hepatocyte": 0,
+"high_pass_filter": 0,
+"hippocampus": 1,
+"hormone_signaling": 0,
+"how_a_phone_charges": 0,
+"how_a_photo_is_taken": 0,
+"how_a_transistor_switches": 0,
+"how_touchscreen_senses": 0,
+"how_wifi_sends_data": 0,
+"human_body": 0,
+"humerus_l": 1,
+"humerus_r": 1,
+"hyoid": 1,
+"hypodermis": 1,
+"hypothalamus": 1,
+"i2c_bus": 0,
+"ic_layout_verification": 0,
+"iir_filters": 0,
+"image_video_processing": 1,
+"immune_response": 0,
+"impedance_admittance": 0,
+"impedance_matching": 0,
+"inductance_physics": 0,
+"induction_motor": 0,
+"inductor_ee": 1,
+"information_entropy_capacity": 0,
+"instruction_execution": 0,
+"instrumentation_amp": 0,
+"integral_ftc": 0,
+"integration_techniques": 0,
+"integrator_node": 0,
+"integumentary_system": 0,
+"interfacing_displays": 0,
+"interfacing_motors": 0,
+"interfacing_sensors": 1,
+"interrupts": 0,
+"interventricular_septum": 1,
+"intervertebral_discs": 1,
+"intro_programming": 0,
+"inverting_amp_node": 0,
+"iris": 1,
+"isa_risc_cisc": 1,
+"karnaugh_maps": 0,
+"kcl": 0,
+"keratinocyte": 0,
+"kidney_cortex_arterioles": 0,
+"kidney_cortex_brush": 0,
+"kidney_cortex_capsule": 0,
+"kidney_cortex_dct": 0,
+"kidney_cortex_pct": 0,
+"kidney_cortex_peritubular": 0,
+"kidney_cortex_scene": 0,
+"kidney_cortex_tuft": 0,
+"kidney_l": 1,
+"kidney_r": 1,
+"knee_cartilage": 1,
+"knee_ligaments": 1,
+"krebs_cycle_process": 1,
+"kvl": 0,
+"lab_electrical_safety": 0,
+"lab_reports_data": 0,
+"lactiferous_ducts": 1,
+"laplace_circuit_analysis": 0,
+"laplace_math": 0,
+"laplace_signals": 0,
+"large_intestine": 1,
+"larynx": 1,
+"lasers_semiconductor": 0,
+"latches": 0,
+"latissimus_dorsi": 1,
+"lcf_adipocyte": 0,
+"lcf_adipocyte_nucleus": 0,
+"lcf_capillary": 0,
+"lcf_collagen": 0,
+"lcf_elastic": 0,
+"lcf_fibroblast": 0,
+"lcf_lipid_droplet": 0,
+"lcf_macrophage": 0,
+"lcf_mast": 0,
+"lcf_mast_granule": 0,
+"lcf_rbc": 0,
+"lcf_scene": 0,
+"lead_lag_compensators": 0,
+"led_photodiode": 1,
+"left_atrium": 1,
+"left_ventricle": 1,
+"lens": 1,
+"li_cell": 1,
+"licell_al_foil": 1,
+"licell_anode": 1,
+"licell_cathode": 1,
+"licell_cu_foil": 1,
+"licell_electrolyte": 1,
+"licell_electrons": 1,
+"licell_graphite": 0,
+"licell_ion_shuttle": 1,
+"licell_lco": 0,
+"licell_pcm": 1,
+"licell_plating": 1,
+"licell_pouch": 1,
+"licell_sei": 1,
+"licell_separator": 1,
+"licell_solid_state": 0,
+"licell_stack": 1,
+"licell_tabs": 1,
+"lichen_on_rock": 1,
+"ligaments_of_uterus": 1,
+"limits_continuity": 0,
+"linear_regulators": 1,
+"lining_coating_granule": 0,
+"liver": 1,
+"liver_lobule": 1,
+"liver_segments": 0,
+"logic_adder": 1,
+"logic_analyzer": 0,
+"logic_boolean_math": 0,
+"logic_gate_nand": 1,
+"logic_gates": 1,
+"long_bone": 0,
+"loop_of_henle": 1,
+"low_pass_filter": 0,
+"low_power_design": 0,
+"lti_properties": 0,
+"lumbar_spine": 1,
+"lung_alveolar_capillary": 0,
+"lung_alveolar_macrophage": 0,
+"lung_alveoli_scene": 0,
+"lung_alveolus": 0,
+"lung_blood_air_barrier": 0,
+"lung_bronchiole": 0,
+"lung_l": 1,
+"lung_r": 1,
+"lung_red_cell": 0,
+"lung_septum": 0,
+"lung_type1_cell": 0,
+"lung_type2_cell": 0,
+"lymph_nodes": 0,
+"lymphatic_immune_system": 0,
+"lymphatic_vessels": 0,
+"lymphocyte_b": 0,
+"lymphocyte_t": 0,
+"lysosome": 0,
+"machine_learning_engineers": 1,
+"macrophage": 0,
+"magnetic_circuits": 0,
+"magnetic_fields_forces": 1,
+"magnetostatics_materials": 0,
+"mammary_lobes": 1,
+"mandible": 1,
+"matlab_python_sim": 0,
+"matrices_systems": 0,
+"matrix_decompositions": 0,
+"max_power_transfer": 0,
+"maxwell_equations": 0,
+"mcu_adc_dac": 0,
+"mcu_architecture": 1,
+"measurement_error": 0,
+"mechanics_kinematics": 0,
+"medical_devices": 0,
+"meiosis_process": 1,
+"melanocyte": 0,
+"memory_hierarchy": 1,
+"memory_rom_ram": 1,
+"mesh_analysis": 0,
+"microbiome": 0,
+"miller_effect": 0,
+"mimo_beamforming": 1,
+"mitochondrion": 0,
+"mitosis": 0,
+"mitral_valve": 1,
+"model_man": 0,
+"model_woman": 0,
+"modulation_basics": 0,
+"mosfet_amplifiers": 0,
+"mosfet_biasing": 0,
+"mosfet_iv": 0,
+"mosfet_physics_deep": 1,
+"mosfet_physics_ee": 1,
+"mosfet_switch_node": 0,
+"motor_drives": 0,
+"mouth": 1,
+"mouth_pharynx": 0,
+"multimeter": 0,
+"multiple_integrals": 0,
+"multiplexing_access": 0,
+"multirate_processing": 0,
+"multistage_amps": 0,
+"muscle_contraction": 0,
+"muscular_system": 0,
+"mutual_inductance": 0,
+"muxes_decoders": 0,
+"myometrium": 0,
+"nanotech_mems": 1,
+"natural_selection_process": 1,
+"negative_feedback_ee": 0,
+"nephron": 1,
+"nervous_system": 0,
+"nervous_tissue": 0,
+"networking_osi_tcpip": 0,
+"neural_accelerator_hw": 1,
+"neuromuscular_junction": 0,
+"neuron": 0,
+"neutrophil": 0,
+"nipple_areola": 1,
+"nitrogen_cycle_process": 1,
+"nodal_analysis": 0,
+"noise_modeling": 0,
+"noise_snr_ber": 0,
+"non_inverting_amp_node": 0,
+"nose_airway": 0,
+"notch_filter": 0,
+"nucleus": 0,
+"number_systems": 0,
+"numerical_integration": 0,
+"oak_acorn": 1,
+"oak_bark": 1,
+"oak_bark_cork_cambium": 0,
+"oak_bark_crushed_sieve": 0,
+"oak_bark_first_wood": 0,
+"oak_bark_phellem": 0,
+"oak_bark_phelloderm": 0,
+"oak_bark_phloem_fibres": 0,
+"oak_bark_phloem_parenchyma": 0,
+"oak_bark_ray": 0,
+"oak_bark_scene": 0,
+"oak_bark_sieve_tube": 0,
+"oak_bark_vascular_cambium": 0,
+"oak_branches": 1,
+"oak_cambium": 1,
+"oak_cork": 0,
+"oak_ecosystem": 0,
+"oak_english": 1,
+"oak_growth": 0,
+"oak_growth_rings": 1,
+"oak_heartwood": 1,
+"oak_leaf": 1,
+"oak_leaf_epidermis": 0,
+"oak_leaf_palisade": 0,
+"oak_leaf_spongy": 0,
+"oak_leaf_stoma": 0,
+"oak_leaf_vein": 0,
+"oak_lifespan": 0,
+"oak_lignin_cellulose": 0,
+"oak_mycorrhiza": 1,
+"oak_phloem": 1,
+"oak_pith_rays": 1,
+"oak_root_hairs": 1,
+"oak_roots": 1,
+"oak_sapwood": 1,
+"oak_trunk": 1,
+"oak_twigs_buds": 1,
+"oak_water_lift": 0,
+"occipital_lobe": 1,
+"ode_first_order": 0,
+"ode_second_order": 0,
+"ode_solvers": 0,
+"ode_systems": 0,
+"ohms_law_node": 0,
+"omentum": 1,
+"opamp_ideal": 0,
+"opamp_nonideal": 0,
+"optic_nerve": 1,
+"optics_basics": 0,
+"optoelectronic_devices": 1,
+"oscillators_ee": 1,
+"oscilloscope": 0,
+"osteoblast": 0,
+"osteoclast": 0,
+"osteocyte": 0,
+"osteocyte_canaliculus": 0,
+"osteocyte_lacuna": 0,
+"output_stages": 1,
+"ovaries": 1,
+"oxidation_process": 0,
+"oxidative_phosphorylation_process": 0,
+"pancreas": 1,
+"pancreatic_islets": 1,
+"parathyroid_glands": 0,
+"parietal_lobe": 1,
+"park_bee": 1,
+"park_bird": 1,
+"park_cloud": 0,
+"park_flower": 1,
+"park_ground": 0,
+"park_mushroom": 1,
+"park_pond": 1,
+"park_scene": 0,
+"park_sky": 0,
+"park_sun": 0,
+"partial_derivatives": 0,
+"patella_l": 1,
+"patella_r": 1,
+"pcb_design": 1,
+"pcr_process": 1,
+"pde_intro": 0,
+"pectoralis_major": 1,
+"pelvis": 1,
+"per_unit_system": 0,
+"periosteum": 1,
+"peripheral_nerves": 0,
+"peroxisome": 0,
+"phasors_math": 0,
+"phone_antenna": 1,
+"phone_battery": 1,
+"phone_camera": 1,
+"phone_charger_port": 1,
+"phone_crystal_osc": 1,
+"phone_display": 1,
+"phone_flash": 1,
+"phone_modem": 1,
+"phone_passives": 1,
+"phone_pcb": 1,
+"phone_pmic": 1,
+"phone_ram": 1,
+"phone_rf_frontend": 1,
+"phone_sensors": 1,
+"phone_soc": 1,
+"phone_speaker": 1,
+"phone_touchscreen": 1,
+"phone_vibration_motor": 1,
+"phone_wifi_bt": 1,
+"photodetectors_solar": 1,
+"photoelectric_effect": 0,
+"photonic_integrated_circuits": 0,
+"photosynthesis_light_process": 1,
+"pid_controller": 0,
+"pineal_gland": 1,
+"pipelining_hazards": 1,
+"pituitary_gland": 1,
+"plane_waves": 0,
+"platelet": 0,
+"pn_junction_ee": 0,
+"pn_junction_physics": 0,
+"pole_placement": 0,
+"poles_zeros": 0,
+"pond_bacteria": 1,
+"pond_bank": 1,
+"pond_chlamydomonas": 1,
+"pond_daphnia": 1,
+"pond_daphnia_antennae": 1,
+"pond_daphnia_eggs": 1,
+"pond_daphnia_gut": 1,
+"pond_daphnia_head": 1,
+"pond_daphnia_heart": 1,
+"pond_daphnia_limbs": 1,
+"pond_detritus": 1,
+"pond_diatom": 1,
+"pond_dragonfly_larva": 1,
+"pond_drop": 1,
+"pond_duckweed": 1,
+"pond_food_web": 1,
+"pond_gas_bubbles": 1,
+"pond_green_water": 1,
+"pond_hornwort": 1,
+"pond_iris": 1,
+"pond_iris_flower": 1,
+"pond_iris_rhizome": 1,
+"pond_larva_abdomen": 1,
+"pond_larva_head": 1,
+"pond_larva_legs": 1,
+"pond_larva_mask": 1,
+"pond_larva_thorax": 1,
+"pond_leaf_litter": 1,
+"pond_leg_hairs": 1,
+"pond_life_cycles": 1,
+"pond_methanogens": 1,
+"pond_mud": 1,
+"pond_mud_bacteria": 1,
+"pond_mud_grains": 1,
+"pond_mud_oxygen": 1,
+"pond_oxygen": 1,
+"pond_oxygen_day_night": 1,
+"pond_paramecium": 1,
+"pond_rotifer": 1,
+"pond_skater": 1,
+"pond_skater_legs": 1,
+"pond_snail": 1,
+"pond_snail_body": 1,
+"pond_snail_senses": 1,
+"pond_stones": 1,
+"pond_stratification": 1,
+"pond_surface": 1,
+"pond_surface_film": 1,
+"pond_tadpole": 1,
+"pond_tadpole_legs": 1,
+"pond_tadpole_tail": 1,
+"pond_volvox": 1,
+"pond_water": 1,
+"power_factor_node": 0,
+"power_flow_analysis": 0,
+"power_generation": 0,
+"power_grid_delivery": 0,
+"power_plant": 0,
+"power_semiconductors": 0,
+"power_transformers": 0,
+"programmable_logic": 0,
+"protection_relays_breakers": 0,
+"protein_synthesis": 0,
+"proximal_tubule": 1,
+"pulmonary_valve": 1,
+"quadriceps": 1,
+"quantization_effects": 0,
+"quantum_computing_hardware": 0,
+"quantum_intro": 0,
+"quine_mccluskey": 0,
+"radar_systems": 0,
+"radius_ulna_l": 1,
+"radius_ulna_r": 1,
+"random_processes": 0,
+"random_variables": 0,
+"rc_transient": 0,
+"rectifier_bridge": 0,
+"rectifiers": 0,
+"rectifiers_inverters": 0,
+"rectus_abdominis": 1,
+"rectus_femoris": 1,
+"red_blood_cell": 0,
+"reflection_refraction": 0,
+"registers_counters": 1,
+"renal_cortex": 1,
+"renal_medulla": 1,
+"renal_pelvis": 1,
+"rep_cmg": 1,
+"rep_dntp": 1,
+"rep_fen1": 1,
+"rep_fidelity": 1,
+"rep_fork_partners": 1,
+"rep_ligase": 1,
+"rep_okazaki": 1,
+"rep_pcna": 1,
+"rep_pol_alpha_primase": 1,
+"rep_pol_delta": 1,
+"rep_pol_epsilon": 1,
+"rep_rfc": 1,
+"rep_rna_primer": 1,
+"rep_rpa": 1,
+"rep_template": 1,
+"rep_topo1": 1,
+"reproductive_system": 0,
+"resonance_q": 1,
+"respiratory_system": 0,
+"retina": 1,
+"rf_amplifiers": 1,
+"rf_mixers_filters": 1,
+"ribcage": 1,
+"ribosome": 0,
+"right_atrium": 1,
+"right_ventricle": 1,
+"rl_transient_node": 0,
+"rlc_transient": 0,
+"rms_average_power": 0,
+"rn_achene": 1,
+"rn_acris": 1,
+"rn_anther": 1,
+"rn_anther_wall": 0,
+"rn_basal_leaf": 1,
+"rn_bud": 1,
+"rn_carotenoid": 1,
+"rn_carpel": 1,
+"rn_cellulose": 1,
+"rn_embryo_sac": 1,
+"rn_filament": 1,
+"rn_flower": 1,
+"rn_fruit": 1,
+"rn_fruit_development": 0,
+"rn_gloss": 1,
+"rn_hairs": 1,
+"rn_leaf_epidermis": 0,
+"rn_nectar": 1,
+"rn_nectary": 1,
+"rn_ovule": 1,
+"rn_petal": 1,
+"rn_petal_epidermis": 0,
+"rn_petal_mesophyll": 0,
+"rn_poison": 0,
+"rn_pollen_grain": 0,
+"rn_pollen_sac": 1,
+"rn_pollination": 0,
+"rn_receptacle": 1,
+"rn_roots": 1,
+"rn_sepal": 1,
+"rn_stamen": 0,
+"rn_starch": 1,
+"rn_starch_layer": 0,
+"rn_stem": 1,
+"rn_stem_leaf": 1,
+"rn_stock": 1,
+"rn_stoma": 0,
+"rn_style_stigma": 1,
+"robin": 1,
+"robin_air_sacs": 1,
+"robin_alula": 1,
+"robin_back": 1,
+"robin_barb": 1,
+"robin_barbule": 1,
+"robin_belly": 1,
+"robin_bill": 1,
+"robin_bone_scene": 1,
+"robin_bone_strut": 1,
+"robin_bone_wall": 1,
+"robin_brachial": 1,
+"robin_brain": 1,
+"robin_breast": 1,
+"robin_breathing": 1,
+"robin_bronchus": 1,
+"robin_canal": 1,
+"robin_carpometacarpus": 1,
+"robin_caudal": 1,
+"robin_cervical": 1,
+"robin_choroid": 1,
+"robin_cloaca": 1,
+"robin_compass": 1,
+"robin_cornea": 1,
+"robin_coverts": 1,
+"robin_crown": 1,
+"robin_cryptochrome": 1,
+"robin_digits": 1,
+"robin_dinosaur": 1,
+"robin_eye": 1,
+"robin_eye_ring": 1,
+"robin_eye_sclera": 1,
+"robin_eyeballs": 1,
+"robin_face": 1,
+"robin_feather_scene": 1,
+"robin_femur": 1,
+"robin_fibula": 1,
+"robin_fill": 1,
+"robin_flank": 1,
+"robin_flight": 1,
+"robin_flight_muscle_scene": 1,
+"robin_furcula": 1,
+"robin_gizzard": 1,
+"robin_grey": 1,
+"robin_heart": 1,
+"robin_hollow_bones": 1,
+"robin_hooklet": 1,
+"robin_humerus": 1,
+"robin_intestines": 1,
+"robin_iris": 1,
+"robin_jaw_muscle": 1,
+"robin_keratin": 1,
+"robin_kidneys": 1,
+"robin_la": 1,
+"robin_labia": 1,
+"robin_leg_ankle": 1,
+"robin_leg_bones": 1,
+"robin_leg_claws": 1,
+"robin_leg_hallux": 1,
+"robin_leg_shin": 1,
+"robin_leg_tarsus": 1,
+"robin_leg_toes": 1,
+"robin_lens": 1,
+"robin_lifespan": 1,
+"robin_liver": 1,
+"robin_lungs": 1,
+"robin_lv": 1,
+"robin_mandible": 1,
+"robin_migration": 1,
+"robin_mito": 1,
+"robin_muscle_fibre": 1,
+"robin_muscles": 1,
+"robin_nape": 1,
+"robin_neck_muscles": 1,
+"robin_night_song": 1,
+"robin_nostrils": 1,
+"robin_oesophagus": 1,
+"robin_optic_lobes": 1,
+"robin_optic_nerve": 1,
+"robin_optic_nerves": 1,
+"robin_organs": 1,
+"robin_osteocyte": 1,
+"robin_pancreas": 1,
+"robin_pecten": 1,
+"robin_pectoralis": 1,
+"robin_pelvis": 1,
+"robin_perching": 1,
+"robin_peripheral_nerves": 1,
+"robin_pessulus": 1,
+"robin_photoreceptor": 1,
+"robin_pigment": 1,
+"robin_pigment_granule": 1,
+"robin_prim": 1,
+"robin_proventriculus": 1,
+"robin_pygostyle": 1,
+"robin_ra": 1,
+"robin_rach": 1,
+"robin_radius": 1,
+"robin_rectum": 1,
+"robin_retina": 1,
+"robin_retina_scene": 1,
+"robin_ribs": 1,
+"robin_rump": 1,
+"robin_rv": 1,
+"robin_sac_abd": 1,
+"robin_sac_ant": 1,
+"robin_sac_cervical": 1,
+"robin_sac_interclav": 1,
+"robin_sac_post": 1,
+"robin_sc_tendon": 1,
+"robin_sciatic": 1,
+"robin_scleral_ring": 1,
+"robin_sec": 1,
+"robin_shank_muscles": 1,
+"robin_shoulder_girdle": 1,
+"robin_skeleton": 1,
+"robin_skin": 1,
+"robin_skull": 1,
+"robin_song": 1,
+"robin_spinal_cord": 1,
+"robin_spleen": 1,
+"robin_sternum": 1,
+"robin_supracoracoideus": 1,
+"robin_synsacrum": 1,
+"robin_syr_muscles": 1,
+"robin_syr_rings": 1,
+"robin_syrinx": 1,
+"robin_tail": 1,
+"robin_tail_coverts": 1,
+"robin_tail_muscles": 1,
+"robin_tarsometatarsus": 1,
+"robin_temperature": 1,
+"robin_tendon": 1,
+"robin_territory": 1,
+"robin_tert": 1,
+"robin_thigh_muscles": 1,
+"robin_thoracic": 1,
+"robin_tibiotarsus": 1,
+"robin_toe_bones": 1,
+"robin_trachea": 1,
+"robin_tympaniform": 1,
+"robin_ulna": 1,
+"robin_uncinate": 1,
+"robin_upper_jaw": 1,
+"robin_vagus": 1,
+"robin_vent": 1,
+"robin_vitreous": 1,
+"robin_wing": 1,
+"robin_wing_muscles": 1,
+"robotics_mechatronics": 0,
+"rock_grains": 0,
+"rod_cell": 0,
+"root_finding": 0,
+"root_locus": 0,
+"rotation_torque": 0,
+"routh_hurwitz": 0,
+"rtos": 0,
+"s_parameters_rf": 0,
+"sa_node": 1,
+"sacrum": 1,
+"salivary_glands": 1,
+"sampling_theorem": 0,
+"sanger_ngs_sequencing_process": 1,
+"sarcomere": 0,
+"scapula_l": 1,
+"scapula_r": 1,
+"schmitt_trigger_node": 0,
+"sequences_series": 0,
+"series_parallel": 0,
+"short_channel_effects": 1,
+"si_units_ee": 0,
+"signal_transduction_process": 0,
+"signals_basics": 0,
+"silicon_channel": 1,
+"simple_columnar_epithelium": 0,
+"simple_squamous_epithelium": 0,
+"simulation_tools": 0,
+"sinusoids_ac": 0,
+"skeletal_muscle_fiber": 0,
+"skeletal_muscle_tissue": 0,
+"skeletal_system": 0,
+"skin": 1,
+"skin_effect": 0,
+"skull": 1,
+"sm_antimatter": 0,
+"sm_asymptotic_freedom": 0,
+"sm_beta_decay": 0,
+"sm_beyond": 0,
+"sm_bottom": 1,
+"sm_charm": 1,
+"sm_colour_confinement": 0,
+"sm_conservation_laws": 0,
+"sm_deep_inelastic": 0,
+"sm_down": 1,
+"sm_electron": 1,
+"sm_feynman_diagrams": 0,
+"sm_generations": 0,
+"sm_gluon": 1,
+"sm_gravity": 0,
+"sm_hadrons": 0,
+"sm_higgs": 1,
+"sm_higgs_mechanism": 0,
+"sm_how_we_know": 0,
+"sm_interactions": 0,
+"sm_muon": 1,
+"sm_neutrino_oscillation": 0,
+"sm_neutron": 0,
+"sm_nu_e": 1,
+"sm_nu_mu": 1,
+"sm_nu_tau": 1,
+"sm_overview": 1,
+"sm_photon": 1,
+"sm_proton": 1,
+"sm_proton_mass_origin": 0,
+"sm_quantum_fields": 0,
+"sm_residual_strong": 0,
+"sm_spin_statistics": 0,
+"sm_strange": 1,
+"sm_strong_force": 0,
+"sm_tau": 1,
+"sm_top": 1,
+"sm_up": 1,
+"sm_virtual_particles": 0,
+"sm_w_boson": 1,
+"sm_z_boson": 1,
+"small_intestine": 1,
+"smartphone": 1,
+"smith_chart": 0,
+"smooth_muscle_cell": 0,
+"smooth_muscle_tissue": 0,
+"smps_switching_supplies": 0,
+"soc_cache": 1,
+"soc_cpu_cluster": 1,
+"soc_gpu": 1,
+"soc_interconnect": 1,
+"soc_isp": 1,
+"soc_memory_controller": 1,
+"soc_npu": 1,
+"soil_air_pore": 1,
+"soil_bacteria": 1,
+"soil_beetle": 1,
+"soil_beetle_head": 1,
+"soil_beetle_legs": 1,
+"soil_block": 1,
+"soil_carbon": 1,
+"soil_cations": 1,
+"soil_cec": 1,
+"soil_clay": 1,
+"soil_coarse_root": 1,
+"soil_crumb": 1,
+"soil_crumbs": 1,
+"soil_darwin": 1,
+"soil_decomposition": 1,
+"soil_earthworm": 1,
+"soil_ecm_tips": 1,
+"soil_fine_roots": 1,
+"soil_flints": 1,
+"soil_formation": 1,
+"soil_geology": 1,
+"soil_handful": 1,
+"soil_horizon_a": 1,
+"soil_horizon_b": 1,
+"soil_horizon_c": 1,
+"soil_horizon_o": 1,
+"soil_humus": 1,
+"soil_hyphae": 1,
+"soil_litter": 1,
+"soil_mite": 1,
+"soil_nematode": 1,
+"soil_nitrate": 1,
+"soil_nitrogen": 1,
+"soil_pore_water": 1,
+"soil_pores": 1,
+"soil_profile": 1,
+"soil_sand": 1,
+"soil_silt": 1,
+"soil_springtail": 1,
+"soil_springtail_furca": 1,
+"soil_turf": 1,
+"soil_water_film": 1,
+"soil_woodlouse": 1,
+"soil_worm_brain": 1,
+"soil_worm_burrow": 1,
+"soil_worm_cast": 1,
+"soil_worm_circular": 1,
+"soil_worm_clitellum": 1,
+"soil_worm_coelom": 1,
+"soil_worm_crop": 1,
+"soil_worm_gizzard": 1,
+"soil_worm_head": 1,
+"soil_worm_hearts": 1,
+"soil_worm_intestine": 1,
+"soil_worm_longitudinal": 1,
+"soil_worm_movement": 1,
+"soil_worm_nerve": 1,
+"soil_worm_oesophagus": 1,
+"soil_worm_pharynx": 1,
+"soil_worm_segments": 1,
+"soil_worm_setae": 1,
+"soil_worm_vessels": 1,
+"solar_pv_systems": 0,
+"soldering": 0,
+"source_transformation": 0,
+"speciation_process": 1,
+"spectra_filtering": 0,
+"spectrum_analyzer": 0,
+"sperm": 0,
+"spi_bus": 0,
+"spinal_cord": 1,
+"spleen": 1,
+"spongy_bone": 1,
+"standing_waves_vswr": 0,
+"state_space": 0,
+"stem_cell": 0,
+"step_up_transformer": 0,
+"sternocleidomastoid": 1,
+"sternum": 1,
+"stokes_theorem": 0,
+"stomach": 1,
+"stratified_squamous_epithelium": 0,
+"substation": 0,
+"summing_amp_node": 0,
+"superposition": 0,
+"suspensory_ligaments_breast": 1,
+"sweat_gland": 1,
+"switching_mosfet": 0,
+"synapse": 0,
+"synaptic_transmission": 0,
+"synchronous_machines": 0,
+"synovial_joint": 0,
+"system_modeling": 0,
+"taylor_series": 0,
+"teeth": 1,
+"temporal_lobe": 1,
+"tendon": 0,
+"testes": 0,
+"thalamus": 1,
+"thermoregulation": 0,
+"thevenin_norton": 0,
+"thoracic_spine": 1,
+"three_phase": 0,
+"thymus": 1,
+"thyroid": 1,
+"tibia_fibula_l": 1,
+"tibia_fibula_r": 1,
+"time_domain_specs": 0,
+"timers_pwm": 0,
+"timing_analysis": 0,
+"tissue_igw_basal_lamina": 0,
+"tissue_igw_digestive_cell": 0,
+"tissue_igw_food": 0,
+"tissue_igw_microvilli": 0,
+"tissue_igw_muscle": 0,
+"tissue_igw_pm": 0,
+"tissue_igw_regenerative": 0,
+"tissue_igw_scene": 0,
+"tissue_igw_tracheole": 0,
+"tongue": 1,
+"trachea": 1,
+"transcription_process": 1,
+"transfer_function_ee": 0,
+"transformer_ideal": 0,
+"transitional_epithelium": 0,
+"transmission_distribution": 0,
+"transmission_line": 0,
+"transmission_lines": 1,
+"trapezius": 1,
+"triceps_brachii": 1,
+"tricuspid_valve": 1,
+"troubleshooting": 0,
+"two_port_networks": 0,
+"uart_serial": 0,
+"ureters": 1,
+"urethra": 0,
+"urinary_system": 0,
+"urine_formation": 0,
+"usb_c_charger": 0,
+"usb_protocol": 1,
+"uterine_tubes": 1,
+"uterine_vessels": 1,
+"uterovesical_pouch": 1,
+"uterus": 1,
+"vaccine_immunity_process": 0,
+"vagina": 1,
+"vector_analysis_em": 0,
+"vector_fields_line_integrals": 0,
+"vector_spaces": 0,
+"vectors_3d": 0,
+"vein": 0,
+"vena_cava": 1,
+"villi": 1,
+"viral_replication_process": 1,
+"virtual_memory": 0,
+"vision": 0,
+"vitreous_humor": 1,
+"vlsi_analog_ic": 0,
+"vlsi_digital_cmos": 1,
+"voltage_divider": 0,
+"wall_outlet": 0,
+"waveguides": 0,
+"waves_interference": 0,
+"wind_energy_systems": 0,
+"windowing_methods": 0,
+"wireless_5g6g": 1,
+"wireless_channels_fading": 0,
+"z_transform": 0,
+"zener_regulation": 0
+},
 "goto_near": {
 "thyroid": "larynx"
 },
@@ -1236,6 +3339,7 @@
 "side": true
 }
 ],
+"nodeIds": 2101,
 "nodes": {
 "adders_arithmetic": "tear",
 "adipose_tissue": "part",
@@ -1735,6 +3839,7 @@
 "digital_modulation": "tear",
 "dipole_antennas": "tear",
 "distal_tubule": "hotspot",
+"dna_replication": "place",
 "dna_replication_process": "place",
 "dog": "thing",
 "dog_arteries": "thing",
@@ -2149,6 +4254,22 @@
 "renal_cortex": "hotspot",
 "renal_medulla": "hotspot",
 "renal_pelvis": "hotspot",
+"rep_cmg": "place",
+"rep_dntp": "place",
+"rep_fen1": "place",
+"rep_fidelity": "place",
+"rep_fork_partners": "place",
+"rep_ligase": "place",
+"rep_okazaki": "place",
+"rep_pcna": "place",
+"rep_pol_alpha_primase": "place",
+"rep_pol_delta": "place",
+"rep_pol_epsilon": "place",
+"rep_rfc": "place",
+"rep_rna_primer": "place",
+"rep_rpa": "place",
+"rep_template": "place",
+"rep_topo1": "place",
 "resonance_q": "tear",
 "retina": "hotspot",
 "rf_amplifiers": "tear",
@@ -2559,6 +4680,2072 @@
 "sm_overview",
 "sm_proton"
 ],
+"thingIn": {
+"bee_abdomen": {
+"in": "park",
+"thing": "bee"
+},
+"bee_air_sacs": {
+"in": "park",
+"thing": "bee"
+},
+"bee_antenna": {
+"in": "park",
+"thing": "bee"
+},
+"bee_antenna_cleaner": {
+"in": "park",
+"thing": "bee"
+},
+"bee_brain": {
+"in": "park",
+"thing": "bee"
+},
+"bee_compound_eye": {
+"in": "park",
+"thing": "bee"
+},
+"bee_crop": {
+"in": "park",
+"thing": "bee"
+},
+"bee_flight_muscles": {
+"in": "park",
+"thing": "bee"
+},
+"bee_foot": {
+"in": "park",
+"thing": "bee"
+},
+"bee_hairs": {
+"in": "park",
+"thing": "bee"
+},
+"bee_hamuli": {
+"in": "park",
+"thing": "bee"
+},
+"bee_head": {
+"in": "park",
+"thing": "bee"
+},
+"bee_heart": {
+"in": "park",
+"thing": "bee"
+},
+"bee_hindgut": {
+"in": "park",
+"thing": "bee"
+},
+"bee_hypopharyngeal_gland": {
+"in": "park",
+"thing": "bee"
+},
+"bee_leg": {
+"in": "park",
+"thing": "bee"
+},
+"bee_malpighian": {
+"in": "park",
+"thing": "bee"
+},
+"bee_mandibles": {
+"in": "park",
+"thing": "bee"
+},
+"bee_midgut": {
+"in": "park",
+"thing": "bee"
+},
+"bee_mushroom_bodies": {
+"in": "park",
+"thing": "bee"
+},
+"bee_nasonov": {
+"in": "park",
+"thing": "bee"
+},
+"bee_nerve_cord": {
+"in": "park",
+"thing": "bee"
+},
+"bee_ocelli": {
+"in": "park",
+"thing": "bee"
+},
+"bee_oesophagus": {
+"in": "park",
+"thing": "bee"
+},
+"bee_other_muscles": {
+"in": "park",
+"thing": "bee"
+},
+"bee_ovaries": {
+"in": "park",
+"thing": "bee"
+},
+"bee_pollen_basket": {
+"in": "park",
+"thing": "bee"
+},
+"bee_pollen_load": {
+"in": "park",
+"thing": "bee"
+},
+"bee_proboscis": {
+"in": "park",
+"thing": "bee"
+},
+"bee_proventriculus": {
+"in": "park",
+"thing": "bee"
+},
+"bee_spiracles": {
+"in": "park",
+"thing": "bee"
+},
+"bee_sting": {
+"in": "park",
+"thing": "bee"
+},
+"bee_thorax": {
+"in": "park",
+"thing": "bee"
+},
+"bee_tracheae": {
+"in": "park",
+"thing": "bee"
+},
+"bee_venom_sac": {
+"in": "park",
+"thing": "bee"
+},
+"bee_wax_glands": {
+"in": "park",
+"thing": "bee"
+},
+"bee_wing_hinge": {
+"in": "park",
+"thing": "bee"
+},
+"bee_wings": {
+"in": "park",
+"thing": "bee"
+},
+"bio_bryophytes_seedless": {
+"in": "park",
+"thing": "boulder"
+},
+"bio_lichens_fungal_biotech": {
+"in": "park",
+"thing": "boulder"
+},
+"bio_phloem_transport": {
+"in": "park",
+"thing": "oak"
+},
+"bio_plant_nutrition_soil": {
+"in": "park",
+"thing": "oak"
+},
+"bio_soil_ecology": {
+"in": "park",
+"thing": "mushroom"
+},
+"bio_water_transport": {
+"in": "park",
+"thing": "oak"
+},
+"boulder": {
+"in": "park",
+"thing": "boulder"
+},
+"boulder_debris": {
+"in": "park",
+"thing": "boulder"
+},
+"dog": {
+"in": "park",
+"thing": "dog"
+},
+"dog_arteries": {
+"in": "park",
+"thing": "dog"
+},
+"dog_axons": {
+"in": "park",
+"thing": "dog"
+},
+"dog_baculum": {
+"in": "park",
+"thing": "dog"
+},
+"dog_basal": {
+"in": "park",
+"thing": "dog"
+},
+"dog_bladder": {
+"in": "park",
+"thing": "dog"
+},
+"dog_bowman": {
+"in": "park",
+"thing": "dog"
+},
+"dog_brain": {
+"in": "park",
+"thing": "dog"
+},
+"dog_bronchi": {
+"in": "park",
+"thing": "dog"
+},
+"dog_bulbs": {
+"in": "park",
+"thing": "dog"
+},
+"dog_bulla": {
+"in": "park",
+"thing": "dog"
+},
+"dog_carpus": {
+"in": "park",
+"thing": "dog"
+},
+"dog_caudal": {
+"in": "park",
+"thing": "dog"
+},
+"dog_cervical": {
+"in": "park",
+"thing": "dog"
+},
+"dog_choroid": {
+"in": "park",
+"thing": "dog"
+},
+"dog_claws": {
+"in": "park",
+"thing": "dog"
+},
+"dog_coat": {
+"in": "park",
+"thing": "dog"
+},
+"dog_coat_group": {
+"in": "park",
+"thing": "dog"
+},
+"dog_cochlea": {
+"in": "park",
+"thing": "dog"
+},
+"dog_cone": {
+"in": "park",
+"thing": "dog"
+},
+"dog_cornea": {
+"in": "park",
+"thing": "dog"
+},
+"dog_costal": {
+"in": "park",
+"thing": "dog"
+},
+"dog_dewclaw": {
+"in": "park",
+"thing": "dog"
+},
+"dog_diaphragm": {
+"in": "park",
+"thing": "dog"
+},
+"dog_ear": {
+"in": "park",
+"thing": "dog"
+},
+"dog_ear_canal": {
+"in": "park",
+"thing": "dog"
+},
+"dog_eardrum": {
+"in": "park",
+"thing": "dog"
+},
+"dog_esophagus": {
+"in": "park",
+"thing": "dog"
+},
+"dog_eye": {
+"in": "park",
+"thing": "dog"
+},
+"dog_femur": {
+"in": "park",
+"thing": "dog"
+},
+"dog_fill": {
+"in": "park",
+"thing": "dog"
+},
+"dog_follicle": {
+"in": "park",
+"thing": "dog"
+},
+"dog_fur": {
+"in": "park",
+"thing": "dog"
+},
+"dog_gait": {
+"in": "park",
+"thing": "dog"
+},
+"dog_gland": {
+"in": "park",
+"thing": "dog"
+},
+"dog_heart": {
+"in": "park",
+"thing": "dog"
+},
+"dog_humerus": {
+"in": "park",
+"thing": "dog"
+},
+"dog_iris": {
+"in": "park",
+"thing": "dog"
+},
+"dog_kidneys": {
+"in": "park",
+"thing": "dog"
+},
+"dog_la": {
+"in": "park",
+"thing": "dog"
+},
+"dog_large_intestine": {
+"in": "park",
+"thing": "dog"
+},
+"dog_larynx": {
+"in": "park",
+"thing": "dog"
+},
+"dog_lens": {
+"in": "park",
+"thing": "dog"
+},
+"dog_liver": {
+"in": "park",
+"thing": "dog"
+},
+"dog_lumbar": {
+"in": "park",
+"thing": "dog"
+},
+"dog_lungs": {
+"in": "park",
+"thing": "dog"
+},
+"dog_lv": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_adductors": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_back_extensors": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_biceps": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_biceps_femoris": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_brachiocephalicus": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_chest_wall": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_deltoid": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_external_oblique": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_face_muscles": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_fore_extensors": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_fore_flexors": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_fore_tendons": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_gastrocnemius": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_gluteals": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_hamstrings": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_hind_tendons": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_latissimus": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_masseter": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_neck_dorsal": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_neck_ventral": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_pectorals": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_quadriceps": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_rectus_abdominis": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_shin_muscles": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_supraspinatus": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_tail_muscles": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_temporalis": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_tensor": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_trapezius": {
+"in": "park",
+"thing": "dog"
+},
+"dog_m_triceps": {
+"in": "park",
+"thing": "dog"
+},
+"dog_mandible": {
+"in": "park",
+"thing": "dog"
+},
+"dog_metacarpals": {
+"in": "park",
+"thing": "dog"
+},
+"dog_metatarsals": {
+"in": "park",
+"thing": "dog"
+},
+"dog_muscle_fibre": {
+"in": "park",
+"thing": "dog"
+},
+"dog_muscle_scene": {
+"in": "park",
+"thing": "dog"
+},
+"dog_muscles": {
+"in": "park",
+"thing": "dog"
+},
+"dog_nerves_fore": {
+"in": "park",
+"thing": "dog"
+},
+"dog_nerves_hind": {
+"in": "park",
+"thing": "dog"
+},
+"dog_nmj": {
+"in": "park",
+"thing": "dog"
+},
+"dog_nose": {
+"in": "park",
+"thing": "dog"
+},
+"dog_olfactory_epithelium": {
+"in": "park",
+"thing": "dog"
+},
+"dog_optic": {
+"in": "park",
+"thing": "dog"
+},
+"dog_organs": {
+"in": "park",
+"thing": "dog"
+},
+"dog_osn": {
+"in": "park",
+"thing": "dog"
+},
+"dog_pads": {
+"in": "park",
+"thing": "dog"
+},
+"dog_patella": {
+"in": "park",
+"thing": "dog"
+},
+"dog_pelvis": {
+"in": "park",
+"thing": "dog"
+},
+"dog_phalanges": {
+"in": "park",
+"thing": "dog"
+},
+"dog_ra": {
+"in": "park",
+"thing": "dog"
+},
+"dog_radius_ulna": {
+"in": "park",
+"thing": "dog"
+},
+"dog_retina": {
+"in": "park",
+"thing": "dog"
+},
+"dog_retina_scene": {
+"in": "park",
+"thing": "dog"
+},
+"dog_ribs": {
+"in": "park",
+"thing": "dog"
+},
+"dog_rod": {
+"in": "park",
+"thing": "dog"
+},
+"dog_rpe": {
+"in": "park",
+"thing": "dog"
+},
+"dog_rv": {
+"in": "park",
+"thing": "dog"
+},
+"dog_sacrum": {
+"in": "park",
+"thing": "dog"
+},
+"dog_scapula": {
+"in": "park",
+"thing": "dog"
+},
+"dog_sclera": {
+"in": "park",
+"thing": "dog"
+},
+"dog_skeleton": {
+"in": "park",
+"thing": "dog"
+},
+"dog_skin_dermis": {
+"in": "park",
+"thing": "dog"
+},
+"dog_skin_epidermis": {
+"in": "park",
+"thing": "dog"
+},
+"dog_skin_scene": {
+"in": "park",
+"thing": "dog"
+},
+"dog_skull": {
+"in": "park",
+"thing": "dog"
+},
+"dog_small_intestine": {
+"in": "park",
+"thing": "dog"
+},
+"dog_spinal_cord": {
+"in": "park",
+"thing": "dog"
+},
+"dog_spleen": {
+"in": "park",
+"thing": "dog"
+},
+"dog_sternum": {
+"in": "park",
+"thing": "dog"
+},
+"dog_stomach": {
+"in": "park",
+"thing": "dog"
+},
+"dog_sustentacular": {
+"in": "park",
+"thing": "dog"
+},
+"dog_tapetal_cells": {
+"in": "park",
+"thing": "dog"
+},
+"dog_tapetum": {
+"in": "park",
+"thing": "dog"
+},
+"dog_tarsus": {
+"in": "park",
+"thing": "dog"
+},
+"dog_teeth": {
+"in": "park",
+"thing": "dog"
+},
+"dog_thoracic": {
+"in": "park",
+"thing": "dog"
+},
+"dog_tibia": {
+"in": "park",
+"thing": "dog"
+},
+"dog_tongue": {
+"in": "park",
+"thing": "dog"
+},
+"dog_trachea": {
+"in": "park",
+"thing": "dog"
+},
+"dog_turb_olf": {
+"in": "park",
+"thing": "dog"
+},
+"dog_turb_resp": {
+"in": "park",
+"thing": "dog"
+},
+"dog_undercoat": {
+"in": "park",
+"thing": "dog"
+},
+"dog_vagus": {
+"in": "park",
+"thing": "dog"
+},
+"dog_valves": {
+"in": "park",
+"thing": "dog"
+},
+"dog_veins": {
+"in": "park",
+"thing": "dog"
+},
+"dog_vitreous": {
+"in": "park",
+"thing": "dog"
+},
+"fa_button": {
+"in": "park",
+"thing": "mushroom"
+},
+"fa_cap": {
+"in": "park",
+"thing": "mushroom"
+},
+"fa_cap_flesh": {
+"in": "park",
+"thing": "mushroom"
+},
+"fa_cut_half": {
+"in": "park",
+"thing": "mushroom"
+},
+"fa_cuticle": {
+"in": "park",
+"thing": "mushroom"
+},
+"fa_ecm": {
+"in": "park",
+"thing": "mushroom"
+},
+"fa_expanding": {
+"in": "park",
+"thing": "mushroom"
+},
+"fa_gill_inside": {
+"in": "park",
+"thing": "mushroom"
+},
+"fa_gills": {
+"in": "park",
+"thing": "mushroom"
+},
+"fa_host_root": {
+"in": "park",
+"thing": "mushroom"
+},
+"fa_mycelium": {
+"in": "park",
+"thing": "mushroom"
+},
+"fa_ring": {
+"in": "park",
+"thing": "mushroom"
+},
+"fa_stipe": {
+"in": "park",
+"thing": "mushroom"
+},
+"fa_trade": {
+"in": "park",
+"thing": "mushroom"
+},
+"fa_volva": {
+"in": "park",
+"thing": "mushroom"
+},
+"fa_warts": {
+"in": "park",
+"thing": "mushroom"
+},
+"grass_anther": {
+"in": "park",
+"thing": "grass"
+},
+"grass_auricle": {
+"in": "park",
+"thing": "grass"
+},
+"grass_blade": {
+"in": "park",
+"thing": "grass"
+},
+"grass_blade_under": {
+"in": "park",
+"thing": "grass"
+},
+"grass_blade_upper": {
+"in": "park",
+"thing": "grass"
+},
+"grass_bulliform": {
+"in": "park",
+"thing": "grass"
+},
+"grass_bundle": {
+"in": "park",
+"thing": "grass"
+},
+"grass_bundle_sheath": {
+"in": "park",
+"thing": "grass"
+},
+"grass_crown": {
+"in": "park",
+"thing": "grass"
+},
+"grass_culm": {
+"in": "park",
+"thing": "grass"
+},
+"grass_dead_leaf": {
+"in": "park",
+"thing": "grass"
+},
+"grass_epidermis": {
+"in": "park",
+"thing": "grass"
+},
+"grass_filament": {
+"in": "park",
+"thing": "grass"
+},
+"grass_glume": {
+"in": "park",
+"thing": "grass"
+},
+"grass_growth_zone": {
+"in": "park",
+"thing": "grass"
+},
+"grass_lemma": {
+"in": "park",
+"thing": "grass"
+},
+"grass_ligule": {
+"in": "park",
+"thing": "grass"
+},
+"grass_lodicule": {
+"in": "park",
+"thing": "grass"
+},
+"grass_meristem": {
+"in": "park",
+"thing": "grass"
+},
+"grass_mesophyll": {
+"in": "park",
+"thing": "grass"
+},
+"grass_node": {
+"in": "park",
+"thing": "grass"
+},
+"grass_ovary": {
+"in": "park",
+"thing": "grass"
+},
+"grass_palea": {
+"in": "park",
+"thing": "grass"
+},
+"grass_plant": {
+"in": "park",
+"thing": "grass"
+},
+"grass_rachis": {
+"in": "park",
+"thing": "grass"
+},
+"grass_root_hairs": {
+"in": "park",
+"thing": "grass"
+},
+"grass_root_tip": {
+"in": "park",
+"thing": "grass"
+},
+"grass_roots": {
+"in": "park",
+"thing": "grass"
+},
+"grass_sclerenchyma": {
+"in": "park",
+"thing": "grass"
+},
+"grass_sheath": {
+"in": "park",
+"thing": "grass"
+},
+"grass_silica_body": {
+"in": "park",
+"thing": "grass"
+},
+"grass_soil": {
+"in": "park",
+"thing": "grass"
+},
+"grass_spikelet": {
+"in": "park",
+"thing": "grass"
+},
+"grass_stigma": {
+"in": "park",
+"thing": "grass"
+},
+"grass_stoma": {
+"in": "park",
+"thing": "grass"
+},
+"li_cell": {
+"in": "phone",
+"thing": "li_cell"
+},
+"licell_al_foil": {
+"in": "phone",
+"thing": "li_cell"
+},
+"licell_anode": {
+"in": "phone",
+"thing": "li_cell"
+},
+"licell_cathode": {
+"in": "phone",
+"thing": "li_cell"
+},
+"licell_cu_foil": {
+"in": "phone",
+"thing": "li_cell"
+},
+"licell_electrolyte": {
+"in": "phone",
+"thing": "li_cell"
+},
+"licell_electrons": {
+"in": "phone",
+"thing": "li_cell"
+},
+"licell_ion_shuttle": {
+"in": "phone",
+"thing": "li_cell"
+},
+"licell_pcm": {
+"in": "phone",
+"thing": "li_cell"
+},
+"licell_plating": {
+"in": "phone",
+"thing": "li_cell"
+},
+"licell_pouch": {
+"in": "phone",
+"thing": "li_cell"
+},
+"licell_sei": {
+"in": "phone",
+"thing": "li_cell"
+},
+"licell_separator": {
+"in": "phone",
+"thing": "li_cell"
+},
+"licell_stack": {
+"in": "phone",
+"thing": "li_cell"
+},
+"licell_tabs": {
+"in": "phone",
+"thing": "li_cell"
+},
+"lichen_on_rock": {
+"in": "park",
+"thing": "boulder"
+},
+"oak_acorn": {
+"in": "park",
+"thing": "oak"
+},
+"oak_bark": {
+"in": "park",
+"thing": "oak"
+},
+"oak_branches": {
+"in": "park",
+"thing": "oak"
+},
+"oak_cambium": {
+"in": "park",
+"thing": "oak"
+},
+"oak_english": {
+"in": "park",
+"thing": "oak"
+},
+"oak_growth_rings": {
+"in": "park",
+"thing": "oak"
+},
+"oak_heartwood": {
+"in": "park",
+"thing": "oak"
+},
+"oak_leaf": {
+"in": "park",
+"thing": "oak"
+},
+"oak_mycorrhiza": {
+"in": "park",
+"thing": "oak"
+},
+"oak_phloem": {
+"in": "park",
+"thing": "oak"
+},
+"oak_pith_rays": {
+"in": "park",
+"thing": "oak"
+},
+"oak_root_hairs": {
+"in": "park",
+"thing": "oak"
+},
+"oak_roots": {
+"in": "park",
+"thing": "oak"
+},
+"oak_sapwood": {
+"in": "park",
+"thing": "oak"
+},
+"oak_trunk": {
+"in": "park",
+"thing": "oak"
+},
+"oak_twigs_buds": {
+"in": "park",
+"thing": "oak"
+},
+"park_bee": {
+"in": "park",
+"thing": "bee"
+},
+"park_bird": {
+"in": "park",
+"thing": "robin"
+},
+"park_mushroom": {
+"in": "park",
+"thing": "mushroom"
+},
+"park_pond": {
+"in": "park",
+"thing": "pond"
+},
+"phone_battery": {
+"in": "phone",
+"thing": "li_cell"
+},
+"pond_bank": {
+"in": "park",
+"thing": "pond"
+},
+"pond_daphnia": {
+"in": "park",
+"thing": "pond"
+},
+"pond_daphnia_antennae": {
+"in": "park",
+"thing": "pond"
+},
+"pond_daphnia_eggs": {
+"in": "park",
+"thing": "pond"
+},
+"pond_daphnia_gut": {
+"in": "park",
+"thing": "pond"
+},
+"pond_daphnia_head": {
+"in": "park",
+"thing": "pond"
+},
+"pond_daphnia_heart": {
+"in": "park",
+"thing": "pond"
+},
+"pond_daphnia_limbs": {
+"in": "park",
+"thing": "pond"
+},
+"pond_duckweed": {
+"in": "park",
+"thing": "pond"
+},
+"pond_gas_bubbles": {
+"in": "park",
+"thing": "pond"
+},
+"pond_hornwort": {
+"in": "park",
+"thing": "pond"
+},
+"pond_iris": {
+"in": "park",
+"thing": "pond"
+},
+"pond_iris_flower": {
+"in": "park",
+"thing": "pond"
+},
+"pond_iris_rhizome": {
+"in": "park",
+"thing": "pond"
+},
+"pond_larva_abdomen": {
+"in": "park",
+"thing": "pond"
+},
+"pond_larva_head": {
+"in": "park",
+"thing": "pond"
+},
+"pond_larva_legs": {
+"in": "park",
+"thing": "pond"
+},
+"pond_larva_mask": {
+"in": "park",
+"thing": "pond"
+},
+"pond_larva_thorax": {
+"in": "park",
+"thing": "pond"
+},
+"pond_leaf_litter": {
+"in": "park",
+"thing": "pond"
+},
+"pond_mud": {
+"in": "park",
+"thing": "pond"
+},
+"pond_mud_oxygen": {
+"in": "park",
+"thing": "pond"
+},
+"pond_oxygen": {
+"in": "park",
+"thing": "pond"
+},
+"pond_skater": {
+"in": "park",
+"thing": "pond"
+},
+"pond_skater_legs": {
+"in": "park",
+"thing": "pond"
+},
+"pond_snail": {
+"in": "park",
+"thing": "pond"
+},
+"pond_snail_body": {
+"in": "park",
+"thing": "pond"
+},
+"pond_snail_senses": {
+"in": "park",
+"thing": "pond"
+},
+"pond_stones": {
+"in": "park",
+"thing": "pond"
+},
+"pond_stratification": {
+"in": "park",
+"thing": "pond"
+},
+"pond_surface": {
+"in": "park",
+"thing": "pond"
+},
+"pond_surface_film": {
+"in": "park",
+"thing": "pond"
+},
+"pond_tadpole": {
+"in": "park",
+"thing": "pond"
+},
+"pond_tadpole_legs": {
+"in": "park",
+"thing": "pond"
+},
+"pond_tadpole_tail": {
+"in": "park",
+"thing": "pond"
+},
+"pond_water": {
+"in": "park",
+"thing": "pond"
+},
+"rn_achene": {
+"in": "park",
+"thing": "flower"
+},
+"rn_acris": {
+"in": "park",
+"thing": "flower"
+},
+"rn_anther": {
+"in": "park",
+"thing": "flower"
+},
+"rn_basal_leaf": {
+"in": "park",
+"thing": "flower"
+},
+"rn_bud": {
+"in": "park",
+"thing": "flower"
+},
+"rn_carpel": {
+"in": "park",
+"thing": "flower"
+},
+"rn_embryo_sac": {
+"in": "park",
+"thing": "flower"
+},
+"rn_filament": {
+"in": "park",
+"thing": "flower"
+},
+"rn_flower": {
+"in": "park",
+"thing": "flower"
+},
+"rn_fruit": {
+"in": "park",
+"thing": "flower"
+},
+"rn_gloss": {
+"in": "park",
+"thing": "flower"
+},
+"rn_hairs": {
+"in": "park",
+"thing": "flower"
+},
+"rn_nectary": {
+"in": "park",
+"thing": "flower"
+},
+"rn_ovule": {
+"in": "park",
+"thing": "flower"
+},
+"rn_petal": {
+"in": "park",
+"thing": "flower"
+},
+"rn_pollen_sac": {
+"in": "park",
+"thing": "flower"
+},
+"rn_receptacle": {
+"in": "park",
+"thing": "flower"
+},
+"rn_roots": {
+"in": "park",
+"thing": "flower"
+},
+"rn_sepal": {
+"in": "park",
+"thing": "flower"
+},
+"rn_stem": {
+"in": "park",
+"thing": "flower"
+},
+"rn_stem_leaf": {
+"in": "park",
+"thing": "flower"
+},
+"rn_stock": {
+"in": "park",
+"thing": "flower"
+},
+"rn_style_stigma": {
+"in": "park",
+"thing": "flower"
+},
+"robin": {
+"in": "park",
+"thing": "robin"
+},
+"robin_air_sacs": {
+"in": "park",
+"thing": "robin"
+},
+"robin_alula": {
+"in": "park",
+"thing": "robin"
+},
+"robin_back": {
+"in": "park",
+"thing": "robin"
+},
+"robin_barb": {
+"in": "park",
+"thing": "robin"
+},
+"robin_barbule": {
+"in": "park",
+"thing": "robin"
+},
+"robin_belly": {
+"in": "park",
+"thing": "robin"
+},
+"robin_bill": {
+"in": "park",
+"thing": "robin"
+},
+"robin_bone_scene": {
+"in": "park",
+"thing": "robin"
+},
+"robin_bone_strut": {
+"in": "park",
+"thing": "robin"
+},
+"robin_bone_wall": {
+"in": "park",
+"thing": "robin"
+},
+"robin_brachial": {
+"in": "park",
+"thing": "robin"
+},
+"robin_brain": {
+"in": "park",
+"thing": "robin"
+},
+"robin_breast": {
+"in": "park",
+"thing": "robin"
+},
+"robin_breathing": {
+"in": "park",
+"thing": "robin"
+},
+"robin_bronchus": {
+"in": "park",
+"thing": "robin"
+},
+"robin_canal": {
+"in": "park",
+"thing": "robin"
+},
+"robin_carpometacarpus": {
+"in": "park",
+"thing": "robin"
+},
+"robin_caudal": {
+"in": "park",
+"thing": "robin"
+},
+"robin_cervical": {
+"in": "park",
+"thing": "robin"
+},
+"robin_choroid": {
+"in": "park",
+"thing": "robin"
+},
+"robin_cloaca": {
+"in": "park",
+"thing": "robin"
+},
+"robin_compass": {
+"in": "park",
+"thing": "robin"
+},
+"robin_cornea": {
+"in": "park",
+"thing": "robin"
+},
+"robin_coverts": {
+"in": "park",
+"thing": "robin"
+},
+"robin_crown": {
+"in": "park",
+"thing": "robin"
+},
+"robin_cryptochrome": {
+"in": "park",
+"thing": "robin"
+},
+"robin_digits": {
+"in": "park",
+"thing": "robin"
+},
+"robin_dinosaur": {
+"in": "park",
+"thing": "robin"
+},
+"robin_eye": {
+"in": "park",
+"thing": "robin"
+},
+"robin_eye_ring": {
+"in": "park",
+"thing": "robin"
+},
+"robin_eye_sclera": {
+"in": "park",
+"thing": "robin"
+},
+"robin_eyeballs": {
+"in": "park",
+"thing": "robin"
+},
+"robin_face": {
+"in": "park",
+"thing": "robin"
+},
+"robin_feather_scene": {
+"in": "park",
+"thing": "robin"
+},
+"robin_femur": {
+"in": "park",
+"thing": "robin"
+},
+"robin_fibula": {
+"in": "park",
+"thing": "robin"
+},
+"robin_fill": {
+"in": "park",
+"thing": "robin"
+},
+"robin_flank": {
+"in": "park",
+"thing": "robin"
+},
+"robin_flight": {
+"in": "park",
+"thing": "robin"
+},
+"robin_flight_muscle_scene": {
+"in": "park",
+"thing": "robin"
+},
+"robin_furcula": {
+"in": "park",
+"thing": "robin"
+},
+"robin_gizzard": {
+"in": "park",
+"thing": "robin"
+},
+"robin_grey": {
+"in": "park",
+"thing": "robin"
+},
+"robin_heart": {
+"in": "park",
+"thing": "robin"
+},
+"robin_hollow_bones": {
+"in": "park",
+"thing": "robin"
+},
+"robin_hooklet": {
+"in": "park",
+"thing": "robin"
+},
+"robin_humerus": {
+"in": "park",
+"thing": "robin"
+},
+"robin_intestines": {
+"in": "park",
+"thing": "robin"
+},
+"robin_iris": {
+"in": "park",
+"thing": "robin"
+},
+"robin_jaw_muscle": {
+"in": "park",
+"thing": "robin"
+},
+"robin_keratin": {
+"in": "park",
+"thing": "robin"
+},
+"robin_kidneys": {
+"in": "park",
+"thing": "robin"
+},
+"robin_la": {
+"in": "park",
+"thing": "robin"
+},
+"robin_labia": {
+"in": "park",
+"thing": "robin"
+},
+"robin_leg_ankle": {
+"in": "park",
+"thing": "robin"
+},
+"robin_leg_bones": {
+"in": "park",
+"thing": "robin"
+},
+"robin_leg_claws": {
+"in": "park",
+"thing": "robin"
+},
+"robin_leg_hallux": {
+"in": "park",
+"thing": "robin"
+},
+"robin_leg_shin": {
+"in": "park",
+"thing": "robin"
+},
+"robin_leg_tarsus": {
+"in": "park",
+"thing": "robin"
+},
+"robin_leg_toes": {
+"in": "park",
+"thing": "robin"
+},
+"robin_lens": {
+"in": "park",
+"thing": "robin"
+},
+"robin_lifespan": {
+"in": "park",
+"thing": "robin"
+},
+"robin_liver": {
+"in": "park",
+"thing": "robin"
+},
+"robin_lungs": {
+"in": "park",
+"thing": "robin"
+},
+"robin_lv": {
+"in": "park",
+"thing": "robin"
+},
+"robin_mandible": {
+"in": "park",
+"thing": "robin"
+},
+"robin_migration": {
+"in": "park",
+"thing": "robin"
+},
+"robin_mito": {
+"in": "park",
+"thing": "robin"
+},
+"robin_muscle_fibre": {
+"in": "park",
+"thing": "robin"
+},
+"robin_muscles": {
+"in": "park",
+"thing": "robin"
+},
+"robin_nape": {
+"in": "park",
+"thing": "robin"
+},
+"robin_neck_muscles": {
+"in": "park",
+"thing": "robin"
+},
+"robin_night_song": {
+"in": "park",
+"thing": "robin"
+},
+"robin_nostrils": {
+"in": "park",
+"thing": "robin"
+},
+"robin_oesophagus": {
+"in": "park",
+"thing": "robin"
+},
+"robin_optic_lobes": {
+"in": "park",
+"thing": "robin"
+},
+"robin_optic_nerve": {
+"in": "park",
+"thing": "robin"
+},
+"robin_optic_nerves": {
+"in": "park",
+"thing": "robin"
+},
+"robin_organs": {
+"in": "park",
+"thing": "robin"
+},
+"robin_osteocyte": {
+"in": "park",
+"thing": "robin"
+},
+"robin_pancreas": {
+"in": "park",
+"thing": "robin"
+},
+"robin_pecten": {
+"in": "park",
+"thing": "robin"
+},
+"robin_pectoralis": {
+"in": "park",
+"thing": "robin"
+},
+"robin_pelvis": {
+"in": "park",
+"thing": "robin"
+},
+"robin_perching": {
+"in": "park",
+"thing": "robin"
+},
+"robin_peripheral_nerves": {
+"in": "park",
+"thing": "robin"
+},
+"robin_pessulus": {
+"in": "park",
+"thing": "robin"
+},
+"robin_photoreceptor": {
+"in": "park",
+"thing": "robin"
+},
+"robin_pigment": {
+"in": "park",
+"thing": "robin"
+},
+"robin_pigment_granule": {
+"in": "park",
+"thing": "robin"
+},
+"robin_prim": {
+"in": "park",
+"thing": "robin"
+},
+"robin_proventriculus": {
+"in": "park",
+"thing": "robin"
+},
+"robin_pygostyle": {
+"in": "park",
+"thing": "robin"
+},
+"robin_ra": {
+"in": "park",
+"thing": "robin"
+},
+"robin_rach": {
+"in": "park",
+"thing": "robin"
+},
+"robin_radius": {
+"in": "park",
+"thing": "robin"
+},
+"robin_rectum": {
+"in": "park",
+"thing": "robin"
+},
+"robin_retina": {
+"in": "park",
+"thing": "robin"
+},
+"robin_retina_scene": {
+"in": "park",
+"thing": "robin"
+},
+"robin_ribs": {
+"in": "park",
+"thing": "robin"
+},
+"robin_rump": {
+"in": "park",
+"thing": "robin"
+},
+"robin_rv": {
+"in": "park",
+"thing": "robin"
+},
+"robin_sac_abd": {
+"in": "park",
+"thing": "robin"
+},
+"robin_sac_ant": {
+"in": "park",
+"thing": "robin"
+},
+"robin_sac_cervical": {
+"in": "park",
+"thing": "robin"
+},
+"robin_sac_interclav": {
+"in": "park",
+"thing": "robin"
+},
+"robin_sac_post": {
+"in": "park",
+"thing": "robin"
+},
+"robin_sc_tendon": {
+"in": "park",
+"thing": "robin"
+},
+"robin_sciatic": {
+"in": "park",
+"thing": "robin"
+},
+"robin_scleral_ring": {
+"in": "park",
+"thing": "robin"
+},
+"robin_sec": {
+"in": "park",
+"thing": "robin"
+},
+"robin_shank_muscles": {
+"in": "park",
+"thing": "robin"
+},
+"robin_shoulder_girdle": {
+"in": "park",
+"thing": "robin"
+},
+"robin_skeleton": {
+"in": "park",
+"thing": "robin"
+},
+"robin_skin": {
+"in": "park",
+"thing": "robin"
+},
+"robin_skull": {
+"in": "park",
+"thing": "robin"
+},
+"robin_song": {
+"in": "park",
+"thing": "robin"
+},
+"robin_spinal_cord": {
+"in": "park",
+"thing": "robin"
+},
+"robin_spleen": {
+"in": "park",
+"thing": "robin"
+},
+"robin_sternum": {
+"in": "park",
+"thing": "robin"
+},
+"robin_supracoracoideus": {
+"in": "park",
+"thing": "robin"
+},
+"robin_synsacrum": {
+"in": "park",
+"thing": "robin"
+},
+"robin_syr_muscles": {
+"in": "park",
+"thing": "robin"
+},
+"robin_syr_rings": {
+"in": "park",
+"thing": "robin"
+},
+"robin_syrinx": {
+"in": "park",
+"thing": "robin"
+},
+"robin_tail": {
+"in": "park",
+"thing": "robin"
+},
+"robin_tail_coverts": {
+"in": "park",
+"thing": "robin"
+},
+"robin_tail_muscles": {
+"in": "park",
+"thing": "robin"
+},
+"robin_tarsometatarsus": {
+"in": "park",
+"thing": "robin"
+},
+"robin_temperature": {
+"in": "park",
+"thing": "robin"
+},
+"robin_tendon": {
+"in": "park",
+"thing": "robin"
+},
+"robin_territory": {
+"in": "park",
+"thing": "robin"
+},
+"robin_tert": {
+"in": "park",
+"thing": "robin"
+},
+"robin_thigh_muscles": {
+"in": "park",
+"thing": "robin"
+},
+"robin_thoracic": {
+"in": "park",
+"thing": "robin"
+},
+"robin_tibiotarsus": {
+"in": "park",
+"thing": "robin"
+},
+"robin_toe_bones": {
+"in": "park",
+"thing": "robin"
+},
+"robin_trachea": {
+"in": "park",
+"thing": "robin"
+},
+"robin_tympaniform": {
+"in": "park",
+"thing": "robin"
+},
+"robin_ulna": {
+"in": "park",
+"thing": "robin"
+},
+"robin_uncinate": {
+"in": "park",
+"thing": "robin"
+},
+"robin_upper_jaw": {
+"in": "park",
+"thing": "robin"
+},
+"robin_vagus": {
+"in": "park",
+"thing": "robin"
+},
+"robin_vent": {
+"in": "park",
+"thing": "robin"
+},
+"robin_vitreous": {
+"in": "park",
+"thing": "robin"
+},
+"robin_wing": {
+"in": "park",
+"thing": "robin"
+},
+"robin_wing_muscles": {
+"in": "park",
+"thing": "robin"
+},
+"soil_beetle": {
+"in": "park",
+"thing": "soil"
+},
+"soil_beetle_head": {
+"in": "park",
+"thing": "soil"
+},
+"soil_beetle_legs": {
+"in": "park",
+"thing": "soil"
+},
+"soil_block": {
+"in": "park",
+"thing": "soil"
+},
+"soil_clay": {
+"in": "park",
+"thing": "soil"
+},
+"soil_coarse_root": {
+"in": "park",
+"thing": "soil"
+},
+"soil_crumbs": {
+"in": "park",
+"thing": "soil"
+},
+"soil_earthworm": {
+"in": "park",
+"thing": "soil"
+},
+"soil_ecm_tips": {
+"in": "park",
+"thing": "soil"
+},
+"soil_fine_roots": {
+"in": "park",
+"thing": "soil"
+},
+"soil_flints": {
+"in": "park",
+"thing": "soil"
+},
+"soil_horizon_a": {
+"in": "park",
+"thing": "soil"
+},
+"soil_horizon_b": {
+"in": "park",
+"thing": "soil"
+},
+"soil_horizon_c": {
+"in": "park",
+"thing": "soil"
+},
+"soil_horizon_o": {
+"in": "park",
+"thing": "soil"
+},
+"soil_hyphae": {
+"in": "park",
+"thing": "soil"
+},
+"soil_litter": {
+"in": "park",
+"thing": "soil"
+},
+"soil_mite": {
+"in": "park",
+"thing": "soil"
+},
+"soil_pore_water": {
+"in": "park",
+"thing": "soil"
+},
+"soil_pores": {
+"in": "park",
+"thing": "soil"
+},
+"soil_springtail": {
+"in": "park",
+"thing": "soil"
+},
+"soil_springtail_furca": {
+"in": "park",
+"thing": "soil"
+},
+"soil_turf": {
+"in": "park",
+"thing": "soil"
+},
+"soil_woodlouse": {
+"in": "park",
+"thing": "soil"
+},
+"soil_worm_brain": {
+"in": "park",
+"thing": "soil"
+},
+"soil_worm_burrow": {
+"in": "park",
+"thing": "soil"
+},
+"soil_worm_cast": {
+"in": "park",
+"thing": "soil"
+},
+"soil_worm_circular": {
+"in": "park",
+"thing": "soil"
+},
+"soil_worm_clitellum": {
+"in": "park",
+"thing": "soil"
+},
+"soil_worm_coelom": {
+"in": "park",
+"thing": "soil"
+},
+"soil_worm_crop": {
+"in": "park",
+"thing": "soil"
+},
+"soil_worm_gizzard": {
+"in": "park",
+"thing": "soil"
+},
+"soil_worm_head": {
+"in": "park",
+"thing": "soil"
+},
+"soil_worm_hearts": {
+"in": "park",
+"thing": "soil"
+},
+"soil_worm_intestine": {
+"in": "park",
+"thing": "soil"
+},
+"soil_worm_longitudinal": {
+"in": "park",
+"thing": "soil"
+},
+"soil_worm_nerve": {
+"in": "park",
+"thing": "soil"
+},
+"soil_worm_oesophagus": {
+"in": "park",
+"thing": "soil"
+},
+"soil_worm_pharynx": {
+"in": "park",
+"thing": "soil"
+},
+"soil_worm_segments": {
+"in": "park",
+"thing": "soil"
+},
+"soil_worm_setae": {
+"in": "park",
+"thing": "soil"
+},
+"soil_worm_vessels": {
+"in": "park",
+"thing": "soil"
+}
+},
 "thingParts": {
 "bee": [
 {

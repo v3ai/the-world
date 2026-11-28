@@ -5,9 +5,20 @@ gold atom, atom of gold => el:Au // src: iupac-elements
 carbon atom, atom of carbon => el:C // src: iupac-elements
 iron atom, atom of iron => el:Fe // src: iupac-elements
 salt crystals, salt crystal, crystals of salt => crystal:halite // src: usgs
-vitamin b12, vitamin e, vitamin k, vitamin b6, vitamin b5, vitamin b => node:bio_cofactors_coenzymes // There is no model of this vitamin yet; the card covers cofactors, coenzymes and vitamins. // src: openstax-bio
+vitamin b12, vitamin e, vitamin k, vitamin b6, vitamin b5, cobalamin, tocopherol, pyridoxine => node:bio_cofactors_coenzymes // There is no model of this vitamin yet; the card covers cofactors, coenzymes and vitamins. The explorer has molecule models of vitamins A, B1, B2, B3, B7, B9, C and D3. // src: openstax-bio
+vitamin b, b vitamins, b vitamin, vitamin b complex => mol:thiamine, mol:riboflavin, mol:niacin, mol:biotin, mol:folic_acid, node:bio_cofactors_coenzymes // hint: The explorer has molecule models of vitamins B1 (thiamine), B2 (riboflavin), B3 (niacin), B7 (biotin) and B9 (folic acid); B5, B6 and B12 have no model yet. // src: openstax-bio
 graphene, carbon nanotube, carbon nanotubes => crystal:graphite, kn:topological_matter // Graphene is a single layer of the carbon sheets that stack to make graphite. // near: crystal:graphite // src: mindat
 carbon fibre, carbon fiber => el:C, crystal:graphite // Carbon fibre is made of thin threads of carbon in graphite-like layers. // near: crystal:graphite // src: usgs
 gemstone, gemstones, gem, gems, jewel, jewels => crystal:diamond, crystal:quartz // Diamond and quartz (which includes amethyst) are gem minerals. Ruby and emerald are other minerals the explorer does not have yet. // src: mindat usgs
 light year, light years, lightyear => trail:how_big_is_everything, kn:distance_ladder // A light-year is the distance light travels in a year, about 9.46 trillion kilometres. // src: nasa
 time travel => kn:special_relativity, kn:arrow_of_time // Relativity says clocks can run at different rates; the cards cover what physics says about time. // src: nasa
+
+# ---- ruler labels and natural wordings the review found missing (review 3) ----
+operational amplifier, operational amplifiers, op amp, op amps, opamp, op-amp => node:opamp_ideal, node:opamp_nonideal, node:integrator_node, node:differentiator_node, lab:circuit/integrator // src: ee-cards dictionary
+pn junction, p-n junction, p n junction, pn junction diode, p-n junction diode, p n junction diode, pn diode, junction diode, semiconductor diode => node:pn_junction_ee, node:pn_junction_physics, lab:device/pn_equilibrium, kn:semiconductors_pn, node:diode_models, node:doping_pn_material // src: ee-cards
+band diagram, band diagrams, energy band diagram, energy bands, band gap, bandgap, band structure => node:energy_bands_ee, kn:band_theory, lab:device/bands_formation, lab:device/band_types // src: ee-cards
+photosynthesis equation, equation for photosynthesis, photosynthesis formula, photosynthesis reaction, photosynthesis chemical equation => node:bio_photosynthesis_overview, kn:photosynthesis_light, trail:why_is_a_leaf_green // Photosynthesis in one line: carbon dioxide and water, with light, become glucose and oxygen. // src: openstax-bio
+phone processor, phone cpu, phone chip, processor, microprocessor, cpu, the chip in my phone, phone brain => node:phone_soc, node:cpu_core, trail:how_does_my_phone_think // src: ee-cards
+honey bee (14 mm), honey bee 14 mm => node:park_bee, pl:Honeybee // src: app-card
+femur, thigh bone, thighbone, upper leg bone => node:femur_r, node:femur_l, node:dog_femur // The person's thigh bone first; the dog and the robin have a femur too. // src: openstax-ap
+soil block, block of soil, soil sample, soil profile, cross section of soil, cut block of soil => node:soil_block, pl:Soil // src: app-card
