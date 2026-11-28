@@ -905,7 +905,7 @@ if (typeof FT !== 'undefined' && AtomCloud) FT.atom = {
     }
     function updateNote() {
       const e = ELJ[S.el], M = ATM.MODELS[S.model]; let h = '', head = '', links = [];
-      const fromMol = F.parent && /^(mol|crystal|liquid|gas)$/.test(F.parent.type);
+      const fromMol = F.parent && /^(mol|crystal|liquid|gas)$/.test(F.parent.type) && !F._direct && !(typeof crumbAlone === 'function' && crumbAlone(F));   // only when the visitor did come in from the molecule, not from search or a card
       if (S.model === 'quantum') {
         const cs = S.cs || (S.cs = currentSpec()); if (!cs) { note.innerHTML = ''; return; }
         head = cs.html; const sp = cs.spec;
@@ -1185,6 +1185,7 @@ if (typeof WORLD_EXT !== 'undefined' && typeof FT !== 'undefined' && AtomCloud) 
       const m = /^at_el_([A-Z][a-z]?)$/.exec(id);
       if (m && ELJ[m[1]] && FR.atom) {
         const F = FR.atom;
+        F._direct = !chainOf(cam.A).includes(F.parent);   // set before the element's note is written (see updateNote's fromMol)
         if (F.at) F.setElement(m[1], { noFit: true }); else F.opts.el = m[1];
         F.name = `${ATM.name(m[1])} atom`; showBodyNode(id, null); flyTo(F, new V3(), 7e-10); if (then) afterFlight(then); return;
       }
@@ -1203,7 +1204,7 @@ if (typeof WORLD_EXT !== 'undefined' && typeof FT !== 'undefined' && AtomCloud) 
       L.go = then => go(() => { if (cam.A !== fr && !chainOf(cam.A).includes(fr)) jumpTo(fr, new V3(), L.D); if (then) then(); });
     });
   }, 200);
-  // search registry added by the core workstream, if present: register the elements (shape not known here, so only if it is an array of plain {id,title} sources)
+  // the search registry (js/search.js), if present: register the elements (shape not known here, so only if it is an array of plain {id,title} sources)
   if (typeof SEARCH_SOURCES !== 'undefined' && Array.isArray(SEARCH_SOURCES) && !SEARCH_SOURCES._atom) {
     SEARCH_SOURCES._atom = true;
     try { SEARCH_SOURCES.push({ id: 'elements', title: 'Elements', items: () => Object.values(ELJ).map(e => ({ id: 'at_el_' + e.symbol, title: `${e.name} (${e.symbol})`, sub: `Element ${e.Z}` })) }); } catch (e) { }

@@ -112,6 +112,7 @@ function startView() {
   const park = FR.park;
   // make sure the chain down to the park exists and is placed
   chainOf(park).reverse().forEach(f => { f.ensure(); if (f.place) f.place(); });
+  fly = null; zoom.pending = 0; zoom.pivot = null; anchored.length = 0; ztDrop('start');   // a scroll made while the world was loading does not carry over into the first view
   cam.A = park; cam.T.set(-.6, 1.05, 0); cam.D = 7.5; cam.dir.set(.35, .28, 1).normalize(); cam.up.set(0, 1, 0);   // the man and the woman side by side
   if (innerWidth <= 860 && innerHeight > innerWidth) { cam.T.set(-.2, .95, .3); cam.D = 9.5; }   // a phone held upright sees a narrow strip: stand further back and look between the two people and the dog, so neither she nor the dog is cut off
 }
@@ -142,4 +143,5 @@ function diveMaterial(h, quiet) {   // returns the frame it flies into, or null 
   flyTo(f, new V3(), D);
   return f;
 }
-function jumpTo(f, p, D) { chainOf(f).reverse().forEach(x => { x.ensure(); if (x.place) x.place(); }); cam.A = f; cam.T.copy(p || new V3()); cam.D = D; fly = null; zoom.pending = 0; anchored.length = 0; for (const x of chainOf(f)) { if (x.unit > f.unit * 100) break; if (x.up && x.maxPolar !== undefined) { keepAbove(x); break; } } }   // never under the lawn (keepAbove, js/engine.js)
+function jumpTo(f, p, D) { if (typeof _fsTok !== 'undefined') { _fsTok++; _fsPend = false; }   /* a jump is a new place: no framing still to come from the last one */
+  chainOf(f).reverse().forEach(x => { x.ensure(); if (x.place) x.place(); }); cam.A = f; cam.T.copy(p || new V3()); cam.D = D; fly = null; zoom.pending = 0; anchored.length = 0; for (const x of chainOf(f)) { if (x.unit > f.unit * 100) break; if (x.up && x.maxPolar !== undefined) { keepAbove(x); break; } } }   // never under the lawn (keepAbove, js/engine.js)

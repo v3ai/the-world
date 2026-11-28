@@ -141,7 +141,8 @@ const DESCENT = (() => {
     const R = resolve(id, q && q.what); if (!R) return null;
     if (R.stop) return { stop: R };
     const f = sceneFrame(R.scene, T, P, R, q); if (!f) return null;
-    return { f: decorate(f, R), R };
+    decorate(f, R); f.dz.q = { what: (q && q.what) || null, id: (q && q.id) || null, node: (q && q.node) || null };   // what was pointed at: the address makes the scene again from the material and this (js/engine_ui.js, THE ADDRESS)
+    return { f, R };
   }
 
   /* ---------- the rule, as trySpawn calls it ---------- */
@@ -197,7 +198,7 @@ const DESCENT = (() => {
     lastFloor = { f: F, t: now }; if (typeof message === 'function') message(F.floorNote || 'No closer view has been built here yet: this picture ends at this distance.');   // floorNote: a frame's own sentence for its floor (the Standard Model: nothing smaller is known)
   };
   Z.materialOf = (F, hint) => { const r = Z.ready ? materialOf(F, queryOf(F, hint)) : null; return r ? r.id : null; };
-  Z.resolve = resolve; Z.queryOf = queryOf; Z.nameOf = f => nameOf(f);   // the name a waiting scene will have (the scale line names what an empty stretch leads to)
+  Z.resolve = resolve; Z.queryOf = queryOf; Z.nameOf = f => nameOf(f); Z.viewD = f => viewD(f);   // the name a waiting scene will have (the scale line names what an empty stretch leads to)
 
   /* ---------- the contract ---------- */
   const hintOf = h => ({ frame: h.frame, obj: h.obj, point: (h.pointLocal || h.point || new V3()).clone(), normal: h.normalLocal || null, id: h.id, hit: h.hit || null });
@@ -209,7 +210,8 @@ const DESCENT = (() => {
     else if (f.type === 'cell' && o.cname) n = o.cname; else if (f.type === 'tissue2' && n === 'Inside the tissue') n = Z.tisName[o.id] || n;
     return !n || /^[A-Za-z0-9]+(_[A-Za-z0-9]+)+$/.test(n) ? String(n || f.type).replace(/_/g, ' ') : n;
   };
-  function flyInto(P, f, D) { f.dynamic = true; f.keep = performance.now() + 60000; P.addChild(f); f.ensure(); if (typeof closeInfo === 'function') closeInfo(); flyTo(f, new V3(), D || viewD(f), undefined, typeof thSceneDir === 'function' ? thSceneDir(f) : undefined); }
+  /* the card of what was looked into stays for the flight and gives way to the new place on arrival (selLeave, js/engine.js); flyTo itself closes it when the flight is not one a card asked for */
+  function flyInto(P, f, D) { f.dynamic = true; f.keep = performance.now() + 60000; P.addChild(f); f.ensure(); flyTo(f, new V3(), D || viewD(f), undefined, typeof thSceneDir === 'function' ? thSceneDir(f) : undefined); }
   /* what the next level down is for a pick: {ok, title, kind, standIn, note, go()} or {ok: false, reason, card} */
   function plan(h, act) {
     if (!h || !h.frame || !h.obj) return { ok: false, reason: 'Point at something first.', card: null };
@@ -247,7 +249,9 @@ const DESCENT = (() => {
     if (typeof cancelTour === 'function') cancelTour();
     lastZoomHit = hintOf(h); p.go(); return { ok: true, title: p.title, note: p.note };
   };
-  Z.describe = h => { const p = plan(h); return p.ok ? { title: p.title, kind: p.kind, standIn: p.standIn, note: p.note } : { title: null, kind: 'stop', standIn: false, note: p.reason, card: p.card || null }; };
+  /* only asks: the zoom's attractor lock and the frame's said stop are left as they were (plan() clears the lock for a pick that will be gone into; describing a
+     card's Look inside used to make a zoom closing on an atom's nucleus lose it) */
+  Z.describe = h => { const a0 = att.f, i0 = att.id, F = h && h.frame, s0 = F ? F._dzStop : undefined; let p; try { p = plan(h); } finally { att.f = a0; att.id = i0; if (F) F._dzStop = s0; } return p.ok ? { title: p.title, kind: p.kind, standIn: p.standIn, note: p.note } : { title: null, kind: 'stop', standIn: false, note: p.reason, card: p.card || null }; };
   /* one level back out: to the frame this one sits in, looking at the place it sits, from far enough that the level left is a point of the larger picture */
   Z.up = () => {
     const A = cam.A, P = A && A.parent; if (!P) return { ok: false, reason: 'This is the widest view there is.' };

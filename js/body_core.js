@@ -725,7 +725,6 @@ vec3 bkFill( const in vec3 bkWN, const in vec3 bkAlb ) {
   const SKINLIGHT = `
 varying vec3 vBkNs;
 varying float vBkConv;
-float bkThinK = 0.0;
 vec3 bkSkinIrr( const in GeometricContext geometry, const in IncidentLight directLight ) {
 	vec3 bkL = directLight.direction, bkN0 = geometry.normal, bkNsV = normalize( vBkNs );
 	#ifdef DOUBLE_SIDED
@@ -782,7 +781,7 @@ vec3 bkSkinIrr( const in GeometricContext geometry, const in IncidentLight direc
     LOOK.patch(m, who === 'woman' ? 'bkskin_f' : 'bkskin', sh => {
       sh.uniforms.uBkHD = hd; sh.uniforms.uBkFade = fade;
       sh.vertexShader = 'attribute float bkThin;\nattribute float bkConv;\nattribute vec3 bkNs;\nattribute vec4 bkMask;\nvarying float vBkThin;\nvarying float vBkConv;\nvarying vec3 vBkNs;\nvarying vec3 vBkP;\nvarying vec4 vBkM;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n\tvBkP = position; vBkThin = bkThin; vBkConv = bkConv; vBkNs = normalMatrix * bkNs; vBkM = bkMask;');
-      let f = 'varying float vBkThin;\nvarying vec3 vBkP;\nvarying vec4 vBkM;\nuniform float uBkHD;\nuniform vec2 uBkFade;\nfloat bkHair = 0.0;\nfloat bkWet = 0.0;\nfloat bkLipK = 0.0;\n' + NOISE + sh.fragmentShader;
+      let f = 'varying float vBkThin;\nvarying vec3 vBkP;\nvarying vec4 vBkM;\nuniform float uBkHD;\nuniform vec2 uBkFade;\nfloat bkThinK = 0.0;\nfloat bkHair = 0.0;\nfloat bkWet = 0.0;\nfloat bkLipK = 0.0;\n' + NOISE + sh.fragmentShader;
       if (ok) f = f.replace('#include <lights_physical_pars_fragment>', SKINLIGHT + pars.replace(SKINDIFF[0], SKINDIFF[1]));
       else f = f.replace('#include <aomap_fragment>', '#undef BK_FILL\n#include <aomap_fragment>');
       sh.fragmentShader = f

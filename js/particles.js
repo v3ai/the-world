@@ -588,8 +588,9 @@ FT.sm = {
     const modes = [['overview', 'Overview'], ['forces', 'Forces'], ['everyday', 'Everyday matter'], ['mass', 'Mass'], ['decay', 'Decays'], ['hadron', 'Build a hadron']];
     const modeSeg = seg(modes, SM.mode, k => { SM.mode = k; if (k !== 'overview') SM.sel = SM.sel; refresh(); });
     F.modeSeg = modeSeg; modeSeg.classList.add('pxmodes');
-    const about = actBtn('What is this view?', () => showBodyNode('sm_overview', null));
-    const refresh = () => { PX.smPanel(F, panel); modeSeg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === SM.mode)); F.stage_t = 0; };
+    /* in the view's own section of the panel, not in the row of views over the picture: there, at 1280 px, it ran 13 px under the Questions button */
+    const about = document.createElement('button'); about.type = 'button'; about.className = 'act pxabout'; about.textContent = 'What is this view?'; about.onclick = () => showBodyNode('sm_overview', null);
+    const refresh = () => { PX.smPanel(F, panel); panel.prepend(about); modeSeg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === SM.mode)); F.stage_t = 0; };
     F.refresh = refresh; refresh();
     PX.smFocus(F, o.focus || null);
     PX.smBind(F);

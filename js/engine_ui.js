@@ -61,11 +61,134 @@ function navBack() {
   navUpdate(); if (!e) return;
   cancelTour(); navQuiet++;
   try {
+    if (e.cam && !frameAttach(e.cam.A)) e.cam = null;   // a scene left far behind was taken out of the world: put it back where it was, or (never reachable) stay
     if (e.cam) flyTo(e.cam.A, e.cam.T, e.cam.D);
     if (e.card && e.card.reopen) e.card.reopen(); else closeInfo();
   } finally { navQuiet--; }
   navUpdate();
 }
+/* ================= THE ADDRESS =================
+   The place the visitor is in lives in the address, so that a reload, the Realistic button, the browser's Back and Forward and a shared link all
+   come back to it: #at=<frame>&t=<x,y,z>&d=<metres>&v=<x,y,z>[&n=<levels made on the way down>][&c=<the open card>]
+   - at: the deepest frame of the camera's chain that is built in advance, by its key in FR (park, body, earth ...) or its name under the nearest
+     one (park/English%20oak~2: the third of that name);
+   - n: the scenes made while zooming below it (soil, a crystal, an atom of it), each as the material it shows (js/descent.js) or the options its
+     frame was made with, and where it sits (base64 of JSON); they are made again on arrival, so the descent goes on from there as before;
+   - t, d, v: the camera's target in the deepest of those, its distance in metres, and the direction from the target to the eye;
+   - c: the card that is open (node:, kn: or info: and its id).
+   A new history entry is made when the visitor comes to rest somewhere that differs from the last entry (another frame or card, four times nearer
+   or further, or a view's width away); smaller changes only update the entry. Back and Forward fly to the entry's place. */
+const ADDR = { ready: false, restT: 0, t: 0, curS: '', last: null, applying: false, fkeys: null };
+const ADDR_KEYS = ['type', 'name', 'unit', 'radius', 'r0', 'r1', 'spawnD', 'pinned', 'opts', 'center', 'up', 'maxPolar', 'landOn', 'fineD', 'fineNext', 'core', 'faceUp'];
+const addrB64 = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const addrUnB64 = s => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))));
+/* a number to the precision that matters: q is the smallest step that can be seen */
+function addrN(v, q) { if (!isFinite(v) || Math.abs(v) < q) return '0'; return String(+v.toPrecision(Math.min(17, Math.max(3, Math.ceil(Math.log10(Math.abs(v) / q)) + 1)))); }
+const addrName = f => encodeURIComponent((f._o && f._o.name) || f.name || f.type);
+function addrFrameKey(f) {
+  if (!ADDR.fkeys) { ADDR.fkeys = new Map(); for (const k in FR) { const v = FR[k]; if (v instanceof Frame && !ADDR.fkeys.has(v)) ADDR.fkeys.set(v, k); } }
+  const k = ADDR.fkeys.get(f); if (k) return k;
+  if (!f.parent) return 'root';
+  const nm = addrName(f), same = f.parent.children.filter(c => !c.dynamic && addrName(c) === nm), i = same.indexOf(f);
+  return addrFrameKey(f.parent) + '/' + nm + (i > 0 ? '~' + i : '');
+}
+function addrFrameOf(key) {
+  const segs = String(key || '').split('/'); let f = segs[0] === 'root' ? ROOT : FR[segs[0]];
+  if (!(f instanceof Frame)) return null;
+  for (let i = 1; i < segs.length && f; i++) { const m = /^(.*)~(\d+)$/.exec(segs[i]), nm = m ? m[1] : segs[i], ix = m ? +m[2] : 0; f = f.children.filter(c => !c.dynamic && addrName(c) === nm)[ix] || null; }
+  return f;
+}
+/* how to make a scene made on the way down again: the material it shows, or the options its frame was made with */
+function addrRecipe(f) {
+  const p = f.pos.toArray().map(v => +v.toPrecision(10)), q = f.quat.toArray().map(v => +v.toPrecision(7));
+  if (f.dz && f.dz.material) return { m: f.dz.material, w: f.dz.q || null, p, q };
+  const o = f._o; if (!o || !FT[o.type]) return null;
+  const k = {}; for (const key of ADDR_KEYS) { const v = o[key]; if (v === undefined || typeof v === 'function') continue; k[key] = v && (v.isVector3 || v.isQuaternion) ? v.toArray() : v; }
+  return { o: k, p, q };
+}
+function addrBuild(P, r) {
+  let c = null;
+  try {
+    if (r.m && typeof DESCENT !== 'undefined' && DESCENT.spawnMat) c = DESCENT.spawnMat(P, r.m, new V3().fromArray(r.p), r.w || {});
+    else if (r.o && FT[r.o.type]) { const o = Object.assign({}, r.o); if (o.center) o.center = new V3().fromArray(o.center); if (o.up) o.up = new V3().fromArray(o.up); if (o.type === 'tissue2' && typeof thLoadTissue === 'function' && o.opts) thLoadTissue(o.opts.id); c = new Frame(o); }
+  } catch (e) { c = null; }
+  if (!c) return null;
+  c.pos.fromArray(r.p); c.quat.fromArray(r.q); c.dynamic = true; c.entered = true; c.keep = performance.now() + 60000; P.addChild(c);
+  return c;
+}
+const addrCardOk = k => /^(node|kn|info):./.test(k || '');
+function addrState() {
+  const A = cam.A; if (!A || !ROOT) return null;
+  let F = A; const dyn = []; while (F && F.dynamic) { dyn.unshift(F); F = F.parent; }
+  if (!F || !frameWithin(F, ROOT)) return null;
+  const recs = []; for (const f of dyn) { const r = addrRecipe(f); if (!r) break; recs.push(r); }
+  const B = recs.length ? dyn[recs.length - 1] : F;   // a level that cannot be made again: the place is given in the one above it
+  const T = convertP(cam.T.clone(), A, B), dir = convertD(cam.dir.clone(), A, B), q = cam.D / B.unit * 1e-3, at = addrFrameKey(F);
+  const card = curCard && addrCardOk(curCard.key) ? curCard.key : '';
+  const s = 'at=' + at + (recs.length ? '&n=' + addrB64(JSON.stringify(recs)) : '') + '&t=' + [T.x, T.y, T.z].map(v => addrN(v, q)).join(',') + '&d=' + +cam.D.toPrecision(4) + '&v=' + [dir.x, dir.y, dir.z].map(v => +v.toFixed(4)).join(',') + (card ? '&c=' + encodeURIComponent(card) : '');
+  return { s, sig: at + '|' + recs.map(r => r.m || r.o.type).join(',') + '|' + card, frame: B, T, D: cam.D };
+}
+/* write the place into the address: a new entry when it differs enough from the last one, else the same entry updated */
+function addrWrite(force) {
+  const st = addrState(); if (!st) return; ADDR.t = performance.now();
+  if (st.s === ADDR.curS) { if (ADDR.applying || !ADDR.last) ADDR.last = { sig: st.sig, D: st.D, T: st.T.clone(), frame: st.frame }; ADDR.applying = false; return; }
+  const L = ADDR.last, big = !!L && (L.sig !== st.sig || Math.abs(Math.log(st.D / L.D)) > Math.log(4) || (L.frame === st.frame && st.T.distanceTo(L.T) * st.frame.unit > Math.max(st.D, L.D)));
+  try { if (big && !ADDR.applying && !force) history.pushState(null, '', '#' + st.s); else history.replaceState(null, '', '#' + st.s); } catch (e) { }
+  ADDR.curS = st.s; if (!L || big || ADDR.applying) ADDR.last = { sig: st.sig, D: st.D, T: st.T.clone(), frame: st.frame };
+  ADDR.applying = false;
+}
+/* from the main loop: once the camera has been still for a moment */
+function addrTick(now) {
+  if (!ADDR.ready) return;
+  if (fly || Math.abs(zoom.pending) > 1e-3 || pointers.size || holdZoom || tour) { ADDR.restT = now; return; }
+  if (now - ADDR.restT < 600 || now - ADDR.t < 400) return;
+  addrWrite(false);
+}
+function addrParse(hash) {
+  const h = String(hash || '').replace(/^#/, ''); if (!/(^|&)at=/.test(h)) return null;
+  const st = {}; for (const kv of h.split('&')) { const i = kv.indexOf('='); if (i > 0) st[kv.slice(0, i)] = kv.slice(i + 1); }
+  const nums = s => String(s || '').split(',').map(Number);
+  try {
+    const t = nums(st.t), v = nums(st.v), d = +st.d;
+    if (t.length !== 3 || t.some(x => !isFinite(x)) || !(d > 0)) return null;
+    return { at: st.at, n: st.n ? JSON.parse(addrUnB64(st.n)) : [], T: new V3(...t), D: clamp(d, MIN_D, MAX_D), dir: v.length === 3 && v.every(isFinite) && Math.hypot(...v) > .1 ? new V3(...v).normalize() : null, c: st.c ? decodeURIComponent(st.c) : '' };
+  } catch (e) { return null; }
+}
+/* go to a place from the address: at once (a reload, a link) or by flying (Back and Forward). Returns false when the place cannot be found. */
+function addrApply(st, flyIt) {
+  let F = addrFrameOf(st.at); if (!F) return false;
+  chainOf(F).reverse().forEach(f => { f.ensure(); safePlace(f); });
+  let T = st.T, made = 0;
+  for (const r of st.n || []) { const c = addrBuild(F, r); if (!c) { T = new V3().fromArray(r.p); break; } c.ensure(); F = c; made++; }
+  ADDR.applying = true; ADDR.restT = performance.now(); cancelTour();
+  if (flyIt) { navQuiet++; try { flyTo(F, T, st.D, () => addrCard(st.c), st.dir || undefined); } finally { navQuiet--; } }
+  else { closeInfo(); jumpTo(F, T, st.D); if (st.dir) { setCamDir(st.dir); keepAbove(cam.A); } setTimeout(() => addrCard(st.c), 400); }
+  return true;
+}
+/* the card the address names: a topic, a knowledge-map topic, or a thing of the scene (found among the pickables of what is drawn; things that are
+   still loading are waited for a few seconds) */
+function addrHit(id) {
+  for (const f of drawn) {
+    if (!f.root || !f.C) continue; let found = null;
+    f.root.traverse(o => { if (!found && o.userData && (o.userData.id === id || o.userData.node === id) && (o.userData.info || o.userData.infoFn || o.userData.node || f.pickables.includes(o))) found = o; });   // a pickable thing, or an object that carries a card (a molecule's own card hangs on its name)
+    if (found) return { frame: f, obj: found, id: found.userData.id, pointLocal: found.getWorldPosition(new V3()).add(f.C), hit: null };
+  }
+  return null;
+}
+function addrCard(k, tries = 0) {
+  if (!k || (curCard && curCard.key === k)) return;
+  const i = k.indexOf(':'), kind = k.slice(0, i), id = k.slice(i + 1);
+  ADDR.restoring = true;   // a card the address brings back was not asked for by a click: the first-visit hint stays (panelHintDone)
+  try {
+    if (kind === 'kn') { loadKnowledge().then(() => { if (KN_BY_ID[id]) showNode(id); }); return; }
+    if (kind === 'info' && /^el_/.test(id) && typeof showElement === 'function') { showElement(id.slice(3)); return; }
+    const h = addrHit(id);
+    if (h) { selectHit(h); return; }
+    if (kind === 'node' && typeof NODE !== 'undefined' && NODE[id]) { showBodyNode(id, null); return; }
+    if (tries < 16) setTimeout(() => addrCard(k, tries + 1), 300);
+  } catch (e) { } finally { ADDR.restoring = false; }
+}
+addEventListener('popstate', () => { if (!ADDR.ready) return; const st = addrParse(location.hash); if (st && addrApply(st, true)) ADDR.curS = location.hash.replace(/^#/, ''); });
 const CRUMB_NAME = { 'Observable universe': 'Universe', 'Greenwich, London': 'London' };
 function crumbGo(f) {
   cancelTour();
@@ -74,8 +197,24 @@ function crumbGo(f) {
   flyTo(f, f.center ? f.center.clone() : new V3(), frameOverviewD(f)); // no landmark: a little outside its content (the whole body, not 27 m away)
 }
 /* The path as the panel shows it: root ... the frame you are in. The patch of skin (and the cell, DNA and atoms in it) sits on the person standing in the park: say so, and let "You" be a way out. */
+/* A model that only hangs on a frame for its position is not part of it, and the path must not say it is (crumb-false-parents): the atom frame sits in
+   the base pair, which holds only H, C, N, O (and P in its backbone), so an iron atom chosen in the periodic table or found by search is not "in" it;
+   the cell frame sits in the skin, which has no plant cells or bacteria; a molecule or crystal opened from search or a card is placed in the park only to
+   have somewhere to be. Any frame can also say so itself with f.alone = true or a function. Such a model is shown on its own: the root, then the model. */
+const CRUMB_BP_EL = /^(H|C|N|O|P)$/;
+function crumbAlone(f) {
+  if (!f || !f.parent) return false;
+  if (f.alone !== undefined) return typeof f.alone === 'function' ? !!f.alone(f) : !!f.alone;
+  if (typeof FR === 'undefined') return false;
+  if (f === FR.atom) return !CRUMB_BP_EL.test((f.at && f.at.el) || (f.opts && f.opts.el) || 'O');
+  if (f === FR.cell) return !!(f.opts && f.opts.type && f.opts.type !== 'animal');
+  if (f.parent === FR.park && f.dynamic && !f.dz && f._for === undefined && /^(mol|crystal|liquid|gas)$/.test(f.type)) return true;
+  return false;
+}
 function crumbChain(cur) {
-  const chain = chainOf(cur).reverse();
+  const ch0 = chainOf(cur); let k = ch0.findIndex(crumbAlone);   // chainOf: the frame first, the root last
+  if (k >= 0) { const r = ch0[ch0.length - 1]; return [r].concat(ch0.slice(0, k + 1).reverse()); }
+  const chain = ch0.reverse();
   const i = typeof FR !== 'undefined' && FR.skin ? chain.indexOf(FR.skin) : -1; if (i > 0 && FR.body && !chain.includes(FR.body)) chain.splice(i, 0, FR.body);
   return chain;
 }
@@ -115,8 +254,9 @@ function updateCrumbs(cur) {
   const ol = $('#crumbList'); if (!ol) return;
   const chain = crumbChain(cur), n = chain.length; // root ... current
   const show = n > 4 ? [0, -1, n - 2, n - 1] : chain.map((f, i) => i), hidden = n > 4 ? n - 3 : 0;
+  const lone = chain.findIndex(crumbAlone);   // a model shown on its own: say so on its step
   ol.innerHTML = show.map(i => i < 0 ? `<li><button class="crumb more" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="crumbMenu" title="Show the whole path">${hidden} more</button></li>`
-    : `<li>${i === n - 1 ? `<span class="crumb cur" aria-current="location" title="${humanName(chain[i])}">${crumbShort(chain[i])}</span>` : `<button class="crumb" type="button" data-i="${i}" title="Fly out to ${humanName(chain[i])}">${crumbShort(chain[i])}</button>`}</li>`).join('');
+    : `<li>${i === n - 1 ? `<span class="crumb cur" aria-current="location" title="${humanName(chain[i])}${i === lone ? ': a model shown on its own, not part of a bigger scene' : ''}">${crumbShort(chain[i])}${i === lone ? '<small class="alone" style="font-weight:400;opacity:.72"> on its own</small>' : ''}</span>` : `<button class="crumb" type="button" data-i="${i}" title="Fly out to ${humanName(chain[i])}">${crumbShort(chain[i])}</button>`}</li>`).join('');
   ol.querySelectorAll('.crumb[data-i]').forEach(b => b.onclick = () => { crumbMenuClose(); crumbGo(chain[+b.dataset.i]); });
   const mo = ol.querySelector('.more'); if (mo) mo.onclick = () => { const m = crumbMenuEl(); if (!m.hidden) crumbMenuClose(); else crumbMenuOpen(chain); };
   if (crumbMenuFor && crumbMenuFor !== cur) crumbMenuClose();
@@ -208,7 +348,7 @@ function panelSet(min) {
 }
 function panelShow(why) { PANEL.opened.push(why || '?'); if (PANEL.opened.length > 40) PANEL.opened.shift(); panelSet(false); } // PANEL.opened: what opened it, for the tests
 function panelMinimise() { panelSet(true); panelHintDone(); canvas.focus(); }
-function panelHintDone() { if (!PANEL.hint) return; PANEL.hint = false; store.set('panelHint', true); const h = $('#panelHint'); if (h) h.hidden = true; }
+function panelHintDone() { if (!PANEL.hint || (typeof ADDR !== 'undefined' && ADDR.restoring)) return; PANEL.hint = false; store.set('panelHint', true); const h = $('#panelHint'); if (h) h.hidden = true; }
 /* what the panel is about now, in a few words: the tab shows it while the panel is minimised */
 function panelTitle() {
   if (typeof TRAILS !== 'undefined' && TRAILS.cur) { const t = TRAILS.cur, n = t.stops.length; return TRAILS.i < n ? `Stop ${TRAILS.i + 1} of ${n}: ${String(t.stops[TRAILS.i].title).replace(/<[^>]+>/g, '')}` : 'The answer'; }
@@ -540,13 +680,20 @@ function buildRuler() {
   svg += '</svg>'; box.insertAdjacentHTML('beforeend', svg);
   { const ld = box.querySelectorAll('path.lead'); items.forEach((it, k) => { it.L._lead = ld[k]; }); }   // the leader line of each name, so the name and its line can be shown and hidden together
   box._items = items; box._h = h; box._sig = null;
-  items.forEach(it => { const b = document.createElement('button'); b.className = 'lm'; b.style.top = it.p + 'px'; b.textContent = it.L.label; b.title = `Fly to ${it.L.label} (${fmtLen(it.L.D)} across)`; b.onclick = () => { cancelTour(); it.L.go(); }; it.L._el = b; box.appendChild(b); });
+  items.forEach((it, k) => { const b = document.createElement('button'); b.className = 'lm'; b.tabIndex = k === 0 ? 0 : -1; b.style.top = it.p + 'px'; b.textContent = it.L.label; b.title = `Fly to ${it.L.label} (${fmtLen(it.L.D)} across)`; b.onclick = () => { cancelTour(); it.L.go(); }; it.L._el = b; box.appendChild(b); });
   const m = document.createElement('i'); m.id = 'rulerMark'; m.innerHTML = '<span class="ro" id="rulerRO"></span>'; box.appendChild(m);
   // on a phone the strip has no room for names: tapping it opens a small list of the places on the scale around where you tapped (and says where you are now); tap one to fly there
   if (!box._tap) { box._tap = 1; box.addEventListener('click', e => {
     if (e.target.closest('.lm') || !LANDMARKS.length || getComputedStyle($('#ruler .lm') || box).display !== 'none') return;
     const r = box.getBoundingClientRect(), y = e.clientY - r.top, hh = box.clientHeight || 600;
     openScalePop(y, hh, e.clientY);
+  }); }
+  /* the scale is one stop for the keyboard (tab-order): Tab enters it on one place and leaves it; the arrow keys, Home and End move along it (37 places used to
+     come before the search field) */
+  if (!box._keys) { box._keys = 1; box.addEventListener('keydown', e => {
+    const bs = [...box.querySelectorAll('.lm')].filter(x => x.offsetParent && !x.classList.contains('lmhide')), i = bs.indexOf(document.activeElement); if (i < 0) return;
+    const j = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? Math.min(bs.length - 1, i + 1) : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? Math.max(0, i - 1) : e.key === 'Home' ? 0 : e.key === 'End' ? bs.length - 1 : -1;
+    if (j < 0) return; e.preventDefault(); e.stopPropagation(); bs.forEach(x => { x.tabIndex = -1; }); bs[j].tabIndex = 0; bs[j].focus();
   }); }
   if (!buildRuler._ro) { buildRuler._ro = new ResizeObserver(() => buildRuler()); buildRuler._ro.observe(box); }
 }
@@ -639,15 +786,19 @@ function humanName(f) {
 /* The place card (#place) and the one-line field of view (#fov). The card names the frame the camera is in, with its one-paragraph
    description and the honest note on what is to scale and what is illustrative (F.blurb, F.note; F.timeNote says what moves).
    When a thing is selected the same block shrinks to the place's name and note under the thing's card. */
+/* the path is drawn again when a name in it changes in place (the periodic table turns the oxygen atom into hydrogen without a new frame) or when the
+   model's standing changes; atom.js writes the caption's name itself, so comparing the caption text alone missed it (crumb-names-wrong-atom) */
+let capSig = '';
+function crumbSig(f) { return crumbChain(f).map(x => x.name).join('|'); }
 function updateCaption() {
   let f = active[active.length - 1];
   if (active.includes(cam.A)) f = cam.A; // the place and the path name the frame the camera is in as soon as it is the anchor, not once it has faded in
   else for (let i = active.length - 1; i >= 0; i--) if (active[i].alpha > .6) { f = active[i]; break; }
   const view = cam.D * 2 * Math.tan(25 * Math.PI / 180);
   const pa = f.placeAs ? f.placeAs() : null;   // a frame may stand for a wider place while seen from further out (the man and the woman together: "People")
-  const nm = pa ? pa.name : humanName(f);
-  if (f !== capFrame || $('#capN').textContent !== nm) {
-    capFrame = f; updateCrumbs(f);
+  const nm = pa ? pa.name : humanName(f), cs = crumbSig(f);
+  if (f !== capFrame || $('#capN').textContent !== nm || cs !== capSig) {
+    capFrame = f; capSig = cs; updateCrumbs(f);
     $('#capN').textContent = nm;
     $('#capD').textContent = pa ? pa.blurb : f.blurb || '';
     $('#capNote').textContent = pa ? pa.note || f.note || '' : f.note || '';
@@ -666,7 +817,7 @@ function updateCaption() {
     else if (f.gapNote && !fly) t = f.gapNote();   // what a model's data lacks in the view shown (the woman's skeleton has no skull or ribs)
     if (g && g.textContent !== t) { g.textContent = t; g.hidden = !t; } }
   // a thing you looked inside: when the camera arrives in the new place (or the flight is over), the place takes the panel
-  if (selLeave) { const L = selLeave; if (!curCard || curCard.key !== L.key) selLeave = null; else if (chainOf(cam.A).includes(L.frame) || (!fly && performance.now() - L.t > 400)) { const arrived = chainOf(cam.A).includes(L.frame); selLeave = null; closeInfo(); if (arrived && L.note) $('#placeNote').textContent = L.note; } } // L.note: what the descent module said about the level it built (a stand-in, say)
+  if (selLeave) { const L = selLeave; if (!curCard || curCard.key !== L.key) selLeave = null; else if (chainOf(cam.A).includes(L.frame) || (!fly && performance.now() - L.t > 400)) { const arrived = chainOf(cam.A).includes(L.frame); selLeave = null; if (arrived) { closeInfo(); if (L.note) $('#placeNote').textContent = L.note; } } }   // a flight that was cancelled on the way (a drag, Escape, another click) keeps the card: the visitor is still where it is about // L.note: what the descent module said about the level it built (a stand-in, say)
   panelSync(performance.now());
 }
 /* "1,000 times", "30 million times", "10²⁶ times": how much further in, to one figure */
@@ -710,10 +861,13 @@ function loop(now) {
   const dtMs = now - lastT, pk0 = PERF.acc.pick;
   if (!PERF.idle && !restedLast) rsFeed(dtMs); restedLast = PERF.idle; // the render scale follows the frame time (engine.js, RENDER SCALE)
   const dt = Math.min(.05, dtMs / 1000); lastT = now; clock += dt;
+  /* the camera's own motion (a zoom easing in, a flight, a held zoom button) follows the wall clock down to 10 frames a second: with the 50 ms cap of the
+     scene's animations a wheel step eased at half its speed and a flight took 1.7 times as long on a busy phone */
+  const dtCam = Math.min(.1, dtMs / 1000);
   simTime += dt * 1000 * timeSpeed;
-  if (holdZoom) { holdT += dt; zoomBy(holdZoom * dt * Math.min(6, 2.2 + holdT * 2.4), holdZoom < 0 ? W / 2 : undefined, H / 2); } else holdT = 0; // a held + or - starts gently and speeds up
-  if (fly) stepFly(dt);
-  applyZoom(dt);
+  if (holdZoom) { holdT += dtCam; const c = viewCentre(); zoomBy(holdZoom * dtCam * Math.min(6, 2.2 + holdT * 2.4), holdZoom < 0 ? c.x : undefined, holdZoom < 0 ? c.y : undefined); } else holdT = 0; // a held + or - starts gently and speeds up
+  if (fly) stepFly(dtCam);
+  applyZoom(dtCam);
   if (!pointers.size && !fly) levelUp(dt);
   orthoUp();
   reanchor();
@@ -735,7 +889,7 @@ function loop(now) {
   renderAll(dt);
   PERF.gpuEnd();
   const tC = performance.now(); PERF.add('render', tC - tB);
-  updateLabels(); updateCaption(); updateRuler(); updateSelMark();
+  updateLabels(); updateCaption(); updateRuler(); updateSelMark(); addrTick(now);
   /* Hover. What can be picked changes when frames arrive, load their parts or fade in: that counts as a change of the view.
      The pick itself waits until the pointer has rested and the camera is still; while either moves, the tooltip is hidden. */
   let sig = drawn.length; for (const f of drawn) sig = (sig * 31 + (f.pickables ? f.pickables.length : 0) * 2 + (f.alpha >= .5 ? 1 : 0)) | 0;
@@ -754,6 +908,9 @@ async function startApp() {
   ROOT = await buildWorld();
   setupBloom(); resize();
   buildRuler();
+  /* keyboard order (tab-order): the main buttons, then the search field, then the scale (one stop), then the panel. The boxes are placed on screen by the style
+     sheets, so moving them in the page changes only the order Tab takes. The search field is made by js/search.js; it is moved once it exists. */
+  { let n = 0; const order = () => { const t = $('#topright'), sr = $('#srch'), r = $('#ruler'); if (!t || !r) return; if (sr) t.after(sr); (sr || t).after(r); if (!sr && ++n < 40) setTimeout(order, 250); }; order(); }
   bindHold($('#zin'), -1); bindHold($('#zout'), 1);
   $('#bLibrary').onclick = e => { e.stopPropagation(); openLibrary(); };
   $('#bTracks').onclick = e => { e.stopPropagation(); openTracks(); };
@@ -789,22 +946,33 @@ async function startApp() {
   document.addEventListener('submit', e => { if (e.target && e.target.id === 'srchForm' && document.querySelector('#srchPanel .srow')) panelShow('search'); }, true);
   $('#bLabels').classList.toggle('off', !labelsOn);
   $('#bLabels').onclick = () => { labelsOn = !labelsOn; store.set('labels', labelsOn); $('#bLabels').classList.toggle('off', !labelsOn); };
-  /* Realistic / illustrated: the two pictures are built differently from the first shader on, so the choice is kept and the page reloads with it.
-     A look named in the address (?look=1 or 2) still wins for that visit; the button drops it from the address so the kept choice applies. */
+  /* Realistic / illustrated: the two pictures are built differently from the first shader on, so the choice is kept and the page reloads with it, at the
+     same place (the address holds it: THE ADDRESS, above). A look named in the address (?look=1 or 2) still wins for that visit; the button drops it from the
+     address so the kept choice applies, unless the browser cannot keep it (storage refused or full): then the address carries it. While the page reloads,
+     the button and the screen say so. */
   { const bl = $('#bLook'), real = typeof PERF !== 'undefined' && PERF.flags.look === '2';
     if (bl) { bl.classList.toggle('on', real); bl.classList.toggle('off', !real); bl.setAttribute('aria-pressed', real ? 'true' : 'false');
-      bl.onclick = () => { try { localStorage.setItem('world.look', real ? '1' : '2'); } catch (e) { }
-        const u = new URL(location.href); try { localStorage.getItem('world.look'); u.searchParams.delete('look'); } catch (e) { u.searchParams.set('look', real ? '1' : '2'); }
-        location.href = u.toString(); }; } }
-  $('#bHelp').onclick = () => $('#help').classList.remove('hide');
-  $('#goBtn').onclick = () => { $('#help').classList.add('hide'); store.set('seenHelp', true); canvas.focus(); };
+      bl.onclick = () => {
+        if (bl.disabled) return;
+        const want = real ? '1' : '2'; let kept = false;
+        try { addrWrite(true); } catch (e) { }
+        try { localStorage.setItem('world.look', want); kept = localStorage.getItem('world.look') === want; } catch (e) { kept = false; }
+        const u = new URL(location.href); if (kept) u.searchParams.delete('look'); else u.searchParams.set('look', want);
+        bl.disabled = true; bl.setAttribute('aria-busy', 'true'); bl.classList.add('busy'); bl.textContent = 'Loading\u2026';
+        const fd = $('#fade'), bn = $('#bootNote');
+        if (bn) { bn.textContent = want === '2' ? 'Loading the realistic picture, at the same place\u2026' : 'Loading the illustrated picture, at the same place\u2026'; bn.style.animation = 'none'; bn.style.opacity = '1'; }
+        if (fd) { fd.style.transition = 'opacity .3s'; fd.style.opacity = '1'; }
+        setTimeout(() => { if (u.href === location.href) location.reload(); else location.href = u.href; }, 120);   // the same address (only the kept choice changed): a reload, as an unchanged address with a place in it would not load again
+      }; } }
+  $('#bHelp').onclick = () => { if (typeof helpOpen === 'function') helpOpen(); else $('#help').classList.remove('hide'); };   // Start, Close, a click outside and Escape are wired in index.html, so the card answers before the engine has loaded
   $('#tourIn').onclick = () => startTour(true); $('#tourOut').onclick = () => startTour(false);
   $('#tourIn2').onclick = () => { closePops(); startTour(true); }; $('#tourOut2').onclick = () => { closePops(); startTour(false); }; // the same tours, from the Library panel (the ruler's buttons have no room on a phone)
   const speeds = [[1, 'Real time'], [60, '1 min per s'], [3600, '1 hour per s'], [86400, '1 day per s'], [86400 * 30, '1 month per s'], [0, 'Paused']];
   let si = 0; $('#timeS').onclick = () => { si = (si + 1) % speeds.length; timeSpeed = speeds[si][0]; $('#timeS').textContent = speeds[si][1]; };
   $('#timeNow').onclick = () => { simTime = Date.now(); };
-  if (store.get('seenHelp', false)) $('#help').classList.add('hide');
   startView();
+  { const st0 = addrParse(location.hash); if (st0 && !addrApply(st0, false)) startView(); }   // a reload, a link or the Realistic button: back to the place in the address
+  ADDR.ready = true; ADDR.restT = performance.now();
   if (PERF.flags.stats) PERF.show(true);
   const fade = $('#fade'); fade.style.transition = 'opacity 1.2s'; requestAnimationFrame(() => fade.style.opacity = 0);
   loadKnowledge();
