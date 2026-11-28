@@ -25,6 +25,16 @@ function toonGrad() {
   _toonGrad = new THREE.DataTexture(d, 4, 1, THREE.RGBAFormat); _toonGrad.minFilter = _toonGrad.magFilter = THREE.NearestFilter; _toonGrad.needsUpdate = true;
   return _toonGrad;
 }
+/* The same four light levels as toonGrad, run together smoothly: for a surface whose mesh is too coarse to carry hard light steps (the steps then
+   follow its facets and break into jagged patches, worst round small features such as a mouth). */
+let _softGrad = null;
+function softGrad() {
+  if (_softGrad) return _softGrad;
+  const L = [90, 170, 235, 255], n = 64, d = new Uint8Array(n * 4);
+  for (let i = 0; i < n; i++) { const x = i / (n - 1) * 3, k = Math.min(2, Math.floor(x)), f = x - k, e = f * f * (3 - 2 * f), v = Math.round(L[k] + (L[k + 1] - L[k]) * e); d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = v; d[i * 4 + 3] = 255; }
+  _softGrad = new THREE.DataTexture(d, n, 1, THREE.RGBAFormat); _softGrad.minFilter = _softGrad.magFilter = THREE.LinearFilter; _softGrad.needsUpdate = true;
+  return _softGrad;
+}
 /* Opaque by default. A material made here is drawn opaque (no blending, front to back, depth written) exactly while its opacity is 1,
    and turns transparent by itself while anything sets its opacity lower: a layer peeling, a frame fading, a see-through wall.
    (`transparent` is not part of a shader's cache key in three r128, so the switch costs nothing.) Pass extra.transparent = true for a
@@ -186,8 +196,9 @@ FT.body = {
         S.parts.forEach(p => {
           if (p.parent) { (F.detail = F.detail || {})[p.parent] = (F.detail[p.parent] || []).concat([p]); return; }
           const atlas = (p.id === 'skin' ? (her ? 0xa87656 : 0xcf9f82) : 0) || PART_COL[p.id] || (p.color ? new THREE.Color(p.color).getHex() : 0) || SYS_COL[p.system] || 0xcccccc;
-          const geo = decodePart(p); if (her && p.id === 'skin' && !BLK.on) blendNormals(geo, 10);   // her skin is coarser than his: in the illustrated look its normals are evened out, or the shading breaks into blotches
+          const geo = decodePart(p); if (her && p.id === 'skin' && !BLK.on) blendNormals(geo, 3);   // her skin is coarser than his: in the illustrated look its normals are evened out a little (more, and the face loses its features), and the light runs smoothly over it (softGrad, below)
           const g = inked(geo, BLK.on ? BLK.colorOf(p, F.who) : atlas, { w: p.id === 'skin' ? .0012 : .0018, double: p.id === 'skin', extra: { transparent: true } });
+          if (her && p.id === 'skin' && !BLK.on) g.userData.main.material.gradientMap = softGrad();   // hard light steps on her coarse skin broke into jagged patches round the mouth and jaw
           paintedInOrder(g.userData.main.material); // layers are painted in the order the parts were made, as before; a solid part is drawn without blending
           { const om = g.userData.ol.material; om.transparent = false; om.blending = THREE.CustomBlending; } // the ink too stays in that pass (render order 0: before every part, so ghost layers veil it as they always did)
           if (BLK.on) { g.userData.atlas = atlas; BLK.part(g.userData.main.material, p, g.userData.main.geometry); if (p.id === 'skin') BLK.skin(g.userData.main.material, g.userData.main.geometry, F.who); }   // the realistic look (js/body_core.js)
