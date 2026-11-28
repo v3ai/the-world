@@ -1914,7 +1914,8 @@ function lblSize(el) { const k = el.textContent + '|' + document.fonts.status; i
    it (its frame's group, as the picture draws them), finds whether something opaque of another frame is in front. A few names are looked at per frame,
    the longest unchecked first, and each keeps its answer until it is checked again; the label's own model never hides its name. */
 const LBL_OCC_PER_TICK = 1, LBL_OCC_BUDGET = 3, LBL_OCC_MS = 150, LBL_OCC_REST = 250, LBL_OCC_AGE = 5000, _loRc = new THREE.Raycaster(), _loP = new V3(), _loQ = new V3(), _loO = new V3(), _loHits = [];
-let _lblGroup = new Map(), _lblOccT = 0, _lblCamSig = '', _lblCamT = 0;
+let _lblGroup = new Map(), _lblOccT = 0, _lblCamT = 0, _lblView = 0;
+const _lblCam = { A: null, D: 0, T: new V3(), dir: new V3(), W: 0, H: 0 };
 function lblGroups() { _lblGroup = new Map(); let g = -1; for (const f of drawn) { if (!f._share) g++; _lblGroup.set(f, g); } }
 /* the nearest solid surface on a ray, among the frames of one depth group: {frame, m (metres)} or null. Its own light raycast (pkWalk, the pick trees):
    not pickAt, which is the click's and the zoom's, timed by the performance meter and much dearer. far: metres, or Infinity. */
@@ -1980,9 +1981,12 @@ function updateLabels() {
   }
   /* which names are hidden behind or set over another model (lblOccluded) is worked out only while the camera rests, a few names at a time, and once per
      view: the answer is kept with the view it was found for, and found again when the view has changed or after a few seconds (things move) */
-  const sig = cam.A ? `${cam.A.id || cam.A.name}|${cam.D.toPrecision(4)}|${cam.T.x.toPrecision(4)},${cam.T.y.toPrecision(4)},${cam.T.z.toPrecision(4)}|${cam.dir.x.toFixed(3)},${cam.dir.y.toFixed(3)},${cam.dir.z.toFixed(3)}|${W}x${H}` : '';
-  if (sig !== _lblCamSig) { _lblCamSig = sig; _lblCamT = now; }
-  if (occQ.length && now - _lblOccT > LBL_OCC_MS && now - _lblCamT > LBL_OCC_REST && !fly && Math.abs(zoom.pending) < 1e-4 && !pointers.size) {
+  /* the view counts as changed when the camera has moved by more than a little (a slow levelling of the horizon or the last of an eased zoom is not a change) */
+  const K = _lblCam; if (cam.A && (K.A !== cam.A || Math.abs(cam.D / K.D - 1) > .004 || K.T.distanceTo(cam.T) > cam.D * .002 || K.dir.angleTo(cam.dir) > .002 || K.W !== W || K.H !== H)) {
+    K.A = cam.A; K.D = cam.D; K.T.copy(cam.T); K.dir.copy(cam.dir); K.W = W; K.H = H; _lblView++; _lblCamT = now;
+  }
+  const sig = _lblView;
+  if (occQ.length && now - _lblOccT > LBL_OCC_MS && now - _lblCamT > LBL_OCC_REST && !fly && zoom.pending === 0 && !holdZoom && !pointers.size) {
     const due = occQ.filter(([L]) => L._occSig !== sig || now - (L._occT || 0) > LBL_OCC_AGE);
     if (due.length) {
       _lblOccT = now; due.sort((a, b) => (a[0]._occSig === sig) - (b[0]._occSig === sig) || (a[0]._occT || 0) - (b[0]._occT || 0));
