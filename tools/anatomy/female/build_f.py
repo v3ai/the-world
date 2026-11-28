@@ -359,3 +359,7 @@ open(os.path.join(OUT, 'index.json'), 'w').write(json.dumps(idx, separators=(','
 tot += os.path.getsize(os.path.join(OUT, 'index.json'))
 log('written to %s: %s; total %.3f MB' % (OUT, ', '.join('%s %.0f kB' % (k, v / 1e3) for k, v in per.items()), tot / 1e6))
 open(os.path.join(args.work, 'build_f.log'), 'w').write('\n'.join(LOG) + '\n')
+
+# reduction leaves a few spike triangles in thin sheet-like parts (the lining of the mouth): drop them (repair_spikes.py)
+import repair_spikes
+for _pid, _b, _a in repair_spikes.repair(d=OUT if 'OUT' in dir() else 'data/anatomy_f'): log(f'spikes: {_pid} {_b} -> {_a} triangles')
