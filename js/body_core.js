@@ -145,10 +145,13 @@ function wireCore(F, h) {
     showInfoFor(h2);
   };
   infoEl.querySelectorAll('.core-go').forEach(b => b.onclick = () => open(+b.dataset.i));
-  infoEl.querySelectorAll('.core-peel').forEach(b => b.onclick = () => { const i = +b.dataset.i; for (let k = 0; k < i; k++) F.hidden.add(S.rows[k].id); open(i); toast('Everything in front is hidden. Use "Show everything" to bring it back.'); });
+  infoEl.querySelectorAll('.core-peel').forEach(b => b.onclick = () => { const i = +b.dataset.i; for (let k = 0; k < i; k++) F.hidden.add(S.rows[k].id); bodyHideNow(F); open(i); toast('Everything in front is hidden. Use "Show everything" to bring it back.'); });
 }
 /* "Hide this" / "Show everything" */
-function bodyHide(F, id) { F.hidden.add(id); if (F.sel === id) F.sel = null; closeInfo(); toast('Hidden. Click again to reach what is behind it. "Show everything" brings it back.'); }
+/* the part goes at once, not at the frame's next tick: on a busy machine a frame of the park with both people in it took over a second, and the click
+   made meanwhile on the same spot still found the hidden skin (and, selecting it, kept it drawn) */
+function bodyHideNow(F) { if (F.type === 'body' && typeof applyMode === 'function') applyMode(F); viewChanged(); }
+function bodyHide(F, id) { F.hidden.add(id); if (F.sel === id) F.sel = null; closeInfo(); bodyHideNow(F); toast('Hidden. Click again to reach what is behind it. "Show everything" brings it back.'); }
 
 /* ---------- Auto layers: a peel that follows what is under the view ----------
    The old Auto mode faded layers by the camera's distance to the body, tuned for the torso. Now the camera looks along a ray (through
