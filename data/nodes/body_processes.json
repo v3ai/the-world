@@ -1075,7 +1075,7 @@
   "facts": [
    [
     "ATP per glucose",
-    "≈ 30-36 (estimates vary)"
+    "≈ 30-32 (older textbooks give 36-38)"
    ],
    [
     "ATP turnover",
@@ -1499,6 +1499,7 @@
    "vision_eye"
   ],
   "molecules": [
+   "retinal_11cis",
    "retinal",
    "beta_carotene"
   ],

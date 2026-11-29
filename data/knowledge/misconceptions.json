@@ -625,7 +625,7 @@
   {
     "id": "humans_from_chimps",
     "idea": "Humans evolved from chimpanzees.",
-    "truth": "Humans did not evolve from chimpanzees. Humans and chimpanzees share a common ancestor that lived roughly 6 to 8 million years ago, and both lines have been evolving ever since.",
+    "truth": "Humans did not evolve from chimpanzees. Humans and chimpanzees share a common ancestor that lived roughly 6 to 7 million years ago (estimates from genes range more widely, from about 5 to 13), and both lines have been evolving ever since.",
     "why": "Chimpanzees are our closest living relatives, more like cousins than grandparents. Our DNA is about 99 percent the same, but chimpanzees today have had as long to evolve since the split as we have. Fossils from near the split, such as Sahelanthropus from about 7 million years ago, a possible early member of the human line, already show a mix of features found in neither modern chimpanzees nor modern humans.",
     "cards": [
       "human_evolution",

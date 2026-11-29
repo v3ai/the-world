@@ -60,7 +60,7 @@
     "histamine, heparin, proteases (tryptase, chymase)"
    ]
   ],
-  "certainty": "C3",
+  "certainty": "C2",
   "open_questions": [
    "Why do two electron-microscope studies of human lung mast cells give such different shares of the cell to its granules?",
    "How do granule number and size differ between mast cells of skin, gut and lung in people?"
@@ -120,7 +120,7 @@
     "about 1,350 (human lung)"
    ]
   ],
-  "certainty": "C3",
+  "certainty": "C2",
   "open_questions": [
    "What sets the small unit of volume that granule sizes are made of?"
   ],
@@ -172,7 +172,7 @@
     "granules open and release their contents"
    ]
   ],
-  "certainty": "C3",
+  "certainty": "C2",
   "open_questions": [
    "How many receptors does a single human mast cell carry in different tissues?"
   ],

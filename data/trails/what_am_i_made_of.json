@@ -129,7 +129,7 @@
    },
    "text": [
     "One rung is a pair of bases, here adenine and thymine. They are molecules too, built from carbon, nitrogen, oxygen and hydrogen atoms.",
-    "The two halves are held together by hydrogen bonds. A hydrogen bond is weak, which is why the ladder can be unzipped and read."
+    "The two halves are held together by hydrogen bonds across each rung, which pair the right bases, and by the flat bases stacking on one another up the ladder, which does even more to keep it closed. Each hydrogen bond is weak, so an enzyme, a helicase, can unzip the ladder a rung at a time to read or copy it, while millions of them together keep it closed."
    ],
    "notice": "Each ball is an atom. Count the colours: the same few kinds of atom build every base.",
    "deeper": [
@@ -260,7 +260,7 @@
     "Its rungs are not joined until it is read"
    ],
    "answer": 0,
-   "why": "Each rung is a pair of bases held together by hydrogen bonds. A hydrogen bond is weak, so the two strands can be pulled apart to read or copy the code."
+   "why": "Each rung is a pair of bases held together by two or three hydrogen bonds. Each is weak, so an enzyme (a helicase) can pull the two strands apart a rung at a time to read or copy the code; the stacking of the bases on one another holds the helix together even more strongly, which is why it stays closed until an enzyme opens it."
   },
   {
    "q": "An atom's nucleus has 8 protons and 10 neutrons. What element is it?",

@@ -90,7 +90,7 @@ const SNAP = JSON.parse(fs.readFileSync(new URL('./snapshot.json', import.meta.u
   // a row never says "No 3D model" about something that flies, and never says "Fly" about a card that stays: against the flight record in snapshot.json (the app's own goToNode1)
   const lies = []; idx.E.filter(e => e.c === 'node').forEach(e => { const id = e.id.slice(5), fl = SNAP.flies[id], act = SC.describe({ e })[1]; if (fl === undefined) return;
     const sayFly = /^Fly|look inside/.test(act), sayNo = /^No 3D model/.test(act);
-    if (e.m === 'scene') return;   // its flight is the two steps of search.js sceneFlight (checked in the browser by tools/search/test_scenes.py), not goToNode
+    if (e.m === 'scene' || e.m === 'cell') return;   // its flight is the two steps of search.js sceneFlight (checked in the browser by tools/search/test_scenes.py), or CELLS.openIn, not goToNode
     if (e.fc) { if (sayFly) lies.push(id + ' (forced card) says ' + act); return; }
     if (fl === 1 && sayNo && !/it also flies to/.test(act)) lies.push(id + ' flies but says "' + act + '"'); if (fl === 0 && sayFly) lies.push(id + ' does not fly but says "' + act + '"'); });
   checks.push(['the words of every topic row agree with what its flight does (' + idx.E.filter(e => e.c === 'node').length + ' rows)' + (lies.length ? ': ' + lies.slice(0, 5).join('; ') : ''), !lies.length]);

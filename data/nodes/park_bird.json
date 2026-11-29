@@ -7364,6 +7364,8 @@
   ],
   "parts": [
    "robin_photoreceptor",
+   "robin_double_cone",
+   "robin_oil_droplet",
    "robin_cryptochrome"
   ],
   "processes": [],
@@ -7376,7 +7378,7 @@
   "facts": [
    [
     "Light-catching molecule",
-    "retinal"
+    "11-cis-retinal (straightened by light)"
    ],
    [
     "Magnetic candidate",
@@ -7427,13 +7429,13 @@
   "summary": "A photoreceptor catches light with the molecule retinal and turns it into a nerve signal.",
   "layers": {
    "basics": "Photoreceptors are the retina's light-sensing cells. Their outer part is full of membranes carrying a light-sensitive protein with retinal. A photon changes retinal's shape and starts a chain of events that ends in a nerve signal. Use the button to see retinal.",
-   "deeper": "Birds have rods for dim light and cones, with several kinds for colour.",
+   "deeper": "Birds have rods for dim light and five kinds of cone: four single cones, sensitive to ultraviolet, blue, green and red light, each with a coloured oil droplet, and double cones. People have three kinds of cone and no droplets.",
    "expert": "Sizes drawn are illustrative."
   },
   "facts": [
    [
     "Light-catching molecule",
-    "retinal"
+    "11-cis-retinal (straightened by light)"
    ]
   ],
   "certainty": "C1",
@@ -7449,6 +7451,106 @@
    {
     "title": "Bird anatomy",
     "url": "https://en.wikipedia.org/wiki/Bird_anatomy"
+   }
+  ],
+  "related": [
+   "rod_cell",
+   "cone_cell",
+   "vision"
+  ]
+ },
+ {
+  "id": "robin_oil_droplet",
+  "title": "Oil droplet",
+  "kind": "structure",
+  "template": "thing",
+  "scale_m": 3e-06,
+  "area": "bio_ecology",
+  "parents": [
+   "robin_retina_scene"
+  ],
+  "processes": [],
+  "summary": "A tiny coloured drop of oil in each of a bird's cones, which filters the light before the cone catches it.",
+  "layers": {
+   "basics": "Each cone in a bird's eye has a droplet of oil at the end of its inner part, which light passes through before it reaches the part that catches it. The droplets are coloured by carotenoids, the same pigments that colour carrots: red in the cones that catch red light, yellow in the green-catching ones, colourless in the blue-catching ones and clear in the ultraviolet-catching ones.",
+   "deeper": "A coloured droplet cuts off the shorter wavelengths, so each kind of cone answers to a narrower band of colours and the bands overlap less. That is thought to let a bird tell more colours apart than it could without them, at the cost of some light. Rods have no droplets. People and other placental mammals have none: their ancestors lost them (the platypus still has some).",
+   "expert": "Droplet types: R (red, long-wavelength cones), Y (yellow, medium), C (colourless, short-wavelength), T (transparent, violet- or ultraviolet-sensitive), P (principal member of the double cone). The carotenoids come from the bird's food (Hart 2001)."
+  },
+  "facts": [
+   [
+    "Diameter",
+    "≈ 2-3 µm"
+   ],
+   [
+    "Coloured by",
+    "carotenoids from food"
+   ]
+  ],
+  "certainty": "C1",
+  "open_questions": [],
+  "refs": [
+   [
+    "BIO",
+    "36.5",
+    "36-5-vision"
+   ]
+  ],
+  "ext": [
+   {
+    "title": "Hart 2001, The visual ecology of avian photoreceptors (Progress in Retinal and Eye Research)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11470455/"
+   }
+  ],
+  "related": [
+   "rod_cell",
+   "cone_cell",
+   "vision"
+  ]
+ },
+ {
+  "id": "robin_double_cone",
+  "title": "Double cone",
+  "kind": "structure",
+  "template": "thing",
+  "scale_m": 5e-05,
+  "area": "bio_ecology",
+  "parents": [
+   "robin_retina_scene"
+  ],
+  "processes": [],
+  "summary": "Two cones joined side by side; the commonest kind of cone in a bird's eye.",
+  "layers": {
+   "basics": "Besides rods and four kinds of single cone, birds have double cones: a larger principal member and a smaller accessory member pressed together. They are the commonest cone in most birds, often about half of all cones.",
+   "deeper": "Double cones answer to a broad band of colours and are thought to serve for seeing brightness, edges and movement rather than colour. In the European robin a protein, cryptochrome 4, was found in the double cones (and in the red-sensitive single cones), which is why they are candidates for the cells that sense the direction of Earth's magnetic field. That idea is not proved.",
+   "expert": "Günther and others 2018 (Current Biology 28, 211) located Cry4 in the outer segments of double cones and long-wavelength single cones of the European robin; its amount changed only a little over the day and was higher in the season of migration, as would be expected of a sensor used to find the way."
+  },
+  "facts": [
+   [
+    "Share of cones",
+    "often about half"
+   ],
+   [
+    "Members",
+    "principal and accessory"
+   ]
+  ],
+  "certainty": "C1",
+  "open_questions": [],
+  "refs": [
+   [
+    "BIO",
+    "36.5",
+    "36-5-vision"
+   ]
+  ],
+  "ext": [
+   {
+    "title": "Günther and others 2018, Double-cone localization and seasonal expression pattern suggest a role in magnetoreception for European robin cryptochrome 4 (Current Biology)",
+    "url": "https://doi.org/10.1016/j.cub.2017.12.003"
+   },
+   {
+    "title": "Hart 2001, The visual ecology of avian photoreceptors",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11470455/"
    }
   ],
   "related": [

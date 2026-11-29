@@ -366,6 +366,10 @@ const BODY_F_GAP = {
   nervous: 'Her nerves in the data: the brain (another woman\'s), spinal cord and optic nerves; no other nerves.',
   circulatory: 'Not in her data: the vessels of her head, neck, arms and legs.',
   auto: 'Not in her data: skull, ribs, arm, hand and foot bones and almost all her muscles; what shows is all the atlas has here.' };
+/* the same for the man (BodyParts3D, docs/REPORT_anatomy.md "Gaps"): his nervous system in the data is the brain alone */
+const BODY_M_GAP = {
+  nervous: 'Not in his data: the spinal cord and the nerves of the body; only his brain is drawn.',
+  organs: 'Not in his data: the thyroid gland. His lungs are an outline drawn round the airways; the reproductive organs are left out.' };
 const LUNG_NOTE = 'The lung outline is drawn schematically around the airway tree, because the model data holds only the airways. Its size and shape are approximate.';
 
 /* ---------- surface grain ----------

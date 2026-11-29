@@ -689,9 +689,9 @@
   "hotspot": {
    "of": "heart",
    "at": [
-    0.0,
-    0.0,
-    0.045
+    0.0577,
+    -0.0134,
+    -0.0012
    ],
    "label": "Coronary arteries"
   },
@@ -1329,7 +1329,7 @@
   "made_of": [
    "epithelial_tissue",
    "smooth_muscle_tissue",
-    "cartilage_tissue"
+   "cartilage_tissue"
   ],
   "processes": [
    "breathing"

@@ -93,15 +93,15 @@
    "note": "the canalicular system, the channels that run in from the surface and the closed ones beside them, is the largest organelle by volume; mean 0.113 ± 0.011; the paper multiplied the canalicular volumes by 2.3 to make up for thin channels falling between its 30 nm slices"
   },
   "count_per_blood": {
-   "value": 155000,
+   "value": 250000,
    "range": [
     150000,
-    160000
+    400000
    ],
    "unit": "per_mm",
    "measured": true,
    "source": "openstax_plt",
-   "note": "the textbook states 150,000-160,000 per µL (1 µL = 1 mm³) as typical; the healthy range is wider (about 150,000-450,000), which is a general figure not checked against an opened source"
+   "note": "the normal range in a blood count is 150,000-400,000 per µL (1 µL = 1 mm³; MedlinePlus, https://medlineplus.gov/ency/article/003647.htm; some laboratories use up to 450,000); the textbook's 150,000-160,000 is a typical figure near the bottom of it, not the range"
   },
   "lifespan_days": {
    "value": 10,
@@ -238,7 +238,7 @@
    "cite": "OpenStax Anatomy and Physiology 2e, 18.4 Leukocytes and Platelets",
    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-4-leukocytes-and-platelets",
    "opened": "2026-11-23",
-   "used_for": "a platelet is a fragment of a megakaryocyte; 150,000-160,000 per µL; about 10 days"
+   "used_for": "a platelet is a fragment of a megakaryocyte; 150,000-400,000 per µL; about 10 days"
   },
   "diagouraga2014": {
    "cite": "Diagouraga B et al. (2014) Motor-driven marginal band coiling promotes cell shape change during platelet activation. J Cell Biol 204:177-185",

@@ -1144,6 +1144,7 @@
   ],
   "where": "retina",
   "molecules": [
+   "retinal_11cis",
    "retinal"
   ]
  },

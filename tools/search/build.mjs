@@ -171,6 +171,27 @@ const SCENES = [];
     taken.add(c); e.g = 'model'; e.m = 'scene'; e.sc = sc.key; e.via = sc.host; e.wh = sc.title; if (sc.thing) { e.ht = sc.thing; e.hv = String((NODE[sc.host] || {}).title || '').toLowerCase(); } delete e.fc;
   }));
 }
+// cell models (data/cells, js/cells.js): a cell's card, and the general card for that kind of cell, fly into the man's organ that holds one
+// (CELLS.openIn). Only cells whose organ has a view: blood cells in the heart, the cortex's cells in the brain, the liver's, the lung's. (The heart
+// muscle cell is left to the cardiac muscle close-up, which a search for it should find first.)
+{
+  /* where in the organ (metres from the organ view's middle, a few millimetres behind its cut, so the cut face is not in front of the cell): points
+     tested against the man's meshes (inside the tissue, or for blood inside the left ventricle's cavity); the cortex point is 1.5 mm under the surface */
+  const SPOT = { cortex: ['brain', [-0.053, 0.0345, -0.0049], "brain's cortex"], blood: ['heart', [0.03, -0.015, -0.004], "blood in the heart's left ventricle"],
+    liver: ['liver', [-0.01, 0, -0.004], 'liver'], lung: ['lung_r', [0.02, 0.06, -0.004], 'right lung'] };
+  const CELL_HOST = { neuron_pyramidal: 'cortex', astrocyte: 'cortex', red_blood_cell: 'blood', neutrophil: 'blood', lymphocyte_t: 'blood', lymphocyte_b: 'blood', platelet: 'blood',
+    hepatocyte: 'liver', type2_pneumocyte: 'lung', alveolar_macrophage: 'lung' };
+  const GENERAL = { red_blood_cell: ['red_blood_cell'], neuron_pyramidal: ['neuron'], platelet: ['platelet'], neutrophil: ['neutrophil'], hepatocyte: ['hepatocyte'] };
+  let n = 0;
+  Object.entries(CELL_HOST).forEach(([spec, spot]) => { const [organ, at, word] = SPOT[spot];
+    if (!exists(`data/cells/${spec}.json`)) return;
+    ['cell_' + spec, ...(GENERAL[spec] || [])].forEach(c => {
+      const e = E.find(x => x.id === 'node:' + c); if (!e || (e.g === 'model' && e.m !== 'place' && e.m !== 'via')) return;   // a card that already flies to its own model keeps it
+      e.g = 'model'; e.m = 'cell'; e.cs = spec; e.org = organ; e.at = at; e.wh = word; delete e.fc; n++;
+    });
+  });
+  console.log(`cell models: ${n} cards fly into an organ`);
+}
 const byId = new Map(E.map(e => [e.id, e]));
 if (byId.size !== E.length) { const seen = new Set(); E.forEach(e => { if (seen.has(e.id)) console.error('duplicate entity id', e.id); seen.add(e.id); }); process.exit(1); }
 

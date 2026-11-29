@@ -5,7 +5,7 @@
  "title": "Inside a hollow bird bone",
  "node": "robin_bone_scene",
  "blurb": "A slice across the hollow of a bird bone: two thin walls of dense bone, the air-filled space between them, struts across it and bone cells lining the wall. Click a part.",
- "note": "Schematic. The thickness of the wall, the width of the hollow, the number and thickness of struts and the size and number of bone cells are illustrative, not measurements on a robin. The air-filled space is shown empty. Bone cells are drawn on the surface of the wall so that they can be seen; in life they sit inside it.",
+ "note": "Schematic. The thickness of the wall, the width of the hollow, the number and thickness of struts and the number of bone cells are illustrative, not measurements on a robin. The air-filled space is shown empty. Bone cells are drawn on the surface of the wall so that they can be seen; in life they sit inside it. A bone cell is drawn at the size of the hollow it sits in as measured in human bone, about 17 by 9 by 5 micrometres; a robin's have not been measured.",
  "bg": "#f2eee6",
  "center": [
   0,
@@ -150,9 +150,9 @@
    "node": "robin_osteocyte",
    "shape": "ellipsoid",
    "size": [
-    50,
-    22,
-    30
+    17,
+    9,
+    5
    ],
    "color": "#8a6c46",
    "opacity": 1,

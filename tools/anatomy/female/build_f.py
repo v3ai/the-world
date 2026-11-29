@@ -234,7 +234,10 @@ def hot(o, nid, P):
     HOT.setdefault(o, {})[nid] = [round(float(x), 4) for x in (np.asarray(P) - ocen(o))]
 for nid in ['left_atrium', 'right_atrium', 'left_ventricle', 'right_ventricle', 'interventricular_septum', 'aortic_valve', 'pulmonary_valve', 'mitral_valve', 'tricuspid_valve']:
     hot('heart', nid, cen(nid))
-hot('heart', 'coronary_arteries', near_point('coronary_arteries', ocen('heart') + np.array([0, 0, .1])))
+def behind_cut(pid, o):   # on the heart's left margin, just behind the frontal cut (the view keeps the back half): seen on the cut edge, not floating in front of it
+    r = by[pid]['v'] - ocen(o); s = r[(r[:, 2] < -.001) & (r[:, 2] > -.008)]
+    return None if not len(s) else s[s[:, 0].argmax()] + ocen(o)
+hot('heart', 'coronary_arteries', behind_cut('coronary_arteries', 'heart'))
 svc = by['superior_vena_cava']['v']; svc_low = svc[np.argmin(svc[:, 1])]
 hot('heart', 'sa_node', near_point('right_atrium', svc_low))   # the sinoatrial node lies in the right atrium's wall where the superior vena cava enters it
 hot('heart', 'av_node', near_point('interventricular_septum', cen('right_atrium')))   # the atrioventricular node: at the base of the septum next to the right atrium (approximate)

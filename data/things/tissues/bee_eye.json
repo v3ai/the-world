@@ -206,7 +206,7 @@
    },
    "deeper": {
     "type": "mol",
-    "mol": "retinal",
+    "mol": "retinal_11cis",
     "name": "Retinal (the light-catching molecule)",
     "button": "See the molecule: retinal, the light-catching part of a visual pigment"
    }
@@ -246,7 +246,7 @@
    },
    "deeper": {
     "type": "mol",
-    "mol": "retinal",
+    "mol": "retinal_11cis",
     "name": "Retinal (the light-catching molecule)",
     "button": "See the molecule: retinal, the light-catching part of a visual pigment"
    }

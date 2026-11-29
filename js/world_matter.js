@@ -1470,10 +1470,16 @@ FT.micro = {
     if (M.ground) {
       const t = M.cells ? voronoiTex('vor_' + o.kind, M.ground, M.cells * 3, 5, 7) : canvasTex('grd_' + o.kind, 256, 256, (g, w, h) => { const rr = rng(3); g.fillStyle = M.ground[0]; g.fillRect(0, 0, w, h); for (let i = 0; i < 3000; i++) { g.fillStyle = M.ground[i % M.ground.length]; g.globalAlpha = .4; g.fillRect(rr() * w, rr() * h, 2 + rr() * 4, 2 + rr() * 4); } }, { wrap: true });
       t.repeat.set(4, 4);
-      const zf = (x, y) => (Math.sin(x * .02) * Math.cos(y * .017) * (M.cells ? 4 : 2)) + (o.kind === 'skin' ? -6 * Math.exp(-Math.pow((x * .7 + y * .7) % 260 / 22, 2)) : 0);
-      const geo = new THREE.CircleGeometry(800, 96); const pa = geo.attributes.position;
-      for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), y = pa.getY(i); pa.setZ(i, zf(x, y)); }
-      geo.computeVertexNormals();
+      /* skin: the furrows of its surface cross in two directions, cutting it into the small diamonds and triangles seen on the back of a hand
+         (a few tenths of a millimetre across, the furrows some tens of micrometres deep) */
+      const groove = (v, P, w) => { const u = ((v % P) + P) % P - P / 2; return Math.exp(-(u / w) * (u / w)); };   // a furrow every P, w wide, the same on both sides
+      const zf = (x, y) => (Math.sin(x * .02) * Math.cos(y * .017) * (M.cells ? 4 : 2)) + (o.kind === 'skin' ? -6 * groove(x * .7 + y * .7, 260, 16) - 5 * groove(x * .82 - y * .57, 330, 14) : 0);
+      /* the patch: rings out to 0.8 mm, close enough together (about 6 µm) for its relief to show; a disc of one fan of triangles has
+         vertices only at its middle and its rim, and the ripples and furrows above were never seen */
+      const geo = (() => { const K = 130, A = 400, P = [], U = [], I = [];
+        for (let k = 0; k <= K; k++) { const rr = 800 * k / K; for (let i = 0; i <= A; i++) { const a = i / A * TAU, x = Math.cos(a) * rr, y = Math.sin(a) * rr; P.push(x, y, zf(x, y)); U.push(x / 1600 + .5, y / 1600 + .5); } }
+        for (let k = 0; k < K; k++) for (let i = 0; i < A; i++) { const q = k * (A + 1) + i; I.push(q, q + A + 1, q + 1, q + 1, q + A + 1, q + A + 2); }   // wound as the rings beyond it, to face up
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I); g.computeVertexNormals(); return g; })();
       const gm = new THREE.Mesh(geo, smat(0xffffff, { map: t, roughness: .8 })); gm.rotation.x = -Math.PI / 2; F.add(gm);
       F.pick(gm, 'microsurface', 1); gm.userData.info = info; gm.userData.madeOf = M.crystal ? 'crystal' : 'cell'; gm.userData.cellOpts = { type: M.child === 'plantcell' ? 'plant' : 'animal' };
       /* The surface does not stop at the edge of the patch: it carries on, the same surface, out to 6 cm, where the haze has hidden it. The disc
@@ -1503,7 +1509,12 @@ FT.micro = {
          many more (drawn out to 4 mm, at the patch's own count). They used to stand straight up and stop under a millimetre. */
       const fur = o.kind === 'fur', Rh = fur ? 4000 : 15000, n = fur ? Math.round(M.hair * (4000 / 600) ** 2) : Math.round(Math.PI * 1.5 * 1.5 * 25), L0 = fur ? 16000 : 8000;
       const pts = []; for (let k = 0; k <= 24; k++) { const s = k / 24; pts.push(new V3((.86 * s + .08 * s * s) * L0, (.5 * s - .3 * s * s) * L0, 0)); }   // leaves the skin at about 30 degrees and lies lower as it grows
-      const hg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, 35, 8, false), hm = new THREE.InstancedMesh(hg, smat(fur ? 0x8a6340 : 0x3b2a20, { roughness: .8 }), n), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), grain = r() * TAU;
+      const crv = new THREE.CatmullRomCurve3(pts), hg = new THREE.TubeGeometry(crv, 48, 35, 8, false);
+      /* a hair tapers: full thickness for most of its length, then narrowing to a fine tip (an uncut hair ends in a point) */
+      { const ha = hg.attributes.position, c = new V3(), v = new V3(); for (let j = 0; j <= 48; j++) { crv.getPointAt(j / 48, c); const s = j / 48, k = s < .6 ? 1 : Math.max(.12, 1 - (s - .6) / .4 * .88);
+        for (let i = 0; i <= 8; i++) { const idx = j * 9 + i; v.fromBufferAttribute(ha, idx).sub(c).multiplyScalar(k).add(c); ha.setXYZ(idx, v.x, v.y, v.z); } } hg.computeVertexNormals(); }
+      /* the colour of fine arm hair, mid brown, with the soft sheen of its cuticle; it used to be a near-black that read as wire */
+      const hm = new THREE.InstancedMesh(hg, smat(fur ? 0x8a6340 : 0x7a5638, { roughness: .45 }), n), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), grain = r() * TAU;
       for (let i = 0; i < n; i++) { const a = r() * TAU, d = Math.sqrt(r()) * Rh, s = .6 + r() * .8; q.setFromAxisAngle(new V3(0, 1, 0), grain + (r() - .5) * .9); m4.compose(new V3(Math.cos(a) * d, -10, Math.sin(a) * d), q, new V3(s, s * (.75 + r() * .5), s)); hm.setMatrixAt(i, m4); }
       hm.instanceMatrix.needsUpdate = true; hm.frustumCulled = false; F.add(hm); F.pick(hm, 'hair', 2);
       hm.userData.info = { title: 'Hair', tag: 'Keratin fiber, ~70 µm thick', body: '<p>A hair is a rope of dead cells packed with keratin protein, covered in overlapping scales (the cuticle). It grows from a follicle about 1 cm per month.</p>' }; hm.userData.madeOf = 'protein';
@@ -1512,7 +1523,8 @@ FT.micro = {
       for (let i = 0; i < M.stoma; i++) { const a = r() * TAU, d = Math.sqrt(r()) * 650, s = new THREE.Group(); s.position.set(Math.cos(a) * d, 2, Math.sin(a) * d); s.rotation.y = r() * 6; [-1, 1].forEach(k => { const g = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 12), smat(0x3f8f35, { roughness: .6 })); g.scale.set(14, 6, 5); g.position.z = k * 5; s.add(g); }); F.add(s); F.pick(s, 'stoma', 2); s.userData.info = { title: 'Stoma', tag: 'A leaf\'s breathing pore', body: '<p>Two curved guard cells swell with water to open the pore and shrink to close it, balancing CO₂ intake against water loss. A leaf has thousands per square centimeter.</p>' }; s.userData.madeOf = 'cell'; s.userData.cellOpts = { type: 'plant', cname: 'Guard cell (plant cell)' }; }
     }
     if (M.bact) {
-      const bm = new THREE.InstancedMesh(new THREE.SphereGeometry(.6, 10, 8).scale(1, 1, 1.9), smat(0x9fd38a, { roughness: .5 }), M.bact), m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
+      /* most skin bacteria have no colour of their own (under the microscope they are stained to be seen): a pale grey-cream, not the green they were */
+      const bm = new THREE.InstancedMesh(new THREE.SphereGeometry(.6, 10, 8).scale(1, 1, 1.9), smat(M.water ? 0x9fd38a : 0xd9d2bf, { roughness: .5 }), M.bact), m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
       for (let i = 0; i < M.bact; i++) { const a = r() * TAU, d = Math.sqrt(r()) * 500; q.setFromEuler(new THREE.Euler(r() * 6, r() * 6, r() * 6)); m4.compose(new V3(Math.cos(a) * d, M.water ? (r() - .5) * 300 : 3, Math.sin(a) * d), q, new V3(1, 1, 1)); bm.setMatrixAt(i, m4); }
       F.add(bm); F.pick(bm, 'bacterium', 3); bm.userData.info = { title: 'Bacteria', tag: 'Single-celled prokaryotes, ~1–2 µm', body: '<p>Bacteria have no nucleus; their DNA floats in a single loop. Your skin alone carries about a trillion of them, most harmless or helpful.</p>' }; bm.userData.madeOf = 'cell'; bm.userData.cellOpts = { type: 'bacterium' };
     }

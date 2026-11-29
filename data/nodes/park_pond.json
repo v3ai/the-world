@@ -3151,7 +3151,7 @@
   "layers": {
    "basics": "Volvox is a freshwater alga that lives as a colony: a hollow sphere whose surface is a single layer of thousands of small green cells. Each cell has two whip-like flagella pointing outward, and together they beat to make the ball spin and swim. A few larger cells inside are not for swimming: they divide to make new daughter colonies inside the ball, and the daughters are released when the parent breaks open. Volvox is found in ponds and ditches, even in shallow puddles.",
    "deeper": "Volvox carteri colonies (spheroids) are 100 to 500 µm across, commonly 150 to 300 µm; the shell has about 2,000 to 4,000 biflagellate cells and about 16 large cells that make the next generation (12 to 16 in another source). The genus overall has colonies of up to tens of thousands of cells. The small cells are Chlamydomonas-type cells, and they carry chlorophyll; the colony is a classic example of how a many-celled body may have evolved from single cells like Chlamydomonas.",
-   "expert": "Colonies are drawn 250 µm across with 70 cells shown; the real number is about two thousand or more. Each small cell has two flagella of equal length, facing outward; this is not drawn at this scale. During development each embryo turns itself inside out (inversion) so that its flagella point outward."
+   "expert": "Colonies are drawn 250 µm across, with 2,000 small cells (5 µm) in one layer on the surface and 16 large ones (30 µm) just inside it, in its rear half, where they lie in Volvox carteri. Each small cell has two flagella of equal length, facing outward; this is not drawn at this scale. During development each embryo turns itself inside out (inversion) so that its flagella point outward."
   },
   "facts": [
    [

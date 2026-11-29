@@ -5,7 +5,7 @@
  "title": "Inside a robin's flight feather",
  "node": "robin_feather_scene",
  "blurb": "A piece of a flight feather: the central shaft (rachis), the barbs that grow from it, their barbules with hooklets, and pigment granules. Click a part.",
- "note": "The spacing of the barbules (8 to 16 micrometres, drawn as 12) is a published measurement for the flight feathers of birds from hummingbirds to condors. Everything else is illustrative: the length and thickness of the barbs and barbules, the number of hooklets, and the size and number of pigment granules. The keratin filaments in the shaft are 3 nanometres across and are too small to draw.",
+ "note": "The spacing of the barbules (8 to 16 micrometres, drawn as 12) is a published measurement for the flight feathers of birds from hummingbirds to condors. Everything else is illustrative: the length and thickness of the barbs and barbules, the number of hooklets, and the number of pigment granules. The pigment granules (melanosomes) are drawn at their measured size, rods about 1 micrometre long and a quarter of a micrometre thick (Moyer and others, Scientific Reports 4, 4233, 2014). The keratin filaments in the shaft are 3 nanometres across and are too small to draw.",
  "bg": "#f2eee6",
  "center": [
   0,
@@ -202,9 +202,9 @@
    "node": "robin_pigment_granule",
    "shape": "ellipsoid",
    "size": [
-    4,
-    2.6,
-    2.6
+    1.0,
+    0.28,
+    0.28
    ],
    "color": "#3b2a1c",
    "opacity": 1,

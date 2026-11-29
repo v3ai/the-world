@@ -237,7 +237,7 @@
     "thing": "dog"
    },
    "text": [
-    "Every smell cell sends its thread to one of two olfactory bulbs at the front of the brain. In the bulb, cells with the same kind of receptor send their threads to the same small clusters, so each cluster answers to one kind of odour molecule. From there the signal goes on to the rest of the brain.",
+    "Every smell cell sends its thread to one of two olfactory bulbs at the front of the brain. In the bulb, cells with the same kind of receptor send their threads to the same small clusters, so each cluster collects one kind of receptor. One odour molecule sets off several kinds of receptor, and one receptor answers to several odours, so a smell is read from the pattern of clusters that light up together. From there the signal goes on to the rest of the brain.",
     "How much of a dog's skill comes from its nose, its receptors or how its brain reads the signal is not settled."
    ],
    "model": "The bulbs are drawn in a model of a typical dog, not a scan of one animal.",

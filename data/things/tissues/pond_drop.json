@@ -138,9 +138,9 @@
    "node": "pond_volvox",
    "shape": "ellipsoid",
    "size": [
-    9,
-    9,
-    9
+    5,
+    5,
+    5
    ],
    "color": "#3f9a2f",
    "opacity": 1,
@@ -149,15 +149,43 @@
    "arrange": {
     "kind": "inside",
     "of": "volvox",
-    "per": 70,
-    "margin": 0.93,
-    "seed": 4
+    "per": 2000,
+    "margin": 0.98,
+    "seed": 4,
+    "shell": true
    },
    "deeper": {
     "type": "mol",
     "mol": "chlorophyll_a",
     "name": "Chlorophyll a",
     "button": "See the green pigment: chlorophyll a"
+   }
+  },
+  {
+   "id": "volvox_gonidium",
+   "name": "Volvox gonidium (a cell that will divide into a daughter colony)",
+   "node": "pond_volvox",
+   "shape": "ellipsoid",
+   "size": [
+    30,
+    30,
+    30
+   ],
+   "color": "#4f9a3a",
+   "opacity": 1,
+   "ink": 0,
+   "priority": 3,
+   "arrange": {
+    "kind": "inside",
+    "of": "volvox",
+    "per": 16,
+    "margin": 0.8,
+    "seed": 11,
+    "shell": true,
+    "half": -1
+   },
+   "deeper": {
+    "type": "none"
    }
   },
   {

@@ -51,7 +51,7 @@
     "13.1 um"
    ]
   ],
-  "certainty": "C3",
+  "certainty": "C2",
   "open_questions": [
    "How long and how branched are the dendrite trees of human motor neurons, measured on human cells rather than cat cells?",
    "Which cell bodies of the human cord are alpha motor neurons, and which are other large neurons?"
@@ -110,7 +110,7 @@
     "30 mm (the most the model draws)"
    ]
   ],
-  "certainty": "C3",
+  "certainty": "C2",
   "open_questions": [
    "How do the numbers differ in human motor neurons?"
   ],
@@ -168,7 +168,7 @@
     "30-40%"
    ]
   ],
-  "certainty": "C3",
+  "certainty": "C2",
   "open_questions": [
    "How long are the myelin segments of human motor axons?"
   ],
@@ -218,7 +218,7 @@
     "1.5 um (illustrative)"
    ]
   ],
-  "certainty": "C3",
+  "certainty": "C2",
   "open_questions": [
    "What do the ion channels at a human motor node do differently from other nerves?"
   ],

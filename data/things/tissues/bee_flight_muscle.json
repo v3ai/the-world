@@ -5,7 +5,7 @@
  "title": "Inside a bee's flight muscle",
  "node": "bee_flight_muscles",
  "blurb": "Flight muscle fibres running side by side, each packed with energy-making mitochondria, with air tubes (tracheoles) running between them. Click a fibre, a mitochondrion or an air tube.",
- "note": "Schematic. The sizes, the number of fibres and the number of mitochondria drawn are illustrative, not measurements. What is true to the animal: the fibres are striated muscle, the mitochondria are very numerous, and air reaches the muscle through fine tubes that end among the fibres.",
+ "note": "Schematic. The number of fibres and the number of mitochondria drawn are illustrative. What is true to the animal: the fibres are striated muscle, the mitochondria are very numerous, and air reaches the muscle through fine tubes that end among the fibres. In a honey bee mitochondria fill about 40 percent of each fibre, many thousands of them, lying in rows between the contractile fibrils (bees' flight muscle is the \"fibrillar\" kind, whose fibrils are thick and stand apart); only a few hundred are drawn in each fibre, at their real size (about 2 by 3 µm), so that the fibre stays readable. (Hickey and others 2022, Biophysical Reviews 14, 403).",
  "bg": "#f3efe6",
  "center": [
   0,
@@ -53,7 +53,7 @@
     34,
     220
    ],
-   "color": "#d9776a",
+   "color": "#d98a70",
    "opacity": 0.55,
    "ink": 1,
    "priority": 1,
@@ -84,9 +84,9 @@
    "node": "bee_mitochondria",
    "shape": "ellipsoid",
    "size": [
-    8,
-    6,
-    14
+    1.8,
+    1.8,
+    3.0
    ],
    "color": "#e8a04a",
    "opacity": 1,
@@ -95,7 +95,7 @@
    "arrange": {
     "kind": "inside",
     "of": "fibre",
-    "per": 9,
+    "per": 320,
     "margin": 0.75,
     "seed": 5
    },

@@ -1,11 +1,11 @@
 {
  "id": "palisade_cell",
- "name": "Palisade cell (leaf)",
+ "name": "Palisade cell (thale cress leaf)",
  "organism": "plant (measured in thale cress, drawn for a broadleaf leaf such as the oak's)",
  "species": "Arabidopsis thaliana",
  "card": "oak_leaf_palisade",
  "blurb": "The main light-catching cell of a leaf: a tall column with a thin wall, a huge clear vacuole filling its middle, and about a hundred chloroplasts lying flat against the wall.",
- "note": "Model: a palisade mesophyll cell, cut in half lengthways. Measured, in thale cress (Arabidopsis thaliana), from a quantitative atlas of its leaf (tolleter2024): the cell's volume (100 pL, about 100,000 µm³), the number of chloroplasts per cell (100) and the volume of one (93 fL, about 93 µm³), and the mitochondria's share of the cell (2.4%). The vacuole's share is given there for the whole leaf (84%), not for this cell. No oak value was found except the volume of young palisade cells in growing oak leaves (1,200 to 3,000 µm³, saito2006), so the cress cell stands in. Illustrative: the column's proportions (2.5 times as tall as wide), its six sides, the wall's thickness, the thickness of the cytoplasm layer and so the vacuole's share, the chloroplasts' lens shape (drawn to the measured volume), the nucleus size and place, and the colours. The neighbouring columns are drawn faintly.",
+ "note": "Model: a palisade mesophyll cell, cut in half lengthways. Measured, in thale cress (Arabidopsis thaliana), from a quantitative atlas of its leaf (tolleter2024): the cell's volume (100 pL, about 100,000 µm³), the number of chloroplasts per cell (100) and the volume of one (93 fL, about 93 µm³), and the mitochondria's share of the cell (2.4%). The vacuole's share is given there for the whole leaf (84%), not for this cell. No oak value was found except the volume of young palisade cells in growing oak leaves (1,200 to 3,000 µm³, saito2006), so the cress cell stands in. Illustrative: the column's proportions (2.5 times as tall as wide), its six sides, the wall's thickness, the thickness of the cytoplasm layer and so the vacuole's share, the chloroplasts' lens shape (drawn to the measured volume), the nucleus size and place, and the colours. The neighbouring columns are drawn faintly. Reached from the oak leaf, this is still a thale cress cell: its palisade cells are among the larger ones measured, and the oak leaf scene draws an oak's much narrower and shorter (about 14 by 50 µm, a tenth of the volume), so the picture grows as you arrive. The kind of cell and its parts are the same.",
  "dimensions": {
   "volume": {
    "value": 100000,

@@ -93,7 +93,7 @@ async function buildWorld() {
     LM('DNA', dna, null, 2e-8),
     LM('Skin cell', cell, null, 4e-5),
     LM('Skin', skin, null, 1.5e-3),
-    ...devLM, bodyLM('cerebrum_r', 'Brain', .5, 'brain'), bodyLM('heart', 'Heart', .4, 'heart'),
+    ...devLM, (() => { const o = body_f && body_f.children.find(c => c.type === 'organ' && c.opts.organ === 'brain'); return o ? LM('Brain', o, new V3(), o.opts.R * 2.2, { side: true }) : bodyLM('cerebrum_r', 'Brain', .5, 'brain'); })(),   /* the woman's brain: her data has the white matter and the deep parts (thalamus, hippocampus, amygdala), the man's only the outer surface */ bodyLM('heart', 'Heart', .4, 'heart'),
     LM('Man', body, new V3(0, .95, 0), 3.2, { side: true, phone: [new V3(0, .875, 0), 4.3] }), LM('Woman', body_f, new V3(0, .9, 0), 3.1, { side: true, phone: [new V3(0, .83, 0), 4.1] }),   // phone: further back and aimed at the middle (the view is already centred above the sheet), so the whole person stands between the toolbar and the sheet   // each of the two people, near enough to see them whole
     LM('People', park, PEOPLE, 6.5),   // the two people (the place the start view shows), not the park around them
     LM('Greenwich Park', park, new V3(0, 0, 0), 450),   // near enough that the oaks (drawn out to 700 m) are all there, far enough to see the park whole

@@ -10,7 +10,7 @@
  ],
  "D_um": 330,
  "blurb": "A slice through the back of the eye. Light comes from the top, passes the nerve cells, reaches the rods and cones, and the part that gets through is reflected back by the tapetum. Click a layer.",
- "note": "A schematic of the order of the layers in a dog's eye. The cell numbers and thicknesses are illustrative. Two numbers come from sources: about 23 rods per cone at the sharpest spot in a beagle retina (the scene draws about 20 to 1) and 9-20 cell layers in the tapetum (3 are drawn).",
+ "note": "A schematic of the order of the layers in a dog's eye. The cell numbers and thicknesses are illustrative. Two numbers come from sources: about 23 rods per cone at the sharpest spot in a beagle retina (the scene draws about 20 to 1) and 9-20 cell layers in the tapetum (3 are drawn). Over the reflector the pigment layer has no pigment, so light that passes the rods comes back through them; elsewhere it is dark. The cones are drawn 3 micrometres thick, as measured in the dog (about 2.95).",
  "labels": [
   {
    "text": "Ganglion cells (their fibres form the optic nerve)",
@@ -49,7 +49,7 @@
    "pop": "cones"
   },
   {
-   "text": "Pigment layer",
+   "text": "Pigment layer (clear over the reflector)",
    "at": [
     -135,
     44,
@@ -58,10 +58,19 @@
    "pop": "rpe"
   },
   {
+   "text": "Choriocapillaris (fine blood vessels)",
+   "at": [
+    -135,
+    37,
+    30
+   ],
+   "pop": "choricap"
+  },
+  {
    "text": "Tapetum lucidum (shiny layer)",
    "at": [
     -135,
-    28,
+    24,
     30
    ],
    "pop": "tap"
@@ -1294,7 +1303,7 @@
    "ink": 1,
    "deeper": {
     "type": "mol",
-    "mol": "retinal",
+    "mol": "retinal_11cis",
     "name": "Retinal, the light-catching molecule in a rod"
    }
   },
@@ -1304,9 +1313,9 @@
    "node": "dog_cone",
    "shape": "cylinder",
    "size": [
-    5,
+    3,
     52,
-    5
+    3
    ],
    "color": "#e0a050",
    "opacity": 0.95,
@@ -1376,7 +1385,7 @@
   },
   {
    "id": "rpe",
-   "name": "Pigment layer",
+   "name": "Pigment layer (no pigment over the reflector)",
    "node": "dog_rpe",
    "shape": "rbox",
    "size": [
@@ -1384,8 +1393,8 @@
     8,
     40
    ],
-   "color": "#5a463c",
-   "opacity": 0.95,
+   "color": "#d9cbb8",
+   "opacity": 0.45,
    "arrange": {
     "kind": "list",
     "items": [
@@ -1400,6 +1409,33 @@
    },
    "ink": 1,
    "material": "rpe_cell_dog"
+  },
+  {
+   "id": "choricap",
+   "name": "Choriocapillaris (the finest blood vessels, feeding the rods and cones)",
+   "node": "dog_choroid",
+   "shape": "rbox",
+   "size": [
+    290,
+    4,
+    40
+   ],
+   "color": "#a8443c",
+   "opacity": 0.85,
+   "arrange": {
+    "kind": "list",
+    "items": [
+     {
+      "at": [
+       0,
+       37.5,
+       0
+      ]
+     }
+    ]
+   },
+   "ink": 1,
+   "material": "choroid_cells_dog"
   },
   {
    "id": "tap",
@@ -1417,7 +1453,7 @@
     "kind": "grid",
     "origin": [
      -140,
-     22,
+     18,
      -20
     ],
     "n": [

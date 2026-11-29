@@ -58,6 +58,16 @@ const CELLS = (() => {
     f.viewD = D; return f;
   };
   Z.arriveOf = id => Z.S[id] ? arriveOf(Z.S[id]) : null;
+  /* a cell opened from search, inside the organ that holds it (the man's organ view), at `at` (metres from the view's middle: tools/search/build.mjs
+     puts a red blood cell in the left ventricle's blood, a pyramidal neuron 1.5 mm under the cortex's surface, a few mm behind the cut),
+     flown to from wherever the camera is; without that organ, beside the skin as CELLS.open does */
+  Z.openIn = (id, organ, at, D) => {
+    const L = typeof LANDMARKS !== 'undefined' && LANDMARKS.find(l => l && l.label === 'Man'), body = L && L.frame;
+    const P = body && organ && body.children.find(c => c.type === 'organ' && c.opts && c.opts.organ === organ);
+    if (!P || typeof flyTo !== 'function') return Z.open(id, D);
+    P.ensure(); const f = Z.frame(id, at ? new V3(...at) : new V3(0, 0, -.004)); f.dynamic = true; f.keep = performance.now() + 6e5; P.addChild(f);
+    flyTo(f, new V3(), D || f.viewD); return f;
+  };
   Z.open = (id, D) => {
     const P = FR.skin; P.ensure(); const f = Z.frame(id, new V3(60, -30, 0)); f.dynamic = true; f.keep = performance.now() + 6e5; P.addChild(f);
     const A = cam.A, d = cam.dir.clone(), u = cam.up.clone();
@@ -299,7 +309,7 @@ const CELLS = (() => {
     ctx.inst(disc, 'nissl', 'nissl', 1.3, mats); ctx.counts.nissl = pts.length; if (pts.length) ctx.anchor('nissl', pts.reduce((a, b) => b.z > a.z ? b : a), ctx.parts.nissl ? ctx.pname('nissl', 'Nissl') : 'Nissl body', 2.2, 1.5);
   }
   /* the inside of the cut cell: its far wall seen from within, in the cytosol tint; a click on it is on the cytosol */
-  function cytosolBack(ctx, geo) { const m = new THREE.Mesh(geo, ctx.mat('cytosol', { side: THREE.BackSide, rough: .9, glow: .02, kind: 'matte' })); if (look() === 'real' && m.material.emissive) { m.material = m.material.clone(); m.material.emissive.copy(m.material.color).multiplyScalar(.32); }   /* realistic: the light that comes through the tissue fills the cut cell (the wall stands in the shade of the cell's own membrane, and was nearly black) */ m.matrixAutoUpdate = false; m.scale.setScalar(.996); m.updateMatrix(); ctx.G.add(m); ctx.tag(m, 'cytosol', -.5); return m; }
+  function cytosolBack(ctx, geo) { const m = new THREE.Mesh(geo, ctx.mat('cytosol', { side: THREE.BackSide, rough: .9, glow: .02, kind: 'matte' })); if (look() === 'real' && m.material.emissive) { m.material = m.material.clone(); m.material.emissive.copy(m.material.color).multiplyScalar(.85); }   /* realistic: the light that comes through the tissue fills the cut cell (the wall stands in the shade of the cell's own membrane, and was nearly black) */ m.matrixAutoUpdate = false; m.scale.setScalar(.996); m.updateMatrix(); ctx.G.add(m); ctx.tag(m, 'cytosol', -.5); return m; }
 
   /* ================= THE SHAPES ================= */
   const SHAPE = {};
@@ -531,26 +541,49 @@ const CELLS = (() => {
      tissue's colour with distance (MD.stage). Their number and packing are illustrative; their size and shape are this cell's. */
   function tissue(ctx) {
     const P = ctx.P, w = P.width_um, h = P.height_um, r = ctx.r, body = [], caps = [], nucM = [], mitoM = [], Z3 = new V3(0, 0, 1);
-    const base = starGeo(d => { const t = ctx.rad(d) * .97; return new V3(t, t, t); }, 28, 20);
+    /* the cells round it: a packed, irregular tissue, each cell its own polyhedron (the space nearer its middle than any other's, a Voronoi cell,
+       its corners softened and a thin gap left between neighbours), joined to them by desmosomes, as in the spinous layer under a microscope */
     const n0 = ctx.nuclei[0], nax = n0 ? n0.ax.clone() : new V3(w * .2, h * .2, w * .2), q = new THREE.Quaternion(), Y = new V3(0, 1, 0), pos = new V3(), sc = new V3();
+    const S = [];
     for (let k = 0; k >= -3; k--) for (let j = -2; j <= 2; j++) for (let i = -4; i <= 4; i++) {
-      if (!i && !j && !k) continue;
-      const x = (i + (j & 1 ? .5 : 0) + (k & 1 ? .25 : 0) + (r() - .5) * .16) * w * 1.02, y = (j + (r() - .5) * .12) * h * 1.02, z = k * w;
-      if (Math.hypot(x / w, y / h, z / w * 1.2) > 4.3) continue;
-      const s = .92 + r() * .14, sy = s * (.92 + r() * .16), a = r() * TAU, g = base.clone();
-      g.rotateY(a); g.scale(s, sy, s); g.translate(x, y, z);
-      if (k === 0) { const kk = cutZ(g, true); body.push([kk.body]); if (kk.cap) caps.push([kk.cap]); } else body.push([g]);
-      q.setFromAxisAngle(k === 0 ? Z3 : Y, k === 0 ? (r() - .5) * .8 : a); pos.set(x + (r() - .5) * w * .12, y - h * .05 + (r() - .5) * h * .1, k === 0 ? .03 : z); sc.copy(nax).multiplyScalar(s); if (k === 0) sc.z *= .04;   // a cut nucleus is a flat section, turned in the plane of the cut
+      const c = !i && !j && !k, x = c ? 0 : (i + (j & 1 ? .5 : 0) + (k & 1 ? .25 : 0) + (r() - .5) * .34) * w * 1.02, y = c ? 0 : (j + (r() - .5) * .3) * h * 1.02, z = c ? 0 : (k + (r() - .5) * (k ? .3 : .12)) * w;
+      if (c || Math.hypot(x / w, y / h, z / w * 1.2) <= 4.3) S.push({ p: new V3(x, y, z), k, c });
+    }
+    const GAP = .18, SOFT = .45, tmax = d => .75 * Math.hypot(d.x * w, d.y * h, d.z * w), desM = [], dq = new THREE.Quaternion(), UP = new V3(0, 1, 0);
+    const PL = ctx.planes || [], RND = P.round_um || 0;
+    const hitMiddle = (s, d) => { let a = -Infinity, b = Infinity;   // where a ray from s along d enters the cell in the middle (an intersection of planes), or Infinity
+      for (const pl of PL) { const nd = pl.n.dot(d), ns = pl.n.dot(s) - pl.d - RND * .2; if (Math.abs(nd) < 1e-6) { if (ns > 0) return Infinity; continue; } const t = -ns / nd; if (nd < 0) a = Math.max(a, t); else b = Math.min(b, t); }
+      return a < b && a > 0 ? a : Infinity; };
+    const radOf = (s, near) => d => { let acc = Math.exp(-tmax(d) / SOFT);   // a soft minimum (capped by the cell's own proportions, for a cell at the edge with nothing beyond it) of the distances, along d, to the planes halfway to each neighbour, and to the middle cell's own wall
+      for (const o of near) { const n = o.n, dn = d.dot(n); if (dn <= 1e-4) continue; const t = (o.h - GAP) / dn; acc += Math.exp(-Math.max(t, .2) / SOFT); }
+      const tm = hitMiddle(s.p, d); if (tm < Infinity) acc += Math.exp(-Math.max(tm - GAP * 2, .2) / SOFT);
+      const t = -SOFT * Math.log(acc); return new V3(t, t, t); };
+    for (const s of S) {
+      if (s.c) continue;
+      const near = []; for (const o of S) { if (o === s) continue; const n = o.p.clone().sub(s.p), L = n.length(); if (o.c || Math.hypot(n.x / w, n.y / h, n.z / w) > 2.4) continue; n.divideScalar(L); near.push({ n, h: L / 2 }); }   // (the cell in the middle, whose shape is drawn by rule, is met at its own wall: hitMiddle)
+      const rf = radOf(s, near), g = starGeo(rf, 30, 22), { x, y, z } = s.p, a = r() * TAU; g.translate(x, y, z);
+      if (s.k === 0) { const kk = cutZ(g, true); body.push([kk.body]); if (kk.cap) caps.push([kk.cap]); } else body.push([g]);
+      const sz = .9 + r() * .2;
+      q.setFromAxisAngle(s.k === 0 ? Z3 : Y, s.k === 0 ? (r() - .5) * .8 : a); pos.set(x + (r() - .5) * w * .08, y - h * .05 + (r() - .5) * h * .08, s.k === 0 ? .03 : z); sc.copy(nax).multiplyScalar(sz); if (s.k === 0) sc.z *= .04;   // a cut nucleus is a flat section, turned in the plane of the cut
       nucM.push(new THREE.Matrix4().compose(pos, q, sc));
-      if (k === 0) for (let m = 0; m < 16; m++) {   // the section through its cytoplasm shows its mitochondria
-        const u = (r() - .5) * w * .8, v = (r() - .5) * h * .75; if ((u / nax.x) ** 2 + (v / nax.y) ** 2 < 1.4) continue;
+      if (s.k === 0) for (let m = 0; m < 16; m++) {   // the section through its cytoplasm shows its mitochondria
+        const u = (r() - .5) * w * .7, v = (r() - .5) * h * .65; if ((u / nax.x) ** 2 + (v / nax.y) ** 2 < 1.4) continue;
         const qm = new THREE.Quaternion().setFromAxisAngle(Z3, r() * TAU); mitoM.push(new THREE.Matrix4().compose(new V3(x + u, y + v, .02), qm, new V3(.45 + r() * .5, .16, .02)));
       }
+      const nd = Math.min(P.desmosomes || 0, 120);   // desmosomes on its faces, as many as on the cell in the middle (only for cells the spec says have them: not a plant cell)
+      if (nd && s.k >= -1) for (let m = 0, tries = 0; m < nd && tries < nd * 3; tries++) {
+        const d = new V3(gauss(r), gauss(r), gauss(r)).normalize(); if (s.k === 0 && d.z > -.05) continue;
+        const p = d.clone().multiplyScalar(rf(d).x).add(s.p); if (p.z > -.05) continue;
+        const ta = new V3().crossVectors(d, Math.abs(d.y) < .9 ? UP : Z3).normalize(), tb = new V3().crossVectors(d, ta), e = .03;   // lying flat on the membrane: the surface's normal there, from two nearby points
+        const d1 = d.clone().addScaledVector(ta, e).normalize(), d2 = d.clone().addScaledVector(tb, e).normalize();
+        const A = d1.multiplyScalar(rf(d1).x).add(s.p).sub(p), B = d2.multiplyScalar(rf(d2).x).add(s.p).sub(p), nrm = new V3().crossVectors(A, B).normalize(); if (nrm.dot(d) < 0) nrm.negate();
+        desM.push(new THREE.Matrix4().compose(p.addScaledVector(nrm, .02), dq.setFromUnitVectors(UP, nrm), new V3(1, 1, 1))); m++;
+      }
     }
-    base.dispose();
     const mesh = new THREE.Mesh(MDC.merge(body), ctx.mat('neighbour', { film: [.1, .5], kind: 'wet' })); mesh.matrixAutoUpdate = false; mesh.renderOrder = 2; ctx.G.add(mesh); ctx.tag(mesh, 'neighbour', -.2);
     if (caps.length) { const cm = new THREE.Mesh(MDC.merge(caps), ctx.mat('cytosol', { film: [.72, .72], kind: 'matte' })); cm.matrixAutoUpdate = false; cm.renderOrder = 1; ctx.G.add(cm); ctx.tag(cm, 'neighbour', -.2); }
     if (mitoM.length) ctx.inst(new THREE.SphereGeometry(1, 10, 6), 'mito', 'neighbour', -.2, mitoM);
+    if (desM.length) ctx.inst(new THREE.CylinderGeometry(.24, .24, .08, 10, 1), 'desmosome', 'neighbour', -.2, desM, { kind: 'matte' });
     const ng = new THREE.SphereGeometry(1, 18, 12); ctx.inst(ng, 'nucleus', 'neighbour', -.2, nucM);
     ctx.anchor('neighbour', new V3(w * 1.05, h * .3, 0), ctx.pname('neighbour', 'Neighbouring cell'), 1.8, w); ctx.counts.neighbours = nucM.length;
   }

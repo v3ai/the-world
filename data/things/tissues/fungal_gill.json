@@ -5,7 +5,7 @@
  "title": "Under a mushroom cap",
  "node": "park_mushroom",
  "blurb": "The underside of a gilled mushroom cap, much enlarged. Thin gills hang down; each is lined with club-shaped cells that make spores. Click a part.",
- "note": "Hypha width (4 to 6 micrometres) and spore length (5 to 10 micrometres) are published typical values for fungi; the number of cells, the gill spacing and the layout are illustrative, and a real gill carries far more basidia than drawn.",
+ "note": "Hypha width (4 to 6 micrometres) and spore length (5 to 10 micrometres) are published typical values for fungi; the number of cells, the gill spacing and the layout are illustrative, and a real gill carries far more basidia than drawn. Spores are drawn white, as the fly agaric's spore print is.",
  "bg": "#f3efe6",
  "center": [
   0,
@@ -33,7 +33,7 @@
    "pop": "basidium"
   },
   {
-   "text": "Spore (5-10 \u00b5m)",
+   "text": "Spore (5-10 µm)",
    "at": [
     160,
     330,
@@ -44,7 +44,8 @@
  ],
  "populations": [
   {
-   "id": "gill", "material": "fungal_cells",
+   "id": "gill",
+   "material": "fungal_cells",
    "name": "Gill (flesh of the cap)",
    "node": "park_mushroom",
    "shape": "rbox",
@@ -70,7 +71,8 @@
    }
   },
   {
-   "id": "hypha", "material": "fungal_cells",
+   "id": "hypha",
+   "material": "fungal_cells",
    "name": "Hypha (fungal thread)",
    "node": "oak_mycorrhiza",
    "shape": "tube_z",
@@ -100,7 +102,8 @@
    }
   },
   {
-   "id": "basidium", "material": "fungal_cells",
+   "id": "basidium",
+   "material": "fungal_cells",
    "name": "Basidium",
    "node": "park_mushroom",
    "shape": "ellipsoid",
@@ -130,7 +133,8 @@
    }
   },
   {
-   "id": "spore", "material": "fungal_cells",
+   "id": "spore",
+   "material": "fungal_cells",
    "name": "Basidiospore",
    "node": "park_mushroom",
    "shape": "ellipsoid",
@@ -139,7 +143,7 @@
     9,
     7
    ],
-   "color": "#7a5a3a",
+   "color": "#fffdf6",
    "opacity": 1,
    "ink": 1,
    "arrange": {

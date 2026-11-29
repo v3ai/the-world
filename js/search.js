@@ -295,6 +295,7 @@
     if (m === 'place' || (m === 'via' && !e.wh)) return ['Card', 'No 3D model of it yet' + (e.wh ? '; it also flies to ' + e.wh : '')];
     if (m === 'scene') return ['Tissue close-up', e.ht ? `Fly to the ${e.ht}'s ${e.hv || 'part'}, then look inside: “${e.wh}”` : `Fly to the part that holds it, then look inside: “${e.wh}”`];
     if (m === 'thing') return ['Model of a thing', `Fly to it in ${e.wh}, with its card`];
+    if (m === 'cell') return ['Model of a cell', `Fly to one in the ${e.wh}, with its card`];
     const to = e.wh ? 'Fly to ' + e.wh + ', with its card' : 'Fly to where it happens, with its card';
     return [{ phone: 'Part of your phone', particle: 'Particle', place: 'Topic with a place', molecule: 'Topic with a molecule', crystal: 'Topic with a crystal', atom: 'Element', park: 'In the park', body: 'Body part', via: 'Topic with a place', goto: 'Topic with a place' }[m] || 'Topic',
       { phone: 'Fly to it inside the phone', particle: 'Standard Model view, with it chosen', place: to, molecule: to, crystal: to, via: to, goto: 'Fly there, with its card', atom: 'Fly to its atom', park: 'Fly to it in the park', body: 'Fly to it in the body, highlighted' }[m] || 'Fly there'];
@@ -422,6 +423,11 @@
     if (c === 'el') {   // the atom's card opens as the flight begins; on a phone it was closed again when the atom came into view, so the row's promise ("with its card") is kept after the flight
       const cid = 'at_el_' + key; goToNode(cid);
       afterFlight(() => { try { if (typeof infoState !== 'undefined' && !(infoState && infoState.node === cid) && NODE[cid]) showBodyNode(cid, null); } catch (er) { } });
+      return true;
+    }
+    if (c === 'node' && e.m === 'cell' && e.cs && typeof CELLS !== 'undefined' && CELLS.openIn) {   // a cell drawn from its own spec, opened inside its organ
+      if (!NODE[key]) return false;
+      CELLS.load().then(() => { if (!CELLS.has(e.cs)) { goToNode(key); return; } CELLS.openIn(e.cs, e.org, e.at); afterFlight(() => { try { showBodyNode(key, null); } catch (er) { } }); }).catch(() => goToNode(key));
       return true;
     }
     if (c === 'node') { if (!NODE[key]) return false; if (e.m === 'scene' && e.via) return sceneFlight(e); const RL = e.rl && LANDMARKS.find(l => l.label === e.rl); if (RL) { RL.go(); afterFlight(() => { try { showBodyNode(key, null); } catch (er) { } }); return true; } if (e.fc && typeof showBodyNode === 'function') showBodyNode(key, null); else goToNode(key); return true; }   // "the genetic code" opened its card and flew to a methionine molecule, the amino acid of the start codon: a card whose place is only loosely related does not move the camera

@@ -75,6 +75,39 @@ The frontier list (`data/knowledge/frontier.json`) has 33 entries, re-dated wher
 - **The park's houses take the park's own haze**, as its ground and trees do; three.js's fog greyed them out a kilometre off.
 - The invented trees round the park are freed when the real ones replace them (they stayed in memory), and the replacement is made before the old ones go.
 
+### Fifth round: biology, and atoms as clouds (29 Nov 2026)
+
+- **Electron orbitals are clouds, not dots.** Each state is drawn as its own continuous density, |ψ|², summed along each line of sight through the atom: the dumb-bells of p, the four leaves and the ring of d, the round shells of a whole atom, each in its shell's colour. The density is the exact one from the radial and angular functions, not a sample, and a mixture of two states sloshes, breathes or turns as the two beat. The cloud thickens more slowly than the density rises, so a faint outer shell still shows beside a dense core; the explanations say so. The moving dots that show the flow of probability are still there, under "Show the flow", drawn over a thinned cloud.
+- **The brain, cut open, looks like a brain.** The Brain stop goes to the woman's brain, whose data has the white matter and the deep parts, not only the outer surface. Her brain's parts were full of holes and overlapping shells, so the cut showed hollow shells and stray slabs. They are rebuilt as closed solids (tools/anatomy/female/close_brain.py), and the white matter now lies under a cortex 2.5 mm thick, as in a real section (the fluid-filled ventricles are not in the atlas and are not drawn; the note says so). Cut faces that lay on the same plane flickered over each other; they no longer do.
+- **A bird's retina is a bird's.** The robin's retina was one kind of light cell. It now has rods, double cones (the commonest cone in birds) and four kinds of single cone, one of them sensitive to ultraviolet, each with its oil droplet: red, yellow, colourless or clear. There are new cards for the droplets and the double cones. Cryptochrome 4 sits in the outer segments of the double cones, where it was found in the European robin (Günther and others 2018).
+- **Other tissue scenes corrected.**
+  - The dog's eye: the pigment layer is clear over the reflector, so light comes back through the rods. The fine blood vessels that feed the rods and cones are added, and the cones are 3 µm thick, as measured.
+  - The mushroom's gill: each spore-bearing cell has four prongs, each holding a spore.
+  - The flight muscles of the bee and the robin: their mitochondria are drawn at their real size, and the notes give the real share of the fibre they fill.
+  - The kidney's microvilli, the robin's bone cells and its feather granules: corrected sizes, with sources.
+- **Numbers corrected.**
+  - Platelets: 150,000 to 400,000 per µL.
+  - A dog's smell receptor cells: 200 million to 1 billion; yours: 6 to 10 million.
+  - ATP made from one glucose: 30 to 32.
+  - The area of the lungs' air sacs: 70 to 140 m², depending on the method.
+  - Crossovers are given per sperm and per egg.
+  - The human–chimp split: about 6 to 7 million years ago (genetic estimates 5 to 13).
+  - Five cards' certainty raised from debated to well supported, where the evidence is strong.
+- **Search finds cells.** A search for a red blood cell, a neuron, a platelet, a liver cell, the lung's cells or white blood cells flies to one inside the organ that holds it and opens the cell's model: blood cells in the blood of the heart's left ventricle, the cortex's cells 1.5 mm under the brain's surface, at points tested against the body's meshes. It used to land on a molecule of haem.
+- **Smaller things.**
+  - The heart's coronary-artery marker sits on an artery at the edge of the cut, not floating in front of it.
+  - Arm hair is mid-brown and tapers to a tip.
+  - Skin bacteria are colourless, not green.
+  - The skin's furrows cross into diamonds.
+
+### Sixth round: more biology (29 Nov 2026)
+
+- **The eye's own molecule.** Rods, cones and the bee's eye now show 11-cis-retinal, the kinked form that waits in the dark, built and checked for its one cis bond (C11=C12); the straight form is named all-trans-retinal, the shape light turns it into.
+- **The skin cell sits in real tissue.** Its neighbours were copies of its own shape on a lattice. Each is now its own many-sided cell, packed with the others as in the spinous layer (the space nearer its centre than any other's, corners softened, a thin gap between), dotted with the desmosomes that join them (only in cells that have them: not a leaf's). None pokes into the cut cell, and the cut cell's inside is lit as living cytoplasm is, nearly clear, not dark. Every cell model's neighbours are made the same way, following its own proportions, so tall cells such as the gut's and the leaf's stand in tall columns.
+- **Volvox is a hollow ball of 2,000 cells**, one layer evenly spaced on its surface, with 16 large cells just inside its rear half that will divide into daughter colonies (it had 70 cells scattered through it).
+- **Liver cell organelles.** Lysosomes and peroxisomes are counted from typical sizes (0.6 and 0.7 µm), giving about 660 and 420, inside the measured ranges, instead of 2,200 and 1,100.
+- **Notes.** What the man's model lacks is said on screen, as it is for the woman's: the spinal cord and nerves, the thyroid; his lungs are an outline round the airways (checked: his lung data is about 140 pieces of the airway tree). The thale cress palisade cell says why it is larger than the oak's in the leaf scene. The grass slice says it is drawn flat, without the ribs drawn on the blade. An unused gill scene's spores are white, as the fly agaric's are.
+
 ## 2. Why these features, and what the evidence says
 
 Ordered by learning gained per hour of work. Effect sizes are from meta-analyses unless marked.

@@ -89,24 +89,24 @@
   },
   "lysosomes": {
    "count": {
-    "value": 2200,
+    "value": 660,
     "measured": false,
-    "calc": "illustrative, not checked against any count: 1% of a 7,500 µm³ cell (alberts_table, species not stated) in lysosomes of 0.4 µm, each 0.034 µm³"
+    "calc": "illustrative: 1% of a 7,500 µm³ cell (alberts_table, species not stated) in lysosomes of 0.6 µm, a typical size (0.1 to 1.2 µm), each 0.11 µm³; inside the 50 to 1,000 lysosomes of a mammalian cell (bionumbers_lysosome). No count for a liver cell was found"
    },
    "size_um": {
-    "value": 0.4,
+    "value": 0.6,
     "measured": false
    },
    "max_drawn": 300
   },
   "granules": {
    "count": {
-    "value": 1100,
+    "value": 420,
     "measured": false,
-    "calc": "illustrative, not checked against any count (one histology atlas gives about 200 to 300 peroxisomes per hepatocyte): 1% of a 7,500 µm³ cell (alberts_table, species not stated) in peroxisomes of 0.5 µm, each 0.065 µm³"
+    "calc": "illustrative: 1% of a 7,500 µm³ cell (alberts_table, species not stated) in peroxisomes of 0.7 µm (they are 0.5 to 1 µm across in liver), each 0.18 µm³; one histology atlas gives about 200 to 300 per hepatocyte, of the same order"
    },
    "size_um": {
-    "value": 0.5,
+    "value": 0.7,
     "measured": false
    },
    "max_drawn": 300
@@ -351,6 +351,12 @@
    "url": "https://histologylab.ctl.columbia.edu/lab17/electron-micrographs",
    "opened": "2026-11-23",
    "used_for": "euchromatic nuclei, abundant mitochondria and ER, lipid droplets and lysosomes; tight junctions seal the canaliculi; microvilli (the canaliculus picture is from rat)"
+  },
+  "bionumbers_lysosome": {
+   "cite": "BioNumbers 107483, from J. F. Dice, \"Biogenesis, structure and function of lysosomes\", in R. A. Meyers (ed.), Encyclopedia of Molecular Cell Biology and Molecular Medicine, p. 620",
+   "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=107483",
+   "opened": "2026-11-29",
+   "used_for": "50 to 1,000 lysosomes in a mammalian cell"
   }
  }
 }

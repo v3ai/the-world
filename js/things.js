@@ -2186,6 +2186,9 @@ function thArrange(pop, built, rnd) {
     const par = built[a.of]; if (!par) return out; const r2 = rng(a.seed || 3);
     for (const q of par) for (let k = 0; k < a.per; k++) {
       let v; do { v = [r2() * 2 - 1, r2() * 2 - 1, r2() * 2 - 1]; } while (v[0] * v[0] + v[1] * v[1] + v[2] * v[2] > 1);
+      if (a.shell) {   // on the surface only, evenly spaced (a Volvox colony's cells are one layer): a spiral of points over the sphere, or over its lower half with half: -1
+        const hf = a.half ? 2 : 1, kk = k + .5, yy = 1 - kk / a.per * 2 / hf, rr = Math.sqrt(Math.max(0, 1 - yy * yy)), ph = kk * 2.39996323 + (a.seed || 0);
+        v = [Math.cos(ph) * rr, a.half < 0 ? -yy : yy, Math.sin(ph) * rr]; }
       out.push({ p: [q.p[0] + v[0] * q.s[0] / 2 * a.margin, q.p[1] + v[1] * q.s[1] / 2 * a.margin, q.p[2] + v[2] * q.s[2] / 2 * a.margin], rotY: r2() * 6, free: a.orient === 'free' ? [r2(), r2(), r2()] : null, s: sz.slice() });
     }
   }

@@ -5703,7 +5703,7 @@
 "domain": "Cell biology",
 "basics": "Cells copy their DNA and split into two identical daughters by mitosis. Meiosis halves the chromosome number to make eggs and sperm and shuffles genes.",
 "deeper": "Checkpoint proteins stop division if DNA is damaged. Loss of these controls is a hallmark of cancer.",
-"expert": "Human cell cycle ≈24 h in fast-dividing cultured cells; M phase ≈0.5–1 h; meiosis I recombination ≈1–3 crossovers per chromosome pair (on average ≈27 per male and ≈42 per female meiosis).",
+"expert": "Human cell cycle ≈24 h in fast-dividing cultured cells; M phase ≈0.5–1 h; meiosis I recombination ≈1–3 crossovers per chromosome pair (≈27 in each sperm and ≈42 in each egg, as counted in children, Kong et al. 2002; each meiosis makes about twice that many, since a crossover reaches only two of the four chromatids).",
 "regime": "Bacteria divide by binary fission.",
 "emerges_from": [
 "dna_structure",
@@ -6551,7 +6551,7 @@
 "domain": "Physiology",
 "basics": "Lungs bring oxygen into the blood and remove carbon dioxide across thin membranes of about 500 million tiny air sacs. Haemoglobin carries oxygen.",
 "deeper": "Breathing is driven by the diaphragm creating lower pressure in the chest. Gas moves across by diffusion.",
-"expert": "Alveolar area ≈70 m²; membrane thickness ≈0.5 μm; tidal volume ≈0.5 L; 12–16 breaths/min; SaO₂ ≈97–99 %.",
+"expert": "Alveolar area ≈70–140 m² (depending on the method); membrane thickness ≈0.5 μm; tidal volume ≈0.5 L; 12–16 breaths/min; SaO₂ ≈97–99 %.",
 "regime": "Altitude reduces partial pressure of O₂.",
 "emerges_from": [
 "homeostasis",
