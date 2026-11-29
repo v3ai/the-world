@@ -402,7 +402,7 @@
   "facts": [
    [
     "Bacterial cells (70 kg reference man)",
-    "≈ 4×10¹³ (≈ 25% uncertainty); human cells ≈ 3×10¹³"
+    "≈ 4×10¹³ (≈ 25% uncertainty); human cells ≈ 3–3.6×10¹³"
    ],
    [
     "Gene catalogue (pooled across people)",
@@ -1839,7 +1839,7 @@
   "layers": {
    "basics": "Lymph nodes swell when you're sick because defender cells multiply there.",
    "deeper": "Lymph drains through them on its way back to the blood.",
-   "expert": "Afferent lymph enters via the subcapsular sinus; B-cell follicles and T-cell paracortex organize germinal centres."
+   "expert": "Afferent lymph enters via the subcapsular sinus; B-cell follicles and T-cell paracortex organise germinal centres."
   },
   "facts": [
    [
@@ -1936,7 +1936,7 @@
   ],
   "related": [],
   "mesh": "skin",
-  "summary": "The body's largest organ: a waterproof, sensitive, self-renewing covering.",
+  "summary": "The body's heaviest organ: a waterproof, sensitive, self-renewing covering.",
   "layers": {
    "basics": "Skin protects you from germs, UV light and water loss, helps control body temperature and lets you feel.",
    "deeper": "Two layers: the epidermis (outer) and the dermis (middle). Beneath them lies the hypodermis, a fatty layer that anchors the skin but is not strictly part of it.",
@@ -1956,7 +1956,7 @@
     "15-30 cell layers"
    ]
   ],
-  "did_you_know": "Skin is the largest organ of the body by surface area.",
+  "did_you_know": "Skin is the heaviest organ, at several kilograms, and covers about 1.8 m². The inner surfaces of the lungs and gut are larger, but they are inside you.",
   "certainty": "C1",
   "refs": [
    [

@@ -24,7 +24,7 @@ with World(size=size, mobile=a.phone, start=False) as w:
     w.js(INSTANT)
     # 2. list
     w.js("document.querySelector('#bQuestions').click()"); w.settle(1)
-    n = w.js("document.querySelectorAll('#questions .qitem').length"); tn = w.js('TRAILS.list.length'); check('list shows all trails', n == tn and tn > 0, n)
+    n = w.js("document.querySelectorAll('#questions .qitem[data-t]').length"); tn = w.js('TRAILS.list.length'); check('list shows all trails', n == tn and tn > 0, n)
     w.shot('list' + sfx)
     # 3. search
     # (the one search field; the Library no longer has a box of its own)

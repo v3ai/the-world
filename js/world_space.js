@@ -53,21 +53,20 @@ function galKind(type) {
   if (/^S[AB]?[ab(]|^SB|^SA|spiral/i.test(type)) return 'spiral';
   return 'irregular';
 }
-// CMB picture, drawn for this view: wraps without a seam and stretches blobs toward the poles. Illustrative colours.
-function spaceCmbTex() {
-  return canvasTex('cmb_illus', 1024, 512, (g, w, h) => {
-    g.fillStyle = '#31568f'; g.fillRect(0, 0, w, h); const r = rng(1965);
-    const pal = ['236,170,92', '246,226,176', '70,120,200', '26,52,130', '200,80,70'];
-    for (let i = 0; i < 6500; i++) {
-      const x = r() * w, y = r() * h, k = 1 / Math.max(.22, Math.cos((y / h - .5) * Math.PI)), rad = 4 + r() * 13, t = r();
-      const col = pal[t < .22 ? 0 : t < .36 ? 1 : t < .74 ? 2 : t < .94 ? 3 : 4];
-      for (const dx of [-w, 0, w]) {
-        if (x + dx + rad * k < 0 || x + dx - rad * k > w) continue;
-        g.save(); g.translate(x + dx, y); g.scale(k, 1);
-        const gr = g.createRadialGradient(0, 0, 0, 0, 0, rad); gr.addColorStop(0, `rgba(${col},.42)`); gr.addColorStop(1, `rgba(${col},0)`);
-        g.fillStyle = gr; g.fillRect(-rad, -rad, rad * 2, rad * 2); g.restore();
-      }
-    }
+/* The cosmic microwave background as measured: Planck's SMICA map (PR2, ESA and the Planck Collaboration), made by tools/astro/cmb.py
+   into an equirectangular picture in Galactic coordinates (l = 0 at the left edge, north at the top). The cosmos frame is in Galactic
+   orientation (GC = +X, north Galactic pole = +Y, l = 90 degrees = -Z), so the shader turns each point of the shell into (l, b) and samples
+   the picture there: no seam, no stretching at the poles, and the map faces the way the sky does. Colours are a code for temperature. */
+function spaceCmbMat() {
+  const t = new THREE.TextureLoader().load('assets/textures/cmb_planck_smica_2k.jpg');
+  t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; t.wrapS = THREE.RepeatWrapping;   // no mipmaps: the jump of l at the seam would pick a coarse level there
+  return new THREE.ShaderMaterial({
+    uniforms: { uMap: { value: t }, uOpacity: { value: .5 } },
+    vertexShader: LDV(`varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`),
+    fragmentShader: LDF(`uniform sampler2D uMap; uniform float uOpacity; varying vec3 vP;
+      void main(){ vec3 d = normalize(vP); float l = atan(-d.z, d.x); float b = asin(clamp(d.y, -1.0, 1.0));
+        vec2 uv = vec2(fract(l / 6.2831853), 0.5 + b / 3.1415927); gl_FragColor = vec4(texture2D(uMap, uv).rgb, uOpacity); }`),
+    side: THREE.BackSide, transparent: true, depthWrite: false
   });
 }
 
@@ -75,25 +74,48 @@ function spaceCmbTex() {
 FT.cosmos = {
   build(F) {
     F.scene.background = new THREE.Color(0x000000);
-    const r = rng(2024);
     // the last-scattering surface: about 13,900 Mpc (≈ 45 billion light-years) from us in today's distances
-    const cmb = new THREE.Mesh(new THREE.SphereGeometry(13900, 64, 32), new THREE.MeshBasicMaterial({ map: spaceCmbTex(), side: THREE.BackSide, transparent: true, opacity: .5, depthWrite: false }));
+    const cmb = new THREE.Mesh(new THREE.SphereGeometry(13900, 64, 32), spaceCmbMat());
     F.add(cmb); F.pick(cmb, 'cmb', -1); cmb.userData.noZoom = true;
     { const base = cmb.raycast; cmb.raycast = function (rc, out) { if (cam.D < 2e25) return; base.call(this, rc, out); }; } // the shell is only a thing to click when seen from far outside; from inside the galaxy empty sky is just empty
-    const cl = spaceLabel(F, cmb, 'Where the oldest light came from (illustrative colours)', 60, { offset: new V3(0, 9000, 0) }); cl.minSizeFn = () => cam.D > 2e25;
-    // cosmic web: ILLUSTRATIVE. Random nodes joined to their neighbours, to 650 Mpc. Not a map of real galaxies.
-    const nodes = [new V3()];
-    for (let i = 0; i < 260; i++) nodes.push(new V3(gauss(r), gauss(r), gauss(r)).normalize().multiplyScalar(Math.cbrt(r()) * 650));
-    const P = [], C = [], S = [];
-    const gc = () => { const t = r(); return t < .45 ? [1, .92, .78] : t < .8 ? [.75, .85, 1] : [1, .78, .62]; };
-    nodes.forEach((n, i) => {
-      if (i === 0) return;
-      const w = .4 + r() * 1.3, cnt = Math.floor(160 * w);
-      for (let k = 0; k < cnt; k++) { const s = k < cnt * .3 ? 1.5 : 4.5; const c = gc(), b = .6 + r() * .4; P.push(n.x + gauss(r) * s, n.y + gauss(r) * s, n.z + gauss(r) * s); C.push(c[0] * b, c[1] * b, c[2] * b); S.push(1.2 + r() * 1.6); }
-      const near = nodes.map((m, j) => [j, n.distanceTo(m)]).filter(x => x[0] !== i).sort((a, b) => a[1] - b[1]).slice(0, 3);
-      near.forEach(([j, d]) => { if (j < i || d > 140) return; const m = nodes[j], cnt2 = Math.floor(d * 1.6); for (let k = 0; k < cnt2; k++) { const t = r(), p = new V3().lerpVectors(n, m, t), w2 = 2 + Math.sin(t * Math.PI) * 2; const c = gc(), b = .35 + r() * .45; P.push(p.x + gauss(r) * w2, p.y + gauss(r) * w2, p.z + gauss(r) * w2); C.push(c[0] * b, c[1] * b, c[2] * b); S.push(1 + r()); } });
-    });
-    const web = makePoints(P, C, S); F.add(web); F.pick(web, 'filament', .3);
+    const cl = spaceLabel(F, cmb, 'Where the oldest light came from (Planck\'s map)', 60, { offset: new V3(0, 9000, 0) }); cl.minSizeFn = () => cam.D > 2e25;
+    // the cosmic web as it is: the 42,294 galaxies of the 2MASS Redshift Survey out to about 285 Mpc, placed by their redshift (tools/astro/galaxies_2mrs.py)
+    let web = null, webNames = null;
+    getJSON('data/cosmos/2mrs.json').then(J => {
+      if (!F.built) return;
+      const bin = atob(J.b64), n = J.n, u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      const dv = new DataView(u8.buffer), P = new Float32Array(n * 3), C = new Float32Array(n * 3), S = new Float32Array(n), MK = new Float32Array(n), KIND = new Uint8Array(n);
+      const tint = [[.92, .92, .94], [1, .8, .58], [.66, .8, 1]];   // not classified, elliptical or lenticular (old red stars), spiral or irregular (young blue stars): a code, brightened
+      for (let i = 0; i < n; i++) {
+        const o = i * 8; P[i * 3] = dv.getInt16(o, true) / 100; P[i * 3 + 1] = dv.getInt16(o + 2, true) / 100; P[i * 3 + 2] = dv.getInt16(o + 4, true) / 100;
+        const m = dv.getUint8(o + 6) / 20 - 28, k = dv.getUint8(o + 7), L = clamp((-m - 21) / 4, 0, 1);   // 0 for a faint galaxy (M_K = -21), 1 for a giant (-25)
+        MK[i] = m; KIND[i] = k; const c = tint[k] || tint[0], br = .35 + .65 * L;
+        C[i * 3] = c[0] * br; C[i * 3 + 1] = c[1] * br; C[i * 3 + 2] = c[2] * br; S[i] = .7 + 1.6 * L;
+      }
+      web = makePoints(P, C, S); web.material.uniforms.uMaxPx.value = 9; F.add(web);   // a near galaxy stays a dot: the web, not the nearest few, is the picture
+      const nameOf = i => webNames ? webNames[i] : null;
+      const cardOf = i => {
+        const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2], d = Math.hypot(x, y, z), v = d * J.meta.H0;
+        const kind = ['A galaxy whose shape has not been classified', 'An elliptical or lenticular galaxy', 'A spiral or irregular galaxy'][KIND[i]] || 'A galaxy';
+        return { title: nameOf(i) || 'A galaxy of the 2MASS Redshift Survey', tag: 'Galaxy · 2MASS Redshift Survey',
+          body: `<p>${kind}, one of the 42,294 galaxies of the 2MASS Redshift Survey drawn here, which together trace the cosmic web: the walls, threads and clusters that galaxies gather into, around nearly empty voids.</p>`,
+          facts: [['Distance from us', spaceDist(d) + ', from its redshift'], ['Moving away at', `≈ ${sig(v)} km/s (its redshift, in the Local Group's frame)`], ['Brightness in near-infrared light', `absolute magnitude ${MK[i].toFixed(1).replace('-', '−')} (the Milky Way is about −24)`]],
+          note: 'Real: its direction and redshift (Huchra et al. 2012). The distance comes from the redshift (H₀ = 70 km/s/Mpc), so it is uncertain by a few Mpc: the galaxy\'s own motion adds to its redshift. The dot is a symbol; its colour is a code for its type and its size for its brightness.' };
+      };
+      web.raycast = function (rc, out) {   // the galaxy nearest the pointer, on screen; brighter ones get a larger target
+        if (web.material.uniforms.uOpacity.value < .1) return;
+        const O = rc.ray.origin, D = rc.ray.direction, rp = F.root.position, cm = rc.camera, fr = cm && cm.isPerspectiveCamera ? 2 * Math.tan(cm.fov * Math.PI / 360) / H : .0012;
+        let best = -1, bs = 1, bt = 0;
+        for (let i = 0; i < n; i++) {
+          const wx = P[i * 3] + rp.x - O.x, wy = P[i * 3 + 1] + rp.y - O.y, wz = P[i * 3 + 2] + rp.z - O.z, t = wx * D.x + wy * D.y + wz * D.z; if (t <= 0) continue;
+          const ang = Math.sqrt(Math.max(wx * wx + wy * wy + wz * wz - t * t, 0)) / t, sc = ang / (fr * (5 + 5 * S[i])); if (sc < bs) { bs = sc; best = i; bt = t; }
+        }
+        if (best >= 0) out.push({ distance: bt, point: new V3(P[best * 3], P[best * 3 + 1], P[best * 3 + 2]).add(rp), index: best, object: this });
+      };
+      web.userData = Object.assign(web.userData, { id: 'galaxy2mrs', priority: .3, sim: ['cosmos'], infoFn: h => cardOf(h.hit.index), center: h => new V3(P[h.hit.index * 3], P[h.hit.index * 3 + 1], P[h.hit.index * 3 + 2]), radius: () => .02 });
+      F.pickables.push(web);
+      setTimeout(() => getJSON('data/cosmos/2mrs_names.json').then(N => { webNames = N; }).catch(() => { }), 1500);   // the names (0.7 MB) are only needed for a card
+    }).catch(e => console.warn('2MRS galaxies could not be loaded', e && e.message));
     const sym = [];   // the symbols for galaxies and clusters (under the look they give way to the photographed sky near the Sun, which shows what is really there)
     getJSON('data/galaxies.json').then(G => {
       if (!F.built) return;
@@ -112,10 +134,10 @@ FT.cosmos = {
     const lgm = markerSprite(0xffd166, 12); F.add(lgm);
     const lgh = spaceHit(.2, { id: 'localgroup', priority: 1.5, sim: ['localgroup'], center: () => new V3(), radius: 1.5 }, { off: () => cam.D < 1e24 }); F.add(lgh); F.pickables.push(lgh);
     spaceLabel(F, lgh, 'Local Group (you are here)', 100, { cls: 'you', always: true });
-    F.update = () => { const k = smooth(5e22, 8e23, cam.D); web.material.uniforms.uOpacity.value = k; web.visible = k > .02; cmb.material.opacity = .5 * smooth(2e24, 1.5e26, cam.D);
+    F.update = () => { const k = smooth(5e22, 8e23, cam.D); if (web) { web.material.uniforms.uOpacity.value = k; web.visible = k > .02; } cmb.material.uniforms.uOpacity.value = .5 * smooth(2e24, 1.5e26, cam.D);
       if (SPX.on) { const k = 1 - SPX.pvNow(); for (const o of sym) { if (o.userData.sxO === undefined) o.userData.sxO = o.material.opacity; o.material.opacity = o.userData.sxO * k; o.visible = k > .01; } } };
     F.blurb = 'The observable universe, from our Local Group out to the shell of the oldest light we can see.';
-    F.note = 'What is real: the labelled galaxies and clusters, at their catalogued sky positions and distances. What is illustrative: the glowing web of points (generated at random, drawn only out to about 650 Mpc, about 2 billion light-years) and the colours of the shell, which is not the Planck map.';
+    F.note = 'Real: every dot of the web is a galaxy of the 2MASS Redshift Survey (42,294 of them, out to about 285 Mpc, nearly a billion light-years), and the labelled galaxies and clusters are at their catalogued positions. Each dot\'s distance comes from its redshift, so clusters look stretched toward us (their galaxies\' own motions add to the redshift), and the survey thins out with distance because it sees only the brighter galaxies far away. The empty wedge on both sides is the plane of our own galaxy, whose dust and stars hide what lies behind. Beyond the survey nothing is drawn until the shell of the oldest light, which is Planck\'s measured map, drawn around us as a colour code for temperature. Dot sizes and colours are symbols (colour: blue spiral, gold elliptical).';
   }
 };
 /* ---------- Local Group (kpc, galactic orientation, GC at origin) ---------- */
@@ -156,19 +178,46 @@ FT.milkyway = {
   build(F) {
     const r = rng(101), P = [], C = [], S = [];
     const push = (x, y, z, cr, cg, cb, s) => { if (Math.hypot(x - SUN_GAL.x, y - SUN_GAL.y, z - SUN_GAL.z) < .35) return; P.push(x, y, z); C.push(cr, cg, cb); S.push(s); };
-    // arms trail the rotation (the Galaxy turns clockwise seen from the north pole; here the angle increases that way), so the angle falls outward
-    const rb = 3.2, pitch = Math.tan(12 * Math.PI / 180), arms = [[0, .3], [Math.PI, .3], [Math.PI / 2, .2], [Math.PI * 1.5, .2]], off = 2.35;
+    /* The spiral arms as measured: Reid et al. 2019 (ApJ 885, 131) fitted each arm to the parallax distances of about 200 masers in
+       star-forming regions: ln(R / R_kink) = -(beta - beta_kink) tan(psi), beta the Galactocentric azimuth, 0 toward the Sun and growing in
+       the direction the Galaxy turns, psi the pitch angle (one value inside the kink, one outside). Their fit assumes R0 = 8.15 kpc; since
+       what they measured is distances from the Sun, the arms here are kept where they are relative to the Sun and moved with it to R0 =
+       8.277 kpc. Measured only on the Sun's side of the galaxy (the beta ranges below); each arm is continued beyond by the same formula,
+       which is a guess, and the far side has no measured arm at all. In three, beta = 0 is -X (toward the Sun) and rotation carries the
+       Sun toward -Z (l = 90 degrees), so a point is (-R cos beta, z, -R sin beta). */
+    const DEG = Math.PI / 180, R0F = 8.15, dx = SUN_GAL.x + R0F;
+    // name, beta from..to measured (deg), beta_kink, R_kink (kpc), psi inside, psi outside (deg), width at the kink (kpc), share of the arm stars
+    const ARMS = [['3-kpc arm', 15, 18, 15, 3.52, -4.2, -4.2, .18, .03], ['Norma arm', 5, 54, 18, 4.46, -1.0, 19.5, .14, .12], ['Scutum–Centaurus arm', 0, 104, 23, 4.91, 14.1, 12.1, .23, .2],
+      ['Sagittarius–Carina arm', 2, 97, 24, 6.04, 17.1, 1.0, .27, .17], ['Local arm (Orion Spur)', -8, 34, 9, 8.26, 11.4, 11.4, .31, .1], ['Perseus arm', -23, 115, 40, 8.87, 10.3, 8.7, .35, .22], ['Outer arm', -16, 71, 18, 12.24, 3.0, 9.4, .65, .16]];
+    const armR = (A, be) => A[4] * Math.exp(-(be - A[3]) * DEG * Math.tan((be < A[3] ? A[5] : A[6]) * DEG));   // the angles in the formula are in radians
+    const armXZ = (R, be) => [-R * Math.cos(be * DEG) + dx, -R * Math.sin(be * DEG)];
     for (let i = 0; i < 60000; i++) {
-      const u = r(); let k = 0, acc = 0; for (; k < 3; k++) { acc += arms[k][1]; if (u < acc) break; }
-      const rr = Math.min(16, rb + (-Math.log(1 - r() * .985)) * 3.2), th = arms[k][0] + off - Math.log(rr / rb) / pitch;
-      const sp = .18 + rr * .028, x = rr * Math.cos(th) + gauss(r) * sp, z = rr * Math.sin(th) + gauss(r) * sp, y = gauss(r) * (.08 + .1 * Math.exp(-rr / 4));
-      const t = r(); if (t < .012) { push(x, y, z, .95, .45, .7, .35 + r() * .3); continue; }
+      const u = r(); let k = 0, acc = 0; for (; k < ARMS.length - 1; k++) { acc += ARMS[k][8]; if (u < acc) break; }
+      const A = ARMS[k], ext = k === 0 ? 40 : 110, be = A[1] - ext + r() * (A[2] - A[1] + 2 * ext), R = armR(A, be);   // the measured span plus a continuation on each side
+      if (R < 3 || R > 17) continue;
+      const w = Math.max(.1, A[7] + .036 * (R - A[4])), sz = R < 7 ? .02 : .02 + .036 * (R - 7), [ax, az] = armXZ(R, be);   // width and thickness as fitted by Reid et al.
+      const x = ax + gauss(r) * w, z = az + gauss(r) * w, y = gauss(r) * Math.max(sz, .05);
+      const t = r(); if (t < .012) { push(x, y, z, .95, .45, .7, .35 + r() * .3); continue; }   // pink: glowing hydrogen around newborn stars, which is what marks an arm
       const col = t < .7 ? [.7, .82, 1] : t < .9 ? [1, 1, 1] : [1, .88, .7], b = .5 + r() * .5;
       push(x, y, z, col[0] * b, col[1] * b, col[2] * b, .12 + r() * .18);
     }
-    const barA = 27 * Math.PI / 180;
-    for (let i = 0; i < 16000; i++) { const bx = gauss(r) * (i < 10000 ? 1.7 : .9), bz = gauss(r) * (i < 10000 ? .5 : .9), by = gauss(r) * (i < 10000 ? .3 : .6); const x = bx * Math.cos(barA) - bz * Math.sin(barA), z = bx * Math.sin(barA) + bz * Math.cos(barA); const b = .55 + r() * .45; push(x, by, z, b, b * .85, b * .6, .14 + r() * .2); }
-    for (let i = 0; i < 9000; i++) { const rr = Math.min(18, -Math.log(1 - r() * .99) * 3.6), th = r() * TAU, b = .15 + r() * .2; push(rr * Math.cos(th), gauss(r) * .15, rr * Math.sin(th), b * .95, b * .9, b * .85, .12); }
+    // the bar, as measured from the motions and counts of bulge stars (Wegg, Gerhard and Portail 2015; Bland-Hawthorn and Gerhard 2016): a boxy
+    // bulge about 1.5 kpc long each way, inside a thinner long bar about 5 kpc long each way, its near end toward positive longitudes, 27 degrees from the Sun-centre line
+    const barA = 27 * DEG;
+    for (let i = 0; i < 16000; i++) {
+      const lb = i < 7000; let bx = gauss(r) * (lb ? 2.2 : .75); if (lb && Math.abs(bx) > 5.2) bx = Math.sign(bx) * 5.2 * r();
+      const bz = gauss(r) * (lb ? .4 : .5), by = gauss(r) * (lb ? .12 : .35);
+      const x = bx * Math.cos(barA) - bz * Math.sin(barA), z = bx * Math.sin(barA) + bz * Math.cos(barA); const b = .55 + r() * .45; push(x, by, z, b, b * .85, b * .6, .14 + r() * .2);
+    }
+    // the smooth disc of old stars between the arms: exponential, scale length about 2.6 kpc, thin disc about 0.3 kpc thick
+    for (let i = 0; i < 12000; i++) { const rr = Math.min(18, 1 - Math.log(1 - r() * .99) * 2.6), th = r() * TAU, b = .15 + r() * .2; push(rr * Math.cos(th), gauss(r) * .25, rr * Math.sin(th), b * .95, b * .9, b * .85, .12); }
+    // which parts of the arms are measured (toggle): the fitted curve over each arm's measured span
+    const measured = new THREE.Group(); measured.visible = false; F.add(measured);
+    for (const A of ARMS) {
+      const pts = []; for (let be = A[1]; be <= A[2] + .01; be += 1) { const [x, z] = armXZ(armR(A, be), be); pts.push(new V3(x, .03, z)); }
+      const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xffd166, transparent: true, opacity: .9, depthWrite: false }));
+      measured.add(ln); const mid = pts[Math.floor(pts.length / 2)], lo = new THREE.Object3D(); lo.position.copy(mid); measured.add(lo); spaceLabel(F, lo, A[0], 60, {});
+    }
     for (let k = 0; k < 150; k++) { const v = new V3(gauss(r), gauss(r) * .8, gauss(r)).normalize().multiplyScalar(2 + Math.pow(r(), 1.6) * 30); for (let i = 0; i < 25; i++) push(v.x + gauss(r) * .06, v.y + gauss(r) * .06, v.z + gauss(r) * .06, 1, .88, .7, .1); }
     const gal = makePoints(P, C, S); F.add(gal); F.pick(gal, 'spiralArm', .2);
     const cg1 = glowSprite(0xffd9a0, 6, .7), cg2 = glowSprite(0xfff3dc, 2, 1); F.add(cg1); F.add(cg2); if (SPX.on) { cg1.material.map = cg2.material.map = SPX.glowTexHQ(); F.glow = false; }   // under the look: no bloom here (its coarse levels drew a stepped octagon around the bright model; the core's own glow is these two sprites) // magnified from inside, their texture shows as blocks: fade them out when the camera is close
@@ -186,9 +235,10 @@ FT.milkyway = {
     halo.add(makePoints(hP, hC, hS, { opacity: .5 }));
     const hg = glowSprite(0x7a4cd8, 460, .5); halo.add(hg); const hg2 = glowSprite(0x9a6cf0, 200, .45); halo.add(hg2);
     const hl = new THREE.Object3D(); hl.position.set(0, 230, 0); halo.add(hl); spaceLabel(F, hl, 'Dark matter halo (schematic): extends roughly 200 kpc', 70, {});
+    let armsOn = false; const ab = actBtn('Show which arms are measured', () => { armsOn = !armsOn; measured.visible = armsOn; ab.innerHTML = armsOn ? 'Hide the measured arms' : 'Show which arms are measured'; if (armsOn) { showInfo('spiralArm'); if (cam.D > 2e21 || cam.D < 3e20) flyTo(FR.mw, new V3(), 1.3e21); } });
     seg([['vis', 'Visible galaxy'], ['dm', 'Dark matter halo']], 'vis', k => { halo.visible = k === 'dm'; if (k === 'dm') { showInfo('darkhalo'); if (cam.D < 6e21) flyTo(FR.mw, new V3(), 1.2e22); } else if (cam.D > 6e21) flyTo(FR.mw, new V3(), 2e21); });
-    F.blurb = 'Our galaxy: 100–400 billion stars. The Sun is about 27,000 light-years (8.2 kpc) from the centre.';
-    F.note = 'What is real: the positions of the Sun and of Sagittarius A*. What is illustrative: every other star here is generated. The number of arms, their winding and the bar angle are an artist\'s impression, not the measured arms, and the dark-matter halo (roughly 200 kpc across its radius, schematic) is a smooth glow, not a map.';
+    F.blurb = 'Our galaxy: 100–400 billion stars. The Sun is about 27,000 light-years (8.28 kpc) from the centre.';
+    F.note = 'Real: the positions of the Sun and of Sagittarius A* (8.277 kpc apart, GRAVITY 2022); the course, width and winding of the seven arms, which are Reid et al.\'s 2019 fits to the measured distances of star-forming regions; the size and angle of the bar. Not measured: the arms beyond the parts the button shows, continued by the same formula (the far side of the galaxy is hidden behind its centre, and no arm there has a measured distance). Illustrative: every star is generated (about 90,000 points stand for some 200 billion stars), and the dark-matter halo is a smooth glow, not a map.';
     F.update = () => { const k = smooth(1e19, 6e20, cam.D), gk = smooth(3e17, 3e19, cam.D); const pk = SPX.on ? 1 - SPX.pvNow() : 1; cg1.material.opacity = .7 * gk * pk; cg2.material.opacity = gk * pk; cg1.visible = cg2.visible = gk * pk > .01; gal.material.uniforms.uMaxPx.value = lerp(1.7, 64, k); gal.material.uniforms.uOpacity.value = lerp(.55, 1, k) * F.alpha * pk; };   // pk: near the Sun the photographed sky takes the place of the model's stars
   }
 };
@@ -321,6 +371,50 @@ FT.neighborhood = {
     const sunh = spaceHit(.0005, { id: 'sun', priority: 3, radius: 1e-6, center: () => new V3(), zoomTo: () => { flyTo(FR.solar, new V3(), 1.5e13); } }, { px: 14 }); F.add(sunh); F.pickables.push(sunh);
     const sun = markerSprite(0xfff1c8, 10); F.add(sun); F._sxSunL = spaceLabel(F, sunh, 'Sun', 100, { cls: 'you', always: true });
     seg([['off', 'No constellations'], ['on', 'Constellation lines']], store.get('const', false) ? 'on' : 'off', k => { store.set('const', k === 'on'); if (F.conLines) F.conLines.visible = k === 'on'; });
+    // stars known to have planets (NASA Exoplanet Archive, tools/astro/exoplanets.py), loaded the first time they are shown
+    let exo = null, exoP = null;
+    const exoShow = on => {
+      store.set('exo', on); if (exo) { exo.visible = on; return; } if (!on || exoP) return;
+      exoP = getJSON('data/exoplanets.json').then(J => {
+        if (!F.built) return;
+        const H = J.hosts, Pl = J.planets, M = J.meta.methods, n = H.length, P = new Float32Array(n * 3), C = new Float32Array(n * 3), S = new Float32Array(n);
+        for (let i = 0; i < n; i++) {
+          const h = H[i], v = raDec3(h[1], h[2], h[3]); P[i * 3] = v.x; P[i * 3 + 1] = v.y; P[i * 3 + 2] = v.z;
+          const k = Math.min(h[6], 5); C[i * 3] = .4; C[i * 3 + 1] = 1; C[i * 3 + 2] = .62; S[i] = 3 + .8 * k;   // a symbol: size grows with the number of known planets
+        }
+        exo = makePoints(P, C, S, { opacity: .9 }); exo.material.uniforms.uMaxPx.value = 12; exo.visible = store.get('exo', false); F.add(exo);
+        const EARTH_R = 6371, sigOr = (v, t) => v === null || v === undefined ? '—' : t(v);
+        const plRow = p => {
+          const tr = M[p[7]] === 'Transit', rv = M[p[7]] === 'Radial Velocity', bits = [];
+          if (p[1] !== null) bits.push(`${tr ? '' : '≈ '}${sig(p[1])} × Earth wide${tr ? '' : ' (estimated)'}`);
+          if (p[2] !== null) bits.push(`${rv ? 'at least ' : ''}${sig(p[2])} × Earth's mass`);
+          if (p[3] !== null) bits.push(p[3] < 2 ? `a year of ${sig(p[3] * 24)} hours` : p[3] < 800 ? `a year of ${sig(p[3])} days` : `a year of ${sig(p[3] / 365.25)} Earth years`);
+          if (p[5] !== null) bits.push(`about ${String(Math.round(p[5] - 273)).replace('-', '−')} °C if it had no air`);
+          return `<li><b>${p[0]}</b>: ${bits.join('; ') || 'little is known'}. Found ${p[6] || ''} by ${M[p[7]].toLowerCase()}.</li>`;
+        };
+        const cardOf = i => {
+          const h = H[i], ps = Pl.slice(h[5], h[5] + h[6]), ly = h[3] * LY_PER_PC;
+          return { title: h[0], tag: `Star with ${h[6]} known planet${h[6] > 1 ? 's' : ''} · NASA Exoplanet Archive`,
+            body: `<p>${h[0]} is ${sig(ly, ly < 100 ? 3 : 2)} light-years away${h[4] ? `, a star with a surface of about ${(Math.round(h[4] / 100) * 100).toLocaleString('en-US')} K (the Sun: 5,772 K)` : ''}. Its known planets, nearest the star first:</p><ul>${ps.map(plRow).join('')}</ul>`,
+            facts: [['Distance', `${sig(ly, 3)} light-years (${sig(h[3], 3)} pc)`], ['Known planets', String(h[6])], ['Planets known in all', `${J.meta.total.toLocaleString('en-US')} (archive read ${J.meta.read})`]],
+            note: 'Real: the star\'s position and every planet listed, from NASA\'s Exoplanet Archive. A planet found by transit (it crosses its star) has a measured width; one found by radial velocity (it makes its star wobble) has a minimum mass, and its width is the archive\'s estimate. The temperatures are what a bare rock at that distance would reach. The green dot is a symbol; the planets themselves are far too small and close to their star to draw here.' };
+        };
+        exo.raycast = function (rc, out) {
+          if (!exo.visible) return;
+          const O = rc.ray.origin, D = rc.ray.direction, rp = F.root.position, cm = rc.camera, fr = cm && cm.isPerspectiveCamera ? 2 * Math.tan(cm.fov * Math.PI / 360) / innerHeight : .0012;
+          let best = -1, bs = 1, bt = 0;
+          for (let i = 0; i < n; i++) {
+            const wx = P[i * 3] + rp.x - O.x, wy = P[i * 3 + 1] + rp.y - O.y, wz = P[i * 3 + 2] + rp.z - O.z, t = wx * D.x + wy * D.y + wz * D.z; if (t <= 0) continue;
+            const ang = Math.sqrt(Math.max(wx * wx + wy * wy + wz * wz - t * t, 0)) / t, sc = ang / (fr * 10); if (sc < bs) { bs = sc; best = i; bt = t; }
+          }
+          if (best >= 0) out.push({ distance: bt * .999, point: new V3(P[best * 3], P[best * 3 + 1], P[best * 3 + 2]).add(rp), index: best, object: this });
+        };
+        exo.userData = Object.assign(exo.userData, { id: 'exohost', priority: 2.8, sim: ['star'], infoFn: h => cardOf(h.hit.index), center: h => new V3(P[h.hit.index * 3], P[h.hit.index * 3 + 1], P[h.hit.index * 3 + 2]), radius: () => 2e-7 });
+        F.pickables.push(exo);
+      }).catch(e => console.warn('exoplanet hosts could not be loaded', e && e.message));
+    };
+    seg([['off', 'All stars'], ['on', 'Stars with planets']], store.get('exo', false) ? 'on' : 'off', k => { exoShow(k === 'on'); if (k === 'on') showInfo('exohosts'); });
+    if (store.get('exo', false)) exoShow(true);
     F.blurb = '109,400 real stars from the HYG catalog, at their measured positions and colours. All stars are brightened evenly (like a long exposure) so the faint ones show; their relative brightness is true.';
     F.note = 'Real: the positions, colours and brightness of the catalogued stars. Constellation lines, if shown, are a pattern on our sky, drawn on a sphere around you: the stars in each figure are at very different distances and are not connected in space.';
     if (SPX.on) F.note = 'Real: the positions, colours and brightness of the 109,400 catalogued stars (each colour is the colour of a blackbody at the star\'s temperature, worked out from its measured B-V index). Behind them, near the Sun, is a photograph of our sky: the ESO panorama by S. Brunier (CC BY 4.0), with its single stars taken out so that they are not drawn twice; its brightness is the panorama\'s own long exposure, so the band of the Milky Way is brighter than the eye sees it, and it does not move as you travel (it fades out from 100 to 400 pc, where our sky would have changed). Constellation lines, if shown, are a pattern on our sky: the stars in each figure are at very different distances and are not connected in space.';
@@ -439,7 +533,17 @@ FT.sun = {
     const corona = glowSprite(0xffe2a8, 5.2, .3); F.add(corona); const halo = glowSprite(0xffffff, 2.5, .25); F.add(halo); corona.renderOrder = halo.renderOrder = -1; shell.renderOrder = 0;
     const pins = [[new V3(.09, .06, 0), 'sunCore', 'Core: fusion, 15.7 million K at the centre'], [new V3(.5, .2, 0), 'sunRadiative', 'Radiative zone: 7 to 2 million K'], [new V3(.86, .3, 0), 'sunConvective', 'Convective zone: 2 million K to 5,772 K']];
     const lbls = pins.map(([p, id, t]) => { const o = new THREE.Object3D(); o.position.copy(p); o.userData = { id, priority: 2.5, madeOf: 'plasma' }; o.visible = false; cutGrp.add(o); F.label(o, t, {}); return o; });
-    const cutSeg = seg([['whole', 'Whole Sun'], ['cut', 'Cut-away']], 'whole', k => { userCut = k === 'cut'; });
+    const cutSeg = seg([['whole', 'Whole Sun'], ['cut', 'Cut-away']], 'whole', k => { userCut = k === 'cut'; if (userCut && euvOn) euvSeg.querySelector('[data-k=vis]').click(); });
+    /* the Sun today in extreme ultraviolet: the latest GOES-19 SUVI image at 171 angstroms (js/live.js), drawn facing you at the Sun's true size.
+       SUVI's pixels are 2.5 arcseconds, so the disc's radius in pixels is the Sun's angular radius on the date divided by 2.5 (about 389 px). */
+    let euvOn = false, euvTex = null;
+    const euv = new THREE.Sprite(new THREE.SpriteMaterial({ depthTest: false, depthWrite: false })); euv.visible = false; euv.renderOrder = 20; F.add(euv);
+    const euvSize = () => { let au = 1; try { au = Astronomy.HelioDistance(Astronomy.Body.Earth, new Date()); } catch (e) { } const rpx = 959.63 / au / 2.5; euv.scale.set(1280 / rpx, 1280 / rpx, 1); };
+    const euvSeg = seg([['vis', 'Visible light'], ['euv', 'Today, in ultraviolet']], 'vis', k => {
+      euvOn = k === 'euv'; if (euvOn) { userCut = false; showInfo('sunEUV'); }
+      if (euvOn && !euvTex && typeof LIVE !== 'undefined') new THREE.TextureLoader().load(LIVE.SUVI + '?t=' + Math.floor(Date.now() / 3e5), t => { euvTex = t; euv.material.map = t; euv.material.needsUpdate = true; euvSize(); },
+        undefined, () => { message('The latest ultraviolet image of the Sun could not be loaded.'); euvSeg.querySelector('[data-k=vis]').click(); });
+    });
     F.blurb = 'The Sun at its true size: a ball of plasma 1.39 million km across. Zoom in to the surface, or open the cut-away to see its layers.';
     F.note = 'To scale: the Sun\'s size, its limb darkening and the granule size (about 1,000 km). Interior: radii, temperatures and densities come from standard solar models; the cut-away colours are a temperature diagram, not what you would see. Sunspots are not drawn.';
     if (SPX.on) F.note = 'Seen as through a solar filter that passes about one part in 54,000 of the light (a standard solar filter passes one part in 100,000), exposed so that the middle of the disc is just below white: the colour is the Sun\'s own (a 5,772 K blackbody, which on a screen is white with the faintest warm cast), and the edge is darker and redder than the middle (limb darkening, measured). The granules (about 1,000 km) are a generated pattern of the right size, not an image of today\'s Sun; sunspots, the corona and prominences are not drawn (the corona is a million times fainter than the disc and is seen only when the disc is covered). No stars are drawn: through a filter this dark none would show. Interior: radii, temperatures and densities come from standard solar models; the cut-away colours are a temperature diagram, not what you would see.';
@@ -454,7 +558,7 @@ FT.sun = {
       mat.uniforms.uPix.value = Math.max(cam.D / F.unit, 1e-9) * 2 * Math.tan(25 * Math.PI / 180) / H * 1.0;
       faces.forEach(m => { m.visible = cutOn; }); lbls.forEach(o => { o.visible = cutOn; });
       cutSeg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === (cutOn ? 'cut' : 'whole')));
-      corona.visible = halo.visible = !SPX.on && cam.D > 6e8;   // under the look: no painted glow (a camera's glare comes from the bloom, from the light itself)
+      corona.visible = halo.visible = !SPX.on && cam.D > 6e8 && !euvOn; shell.visible = !(euvOn && euvTex); euv.visible = euvOn && !!euvTex;   // under the look: no painted glow (a camera's glare comes from the bloom, from the light itself)
       if (cam.A === F && cam.T.length() > .95 && cam.D < 2.2e5 && performance.now() - (F._msg || 0) > 8000) { F._msg = performance.now(); message('The Sun has no solid surface to land on. Choose "See what it is made of" to go into its gas.'); }
     };
   }
@@ -666,6 +770,29 @@ function spaceBodySurface(getC, getQ, R, T, biome, body) { // landscape frame gl
 /* ---------- Earth (unit 1000 km, non-rotating equatorial frame; the globe spins by GMST) ---------- */
 const PARK = { lat: 51.4769, lon: -0.0005, name: 'Greenwich Park, London' };
 let EARTH_PIX = null;
+/* The ISS's orbit from its mean elements (an OMM record from CelesTrak). Kepler's orbit plus the two largest effects on it: the slow
+   turning of the orbit by Earth's equatorial bulge (J2: the node drifts about 5 degrees a day westward) and the speeding up from air drag
+   (MEAN_MOTION_DOT). Not full SGP4, so the position drifts from the true one by a few tens of km over a day or two from the elements'
+   epoch (checked: 56 km from wheretheiss.at's position with 23-hour-old elements); the elements are in the TEME frame (true equator, mean equinox of date), the same one Greenwich sidereal time turns the globe in. */
+function issOrbit() {
+  const KEY = 'iss_omm', now = Date.now(); let c = null; try { c = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { }
+  const use = o => { const d = Array.isArray(o) ? o[0] : o; if (!d || !d.MEAN_MOTION) return null; return { epoch: Date.parse(d.EPOCH + (/Z$/.test(d.EPOCH) ? '' : 'Z')), n: d.MEAN_MOTION, e: d.ECCENTRICITY, i: d.INCLINATION, raan: d.RA_OF_ASC_NODE, w: d.ARG_OF_PERICENTER, M: d.MEAN_ANOMALY, ndot: d.MEAN_MOTION_DOT || 0 }; };
+  if (c && now - c.t < 6 * 36e5) return Promise.resolve(use(c.d));
+  return fetch('https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=json').then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(d => { try { localStorage.setItem(KEY, JSON.stringify({ t: now, d })); } catch (e) { } return use(d); })
+    .catch(() => c ? use(c.d) : null);   // offline: the last elements seen, however old (issState is only used within ten days of them)
+}
+function issState(el, tMs) {
+  const MU = 398600.4418, RE = 6378.137, J2 = 1.08263e-3, D = Math.PI / 180, dt = (tMs - el.epoch) / 1000, dd = dt / 86400;
+  const n = el.n * 2 * Math.PI / 86400, a = Math.cbrt(MU / (n * n)), e = el.e, inc = el.i * D, p = a * (1 - e * e), k = 1.5 * J2 * (RE / p) ** 2 * n, si2 = Math.sin(inc) ** 2;
+  const raan = el.raan * D - k * Math.cos(inc) * dt, w = el.w * D + k * (2 - 2.5 * si2) * dt;
+  const M = el.M * D + (n + k * Math.sqrt(1 - e * e) * (1 - 1.5 * si2)) * dt + 2 * Math.PI * el.ndot * dd * dd;
+  let E = M; for (let j = 0; j < 8; j++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+  const cE = Math.cos(E), sE = Math.sin(E), r = a * (1 - e * cE), xp = a * (cE - e), yp = a * Math.sqrt(1 - e * e) * sE, f = Math.sqrt(MU * a) / r, vxp = -f * sE, vyp = f * Math.sqrt(1 - e * e) * cE;
+  const cO = Math.cos(raan), sO = Math.sin(raan), cw = Math.cos(w), sw = Math.sin(w), ci = Math.cos(inc), si = Math.sin(inc);
+  const R = (x, y) => [(cO * cw - sO * sw * ci) * x + (-cO * sw - sO * cw * ci) * y, (sO * cw + cO * sw * ci) * x + (-sO * sw + cO * cw * ci) * y, (sw * si) * x + (cw * si) * y];
+  return { r: R(xp, yp), v: R(vxp, vyp) };
+}
 FT.earth = {
   build(F) {
     F.add(new THREE.AmbientLight(0x223355, .08));
@@ -688,6 +815,10 @@ FT.earth = {
     if (!SPX.on) F.add(new THREE.Mesh(new THREE.SphereGeometry(R * 1.0157, 96, 64), fresnelMat(0x6ab8ff, 3.2, 1.3))); // the glow is drawn about 100 km thick (the conventional edge of space)
     if (!SPX.on) F.add(new THREE.Mesh(new THREE.SphereGeometry(R * 1.03, 96, 64), haloMat(0x4aa0ff, 2.4)));
     const atm = hitSphere(R * 1.03, 'atmosphere', .5); atm.userData.noZoom = true; F.add(atm); F.pickables.push(atm); const eLbl = F.label(atm, 'Earth', { offset: new V3(0, R * 1.2, 0) }); eLbl.minSizeFn = () => cam.D > 3e8;
+    // space weather now, on the air's card: how disturbed the magnetic field is and what that means for aurora (js/live.js)
+    let swNow = null; if (typeof LIVE !== 'undefined') LIVE.spaceWeather().then(d => { swNow = d; }).catch(() => { });
+    atm.userData.infoFn = () => { const i = INFO.atmosphere, f = swNow && LIVE.swFacts(swNow); if (!f) return i;
+      return Object.assign({}, i, { facts: (i.facts || []).concat(f), note: (i.note ? i.note + ' ' : '') + 'Space weather: measured now by NOAA\'s Space Weather Prediction Center (the K index from magnetometers around the world; the solar wind from spacecraft at the L1 point). Shown only when the date shown is today.' }); };
     const pk = markerSprite(0xffd166, 11); pk.position.copy(latLon3(PARK.lat, PARK.lon, R * 1.001)); spin.add(pk); pk.userData = Object.assign(pk.userData, { id: 'parkMarker', priority: 3, zoomTo: () => { flyTo(FR.park, new V3(0, 0, 0), 450); }, zoomPoint: () => { if (FR.region.place) FR.region.place(); return FR.region.pos.clone(); } }); /* the dot floats 6 km above the ground: a scroll aimed at it ends on the park itself */ F.pickables.push(pk); const pkL = F.label(pk, 'Greenwich Park', { cls: 'you', always: true }); pkL.minSizeFn = () => cam.D < 1.5e8;
     const moon = new THREE.Mesh(new THREE.SphereGeometry(1.7374, 96, 64), SPX.on ? SPX.bodyMat('Moon') : new THREE.MeshStandardMaterial({ map: tex('moon.jpg'), color: 0xd8d8d8, roughness: 1 })); F.add(moon);
     moon.userData = { id: 'moon', priority: 2, madeOf: 'regolith', sim: ['moon'] }; F.pickables.push(moon); F.label(moon, 'Moon', { offset: new V3(0, 1.84, 0) });   /* the dot just above the Moon's north limb (radius 1.7374): at 2.6 it floated about 140 px above the sphere once the Moon was framed */ const mkM = markerSprite(0xffffff, 6); moon.add(mkM); const mh = hitSphere(1, 'moon', 3); mh.userData.zoomTo = () => { flyTo(F, moon.position.clone(), 6e6); }; moon.add(mh); // a pick target a few pixels wide, so the Moon dot can be hit
@@ -703,6 +834,11 @@ FT.earth = {
     const geo = new THREE.Mesh(new THREE.TorusGeometry(42.164, .02, 4, 256), new THREE.MeshBasicMaterial({ color: 0x6ee7ff, transparent: true, opacity: .25 })); geo.rotation.x = Math.PI / 2; F.add(geo);
     { const go = new THREE.Object3D(); go.position.set(42.164, 0, 0); F.add(go); const gl = F.label(go, 'Geostationary orbit (35,786 km up)'); gl.minSizeFn = () => cam.D < 3e8; }
     const iss = new THREE.Group(); iss.add(markerSprite(0xffffff, 6)); const issH = hitSphere(1, 'iss', 3); iss.add(issH); F.add(iss); iss.userData = { id: 'iss', priority: 3, noZoom: true }; F.pickables.push(iss); const issL = F.label(iss, 'ISS (position illustrative)', { offset: new V3(0, .15, 0) }); issL.minSizeFn = () => cam.D < 6e7;
+    // the ISS where it really is: today's orbital elements from CelesTrak (cached for six hours; CelesTrak asks that they not be fetched often)
+    let issEl = null; issOrbit().then(el => { if (el) { issEl = el; issL.el.textContent = 'ISS'; } }).catch(() => { });
+    iss.userData.infoFn = () => { const i = INFO.iss, L = iss.userData.live; if (!L) return Object.assign({}, i, { note: 'Illustrative: the ISS is drawn on an orbit of the right height, tilt and period, but not at its real place (its orbital elements could not be loaded).' });
+      return Object.assign({}, i, { facts: [['Height now', `${Math.round(L.h)} km above the ground`], ['Over', `${Math.abs(L.lat).toFixed(1)}° ${L.lat >= 0 ? 'N' : 'S'}, ${Math.abs(L.lon).toFixed(1)}° ${L.lon >= 0 ? 'E' : 'W'}`], ['Speed', `${Math.round(L.v * 3600).toLocaleString('en-US')} km/h`]].concat(i.facts),
+        note: `Real: computed for the time shown from the station's orbital elements (CelesTrak, from US Space Force tracking; measured ${L.ageH < 48 ? Math.round(L.ageH) + ' hours' : Math.round(L.ageH / 24) + ' days'} ${L.ageH >= 0 ? 'before' : 'after'} that time). Checked against an independent tracker: about 60 km out (seven seconds of its flight) a day after the elements; the drag of the thin air makes it drift further off over days. The marker is a symbol, far larger than the station.` }); };
     const PXKe = 2 * Math.tan(25 * Math.PI / 180) / H;
     F.update = (dt) => {
       spin.rotation.y = gmst(); clouds.rotation.y = (simTime / 3.6e6 * .004) % TAU;
@@ -716,10 +852,12 @@ FT.earth = {
         moon.userData.live = { dist: moon.position.length() * 1000, phase: Astronomy.MoonPhase(dtt) };
       }
       const camE = camPosIn(F, new V3()); issH.scale.setScalar(Math.max(.12, camE.distanceTo(iss.position) * PXKe * 12)); mh.scale.setScalar(Math.max(1.7374, camE.distanceTo(moon.position) * PXKe * 12)); atm.userData.noZoom = true; if (F.moonRing) F.moonRing.visible = cam.D > 5e7;
-      const ia = (simTime / 60000 / 92.9) % 1 * TAU, ip = new V3(Math.cos(ia) * 6.79, 0, Math.sin(ia) * 6.79).applyAxisAngle(new V3(1, 0, 0), 51.6 * Math.PI / 180); iss.position.copy(ip);
+      const st = issEl && Math.abs(simTime - issEl.epoch) < 10 * 864e5 ? issState(issEl, simTime) : null;   // more than ten days from the elements, the position would be a guess
+      if (st) { iss.position.copy(eq3(st.r[0], st.r[1], st.r[2]).multiplyScalar(.001)); const r = Math.hypot(...st.r), th = Math.atan2(st.r[1], st.r[0]) - gmst(); iss.userData.live = { h: r - 6371, lat: Math.asin(st.r[2] / r) * 180 / Math.PI, lon: ((th * 180 / Math.PI) % 360 + 540) % 360 - 180, v: Math.hypot(...st.v), ageH: (simTime - issEl.epoch) / 36e5 }; issL.el.textContent = 'ISS'; }
+      else { const ia = (simTime / 60000 / 92.9) % 1 * TAU, ip = new V3(Math.cos(ia) * 6.79, 0, Math.sin(ia) * 6.79).applyAxisAngle(new V3(1, 0, 0), 51.6 * Math.PI / 180); iss.position.copy(ip); iss.userData.live = null; issL.el.textContent = 'ISS (position illustrative)'; }
     };
     F.blurb = 'Earth at its true size, turning in real time, lit by the Sun from its true direction. The Moon is at its true size, distance and position for the date shown.';
-    F.note = 'True: sizes, the Sun\'s direction, the day and night line, the Moon\'s position and phase. Illustrative: the clouds are a fixed sample image, not today\'s weather; the ISS position; the blue glow, drawn about 100 km thick (the conventional edge of space), where the air really thins out gradually.';
+    F.note = 'True: sizes, the Sun\'s direction, the day and night line, the Moon\'s position and phase. The ISS is where its latest orbital elements put it (illustrative only when they cannot be loaded). Illustrative: the clouds are a fixed sample image, not today\'s weather; the blue glow, drawn about 100 km thick (the conventional edge of space), where the air really thins out gradually.';
     if (SPX.on) Object.defineProperty(F, 'note', { get: () => (F._sxOnMoon ? SPX.NOTE.moon : SPX.NOTE.earth).head, set() {}, configurable: true }), Object.defineProperty(F, '_sxAbout', { get: () => (F._sxOnMoon ? SPX.NOTE.moon : SPX.NOTE.earth).about, configurable: true });   // centred on the Moon, the place's note is the Moon's
     F.spawnD = 2e5;
     surfaceAtt(F, (i, c) => i === 0 ? (c.set(0, 0, 0), R) : i === 1 ? (c.copy(moon.position), 1.7374) : 0);   // aimed at the blue glow: the zoom lands on the ground below it
@@ -764,7 +902,7 @@ WORLD_EXT.push(async FR2 => {
     const b = FT.sgrA.build; FT.sgrA._spaceNote = true;
     FT.sgrA.build = function (F, o) {
       b.call(this, F, o);
-      F.note = 'To scale: the event horizon, the shadow (about 2.6 times the horizon radius, about 33 million km), the photon ring and the innermost stable orbit (3 times the horizon radius). Not to scale or not real: the S-star orbits (the real S2 orbit is about 1,000 AU wide, far bigger than this scene) and the bright thin disc, which Sgr A* does not have today. Orbits and the probe are sped up.';
+      F.note = 'To scale: the event horizon, the shadow (about 2.6 times the horizon radius, about 33 million km), the photon ring and the innermost stable orbit (3 times the horizon radius). Not to scale or not real: the S-star orbits (the real S2 orbit is about 2,000 AU long, far bigger than this scene) and the bright thin disc, which Sgr A* does not have today. Orbits and the probe are sped up.';
     };
   }
 });
@@ -1086,7 +1224,7 @@ if (SPX.on) (() => {
   };
   X.NOTE = {
     moon: { head: 'As it looks, from the date\'s real sunlight, with the exposure set for the Moon. The relief is shaded from the heights measured by the Lunar Reconnaissance Orbiter\'s laser altimeter, at true slope (2.7 km per pixel); peaks do not yet cast shadows.', about: 'As it looks, from the date\'s real sunlight, with the exposure set for the Moon (about 2.5 times the exposure for the sunlit Earth, because the Moon reflects about a third as much light). The surface is a map made from NASA lunar imagery (Solar System Scope, CC BY 4.0); its brightness follows the measured way the Moon\'s dust scatters light, so the full Moon is a flat disc. Relief is real: the slopes come from the Moon\'s measured heights (LRO laser altimeter, NASA SVS 4720), drawn at their true steepness with no exaggeration, at about 2.7 km per pixel (5.3 km at the low quality level) near the equator, so crater rims and walls catch the Sun near the line between day and night; craters smaller than a few pixels are not in the height data, and heights do not cast shadows on each other, so the long shadows of the lowest Sun are not drawn (slopes too small for the data are allowed for, which keeps that line crisp). Light past the line between day and night is allowed only to ground high enough to see over the curve of the Moon (from its measured height), so that only real peaks catch it. The colour map\'s own faint light and shade is part of the picture. The near side always faces the Earth; the small rocking of libration is not shown. A camera exposed for the Moon records no stars: they are drawn faint so that the sky can still be read.' },
-    earth: { head: 'As it looks, from the date\'s real sunlight: NASA\'s Blue Marble for the ground, one sample picture for the clouds (not today\'s weather), and an air that is computed. The Moon\'s and the Earth\'s shadows on each other, today\'s weather and the Space Station are not shown.', about: 'As it looks, from the date\'s real sunlight: the ground is NASA\'s Blue Marble (a cloud-free composite of 2004) with the open ocean drawn in one colour, because the map\'s sea-floor relief cannot be seen from space; the clouds are one sample picture, not today\'s weather, and their shadows assume they are 5 km up. The air is computed (scattering by molecules and haze in a single bounce), so the blue limb and the red line at sunset are calculated, not painted. City lights are a satellite composite, drawn in an assumed warm colour. The exposure follows the middle of the view like a camera\'s: on the night side it is about 200,000 times longer, which is why the sunlit edge then burns out white. A camera exposed for the sunlit Earth records no stars at all: they are drawn faint, so that the sky can still be read, and come up in full when the exposure opens on the night side. Not shown: today\'s weather, the Moon\'s and the Earth\'s shadows on each other, the ISS\'s real position.' },
+    earth: { head: 'As it looks, from the date\'s real sunlight: NASA\'s Blue Marble for the ground, one sample picture for the clouds (not today\'s weather), and an air that is computed. The Space Station is where today\'s orbital elements put it. The Moon\'s and the Earth\'s shadows on each other and today\'s weather are not shown.', about: 'As it looks, from the date\'s real sunlight: the ground is NASA\'s Blue Marble (a cloud-free composite of 2004) with the open ocean drawn in one colour, because the map\'s sea-floor relief cannot be seen from space; the clouds are one sample picture, not today\'s weather, and their shadows assume they are 5 km up. The air is computed (scattering by molecules and haze in a single bounce), so the blue limb and the red line at sunset are calculated, not painted. City lights are a satellite composite, drawn in an assumed warm colour. The exposure follows the middle of the view like a camera\'s: on the night side it is about 200,000 times longer, which is why the sunlit edge then burns out white. A camera exposed for the sunlit Earth records no stars at all: they are drawn faint, so that the sky can still be read, and come up in full when the exposure opens on the night side. Not shown: today\'s weather, the Moon\'s and the Earth\'s shadows on each other, the ISS\'s real position.' },
   };
 })();
 /* ---- planets and moons under the look: the best staged map for each body, the flattening of the giant planets, phase from the real

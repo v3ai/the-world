@@ -1168,7 +1168,7 @@
   "summary": "Other senses.",
   "layers": {
    "basics": "Hair cells in the cochlea turn sound vibrations into signals. Taste and smell detect molecules with chemical receptors.",
-   "deeper": "Humans have ≈ 400 functional olfactory receptor genes and five widely accepted basic tastes (sweet, sour, salty, bitter, umami; fat taste is under study but is not counted as a basic taste). The vestibular system senses head motion.",
+   "deeper": "Humans have ≈ 350–400 intact olfactory receptor genes (the count depends on the genome and method) and five widely accepted basic tastes (sweet, sour, salty, bitter, umami; fat taste is under study but is not counted as a basic taste). The vestibular system senses head motion.",
    "expert": "The cochlea performs a frequency analysis along the basilar membrane (≈ 20 Hz–20 kHz). Olfactory receptors are GPCRs; Buck and Axel won the 2004 Nobel."
   },
   "facts": [

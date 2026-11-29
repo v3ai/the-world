@@ -54,6 +54,16 @@
   },
   {
    "title": "Two paths for the air",
+   "predict": {
+    "q": "In a model of one dog's nose, what share of the air breathed in reached the smell region?",
+    "options": [
+     "Almost all of it",
+     "About 12 to 13 percent",
+     "About half"
+    ],
+    "answer": 1,
+    "why": "Most of the air passes the scrolls at the front and goes on to the lungs. In a computer model built from a scan of one dog, only about 12 to 13 percent reached the smell region."
+   },
    "scale": "about 10 cm",
    "where": {
     "view": {
@@ -134,6 +144,16 @@
   },
   {
    "title": "How much lining",
+   "predict": {
+    "q": "A person has about 340 to 400 working smell receptor genes. About how many does a dog have?",
+    "options": [
+     "About 40,000",
+     "About 4,000",
+     "About 800 to 870"
+    ],
+    "answer": 2,
+    "why": "Genome studies count about 800 to 870 working receptor genes in a dog: two to two and a half times a person's. The area of smell lining differs far more, by roughly ten to forty times."
+   },
    "scale": "about 10 cm",
    "where": {
     "view": {
@@ -146,7 +166,7 @@
     "thing": "dog"
    },
    "text": [
-    "A dog's smell lining covers about 170 square centimetres in the figure usually quoted, against about 5 to 10 in a person. The area depends on the breed and size of the dog, and old measurements differ. A dog also has more working types of smell receptor: about 800 working receptor genes against about 400 in a person, counted from genome studies."
+    "A dog's smell lining covers about 170 square centimetres in the figure usually quoted, against about 5 to 10 in a person. The area depends on the breed and size of the dog, and old measurements differ. A dog also has more working types of smell receptor: about 800 to 870 working receptor genes against about 340 to 400 in a person. The counts differ between genome studies."
    ],
    "model": "The dog's lining area comes from an encyclopedia figure and varies with breed. Gene counts depend on how a working gene is defined.",
    "notice": "Compare the numbers: the area differs by roughly ten to forty times, the number of receptor types by about two.",
@@ -268,8 +288,40 @@
    ]
   }
  ],
- "answer": "A dog smells better because its nose steers a share of each sniffed breath into a separate pocket, lined with a much larger area of smell cells that have about two and a half times as many kinds of receptor, and because it sniffs fast and breathes out by another route so odour stays in the pocket. A person has the same kind of lining on a smaller patch, on the main airway.",
+ "answer": "A dog smells better because its nose steers a share of each sniffed breath into a separate pocket, lined with a much larger area of smell cells that have two to two and a half times as many kinds of receptor, and because it sniffs fast and breathes out by another route so odour stays in the pocket. A person has the same kind of lining on a smaller patch, on the main airway.",
  "unknown": "How much of the difference comes from the nose, the receptors and the brain is still debated, and the number of smell cells in a dog is only an old estimate that differs between sources.",
+ "check": [
+  {
+   "q": "About how large is a dog's smell lining, in the figure usually quoted?",
+   "options": [
+    "About 170 square centimetres",
+    "About 5 to 10 square centimetres",
+    "About 1,700 square centimetres"
+   ],
+   "answer": 0,
+   "why": "The usual figure is about 170 square centimetres, against about 5 to 10 in a person. The area depends on the breed and size of the dog, and old measurements differ."
+  },
+  {
+   "q": "Why does odour stay for longer in a dog's smell pocket?",
+   "options": [
+    "A flap closes the pocket after each sniff",
+    "Breath out leaves by a side jet that mostly bypasses the pocket",
+    "The dog holds its breath while it sniffs"
+   ],
+   "answer": 1,
+   "why": "The air a dog breathes out leaves by a different route, a jet from the side of the nose. It mostly bypasses the pocket, so the odour-laden air is held there and has more time to reach the lining."
+  },
+  {
+   "q": "Each smell cell carries just one kind of receptor. How can the brain tell two odours apart?",
+   "options": [
+    "By how strongly all the cells fire together",
+    "By which nostril the odour comes in through",
+    "By which smell cells fire"
+   ],
+   "answer": 2,
+   "why": "Each cell has one kind of receptor, and cells with the same kind send their threads to the same clusters in the bulb. So different odours make different sets of cells fire."
+  }
+ ],
  "next": [
   "what_is_light",
   "why_does_a_bee_visit_a_flower",
@@ -278,7 +330,7 @@
  "sources": [
   "Airflow, olfactory recess, 12 to 13 percent of inspired air, sniffing 4 to 7 Hz in dogs of 6.8 to 52.9 kg against 0.3 to 0.7 Hz in people, expired jet, region area about 200 cm2: Craven, Paterson and Settles 2010, J R Soc Interface 7:933, https://pmc.ncbi.nlm.nih.gov/articles/PMC2871809",
   "Smell lining about 170 cm2 in the dog and 5 to 10 cm2 in people: Encyclopaedia Britannica, Chemoreception: Smell (as reported by a search; page not fetched), and card dog_turb_olf",
-  "Receptor genes: Quignon et al. 2005 (dog about 1,094 olfactory receptor genes, about 20 percent pseudogenes) and Gilad et al. 2005 Genome Research 15:224 (human: 862 genes, 56 percent disrupted); about 800 against about 400 working genes is my rounding of these",
+  "Receptor genes: Quignon et al. 2005 (dog about 1,094 olfactory receptor genes, about 20 percent pseudogenes) and Gilad et al. 2005 Genome Research 15:224 (human: 862 genes, 56 percent disrupted); about 800 to 870 against about 340 to 400 working genes spans these and Malnic et al. 2004 PNAS 101:2584 (339 intact human genes) and Niimura and Nei 2007 (396)",
   "Cards: dog_nose, dog_turb_olf, dog_turb_resp, dog_olfactory_epithelium, dog_osn (one receptor type per cell), dog_bulbs, nose_airway, bio_hearing_chemosense"
  ]
 }

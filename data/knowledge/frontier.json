@@ -2,11 +2,11 @@
   {
     "id": "hubble_tension",
     "topic": "Hubble tension",
-    "claim": "The H0 Distance Network (A&A 708, A166, 2026) reports a local expansion rate of 73.50 ± 0.81 km/s/Mpc (about 1.1%), in strong tension with the early-universe inference from the CMB (Planck 2018: 67.4 ± 0.5). TDCOSMO-2026 strong lensing gives 71.1 (+2.4/-2.3) km/s/Mpc, a preprint.",
+    "claim": "The H0 Distance Network (A&A 708, A166, 2026) reports a local expansion rate of 73.50 ± 0.81 km/s/Mpc (about 1.1%), in strong tension (about 7 sigma) with the early-universe inference from the CMB (Planck, ACT and SPT combined: 67.24 ± 0.35; Planck 2018 alone: 67.4 ± 0.5). TDCOSMO-2026 strong lensing gives 71.1 (+2.4/-2.3) km/s/Mpc, a preprint.",
     "status": "partly-verified",
     "as_of": "2026-10",
     "certainty": "C3",
-    "note": "TDCOSMO-2026 is a preprint (arXiv). Tension remains debated; some groups (e.g. CCHP/TRGB) find a smaller discrepancy.",
+    "note": "TDCOSMO-2026 is a preprint (arXiv). Tension remains debated; some groups (e.g. CCHP/TRGB) find a smaller discrepancy. The CCHP red-giant method (Freedman et al., ApJ 2025) gives 70.4 ± 1.9.",
     "sources": [
       {
         "title": "H0DN: The Local Distance Network, A&A 708, A166 (2026)",
@@ -19,6 +19,10 @@
       {
         "title": "TDCOSMO 2026: A 3% measurement of the Hubble constant (arXiv:2610.14781)",
         "url": "https://arxiv.org/abs/2610.14781"
+      },
+      {
+        "title": "Freedman et al. 2025, Status report on the Chicago-Carnegie Hubble Program (arXiv:2408.06153)",
+        "url": "https://arxiv.org/abs/2408.06153"
       }
     ]
   },
@@ -27,13 +31,21 @@
     "topic": "Evolving dark energy (DESI DR2)",
     "claim": "DESI's second data release (March 2025) combined with CMB data prefers a time-varying dark energy model over a cosmological constant at 3.1 sigma. Adding supernova samples raises this to between 2.8 and 4.2 sigma depending on which sample is used.",
     "status": "verified",
-    "as_of": "2025-03",
+    "as_of": "2026-01",
     "certainty": "C3",
-    "note": "Below the 5-sigma convention for a discovery. Independent reanalyses are still debating which galaxy samples drive the signal.",
+    "note": "Below the 5-sigma convention for a discovery. Independent reanalyses are still debating which galaxy samples drive the signal. Later checks give about 3 sigma (DES Year 6, January 2026), and recalibrating the DES supernovae lowered their part from 4.2 to 3.2 sigma. Still short of 5 sigma.",
     "sources": [
       {
         "title": "DESI DR2 Results II: BAO measurements and cosmological constraints (arXiv:2503.14738)",
         "url": "https://arxiv.org/abs/2503.14738"
+      },
+      {
+        "title": "DES Year 6 cosmology results (arXiv:2601.14559)",
+        "url": "https://arxiv.org/abs/2601.14559"
+      },
+      {
+        "title": "Popovic et al. 2026, Dovekie recalibration of DES supernovae (arXiv:2511.07517)",
+        "url": "https://arxiv.org/abs/2511.07517"
       }
     ]
   },
@@ -52,8 +64,13 @@
       {
         "title": "KIT press release: Neutrinos weigh less than 0.45 electronvolts",
         "url": "https://www.kit.edu/kit/english/pi_2025_029_astroparticle-physics-neutrinos-weigh-less-than-0-45-electronvolts.php"
+      },
+      {
+        "title": "MPIK: 1000 days of neutrino mass measurements",
+        "url": "https://www.mpi-hd.mpg.de/mpi/en/public-relations/news/news-item/1000-days-of-neutrino-mass-measurements"
       }
-    ]
+    ],
+    "note": "KATRIN finished taking data in 2025 after 1,000 measurement days; the final result is still being analysed."
   },
   {
     "id": "juno_oscillation",
@@ -66,7 +83,7 @@
     "sources": [
       {
         "title": "Measurement of reactor neutrino oscillation with the first JUNO data (arXiv:2511.14593)",
-        "url": "https://www.emergentmind.com/papers/2511.14593"
+        "url": "https://arxiv.org/abs/2511.14593"
       }
     ]
   },
@@ -242,23 +259,27 @@
     "status": "verified",
     "as_of": "2026-01",
     "certainty": "C3",
-    "note": "One interpretation among several (e.g. 'black hole star' models, dense star clusters); still debated.",
+    "note": "One interpretation among several (e.g. 'black hole star' models, dense star clusters); still debated. In 2026 the 'black hole star' reading gained support (MoM-BH*-1, Nature, August 2026); the field is split.",
     "sources": [
       {
-        "title": "ScienceDaily: Little red dots as young supermassive black holes in dense ionized cocoons",
-        "url": "https://sciencedaily.com/releases/2026/01/260115022801.htm"
+        "title": "Rusakov et al. 2026, Nature 649, 574",
+        "url": "https://doi.org/10.1038/s41586-025-09900-4"
       }
     ]
   },
   {
     "id": "exoplanet_count",
     "topic": "Confirmed exoplanet count",
-    "claim": "NASA's confirmed exoplanet tally passed 6,000 in an announcement dated 17 September 2025, with more than 8,000 further candidates awaiting confirmation.",
-    "status": "partly-verified",
-    "as_of": "2025-09",
+    "claim": "NASA's Exoplanet Archive lists 6,473 confirmed exoplanets (Planetary Systems Composite table, read on 28 November 2026). The tally passed 6,000 in September 2025, and thousands more candidates await confirmation.",
+    "status": "verified",
+    "as_of": "2026-11",
     "certainty": "C1",
     "note": "The count grows continuously; check the live archive for the present total.",
     "sources": [
+      {
+        "title": "NASA Exoplanet Archive, Planetary Systems Composite Parameters (pscomppars)",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/"
+      },
       {
         "title": "IPAC: The NASA Exoplanet Archive hits 6,000 planets",
         "url": "https://www.ipac.caltech.edu/news/the-nasa-exoplanet-archive-hits-6-000-planets"
@@ -426,6 +447,157 @@
       {
         "title": "EurekAlert: Piani et al. 2020, Science (enstatite chondrites and Earth's water)",
         "url": "https://www.eurekalert.org/news-releases/716256"
+      }
+    ]
+  },
+  {
+    "id": "w_mass_2026",
+    "topic": "W boson mass",
+    "claim": "The PDG 2026 world average for the W mass is 80.3625 ± 0.0077 GeV, from a combination of LHC and Tevatron results. It agrees with the Standard Model. CDF's 2022 value (80.4335 GeV) is shown but left out of the average because it disagrees with ATLAS, CMS and LHCb.",
+    "status": "verified",
+    "as_of": "2026-05",
+    "certainty": "C2",
+    "note": "Why CDF's result differs is not understood.",
+    "sources": [
+      {
+        "title": "PDG 2026 review: W-boson mass",
+        "url": "https://pdgweb.lbl.gov/2026/reviews/rpp2026-rev-w-mass.pdf"
+      }
+    ]
+  },
+  {
+    "id": "neutron_lifetime_2026",
+    "topic": "Neutron lifetime puzzle",
+    "claim": "Bottle experiments find a free neutron lives 877.8 ± 0.3 s (UCNtau, 2025: 877.83 s). Beam experiments find 888.1 ± 2.0 s. The gap is about 5 sigma. New experiments at LANL, NIST, J-PARC and PSI are under way.",
+    "status": "verified",
+    "as_of": "2026-01",
+    "certainty": "C3",
+    "note": "Most physicists suspect a hidden error in one method. A new decay channel is a minority idea.",
+    "sources": [
+      {
+        "title": "UCNtau, Phys. Rev. C 111, 045501 (2025), LANL release",
+        "url": "https://www.lanl.gov/media/news/0731-free-neutron-record"
+      },
+      {
+        "title": "CERN Courier: The beam-bottle debate at PSI (Jan 2026)",
+        "url": "https://cerncourier.com/a/the-beam-bottle-debate-at-psi/"
+      }
+    ]
+  },
+  {
+    "id": "act_ns",
+    "topic": "Spectral index of the early universe (ACT DR6)",
+    "claim": "ACT DR6 with Planck, CMB lensing and DESI BAO gives a scalar spectral index n_s = 0.974 ± 0.003 and H0 = 68.22 ± 0.36 km/s/Mpc. The n_s value is higher than Planck 2018's 0.965 and puts pressure on some popular inflation models.",
+    "status": "verified",
+    "as_of": "2025-03",
+    "certainty": "C2",
+    "note": "The shift partly depends on which BAO data are combined.",
+    "sources": [
+      {
+        "title": "ACT DR6 power spectra and LCDM parameters (arXiv:2503.14452)",
+        "url": "https://arxiv.org/abs/2503.14452"
+      }
+    ]
+  },
+  {
+    "id": "earliest_galaxy",
+    "topic": "Most distant confirmed galaxy",
+    "claim": "MoM-z14 has a spectroscopic redshift of 14.44 ± 0.02 (JWST NIRSpec). We see it about 280 million years after the Big Bang. It took the record from JADES-GS-z14-0 (z = 14.18).",
+    "status": "verified",
+    "as_of": "2026-01",
+    "certainty": "C1",
+    "note": "Bright galaxies this early were not expected by most models and are still being explained.",
+    "sources": [
+      {
+        "title": "A Cosmic Miracle: a luminous galaxy at z = 14.44 (arXiv:2505.11263)",
+        "url": "https://arxiv.org/abs/2505.11263"
+      }
+    ]
+  },
+  {
+    "id": "laniakea_shapley",
+    "topic": "Laniakea or Shapley?",
+    "claim": "Valade et al. (Nature Astronomy, 2024), using Cosmicflows-4 galaxy velocities, find about a 60% chance that the Milky Way lies in a basin of attraction centred on the Shapley concentration, about ten times Laniakea's volume, with Laniakea as part of it.",
+    "status": "verified",
+    "as_of": "2024-12",
+    "certainty": "C3",
+    "note": "Deeper velocity surveys are needed to decide.",
+    "sources": [
+      {
+        "title": "Identification of basins of attraction in the local Universe (NASA ADS)",
+        "url": "https://ui.adsabs.harvard.edu/abs/2024NatAs...8.1610V/abstract"
+      }
+    ]
+  },
+  {
+    "id": "andromeda_merger",
+    "topic": "Will the Milky Way and Andromeda merge?",
+    "claim": "Sawala et al. (Nature Astronomy, 2025) give about a 50% chance of a merger within 10 billion years and about 2% within 5 billion years. A 2026 preprint with a different method gives about 90% (65 to 100% across the measurement range).",
+    "status": "partly-verified",
+    "as_of": "2026-03",
+    "certainty": "C3",
+    "note": "The 90% figure is a preprint. Andromeda's sideways (proper) motion is the main unknown; Gaia DR4 may help.",
+    "sources": [
+      {
+        "title": "ESA/Hubble heic2508: Hubble and Gaia revisit fate of our galaxy",
+        "url": "https://esahubble.org/news/heic2508/"
+      },
+      {
+        "title": "The fate of the Milky Way-Andromeda system (arXiv:2603.22863)",
+        "url": "https://arxiv.org/abs/2603.22863"
+      }
+    ]
+  },
+  {
+    "id": "moon_counts",
+    "topic": "Moons of the giant planets",
+    "claim": "JPL lists 115 moons of Jupiter, 293 of Saturn, 29 of Uranus (including S/2025 U1, found with JWST in 2025) and 16 of Neptune. Most new ones are small irregular moons a few kilometres across.",
+    "status": "verified",
+    "as_of": "2026-11",
+    "certainty": "C1",
+    "note": "Counts rise whenever new orbits are confirmed.",
+    "sources": [
+      {
+        "title": "JPL Solar System Dynamics: planetary satellite discovery circumstances",
+        "url": "https://ssd.jpl.nasa.gov/sats/discovery.html"
+      }
+    ]
+  },
+  {
+    "id": "black_hole_stars",
+    "topic": "Black hole stars",
+    "claim": "Naidu et al. (Nature, August 2026) report MoM-BH*-1, a compact red source that they read as a black hole of about 100,000 suns inside a dense, star-like envelope of hydrogen. They argue that JWST's little red dots are this kind of object.",
+    "status": "partly-verified",
+    "as_of": "2026-09",
+    "certainty": "C4",
+    "note": "Contested: other groups favour dust-reddened active nuclei, ionised cocoons or supermassive stars.",
+    "sources": [
+      {
+        "title": "MIT News: a brand-new type of astrophysical object (Aug 2026)",
+        "url": "https://news.mit.edu/2026/astronomers-discover-brand-new-type-astrophysical-object-black-hole-star-0812"
+      },
+      {
+        "title": "Quanta: Black holes or black hole stars? (14 Sep 2026)",
+        "url": "https://www.quantamagazine.org/black-holes-or-black-hole-stars-astronomers-spar-over-webb-telescopes-little-red-dots-20260914/"
+      }
+    ]
+  },
+  {
+    "id": "milky_way_mass",
+    "topic": "The mass of the Milky Way",
+    "claim": "How heavy our galaxy is, dark matter included, is disputed. Rotation curves from Gaia DR3 fall beyond about 15 kpc, which points to a light galaxy: about 2 × 10¹¹ solar masses (Jiao et al. 2023) or 6.5 × 10¹¹ (Sylos Labini et al.). Streams of stars, satellite galaxies and the approach of Andromeda point to about 10¹².",
+    "status": "partly-verified",
+    "as_of": "2026-11",
+    "certainty": "C3",
+    "note": "A factor of up to five between methods. A 2026 review treats the falling rotation curve as not yet proven: the outer disc may not be in equilibrium, and the stars used are few and far.",
+    "sources": [
+      {
+        "title": "Jiao et al. 2023, A&A: a Keplerian decline in the Milky Way's rotation curve from Gaia DR3",
+        "url": "https://doi.org/10.1051/0004-6361/202347513"
+      },
+      {
+        "title": "Melchiorri and Ruchika 2026, review (arXiv)",
+        "url": "https://arxiv.org/abs/2608.10189"
       }
     ]
   }

@@ -137,6 +137,16 @@
   },
   {
    "title": "Carrying it home",
+   "predict": {
+    "q": "Does a forager deliver all the nectar she collects to the nest?",
+    "options": [
+     "Yes, every drop goes to the colony",
+     "No, she burns part of each load flying",
+     "No, she makes it into honey on the flower"
+    ],
+    "answer": 1,
+    "why": "Flying burns about 7 to 12 milligrams of sugar an hour, so she spends part of every load on herself. The rest she passes to other workers at the nest."
+   },
    "scale": "about 5 mm",
    "where": {
     "view": {
@@ -201,6 +211,16 @@
   },
   {
    "title": "What her eyes see",
+   "predict": {
+    "q": "Which of these colours can a honey bee not see?",
+    "options": [
+     "Ultraviolet",
+     "Blue",
+     "Red"
+    ],
+    "answer": 2,
+    "why": "She has three colour channels, ultraviolet, blue and green, and no receptor for red. Ultraviolet she does see, and many flowers use it for landing guides."
+   },
    "scale": "about 0.4 mm",
    "where": {
     "deep": {
@@ -233,6 +253,38 @@
  ],
  "answer": "A bee visits a flower for nectar, sugar water that fuels her own flight and that she carries home to her colony, and for pollen, the protein food of the colony's young. The flower makes nectar to pay for the carrying of its pollen from flower to flower.",
  "unknown": "How much of what a bee does at a flower is learned and how much is inborn is still being studied.",
+ "check": [
+  {
+   "q": "How many bees may a honey bee colony hold in midsummer?",
+   "options": [
+    "400 to 800",
+    "40,000 to 80,000",
+    "4 to 8 million"
+   ],
+   "answer": 1,
+   "why": "A colony may hold 40,000 to 80,000 bees in midsummer, and all of them depend on what the foragers bring in."
+  },
+  {
+   "q": "Making nectar costs a flower sugar. Why does it pay off?",
+   "options": [
+    "Visitors that come for it carry its pollen to other flowers",
+    "It keeps rain out of the flower",
+    "It keeps the petals from drying out"
+   ],
+   "answer": 0,
+   "why": "A visitor that comes for nectar carries pollen to other flowers, where it can help make seeds. It is a small flap over the nectary, not the nectar, that keeps rain out."
+  },
+  {
+   "q": "Why do honey bees collect pollen on purpose?",
+   "options": [
+    "It is the sugar that fuels their flight",
+    "They use it to build the nest",
+    "It is the protein food for the colony's young"
+   ],
+   "answer": 2,
+   "why": "Pollen is the colony's protein food, and the young are fed on it. Sugar for flight comes from nectar."
+  }
+ ],
  "next": [
   "what_is_light",
   "what_is_a_mushroom",

@@ -4048,7 +4048,7 @@
   ],
   "summary": "Veins carry blood back to the heart; the big ones are the vena cavae.",
   "layers": {
-   "basics": "The blue tubes are veins. Blood in them has less oxygen than blood in the arteries, except in the pulmonary veins from the lungs.",
+   "basics": "The blue tubes are veins, blue by drawing convention: the blood in them is dark red, never blue. Blood in them has less oxygen than blood in the arteries, except in the pulmonary veins from the lungs.",
    "deeper": "The cranial vena cava collects blood from the head and forelegs and the caudal vena cava collects blood from the rest of the body. The jugular veins in the neck are where blood is often drawn.  Compare the human vena cava.",
    "expert": "The model draws the main trunks only."
   },

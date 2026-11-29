@@ -80,6 +80,7 @@ PLANETS.forEach(p => { const b = solar.find(s => s.name === p); add({ id: 'pl:' 
 solar.filter(b => b.parent && b.parent !== 'Sun' && b.name !== 'Moon').forEach(b => add({ id: 'pl:' + b.name, c: 'pl', g: 'model', t: b.name, s: `Moon of ${b.parent}`, ko: 'Moon', parent: b.parent, rkm: b.radius_km, card: ['moon_' + b.name] }));
 add({ id: 'pl:Moon', c: 'pl', g: 'model', t: 'The Moon', s: "Earth's Moon", ko: 'Moon', card: ['moon'] });
 add({ id: 'pl:ISS', c: 'pl', g: 'model', t: 'International Space Station', s: 'A crewed laboratory orbiting Earth', ko: 'Space station', card: ['iss'] });
+add({ id: 'pl:Exohosts', c: 'pl', g: 'model', t: 'Stars with planets', s: 'The stars near the Sun known to have planets, from NASA\'s Exoplanet Archive', ko: 'Stars', card: ['exohosts'] });
 [['Dog', 'dog'], ['Tree', 'tree'], ['Flowers', 'flower'], ['Honeybee', 'bee'], ['Mushroom', 'mushroom'], ['Bird', 'bird'], ['Cloud', 'cloud']].forEach(([t, k]) => add({ id: 'pl:' + t, c: 'pl', g: 'model', t, s: 'In Greenwich Park', ko: 'In the park', card: [k] }));
 add({ id: 'pl:Air', c: 'pl', g: 'model', t: 'Air', s: 'In Greenwich Park: what the air is made of', ko: 'In the park', card: ['air'] });
 add({ id: 'pl:Soil', c: 'pl', g: 'model', t: 'Soil and rock', s: 'In Greenwich Park: down into the soil', ko: 'In the park', card: ['soil'] });

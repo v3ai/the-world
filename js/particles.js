@@ -416,7 +416,7 @@ PX.smFrame = () => null;
    THE STANDARD MODEL VIEW (FT.sm, unit 1e-18 m)
    Not a place: the list of what matter and the forces (except gravity) are made of, as far as experiments have reached.
    ===================================================================== */
-PX.SM = { mode: 'overview', anti: false, force: 'strong', sel: null, decay: { i: 0 }, had: [], errs: 'mag' };
+PX.SM = { mode: 'overview', anti: false, force: 'strong', sel: null, decay: { i: 0 }, had: [], errs: 'mag', lock: store.get('smLock', true) };
 /* how each particle is drawn: symbol pieces, short label, overview grid position (x, y, z; units of 1e-18 m, arbitrary) */
 PX.META = {
   up: { m: { main: 'u' }, a: { main: 'u', anti: true }, short: 'up', aname: 'anti-up', x: -5, y: 6.3 },
@@ -438,7 +438,7 @@ PX.META = {
   higgs: { m: { main: 'H' }, a: { main: 'H' }, short: 'Higgs', self: true, x: 14.4, y: 0 },
 };
 PX.ORDER = ['up', 'charm', 'top', 'down', 'strange', 'bottom', 'electron', 'muon', 'tau', 'nu_e', 'nu_mu', 'nu_tau', 'gluon', 'photon', 'z_boson', 'w_boson', 'higgs'];
-PX.gridPos = (id, out) => { const M = PX.META[id]; return out.set(M.x, M.y, id === 'higgs' ? -.5 : M.x > 8 ? 2.2 : .06 * M.x * M.x); };
+PX.gridPos = (id, out) => { const M = PX.META[id]; return out.set(M.x, M.y, PX.SM.lock ? 0 : id === 'higgs' ? -.5 : M.x > 8 ? 2.2 : .06 * M.x * M.x); };   // locked: a flat table, seen straight-on
 /* mass axis: y = (log10(mass in eV) - 5) * 1.5 */
 PX.my = ev => (Math.log10(ev) - 5) * 1.5;
 PX.MASSX = { up: -7.6, down: -5.4, strange: -7.6, charm: -5.4, bottom: -7.6, top: -5.4, electron: -1.8, muon: -1.8, tau: -1.8, nu_e: 1.9, nu_mu: 3.3, nu_tau: 4.7, w_boson: 4.6, z_boson: 8.0, higgs: 11.4, gluon: 6.6, photon: 10.0 };
@@ -590,7 +590,13 @@ FT.sm = {
     F.modeSeg = modeSeg; modeSeg.classList.add('pxmodes');
     /* in the view's own section of the panel, not in the row of views over the picture: there, at 1280 px, it ran 13 px under the Questions button */
     const about = document.createElement('button'); about.type = 'button'; about.className = 'act pxabout'; about.textContent = 'What is this view?'; about.onclick = () => showBodyNode('sm_overview', null);
-    const refresh = () => { PX.smPanel(F, panel); panel.prepend(about); modeSeg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === SM.mode)); F.stage_t = 0; };
+    /* held straight-on and upright by default (the table was hard to read while turning it): a drag slides across it; the button frees it to turn in 3D */
+    const lockB = document.createElement('button'); lockB.type = 'button'; lockB.className = 'act pxabout';
+    const lockTxt = () => { lockB.textContent = PX.SM.lock ? 'Turn it in 3D' : 'Hold it flat and upright'; lockB.title = PX.SM.lock ? 'Let a drag turn the view' : 'Face the table straight-on; a drag slides across it'; };
+    lockB.onclick = () => { PX.SM.lock = !PX.SM.lock; store.set('smLock', PX.SM.lock); lockTxt(); };
+    const BB = new THREE.Box3(new V3(-12, -14, -50), new V3(16, 11, 50));
+    F.lockView = () => PX.SM.lock ? { dir: new V3(0, 0, 1), up: new V3(0, 1, 0), bounds: new THREE.Box3(BB.min.clone().add(board.position), BB.max.clone().add(board.position)).expandByVector(new V3(0, 0, 1e9)) } : null;
+    const refresh = () => { PX.smPanel(F, panel); lockTxt(); panel.prepend(lockB); panel.prepend(about); modeSeg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === SM.mode)); F.stage_t = 0; };
     F.refresh = refresh; refresh();
     PX.smFocus(F, o.focus || null);
     PX.smBind(F);

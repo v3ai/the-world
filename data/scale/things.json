@@ -1,0 +1,385 @@
+{
+ "about": "Sizes for the scale games (js/scale.js): each thing's size in metres, what is measured, and where search can fly to it. Typical values, rounded; the basis says where each comes from.",
+ "things": [
+  {
+   "id": "proton",
+   "name": "a proton",
+   "q": "How wide is a proton?",
+   "m": 1.68e-15,
+   "dim": "across",
+   "everyday": false,
+   "go": "node:sm_proton",
+   "basis": "charge radius 0.841 fm (CODATA 2022)"
+  },
+  {
+   "id": "o_nucleus",
+   "name": "an oxygen nucleus",
+   "q": "How wide is the nucleus of an oxygen atom?",
+   "m": 5.4e-15,
+   "dim": "across",
+   "everyday": false,
+   "go": "lm:Oxygen nucleus",
+   "basis": "charge radius about 2.7 fm"
+  },
+  {
+   "id": "h_atom",
+   "name": "a hydrogen atom",
+   "q": "How wide is a hydrogen atom?",
+   "m": 1.06e-10,
+   "dim": "across",
+   "everyday": false,
+   "go": "el:H",
+   "basis": "twice the Bohr radius, 0.0529 nm"
+  },
+  {
+   "id": "water",
+   "name": "a water molecule",
+   "q": "How wide is a molecule of water?",
+   "m": 2.8e-10,
+   "dim": "across",
+   "everyday": false,
+   "go": "mol:water",
+   "basis": "about 0.28 nm, the spacing of molecules in liquid water"
+  },
+  {
+   "id": "dna",
+   "name": "the DNA double helix",
+   "q": "How wide is the DNA double helix?",
+   "m": 2e-09,
+   "dim": "across",
+   "everyday": false,
+   "go": "lm:DNA",
+   "basis": "2 nm"
+  },
+  {
+   "id": "ribosome",
+   "name": "a ribosome",
+   "q": "How wide is a ribosome, the cell's protein factory?",
+   "m": 2.5e-08,
+   "dim": "across",
+   "everyday": false,
+   "go": "node:ribosome",
+   "basis": "about 25 nm (a human 80S ribosome)"
+  },
+  {
+   "id": "virus",
+   "name": "a flu virus",
+   "q": "How wide is a flu virus?",
+   "m": 1e-07,
+   "dim": "across",
+   "everyday": false,
+   "go": "kn:viruses",
+   "basis": "80 to 120 nm"
+  },
+  {
+   "id": "mito",
+   "name": "a mitochondrion",
+   "q": "How long is a mitochondrion?",
+   "m": 1.5e-06,
+   "dim": "long",
+   "everyday": false,
+   "go": "node:mitochondrion",
+   "basis": "typically 1 to 2 \u00b5m long, 0.5 \u00b5m wide"
+  },
+  {
+   "id": "bacterium",
+   "name": "a bacterium (E. coli)",
+   "q": "How long is a typical bacterium, such as E. coli?",
+   "m": 2e-06,
+   "dim": "long",
+   "everyday": false,
+   "go": "node:pond_bacteria",
+   "basis": "about 2 \u00b5m long"
+  },
+  {
+   "id": "rbc",
+   "name": "a red blood cell",
+   "q": "How wide is a red blood cell?",
+   "m": 7.5e-06,
+   "dim": "across",
+   "everyday": false,
+   "go": "node:red_blood_cell",
+   "basis": "about 7.5 \u00b5m"
+  },
+  {
+   "id": "hair",
+   "name": "a human hair",
+   "q": "How thick is a human hair?",
+   "m": 7e-05,
+   "dim": "thick",
+   "everyday": false,
+   "go": "node:hair_follicle",
+   "basis": "17 to 180 \u00b5m; about 70 \u00b5m is typical"
+  },
+  {
+   "id": "sand",
+   "name": "a grain of sand",
+   "q": "How wide is a grain of medium sand?",
+   "m": 0.0005,
+   "dim": "across",
+   "everyday": true,
+   "go": "node:soil_sand",
+   "basis": "medium sand is 0.25 to 0.5 mm"
+  },
+  {
+   "id": "rice",
+   "name": "a grain of rice",
+   "q": "How long is a grain of long-grain rice?",
+   "m": 0.007,
+   "dim": "long",
+   "everyday": true,
+   "go": null,
+   "basis": "about 7 mm"
+  },
+  {
+   "id": "bee",
+   "name": "a honey bee",
+   "q": "How long is a honey bee worker?",
+   "m": 0.014,
+   "dim": "long",
+   "everyday": true,
+   "go": "pl:Honeybee",
+   "basis": "about 14 mm"
+  },
+  {
+   "id": "coin",
+   "name": "a coin",
+   "q": "How wide is a 1 pound coin?",
+   "m": 0.0234,
+   "dim": "across",
+   "everyday": true,
+   "go": null,
+   "basis": "23.43 mm"
+  },
+  {
+   "id": "robin",
+   "name": "a robin",
+   "q": "How long is a European robin, beak to tail?",
+   "m": 0.14,
+   "dim": "long",
+   "everyday": true,
+   "go": "pl:Bird",
+   "basis": "about 14 cm"
+  },
+  {
+   "id": "phone",
+   "name": "a phone",
+   "q": "How long is a typical smartphone?",
+   "m": 0.147,
+   "dim": "long",
+   "everyday": true,
+   "go": "node:smartphone",
+   "basis": "about 147 mm"
+  },
+  {
+   "id": "brain",
+   "name": "a human brain",
+   "q": "How long is a human brain, front to back?",
+   "m": 0.167,
+   "dim": "long",
+   "everyday": false,
+   "go": "node:brain",
+   "basis": "about 167 mm"
+  },
+  {
+   "id": "person",
+   "name": "a person",
+   "q": "How tall is a person?",
+   "m": 1.75,
+   "dim": "tall",
+   "everyday": true,
+   "go": "lm:Man",
+   "basis": "1.75 m, the man in the park"
+  },
+  {
+   "id": "bus",
+   "name": "a double-decker bus",
+   "q": "How long is a London double-decker bus?",
+   "m": 11.2,
+   "dim": "long",
+   "everyday": true,
+   "go": null,
+   "basis": "about 11 m"
+  },
+  {
+   "id": "oak",
+   "name": "an oak tree",
+   "q": "How tall is a full-grown English oak?",
+   "m": 25.0,
+   "dim": "tall",
+   "everyday": true,
+   "go": "pl:Tree",
+   "basis": "20 to 40 m"
+  },
+  {
+   "id": "pitch",
+   "name": "a football pitch",
+   "q": "How long is a football pitch?",
+   "m": 105.0,
+   "dim": "long",
+   "everyday": true,
+   "go": null,
+   "basis": "105 m (FIFA recommendation)"
+  },
+  {
+   "id": "eiffel",
+   "name": "the Eiffel Tower",
+   "q": "How tall is the Eiffel Tower?",
+   "m": 330.0,
+   "dim": "tall",
+   "everyday": true,
+   "go": null,
+   "basis": "about 330 m"
+  },
+  {
+   "id": "park",
+   "name": "Greenwich Park",
+   "q": "How wide is Greenwich Park?",
+   "m": 1000.0,
+   "dim": "across",
+   "everyday": true,
+   "go": "lm:Greenwich Park",
+   "basis": "about 1 km (74 hectares)"
+  },
+  {
+   "id": "everest",
+   "name": "Mount Everest",
+   "q": "How high is Mount Everest above sea level?",
+   "m": 8849.0,
+   "dim": "tall",
+   "everyday": true,
+   "go": null,
+   "basis": "8,849 m (2020 survey)"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "q": "How wide is Greater London?",
+   "m": 50000.0,
+   "dim": "across",
+   "everyday": true,
+   "go": "lm:London",
+   "basis": "about 50 km"
+  },
+  {
+   "id": "moon",
+   "name": "the Moon",
+   "q": "How wide is the Moon?",
+   "m": 3474800.0,
+   "dim": "across",
+   "everyday": false,
+   "go": "pl:Moon",
+   "basis": "3,474.8 km"
+  },
+  {
+   "id": "earth",
+   "name": "the Earth",
+   "q": "How wide is the Earth?",
+   "m": 12742000.0,
+   "dim": "across",
+   "everyday": true,
+   "go": "lm:Earth",
+   "basis": "12,742 km (mean)"
+  },
+  {
+   "id": "jupiter",
+   "name": "Jupiter",
+   "q": "How wide is Jupiter?",
+   "m": 142984000.0,
+   "dim": "across",
+   "everyday": false,
+   "go": "pl:Jupiter",
+   "basis": "142,984 km at the equator"
+  },
+  {
+   "id": "earth_moon",
+   "name": "the distance to the Moon",
+   "q": "How far is the Moon from the Earth?",
+   "m": 384400000.0,
+   "dim": "away",
+   "everyday": false,
+   "go": "lm:Earth & Moon",
+   "basis": "384,400 km on average"
+  },
+  {
+   "id": "sun",
+   "name": "the Sun",
+   "q": "How wide is the Sun?",
+   "m": 1392700000.0,
+   "dim": "across",
+   "everyday": false,
+   "go": "lm:The Sun",
+   "basis": "1,392,700 km"
+  },
+  {
+   "id": "sgra",
+   "name": "the black hole at the centre of our galaxy",
+   "q": "How wide is the event horizon of Sagittarius A*, the black hole at our galaxy's centre?",
+   "m": 25400000000.0,
+   "dim": "across",
+   "everyday": false,
+   "go": "lm:Black hole Sgr A*",
+   "basis": "about 25 million km (4.3 million solar masses)"
+  },
+  {
+   "id": "au",
+   "name": "the distance to the Sun",
+   "q": "How far is the Earth from the Sun?",
+   "m": 149600000000.0,
+   "dim": "away",
+   "everyday": false,
+   "go": "lm:Inner planets",
+   "basis": "149.6 million km (1 astronomical unit)"
+  },
+  {
+   "id": "neptune_orbit",
+   "name": "the orbit of Neptune",
+   "q": "How wide is the orbit of Neptune?",
+   "m": 9000000000000.0,
+   "dim": "across",
+   "everyday": false,
+   "go": "lm:Solar system (to Neptune)",
+   "basis": "twice 30.07 AU"
+  },
+  {
+   "id": "proxima",
+   "name": "the distance to the nearest star",
+   "q": "How far away is Proxima Centauri, the nearest star after the Sun?",
+   "m": 4.011e+16,
+   "dim": "away",
+   "everyday": false,
+   "go": "lm:Nearest stars",
+   "basis": "4.24 light-years"
+  },
+  {
+   "id": "milkyway",
+   "name": "the Milky Way",
+   "q": "How wide is the disc of the Milky Way?",
+   "m": 9.5e+20,
+   "dim": "across",
+   "everyday": false,
+   "go": "lm:Milky Way",
+   "basis": "about 100,000 light-years"
+  },
+  {
+   "id": "andromeda",
+   "name": "the distance to Andromeda",
+   "q": "How far away is the Andromeda Galaxy?",
+   "m": 2.4e+22,
+   "dim": "away",
+   "everyday": false,
+   "go": "gx:Andromeda Galaxy (M31)",
+   "basis": "about 2.5 million light-years (765 kpc)"
+  },
+  {
+   "id": "universe",
+   "name": "the observable universe",
+   "q": "How wide is the observable universe?",
+   "m": 8.8e+26,
+   "dim": "across",
+   "everyday": false,
+   "go": "lm:Observable universe",
+   "basis": "about 93 billion light-years"
+  }
+ ]
+}

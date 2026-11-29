@@ -88,6 +88,16 @@
   },
   {
    "title": "DNA, the instructions",
+   "predict": {
+    "q": "A strand of DNA is about 2 nanometres wide. How much thinner is it than a hair?",
+    "options": [
+     "About ten times thinner",
+     "Tens of thousands of times thinner",
+     "About a hundred times thinner"
+    ],
+    "answer": 1,
+    "why": "A hair is roughly 50 to 100 micrometres thick, and DNA is about 2 nanometres wide. That makes DNA tens of thousands of times thinner than a hair."
+   },
    "scale": "about 24 nanometres",
    "where": {
     "landmark": "DNA"
@@ -173,6 +183,16 @@
   },
   {
    "title": "Inside a proton",
+   "predict": {
+    "q": "How much of a proton's mass comes from the masses of its three quarks?",
+    "options": [
+     "Nearly all of it",
+     "About half of it",
+     "About 1 percent"
+    ],
+    "answer": 2,
+    "why": "By the usual count the three quarks give only about 1 percent. Most of the rest is the energy of their motion and of the gluon field, and energy has mass."
+   },
    "scale": "about 3 femtometres",
    "where": {
     "landmark": "Proton"
@@ -221,6 +241,38 @@
  ],
  "answer": "You are made of cells, cells of molecules, molecules of atoms, atoms of electrons around a tiny nucleus, and nuclei of protons and neutrons, which are made of quarks and gluons, as far as we can tell.",
  "unknown": "No parts have been found inside electrons or quarks, down to roughly a ten-thousandth of a proton's radius, and that is a limit of our instruments. The Standard Model also leaves out gravity, dark matter and dark energy, so it is not a list of everything.",
+ "check": [
+  {
+   "q": "Roughly how many of its own cells does an adult human body have?",
+   "options": [
+    "30 to 37 million",
+    "30 to 37 billion",
+    "30 to 37 trillion"
+   ],
+   "answer": 2,
+   "why": "An adult body has roughly 30 to 37 trillion of its own cells, of more than 200 kinds."
+  },
+  {
+   "q": "Why can the DNA ladder be unzipped and read?",
+   "options": [
+    "Its rungs are held together by weak hydrogen bonds",
+    "Its bases repel each other and push apart",
+    "Its rungs are not joined until it is read"
+   ],
+   "answer": 0,
+   "why": "Each rung is a pair of bases held together by hydrogen bonds. A hydrogen bond is weak, so the two strands can be pulled apart to read or copy the code."
+  },
+  {
+   "q": "An atom's nucleus has 8 protons and 10 neutrons. What element is it?",
+   "options": [
+    "Neon, because it has more particles",
+    "Oxygen, because it has 8 protons",
+    "A new element no one has named"
+   ],
+   "answer": 1,
+   "why": "The number of protons is what makes an atom oxygen and not carbon or iron. The common kind of oxygen has 8 neutrons, but the protons decide the element."
+  }
+ ],
  "next": [
   "where_did_my_atoms_come_from",
   "is_a_rock_really_solid",

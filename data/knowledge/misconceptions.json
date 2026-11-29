@@ -1,0 +1,803 @@
+[
+  {
+    "id": "electrons_orbit_like_planets",
+    "idea": "Electrons circle the nucleus in neat orbits, like planets going round the Sun.",
+    "truth": "Electrons do not follow paths at all. Each one occupies an orbital, a cloud-shaped region that sets where it is likely to be found.",
+    "why": "If an electron really swung round in a circle, it would give off light all the time, lose energy and spiral into the nucleus in about a hundred-billionth of a second. Atoms last for billions of years, so that picture cannot be right. Niels Bohr's 1913 planet-style model explained the colours of light from hydrogen, but it failed for every atom with more than one electron. Quantum theory replaced it with orbitals, and their shapes predict the chemistry of the whole periodic table.",
+    "cards": [
+      "at_model_bohr",
+      "at_orbital",
+      "quantum_orbitals",
+      "ecloud"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Bohr model (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Bohr_model"
+      },
+      {
+        "title": "Atomic orbital (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Atomic_orbital"
+      }
+    ]
+  },
+  {
+    "id": "electron_is_tiny_ball",
+    "idea": "Inside the electron cloud there is a tiny ball, the electron, whizzing about very fast.",
+    "truth": "Quantum theory does not describe the electron as a little ball with a path. It describes a wave spread through the whole cloud, which gives the chance of finding the electron at each place when you look.",
+    "why": "In 1989 a team at Hitachi fired electrons one at a time through a device that splits their path in two, the electron version of a pair of slits. Each electron arrived as a single dot on the screen, but after thousands of dots a pattern of light and dark stripes appeared, the kind of pattern only a wave passing both ways at once can make. A tiny ball would have gone one way or the other and left no stripes. The cloud you see in pictures of atoms is a map of that wave, not the blur of a ball moving fast.",
+    "cards": [
+      "electron",
+      "at_wavefunction",
+      "wave_particle",
+      "schrodinger"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Double-slit experiment (Hitachi)",
+        "url": "https://www.hitachi.com/rd/research/materials/quantum/doubleslit/index.html"
+      }
+    ]
+  },
+  {
+    "id": "atoms_are_solid_balls",
+    "idea": "Atoms are tiny solid balls, like miniature marbles packed together.",
+    "truth": "Almost all of an atom's mass sits in a nucleus tens of thousands of times narrower than the atom itself. The rest is the electron cloud, which is not solid stuff but a wave of electrons.",
+    "why": "Around 1909 Hans Geiger and Ernest Marsden fired alpha particles at a sheet of gold foil less than a thousandth of a millimetre thick. Most went straight through, but about 1 in 8,000 bounced back, which showed that the mass is packed into a tiny, dense centre. If an atom were the size of a football stadium, its nucleus would be about the size of a pea. Things feel solid because the electron clouds of neighbouring atoms push each other away and cannot squeeze into the same space.",
+    "cards": [
+      "ecloud",
+      "quantum_orbitals",
+      "spin_pauli",
+      "at_cloud_sizes"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Rutherford scattering experiments (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Rutherford_scattering_experiments"
+      }
+    ]
+  },
+  {
+    "id": "seasons_from_distance",
+    "idea": "Summer is hot because the Earth is closer to the Sun then.",
+    "truth": "The seasons come from the tilt of the Earth's axis, about 23.4°. The half of the Earth tilted towards the Sun gets higher, stronger sunlight and longer days, so it has summer.",
+    "why": "The Earth is closest to the Sun in early January, about 147 million km away, which is the middle of winter in Britain. It is farthest, about 152 million km, in early July. The two hemispheres also have opposite seasons at the same moment: when it is summer in London it is winter in Sydney, which distance alone could never explain.",
+    "cards": [
+      "earth",
+      "earthPlanet",
+      "sunSky",
+      "orbits_kepler"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "What causes the seasons? (NASA Space Place)",
+        "url": "https://spaceplace.nasa.gov/seasons/en/"
+      }
+    ]
+  },
+  {
+    "id": "moon_phases_earth_shadow",
+    "idea": "The Moon's phases happen because the Earth's shadow covers part of it.",
+    "truth": "Half of the Moon is always lit by the Sun. As the Moon travels round the Earth each month, we see different amounts of that lit half, and that is the phase.",
+    "why": "The Earth's shadow only falls on the Moon during a lunar eclipse, which can happen only at full moon, when the Sun, Earth and Moon line up. A crescent Moon appears in the sky close to the Sun, where the Earth's shadow could not possibly reach it. You can see the idea with a lamp and a ball: walk the ball round your head and watch its lit side grow and shrink.",
+    "cards": [
+      "moon",
+      "moons_tidal"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Moon phases (NASA Science)",
+        "url": "https://science.nasa.gov/moon/moon-phases/"
+      },
+      {
+        "title": "Top Moon questions (NASA Science)",
+        "url": "https://science.nasa.gov/moon/top-moon-questions/"
+      }
+    ]
+  },
+  {
+    "id": "dark_side_of_moon",
+    "idea": "The far side of the Moon is always dark.",
+    "truth": "The far side gets as much sunlight as the side we see. It is hidden from the Earth, not from the Sun.",
+    "why": "The Moon turns once on its axis in the same time it takes to go round the Earth, about 27 days, so the same face always points at us. Each part of the Moon still has about two weeks of day and two weeks of night. At new moon, when the side facing us looks dark, the far side is in full sunlight. The Chinese rover Yutu-2, which began exploring the far side in 2019, runs on solar panels and works through the long lunar day there.",
+    "cards": [
+      "moon",
+      "moons_tidal"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Top Moon questions (NASA Science)",
+        "url": "https://science.nasa.gov/moon/top-moon-questions/"
+      }
+    ]
+  },
+  {
+    "id": "no_gravity_in_orbit",
+    "idea": "Astronauts float on the space station because there is no gravity in space.",
+    "truth": "At the height of the space station, about 400 km up, gravity is still about 90 percent as strong as on the ground. Astronauts float because they and the station are falling together, all the time.",
+    "why": "The station moves sideways at about 7.7 km per second, so as it falls towards the Earth, the curved surface drops away beneath it and it keeps missing. Everything inside falls at the same rate, so nothing presses on the floor and people float. Gravity is also what holds the Moon in its orbit 384,000 km away; with no gravity in space, the station and the Moon would fly off in straight lines.",
+    "cards": [
+      "iss",
+      "gravitation_newton",
+      "orbits_kepler",
+      "projectile_motion"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "What is microgravity? (NASA)",
+        "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-2/"
+      }
+    ]
+  },
+  {
+    "id": "heavier_falls_faster",
+    "idea": "Heavy things fall faster than light things.",
+    "truth": "Without air in the way, everything falls at the same rate, whatever its mass. Feathers and paper fall slowly on Earth only because air pushes back on them.",
+    "why": "A heavier object is pulled harder by gravity, but it is also harder to get moving by exactly the same amount, so the two effects cancel. In 1971 the Apollo 15 astronaut David Scott dropped a 1.32 kg hammer and a 0.03 kg falcon feather on the airless Moon, and they hit the ground together. You can try a version at home: drop a book and a sheet of paper side by side, then lay the paper flat on top of the book and drop them again.",
+    "cards": [
+      "projectile_motion",
+      "gravitation_newton",
+      "newton_laws"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "The Apollo 15 hammer-feather drop (NASA Science)",
+        "url": "https://science.nasa.gov/resource/the-apollo-15-hammer-feather-drop/"
+      }
+    ]
+  },
+  {
+    "id": "sun_is_burning",
+    "idea": "The Sun is a giant ball of fire, burning like a bonfire.",
+    "truth": "The Sun is not burning in the chemical sense. In its core, at about 15 million °C, hydrogen nuclei fuse into helium, and that nuclear fusion releases its energy.",
+    "why": "Fire needs fuel and oxygen, and a Sun-sized lump of coal burning in oxygen would run out in a few thousand years. The Sun has been shining for about 4.6 billion years, which only fusion can supply. Fusion also gives off ghostly particles called neutrinos, and huge detectors deep underground, such as Super-Kamiokande in Japan and SNO in Canada, catch neutrinos streaming from the Sun's core; in total they match the numbers fusion predicts.",
+    "cards": [
+      "sun",
+      "sunCore",
+      "fusion_stars",
+      "sun_structure"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Sun: facts (NASA Science)",
+        "url": "https://science.nasa.gov/sun/facts/"
+      }
+    ]
+  },
+  {
+    "id": "sun_is_yellow",
+    "idea": "The Sun is yellow.",
+    "truth": "The Sun gives out all the colours of visible light, and together they look white. It looks yellow, orange or red from the ground because the air scatters some of the blue light out of the beam.",
+    "why": "Photographs taken from space, above the air, show a white Sun. Its light is strongest in the blue-green part of the spectrum, not the yellow. Fresh snow and clouds look white under the midday Sun; if sunlight were yellow, they would look yellow too. The Sun looks reddest at sunset, when its light crosses the most air and loses the most blue.",
+    "cards": [
+      "sun",
+      "sunPhoto",
+      "sunSky",
+      "light_scattering"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "What Color do YOU think the Sun is? (Stanford Solar Center)",
+        "url": "https://solar-center.stanford.edu/SID/activities/GreenSun.html"
+      }
+    ]
+  },
+  {
+    "id": "sky_reflects_ocean",
+    "idea": "The sky is blue because it reflects the colour of the sea.",
+    "truth": "The sky is blue because the gases in the air scatter blue sunlight much more than red, sending it across the whole sky towards your eyes.",
+    "why": "Blue light has a shorter wavelength than red, and molecules of nitrogen and oxygen scatter short wavelengths far more strongly. The sky is every bit as blue over the Sahara or the middle of a continent, thousands of kilometres from any sea. At sunrise and sunset the light crosses so much air that most of the blue is scattered away before it reaches you, which is why the low Sun and the clouds near it glow orange and red.",
+    "cards": [
+      "air",
+      "atmosphere",
+      "light_scattering"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Why is the sky blue? (NASA Space Place)",
+        "url": "https://spaceplace.nasa.gov/blue-sky/en/"
+      }
+    ]
+  },
+  {
+    "id": "stars_twinkle_themselves",
+    "idea": "Stars twinkle because their light flickers on and off.",
+    "truth": "Almost all stars shine with a steady light. The twinkling is added by the Earth's air, whose moving pockets of warmer and cooler air bend the starlight this way and that.",
+    "why": "A star is so far away that it is a single point of light, so even a small bend in the air makes it jump and flicker. Astronauts on the space station, above most of the air, see stars that do not twinkle, and the Hubble Space Telescope was put in orbit partly to escape this blurring. Planets twinkle much less because they are tiny discs, not points, and the wobbles from different parts of the disc average out. Stars near the horizon twinkle most, because their light passes through the most air.",
+    "cards": [
+      "atmosphere",
+      "atmosphere_structure",
+      "telescopes_tech"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Why do stars twinkle? (NASA StarChild)",
+        "url": "https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question26.html"
+      },
+      {
+        "title": "Ask an astrophysicist: the night sky (NASA Imagine the Universe)",
+        "url": "https://imagine.gsfc.nasa.gov/ask_astro/night_sky.html"
+      }
+    ]
+  },
+  {
+    "id": "visible_stars_are_dead",
+    "idea": "Most of the stars you see at night died long ago, and you are seeing only their old light.",
+    "truth": "Almost every star you can see with your eyes is still shining. Their light is old, but not old enough for many of them to have died.",
+    "why": "Most stars visible to the naked eye lie within about 1,000 light-years, so their light set off around a thousand years ago. Stars like these live for millions to billions of years, so the chance that any one of them has died in the time its light took to reach us is tiny. The idea is true for very distant objects such as remote galaxies, whose light set off billions of years ago, but not for the stars of the night sky.",
+    "cards": [
+      "galaxy",
+      "distance_ladder",
+      "stellar_evolution"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Stellar distances (ESO Supernova)",
+        "url": "https://supernova.eso.org/exhibition/images/0404_C_stellar-distance-CCfinal"
+      },
+      {
+        "title": "Are any stars visible in the night sky already dead? (Big Think)",
+        "url": "https://bigthink.com/starts-with-a-bang/are-any-stars-visible-in-the-night-sky-already-dead/"
+      }
+    ]
+  },
+  {
+    "id": "black_holes_suck",
+    "idea": "Black holes suck in everything around them, like giant cosmic vacuum cleaners.",
+    "truth": "A black hole pulls on things only by gravity, and from a safe distance its pull is the same as that of any other object with the same mass. Stars and gas can orbit a black hole for billions of years without falling in.",
+    "why": "If the Sun were swapped for a black hole of the same mass, it would be only about 6 km across, but the Earth would carry on in exactly the same orbit; it would only get dark and cold. Things fall in only if they pass very close or lose their orbiting speed. The star S2 has been watched going round Sagittarius A*, the black hole at the centre of our galaxy, once every 16 years since the 1990s, without being swallowed.",
+    "cards": [
+      "blackhole",
+      "sgrA",
+      "s2",
+      "black_holes"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Black holes (NASA Science)",
+        "url": "https://science.nasa.gov/universe/black-holes/"
+      }
+    ]
+  },
+  {
+    "id": "big_bang_explosion",
+    "idea": "The Big Bang was an explosion at one point in space, which threw matter outwards into the empty darkness.",
+    "truth": "The Big Bang was not an explosion in space but the start of the expansion of space itself. It happened everywhere at once, and there is no centre that it spread out from.",
+    "why": "Distant galaxies are moving away from us in every direction, and the farther away a galaxy is, the faster it recedes. Astronomers in any other galaxy would see the same pattern, which is what happens when space itself stretches, like raisins in a rising loaf of bread drifting apart. The faint afterglow of the Big Bang, the cosmic microwave background, reaches us almost equally from every direction in the sky, not from one spot.",
+    "cards": [
+      "big_bang",
+      "expansion",
+      "expansion_hubble",
+      "cmb"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Ask an astrophysicist: cosmology (NASA Imagine the Universe)",
+        "url": "https://imagine.gsfc.nasa.gov/ask_astro/cosmology.html"
+      },
+      {
+        "title": "Webb telescope and the Big Bang: Q&A (NASA Science)",
+        "url": "https://science.nasa.gov/mission/webb/big-bang-q-and-a/"
+      }
+    ]
+  },
+  {
+    "id": "observable_universe_13_8",
+    "idea": "The universe is 13.8 billion years old, so the farthest we can see is 13.8 billion light-years away.",
+    "truth": "The edge of the observable universe is now about 46 billion light-years away in every direction, making it roughly 93 billion light-years across.",
+    "why": "While the oldest light has been travelling towards us for 13.8 billion years, the space it crossed has kept stretching. The matter that gave off the cosmic microwave background was about 42 million light-years from where we are now when that light set off, but the expansion has since carried it to about 46 billion light-years away. That is why the observable universe is far wider than its age in years would suggest, and the whole universe may be bigger still.",
+    "cards": [
+      "observable_universe",
+      "universe",
+      "cmb",
+      "expansion"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Observable universe (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Observable_universe"
+      }
+    ]
+  },
+  {
+    "id": "space_is_empty",
+    "idea": "Space between the stars is completely empty.",
+    "truth": "Space is emptier than any vacuum made on Earth, but it is not empty. It holds thin gas and dust, light, fast particles called cosmic rays, and magnetic fields.",
+    "why": "Between the stars there is on average about one atom in every cubic centimetre, while the air you breathe has about 25 billion billion molecules in the same space. Every cubic centimetre of space also holds about 400 photons of the cosmic microwave background, left over from the early universe. Voyager 1 has been measuring this thin gas directly since it crossed into interstellar space in 2012, and new stars are born where the gas gathers into clouds.",
+    "cards": [
+      "star_formation",
+      "heliosphere",
+      "voyager1",
+      "cmb"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Interstellar medium (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Interstellar_medium"
+      }
+    ]
+  },
+  {
+    "id": "meteorites_land_hot",
+    "idea": "Meteorites are red hot when they hit the ground.",
+    "truth": "Meteorites usually land cool or cold. Only a thin outer skin melts as they rush through the air, and it is blown off before the heat can soak inside.",
+    "why": "The blazing streak happens high up, where the rock is going at many kilometres per second. Air then slows it to a few hundred kilometres per hour and the glow goes out, so the last few minutes of the fall are dark. Rock carries heat poorly, so the inside stays as cold as it was in space; the glassy crust left on the outside is usually only about 1 mm thick. Some meteorites picked up within minutes of landing have even grown a coat of frost.",
+    "cards": [
+      "small_bodies",
+      "asteroids"
+    ],
+    "certainty": "C2",
+    "sources": [
+      {
+        "title": "Hot rock (Washington University in St. Louis meteorite site)",
+        "url": "https://sites.wustl.edu/meteoritesite/items/hot-rock"
+      },
+      {
+        "title": "What makes meteorites so hot that you can't touch them? (West Texas A&M University)",
+        "url": "https://wtamu.edu/~cbaird/sq/2012/12/13/what-makes-meteorites-so-hot-that-you-cant-touch-them/"
+      }
+    ]
+  },
+  {
+    "id": "great_wall_from_space",
+    "idea": "The Great Wall of China is the only human-made thing you can see from space, even from the Moon.",
+    "truth": "No human-made structure can be seen with the eye from the Moon. From the space station, about 400 km up, the Great Wall is very hard to see without a long camera lens.",
+    "why": "The wall is long but mostly less than 10 m wide, and it is built from stone and earth of much the same colour as the land around it. The first Chinese astronaut, Yang Liwei, said in 2003 that he could not see it. From orbit, wide roads, airports, big reservoirs and the lights of cities at night are far easier to spot, because they stand out against their surroundings.",
+    "cards": [
+      "iss",
+      "earth",
+      "land"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Great Wall (NASA)",
+        "url": "https://www.nasa.gov/image-article/great-wall/"
+      }
+    ]
+  },
+  {
+    "id": "lightning_never_twice",
+    "idea": "Lightning never strikes the same place twice.",
+    "truth": "Lightning often strikes the same place again and again, especially tall, pointed, isolated things.",
+    "why": "A lightning bolt takes the easiest route to the ground, and a tall object offers the same easy route in every storm. The Empire State Building in New York is hit about 23 times a year, sometimes several times in one storm. That is why tall buildings carry lightning conductors: they are struck repeatedly and carry the current safely into the ground.",
+    "cards": [
+      "hurricanes_storms",
+      "weather_dynamics",
+      "cloud",
+      "electric_fields"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Lightning myths (US National Weather Service)",
+        "url": "https://www.weather.gov/safety/lightning-myths"
+      }
+    ]
+  },
+  {
+    "id": "mantle_is_molten",
+    "idea": "Under the Earth's crust is a thick layer of molten rock, a sea of magma.",
+    "truth": "The mantle is almost all solid rock, hot enough to creep very slowly, a few centimetres a year. Only small pockets melt to make magma, and the only fully liquid layer is the outer core, about 2,900 km down.",
+    "why": "Earthquakes send out two kinds of wave, and one kind, the S-wave, cannot travel through liquid. S-waves pass right through the mantle but are stopped at the outer core, which is how we know the mantle is solid and the outer core is liquid. The mantle flows the way a glacier of ice flows, solid but able to bend over thousands of years, and that slow flow helps move the tectonic plates.",
+    "cards": [
+      "mantle",
+      "earth_interior",
+      "volcanism",
+      "outercore"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "The floor is (usually) not lava (Scientific American)",
+        "url": "https://www.scientificamerican.com/blog/observations/the-floor-is-usually-not-lava/"
+      },
+      {
+        "title": "Inside the Earth (US Geological Survey)",
+        "url": "https://pubs.usgs.gov/gip/dynamic/inside.html"
+      }
+    ]
+  },
+  {
+    "id": "diamonds_from_coal",
+    "idea": "Diamonds are made when coal is squeezed deep underground.",
+    "truth": "Almost all natural diamonds grow from carbon deep in the mantle, about 150 to 200 km down, and were carried up in rare volcanic eruptions. Coal plays no part.",
+    "why": "Coal forms from buried plants and stays in the crust, only a few kilometres deep, nowhere near the pressure needed to make diamond. Most dated diamonds are 1 to 3.5 billion years old, far older than the first land plants, which appeared less than 500 million years ago, so there was no coal around when they grew. Diamonds reach the surface inside a rock called kimberlite, which erupted fast from deep in the mantle.",
+    "cards": [
+      "minerals_rocks",
+      "mantle",
+      "crystal_lattices",
+      "el_C"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Diamonds from the deep: how do diamonds form in the deep Earth? (GIA)",
+        "url": "https://www.gia.edu/gems-gemology/winter-2018-how-do-diamonds-form-in-the-deep-earth"
+      },
+      {
+        "title": "Diamonds don't form from coal (Geology.com)",
+        "url": "https://geology.com/articles/diamonds-from-coal/"
+      }
+    ]
+  },
+  {
+    "id": "glass_slow_liquid",
+    "idea": "Glass is a very slow-flowing liquid, which is why old church windows are thicker at the bottom.",
+    "truth": "Glass is a solid. Its atoms are jumbled like a liquid's instead of lined up like a crystal's, but at room temperature they are locked in place.",
+    "why": "Calculations from the measured stiffness of medieval glass show that it would take far longer than the age of the universe to sag enough to see. Old panes are uneven because they were made by spinning or blowing molten glass, which left them thicker in places, and builders often fitted the thick edge at the bottom, though some panes are thicker at the top or side. Roman glass 2,000 years old and telescope lenses made centuries ago have kept their exact shapes.",
+    "cards": [
+      "engineering_materials",
+      "states_of_matter",
+      "crystal_lattices"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Zanotto (1998), Do cathedral glasses flow? American Journal of Physics",
+        "url": "https://doi.org/10.1119/1.19026"
+      },
+      {
+        "title": "Fact or fiction?: glass is a (supercooled) liquid (Scientific American)",
+        "url": "https://www.scientificamerican.com/article/fact-fiction-glass-liquid/"
+      }
+    ]
+  },
+  {
+    "id": "boiling_bubbles_air",
+    "idea": "The bubbles in boiling water are bubbles of air.",
+    "truth": "The big bubbles in boiling water are water vapour: water that has turned into a gas at the bottom of the pan.",
+    "why": "Water has a little air dissolved in it, and that comes out first as tiny bubbles on the sides of the pan while it is still warming up. Once the water boils, it keeps making large bubbles for as long as you heat it, long after any air has gone, because the water itself is turning into gas. The water level in the pan falls as it boils, which shows the water is leaving as vapour.",
+    "cards": [
+      "mol_H2O",
+      "phase_transitions",
+      "states_of_matter",
+      "liquid_water_properties"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Boiling water: mystery bubbles (Physics Van, University of Illinois)",
+        "url": "https://van.physics.illinois.edu/ask/listing/1436"
+      },
+      {
+        "title": "Boiling without heating (Royal Society of Chemistry)",
+        "url": "https://edu.rsc.org/exhibition-chemistry/boiling-without-heating/4021716.article"
+      }
+    ]
+  },
+  {
+    "id": "heat_is_temperature",
+    "idea": "Heat and temperature are the same thing.",
+    "truth": "Temperature measures how fast the particles in something are jiggling on average. Heat is energy that moves from a hotter thing to a cooler one, and how much can move depends on how much stuff there is as well as how hot it is.",
+    "why": "A sparkler's sparks are over 1,000 °C, yet they rarely burn your hand, because each spark is so tiny that it carries very little energy. A warm bath at 40 °C holds far more thermal energy than a cup of tea at 90 °C, and it could melt much more ice. A thermometer tells you temperature; the amount of ice melted tells you how much heat was given out.",
+    "cards": [
+      "temperature_heat",
+      "kinetic_theory",
+      "first_law"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Temperature (HyperPhysics, Georgia State University)",
+        "url": "https://hyperphysics.gsu.edu/hbase/thermo/temper.html"
+      }
+    ]
+  },
+  {
+    "id": "cold_flows_in",
+    "idea": "Cold is a thing that flows, so a cold drink passes its coldness into your hand.",
+    "truth": "There is no such thing as flowing cold. Heat always flows from the warmer thing to the cooler one, and something feels cold when heat is leaving your skin.",
+    "why": "When you hold a cold drink, heat moves out of your hand into the can; nothing moves the other way. A metal spoon and a wooden spoon left in the same room are at the same temperature, as a thermometer will show, but the metal feels colder because it carries heat away from your fingers much faster. On a hot day the same metal can feel hotter than wood for the same reason.",
+    "cards": [
+      "heat_diffusion",
+      "temperature_heat",
+      "second_law"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Steel and wood at zero Celsius (HyperPhysics, Georgia State University)",
+        "url": "https://hyperphysics.gsu.edu/hbase/thermo/woodmet.html"
+      },
+      {
+        "title": "Cold metal (Physics Van, University of Illinois)",
+        "url": "https://van.physics.illinois.edu/ask/listing/1829"
+      }
+    ]
+  },
+  {
+    "id": "electricity_light_speed",
+    "idea": "When you flip a switch, electrons race along the wire at the speed of light.",
+    "truth": "The electrons in a wire creep along at less than a millimetre per second. What travels fast is the push, an electromagnetic wave that moves along the wire at a large fraction of the speed of light and sets all the electrons moving almost at once.",
+    "why": "A wire is already packed with free electrons, like a hose already full of water: turn on the tap and water comes out of the far end at once, even though no drop has travelled the whole hose. In a copper wire 1 mm² across carrying 1 ampere, the electrons drift at about 0.07 mm per second, so one would take hours to cross a room. In mains electricity, which switches direction 50 times a second, the electrons mostly jiggle back and forth and get almost nowhere.",
+    "cards": [
+      "electrical_basics",
+      "current_resistance_physics",
+      "circuits_ohm",
+      "drift_diffusion_ee"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Microscopic view of electric current (HyperPhysics, Georgia State University)",
+        "url": "https://hyperphysics.gsu.edu/hbase/electric/miccur.html"
+      }
+    ]
+  },
+  {
+    "id": "battery_stores_electrons",
+    "idea": "A battery is a store of electricity, full of electrons that get used up.",
+    "truth": "A battery stores chemical energy. When it is connected, chemical reactions push electrons out of one end, round the circuit and back in at the other end, so it never runs out of electrons.",
+    "why": "A circuit is a loop: the current flowing out of a battery is exactly the same as the current flowing back in, as two meters placed either side of a bulb will show. A flat battery holds as many electrons as a full one; what has changed is its chemicals, which have reacted until they can push no more. In a phone's lithium-ion battery, charging drives lithium back into the graphite side, ready to release energy again.",
+    "cards": [
+      "phone_battery",
+      "how_a_phone_charges",
+      "battery_storage_systems",
+      "electrochemistry"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "How do batteries store and discharge electricity? (Scientific American)",
+        "url": "https://www.scientificamerican.com/article/how-do-batteries-store-an/"
+      },
+      {
+        "title": "DOE explains: batteries (US Department of Energy)",
+        "url": "https://www.energy.gov/science/doe-explainsbatteries"
+      }
+    ]
+  },
+  {
+    "id": "tree_mass_from_soil",
+    "idea": "A tree's wood is made of material it pulls up out of the soil.",
+    "truth": "Most of a tree's dry mass is carbon taken from carbon dioxide in the air, joined with water during photosynthesis. Minerals from the soil make up only around one percent.",
+    "why": "Nearly 400 years ago Jan van Helmont grew a willow in a pot for five years; it gained about 74 kg, while the soil lost only 57 g. He guessed the extra mass came from water, but we now know about half of dry wood is carbon, and that carbon comes from the air through the leaves. You can see it when wood burns: it goes back into the air as carbon dioxide and water vapour, and only a small heap of ash, the soil minerals, is left.",
+    "cards": [
+      "tree",
+      "oak_trunk",
+      "oak_lignin_cellulose",
+      "photosynthesis_light"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Jan Baptist van Helmont (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Jan_Baptist_van_Helmont"
+      }
+    ]
+  },
+  {
+    "id": "plants_food_from_soil",
+    "idea": "Plants get their food from the soil through their roots.",
+    "truth": "Plants make their own food, sugars, in their leaves from carbon dioxide, water and light. From the soil, roots take up water and small amounts of minerals such as nitrogen, phosphorus and potassium, which work more like vitamins than meals.",
+    "why": "Plants can be grown with no soil at all, their roots hanging in water with a few minerals dissolved in it; this is called hydroponics, and many supermarket lettuces and tomatoes are grown this way. A plant kept in the dark starves however rich its soil, because without light it cannot make sugar. Fertiliser helps a plant build its parts, but it is not the plant's food.",
+    "cards": [
+      "oak_roots",
+      "bio_roots_mycorrhiza",
+      "grass_roots",
+      "photosynthesis_light"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Hydroponics (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Hydroponics"
+      }
+    ]
+  },
+  {
+    "id": "plants_do_not_respire",
+    "idea": "Plants breathe in carbon dioxide and breathe out oxygen, so they do not use oxygen the way animals do.",
+    "truth": "Every living plant cell respires all the time, day and night, using oxygen to release energy from sugar and giving out carbon dioxide. In daylight, photosynthesis usually makes more oxygen than respiration uses.",
+    "why": "Plant cells contain mitochondria, the same energy-releasing parts that animal cells have. At night, when there is no photosynthesis, a plant takes in oxygen and gives out carbon dioxide, as you do. Roots need oxygen too: that is why most plants die if their soil stays waterlogged, as water fills the air spaces in the soil.",
+    "cards": [
+      "tree",
+      "cell_plant",
+      "mitochondria_org",
+      "photosynthesis_light"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Misconceptions in biology (Science and Plants for Schools)",
+        "url": "https://www.saps.org.uk/growth-hub/misconceptions-in-biology/"
+      }
+    ]
+  },
+  {
+    "id": "humans_from_chimps",
+    "idea": "Humans evolved from chimpanzees.",
+    "truth": "Humans did not evolve from chimpanzees. Humans and chimpanzees share a common ancestor that lived roughly 6 to 8 million years ago, and both lines have been evolving ever since.",
+    "why": "Chimpanzees are our closest living relatives, more like cousins than grandparents. Our DNA is about 99 percent the same, but chimpanzees today have had as long to evolve since the split as we have. Fossils from near the split, such as Sahelanthropus from about 7 million years ago, a possible early member of the human line, already show a mix of features found in neither modern chimpanzees nor modern humans.",
+    "cards": [
+      "human_evolution",
+      "bio_human_evolution",
+      "human",
+      "bio_evolution_misconceptions"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Introduction to human evolution (Smithsonian Human Origins Program)",
+        "url": "https://humanorigins.si.edu/education/introduction-human-evolution"
+      }
+    ]
+  },
+  {
+    "id": "evolution_seeks_perfection",
+    "idea": "Evolution is always working towards more advanced, more perfect living things, with humans at the top.",
+    "truth": "Evolution has no goal and no direction. Natural selection keeps whatever helps survival and breeding in a particular place at a particular time, which can mean becoming simpler or losing parts.",
+    "why": "Mexican cave fish that have lived in total darkness for many thousands of years have lost their working eyes, which brought them no benefit in the dark. Tapeworms have lost their guts, since they soak up food from their host. Bacteria, which have kept much the same simple body plan for over 3 billion years, are among the most successful living things on Earth. Every living species today is equally evolved, each fitted to its own way of life.",
+    "cards": [
+      "natural_selection",
+      "bio_evolution_misconceptions",
+      "bio_evolution",
+      "common_descent"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Gregory (2009), Understanding natural selection: essential concepts and common misconceptions. Evolution: Education and Outreach",
+        "url": "https://doi.org/10.1007/s12052-009-0128-1"
+      },
+      {
+        "title": "Espinasa and Espinasa (2008), Losing sight of regressive evolution. Evolution: Education and Outreach",
+        "url": "https://doi.org/10.1007/s12052-008-0094-z"
+      }
+    ]
+  },
+  {
+    "id": "bee_always_dies",
+    "idea": "A bee always dies after it stings.",
+    "truth": "Only worker honeybees die from stinging, and usually only when they sting a mammal or bird. Their barbed sting catches in thick, stretchy skin and tears out of the bee's body.",
+    "why": "A worker honeybee can usually sting another insect, such as a robber bee or wasp, and pull her sting back out, because insect armour does not grip the barbs the way skin does. Queen honeybees, bumblebees and most other bees and wasps have smoother stings and can sting many times. If a honeybee stings you, the torn-off sting keeps pumping venom for a while, which is why it is worth scraping it out quickly.",
+    "cards": [
+      "bee",
+      "bee_sting"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Bee sting (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Bee_sting"
+      },
+      {
+        "title": "Functional anatomy of the worker honeybee stinger (Apis mellifera) (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10359947/"
+      }
+    ]
+  },
+  {
+    "id": "dogs_black_white",
+    "idea": "Dogs see only in black and white.",
+    "truth": "Dogs see in colour, but with two kinds of colour-sensing cone cells instead of our three. They see blues and yellows well but cannot tell red from green, much like a person with red-green colour blindness.",
+    "why": "In 1989 researchers trained dogs to pick out one coloured panel from others of equal brightness, and the dogs could tell blue from yellow but could not tell apart colours in the range from green to red. Measurements of the cones in a dog's retina found two types, most sensitive to blue-violet and to yellow-green light. That is why a red ball on green grass is hard for a dog to spot, while a blue or yellow one stands out.",
+    "cards": [
+      "dog_eye",
+      "dog_cone",
+      "dog_retina",
+      "dog"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Neitz, Geist and Jacobs (1989), Color vision in the dog. Visual Neuroscience",
+        "url": "https://doi.org/10.1017/s0952523800004430"
+      },
+      {
+        "title": "What colors do dogs see? (Scientific American)",
+        "url": "https://www.scientificamerican.com/article/what-colors-do-dogs-see/"
+      }
+    ]
+  },
+  {
+    "id": "antibiotics_kill_viruses",
+    "idea": "Antibiotics will cure a cold or the flu.",
+    "truth": "Antibiotics work only against bacteria. Colds and flu are caused by viruses, which antibiotics cannot harm.",
+    "why": "Antibiotics attack parts that bacteria have and our cells lack, such as the bacterial cell wall or the bacterium's own protein-making ribosomes. A virus has neither: it is a tiny package of genes that gets inside our cells and uses their machinery to copy itself. Taking antibiotics for a virus does nothing for the illness, but it gives bacteria in the body a chance to evolve resistance, which is why doctors avoid prescribing them for colds.",
+    "cards": [
+      "vaccines_medicine",
+      "bio_antibiotics",
+      "viruses",
+      "bio_antibiotic_resistance"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Antibiotics (NHS)",
+        "url": "https://www.nhs.uk/medicines/antibiotics/"
+      }
+    ]
+  },
+  {
+    "id": "blue_blood",
+    "idea": "Blood in your veins is blue and only turns red when it meets the air.",
+    "truth": "Blood is always red. Blood low in oxygen, in the veins, is a darker red, and veins look blue because of the way skin scatters and absorbs light.",
+    "why": "Red light goes deeper into skin than blue light, and much of the red that reaches a vein is absorbed by the blood inside it. So the skin over a vein sends back a little less red than the skin around it, and your brain sees it as bluish by comparison. When blood is taken from a vein for a test, it flows into a sealed tube with no air in it, and it is dark red.",
+    "cards": [
+      "vein",
+      "blood",
+      "red_blood_cell",
+      "heme_oxygen"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Kienle and others (1996), Why do veins appear blue? A new look at an old question. Applied Optics",
+        "url": "https://doi.org/10.1364/AO.35.001151"
+      }
+    ]
+  },
+  {
+    "id": "ten_percent_brain",
+    "idea": "We use only 10 percent of our brains.",
+    "truth": "We use virtually all of our brain. Not every part is busy at the same moment, but over a day every region does work, and no part is spare.",
+    "why": "Brain scans show activity across the whole brain, with different areas lighting up for seeing, moving, speaking or remembering. Damage to almost any small area, from a stroke or injury, causes some kind of problem, which would not happen if 90 percent were idle. The brain is only a few percent of your body's weight but uses about 20 percent of its energy, and a body would not keep paying for tissue that did nothing.",
+    "cards": [
+      "brain",
+      "cerebral_cortex",
+      "brain_organization"
+    ],
+    "certainty": "C1",
+    "sources": [
+      {
+        "title": "Do people only use 10 percent of their brains? (Scientific American)",
+        "url": "https://www.scientificamerican.com/article/do-people-only-use-10-percent-of-their-brains/"
+      }
+    ]
+  },
+  {
+    "id": "heat_lost_through_head",
+    "idea": "You lose most of your body heat through your head.",
+    "truth": "Your head loses heat at about the same rate as any other uncovered part of your body of the same size. It is roughly a tenth of your skin, so it loses roughly a tenth of your heat when everything is exposed.",
+    "why": "The idea seems to come from a 1950s US Army test in which volunteers wore warm arctic suits but no hats, so the head was the only place heat could escape. A hat matters on a cold day if your head is the main part left bare. Your face and head are very sensitive to cold, which makes them feel as if they matter more than they do; try going out in winter in a hat but no coat.",
+    "cards": [
+      "thermoregulation",
+      "skin",
+      "homeostasis"
+    ],
+    "certainty": "C2",
+    "sources": [
+      {
+        "title": "Vreeman and Carroll (2008), Festive medical myths. BMJ",
+        "url": "https://doi.org/10.1136/bmj.a2769"
+      }
+    ]
+  },
+  {
+    "id": "five_senses",
+    "idea": "Humans have exactly five senses: sight, hearing, smell, taste and touch.",
+    "truth": "Humans have many more than five senses. Besides the classic five, we sense balance, the position of our own limbs, heat and cold, pain, and signals from inside the body such as hunger and a full bladder.",
+    "why": "Each of these has its own sensors: balance comes from fluid-filled tubes in the inner ear, and stretch sensors in muscles and tendons tell you where your limbs are. Close your eyes and touch your nose with a fingertip; you can do it because of that body-position sense, called proprioception. How many senses there are depends on how you count them, and experts do not agree on one number; some split touch alone into separate senses for pressure, temperature, vibration and pain.",
+    "cards": [
+      "sensory_systems",
+      "bio_hearing_chemosense",
+      "skin"
+    ],
+    "certainty": "C2",
+    "sources": [
+      {
+        "title": "Senses help the brain interpret our world, and our own bodies (Science News Explores)",
+        "url": "https://www.snexplores.org/article/explainer-human-senses-brain-body"
+      }
+    ]
+  }
+]

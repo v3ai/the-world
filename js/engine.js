@@ -980,9 +980,19 @@ function attLock(A) {
   if (att.id < 0 || !a.pos(att.id, att.p)) { att.f = null; att.id = -1; return null; }
   return att.p;
 }
+/* A frame that is a flat diagram can hold the view still: F.lockView (an object, or a function returning one or null) gives the direction to look
+   from (dir, from the target to the camera) and the up vector, both in the frame's coordinates, and optionally the box (bounds) the view's centre
+   stays in. While it holds, a drag or an arrow key slides the view across the diagram instead of turning it, and the view settles straight-on and upright. */
+function viewLock(f) { const L = f && f.lockView; return L ? (typeof L === 'function' ? L() : L) : null; }
+function panLocked(f, L, dx, dy) {
+  const s = cam.D / f.unit * 2 * Math.tan(25 * Math.PI / 180) / H, right = new V3().crossVectors(cam.up, cam.dir).normalize();
+  cam.T.addScaledVector(right, -dx * s).addScaledVector(cam.up, dy * s);
+  if (L.bounds) L.bounds.clampPoint(cam.T, cam.T);
+}
 function orbit(dx, dy) {
   viewGen++;
   const f = cam.A, k = .006;
+  const lk = viewLock(f); if (lk) { panLocked(f, lk, dx, dy); return; }
   const upAxis = f.up ? f.up.clone() : cam.up.clone();
   const qy = new THREE.Quaternion().setFromAxisAngle(upAxis, -dx * k);
   cam.dir.applyQuaternion(qy); cam.up.applyQuaternion(qy);
@@ -1044,14 +1054,23 @@ function stepFly(dt) {
   const F = fly; F.t += dt;
   const g = F.p.clone(); convertP(g, F.frame, cam.A);
   const distM = g.distanceTo(cam.T) * cam.A.unit;
-  const wantD = Math.max(F.Dg, distM * (distM > cam.D * .6 ? 2.2 : 3)); // never zoom in faster than the target is being centred
+  /* A target already on the screen and near the thing looked at (a double click on the leaves above you, the bee's kidney): the flight goes straight there.
+     The zoom only ever moves toward the goal, and the target's offset from the middle, as a share of the view, only shrinks, so it never leaves the screen.
+     The wider path below backed out first (14 m to 41 m before diving to the leaves at 2.5 cm), which overshot the place on the way. */
+  if (F.direct === undefined) {
+    const rel = _fsV.copy(g).sub(cam.T).multiplyScalar(cam.A.unit), depth = cam.D - rel.dot(cam.dir), ty = Math.tan(25 * Math.PI / 180) * .95;
+    const sy = Math.abs(rel.dot(cam.up)), sx = Math.abs(rel.dot(_fsU.crossVectors(cam.up, cam.dir).normalize()));
+    F.direct = distM < cam.D * 8 && depth > cam.D * .05 && sy < depth * ty && sx < depth * ty * W / H;
+  }
+  const wantD = F.direct ? F.Dg : Math.max(F.Dg, distM * (distM > cam.D * .6 ? 2.2 : 3)); // never zoom in faster than the target is being centred
   const lnD = Math.log(cam.D), lnW = Math.log(wantD);
   /* How fast a flight zooms: a short hop at up to about three powers of ten a second; a long one faster, so that no trip spends much more than two and a half
      seconds zooming (quarks to the cosmic web is 44 powers of ten), up to about eight powers of ten a second. It settles in under a second. */
   if (!F.rate) F.rate = clamp(Math.abs(Math.log(Math.max(F.Dg, 1e-30)) - lnD) / 2.5, 7.5, 18);
   let dl = (lnW - lnD) * (1 - Math.exp(-dt * 4)); dl = clamp(dl, -dt * F.rate, dt * F.rate);
-  cam.D = Math.exp(lnD + dl);
-  if (distM > cam.D * .6) { const stepM = Math.min(distM, cam.D * dt * Math.max(2.6, F.rate * .5)); cam.T.add(g.sub(cam.T).multiplyScalar(stepM / distM)); } // the slide keeps pace with the zoom, or it would be what limits a flight inward
+  const D0 = cam.D; cam.D = Math.exp(lnD + dl);
+  if (F.direct) { const r = distM / D0 * Math.exp(-dt * Math.max(5, F.rate * .7)), nd = Math.min(distM, r * cam.D); if (distM > 0) cam.T.sub(g).multiplyScalar(nd / distM).add(g); }
+  else if (distM > cam.D * .6) { const stepM = Math.min(distM, cam.D * dt * Math.max(2.6, F.rate * .5)); cam.T.add(g.sub(cam.T).multiplyScalar(stepM / distM)); } // the slide keeps pace with the zoom, or it would be what limits a flight inward
   else cam.T.lerp(g, 1 - Math.exp(-dt * Math.max(6, F.rate * 1.25))); // centring keeps ahead of the zoom, which may never outrun it (wantD above)
   let turned = true;
   if (F.dir) {   // turn toward the asked direction, with the frame's own up (its y) kept up; the turn keeps pace with the flight
@@ -1059,7 +1078,7 @@ function stepFly(dt) {
     _fsV.copy(F.dir); convertD(_fsV, F.frame, cam.A); turned = cam.dir.dot(_fsV) > .9995;
     if (!turned) { cam.dir.lerp(_fsV, kt).normalize(); _fsU.set(0, 1, 0); convertD(_fsU, F.frame, cam.A); _fsU.addScaledVector(cam.dir, -_fsU.dot(cam.dir)); if (_fsU.lengthSq() > .02) cam.up.lerp(_fsU.normalize(), kt).normalize(); }
   }
-  if (turned && distM < cam.D * .02 && Math.abs(lnW - Math.log(cam.D)) < .03) { const t = F.then; fly = null; faceSurface(F.frame); keepAbove(cam.A); safeThen(t); }
+  if (turned && (F.direct ? g.distanceTo(cam.T) * cam.A.unit : distM) < cam.D * .02 && Math.abs(lnW - Math.log(cam.D)) < .03) { const t = F.then; fly = null; faceSurface(F.frame); keepAbove(cam.A); safeThen(t); }
   if (fly === F && F.t > (REDUCED_MOTION.matches ? .35 : 60)) { const t = F.then, d = F.dir; jumpTo(F.frame, F.p, F.Dg); if (d) setCamDir(convertD(d.clone(), F.frame, cam.A), convertD(new V3(0, 1, 0), F.frame, cam.A)); safeThen(t); } // never strand a tour: finish the trip
 }
 // pointer handlers
@@ -1536,7 +1555,8 @@ function onClick(x, y, touch, ts) {
   if (near && lc.h && h && h.obj === lc.h.obj && since < lms) { // a slow double click: the framing flight has only just begun, and the same thing is still under the pointer
     if (clickPend) { clearTimeout(clickPend.timer); clickPend = null; } lastClick = null; lookInside(selHit && selHit.obj === h.obj ? selHit : lc.h); return;
   }
-  if (h) flushClick(); else dropClickFraming();   // a click on nothing does not first fly to the thing the click before it selected (it is deselected now)
+  dropClickFraming(); stopClickFlight();   /* a new click does not first fly to the thing the click before it selected: the camera went to that one and then on to
+     the new one, past where the visitor was going. A framing flight still under way stops; the new thing is framed in its turn. */
   const lcN = lastClick = { h, x, y, t: now, touch };
   if (!h) { deselect(); lcN.done = performance.now(); return; }
   clickThing(h, dms); lcN.done = performance.now();
@@ -1550,13 +1570,13 @@ function pickPast(h, x, y) {
   h.obj.userData.noPick = true; let h2 = null; try { h2 = pickAt(x, y); } finally { delete h.obj.userData.noPick; }
   return h2 && h2.frame === h.frame && !isBackdrop(h2) ? h2 : h;
 }
-function flushClick() { const cp = clickPend; if (!cp) return; clearTimeout(cp.timer); clickPend = null; if (selHit === cp.h) frameSelected(cp.h); }
 /* the framing a single click waits to start (so that a double click never starts two flights) is dropped when other input comes first: the selection and its card stay */
 function dropClickFraming() { const cp = clickPend; if (!cp) return; clearTimeout(cp.timer); clickPend = null; }
+function stopClickFlight() { if (fly && fly.click) fly = null; }
 function onLabelClick(h, x, y, ts, touch) {   // touch: a finger's double tap is slower than a mouse's double click, on a name as on the picture (DBL_MS_TOUCH)
   const now = ts || performance.now(), lc = lastClick, dms = touch ? DBL_MS_TOUCH : DBL_MS;
   if (lc && lc.h && lc.h.obj === h.obj && now - lc.t < dms) { if (clickPend) { clearTimeout(clickPend.timer); clickPend = null; } lastClick = null; lookInside(lc.h); return; }
-  flushClick(); lastClick = { h, x, y, t: now, touch }; clickThing(h, dms);
+  dropClickFraming(); stopClickFlight(); lastClick = { h, x, y, t: now, touch }; clickThing(h, dms);
 }
 function clickThing(h, dms) {
   cancelTour(); lastPick = h;
@@ -1610,7 +1630,7 @@ function frameSelected(h) {
   }
   if (D === cam.D && off < tol && v.z < 1) return;
   h.framed = { p: e.p, D };
-  flyKeep(f, e.p, D);
+  flyKeep(f, e.p, D); if (fly) fly.click = true;
 }
 /* A cut-open view shows a part of the thing only (the dog's "Inside the eye" is one eyeball, the rest of the dog is gone), and where that is cannot be known
    from the part that was clicked: its centre may now be empty air, and the next double click in the middle of the view went into the lawn behind. So once the

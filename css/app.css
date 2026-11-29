@@ -129,10 +129,10 @@ body.trackOpen #ruler { visibility: hidden }
 #info h2 { font: 600 28px/1.12 var(--serif); letter-spacing: -.012em; margin: 4px 36px 8px 0; color: var(--ink) }
 .cert { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); margin: 0 0 4px }
 .cert i { width: 8px; height: 8px; background: var(--c) }
-#info .tabs { display: flex; gap: 18px; border-bottom: 1px solid var(--rule); margin: 16px 0 12px }
-#info .tabs button { border: 0; background: none; padding: 6px 0 8px; margin-bottom: -1px; font-size: 13px; cursor: pointer; color: var(--muted); border-bottom: 2px solid transparent }
-#info .tabs button:hover { color: var(--ink) }
-#info .tabs button.on { color: var(--ink); border-bottom-color: var(--ink); font-weight: 500 }
+#info .tabs, #scalepop .sg-tabs { display: flex; gap: 18px; border-bottom: 1px solid var(--rule); margin: 16px 0 12px }
+#info .tabs button, #scalepop .sg-tabs button { border: 0; background: none; padding: 6px 0 8px; margin-bottom: -1px; font-size: 13px; cursor: pointer; color: var(--muted); border-bottom: 2px solid transparent }
+#info .tabs button:hover, #scalepop .sg-tabs button:hover { color: var(--ink) }
+#info .tabs button.on, #scalepop .sg-tabs button.on { color: var(--ink); border-bottom-color: var(--ink); font-weight: 500 }
 #info .body { font: 400 15.5px/1.62 var(--serif); color: var(--ink) }
 #info .body p { margin: 0 0 .7em; max-width: 62ch }
 #info .body p b { font-weight: 600 }
@@ -143,6 +143,13 @@ body.trackOpen #ruler { visibility: hidden }
 #info dd { font-size: 13.5px; color: var(--ink) }
 #info .fun { margin: 14px 0 4px; padding: 2px 0 2px 12px; border-left: 2px solid var(--accent); font: italic 400 14.5px/1.55 var(--serif); color: var(--ink-2) }
 #info .fun b { display: block; font: 600 12.5px var(--sans); font-style: normal; color: var(--ink); margin-bottom: 2px }
+#info .mis { margin: 14px 0 6px; padding: 10px 12px; background: var(--paper-2); border-radius: var(--r-ctl) }
+#info .mis .mh { font: 600 11.5px var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 0 0 2px }
+#info .mis .mh + p { margin-top: 0 }
+#info .mis .mi { font: italic 400 14.5px/1.5 var(--serif); color: var(--ink-2); margin-bottom: 8px }
+#info .mis .mt { font: 600 14.5px/1.5 var(--serif); color: var(--ink); margin-bottom: 4px }
+#info .mis .mw { font: 400 14px/1.55 var(--serif); color: var(--ink-2); margin: 0 }
+#info .mis .ms { font: 12px/1.4 var(--sans); color: var(--muted); margin: 6px 0 0 }
 #info .note { margin-top: 10px; font: italic 13px/1.5 var(--serif); color: var(--muted) }
 .formula { margin: 12px 0 4px; padding: 10px 12px; background: var(--paper-2); border-radius: var(--r-ctl); font: italic 400 16px/1.5 var(--serif); color: var(--ink); overflow-x: auto }
 .regime { margin-top: 10px; font-size: 13px; color: var(--ink-2); padding: 9px 11px; background: var(--paper-2); border-radius: var(--r-ctl) }
@@ -202,7 +209,7 @@ a.ref:hover b { text-decoration: underline }
 .trnav span { flex: none; display: flex; align-items: center; padding: 0 10px; font-size: 11.5px; color: var(--muted); border-left: 1px solid var(--rule); border-right: 1px solid var(--rule) }
 
 /* ---------- panels: library and tracks ---------- */
-.pop { position: fixed; top: 62px; right: 16px; width: 380px; max-height: calc(100% - 140px); overflow-y: auto; z-index: 9; padding: 18px 20px; display: none; background: var(--paper); border: 1px solid rgba(23,32,42,.14); border-radius: var(--r-panel); box-shadow: var(--lift); user-select: text; scrollbar-width: thin }
+.pop { position: fixed; top: 96px; right: 16px; width: 380px; max-height: calc(100% - 150px); overflow-y: auto; z-index: 9; padding: 18px 20px; display: none; background: var(--paper); border: 1px solid rgba(23,32,42,.14); border-radius: var(--r-panel); box-shadow: var(--lift); user-select: text; scrollbar-width: thin }
 .pop.open { display: block }
 .pop h3 { margin: 0 0 4px; font: 600 22px var(--serif) }
 .pop .sub { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.45 }

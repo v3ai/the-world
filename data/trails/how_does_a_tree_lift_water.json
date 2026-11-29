@@ -93,6 +93,16 @@
   },
   {
    "title": "Up through the wood",
+   "predict": {
+    "q": "Which part of an oak trunk carries water up to the leaves?",
+    "options": [
+     "The dark wood at the centre",
+     "Every ring of wood equally",
+     "The outer, younger wood"
+    ],
+    "answer": 2,
+    "why": "Water rises through the sapwood, the outer, younger wood. The dark wood at the centre no longer carries water. It only holds the tree up."
+   },
    "scale": "about 1 m",
    "where": {
     "view": {
@@ -168,6 +178,16 @@
   },
   {
    "title": "The leaf is the engine",
+   "predict": {
+    "q": "What provides the force that lifts water to the top of a tree?",
+    "options": [
+     "Evaporation from the leaves pulls it up",
+     "Air pressure pushes it up from below",
+     "The heartwood squeezes it upward"
+    ],
+    "answer": 0,
+    "why": "The Sun's heat evaporates water from the leaves, and that pulls up the water behind it. Air pressure can push water only about 10 metres, and the heartwood carries no water at all."
+   },
    "scale": "about 0.25 mm",
    "where": {
     "deep": {
@@ -220,6 +240,38 @@
  ],
  "answer": "The leaves pull the water up: the Sun's heat evaporates water from the leaves, and that tugs on a continuous chain of water molecules that cling together, so the tree draws water up rather than pushing it.",
  "unknown": "This pulling explanation, called cohesion-tension, is the accepted one, though some measurements of water under tension are still argued over. How xylem avoids or repairs bubbles in water under tension is still being studied.",
+ "check": [
+  {
+   "q": "About how high can air pressure push water up a pipe?",
+   "options": [
+    "About 1 metre",
+    "About 10 metres",
+    "About 100 metres"
+   ],
+   "answer": 1,
+   "why": "Air pressure can push water up a pipe only about 10 metres. A big oak is about 20 metres tall, so the water cannot simply be pushed up from the bottom."
+  },
+  {
+   "q": "Why does the column of water in the wood not break as it is pulled up?",
+   "options": [
+    "The tubes are sealed and pressurised from below",
+    "Sugar in the water makes it thick and sticky",
+    "Water molecules cling together through hydrogen bonds"
+   ],
+   "answer": 2,
+   "why": "A hydrogen of one water molecule is pulled toward the oxygen of its neighbour. So when the top is pulled, the molecules behind come too, like a chain, and the water holds under tension."
+  },
+  {
+   "q": "What would closing the stomata on a leaf do to the pull on the water?",
+   "options": [
+    "Less water would evaporate, so the pull would weaken",
+    "The roots would push harder to make up for it",
+    "Nothing, because the pull starts in the roots"
+   ],
+   "answer": 0,
+   "why": "Water evaporates out of the leaf when the stomata are open, and that evaporation is the engine that pulls the water up. With the pores shut, less water leaves, so the pull is weaker."
+  }
+ ],
  "next": [
   "why_is_a_leaf_green",
   "what_is_a_mushroom",

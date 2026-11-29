@@ -391,10 +391,10 @@
       "ref": {
        "pdgid": "S041T",
        "edition": 2026,
-       "text": "1637 ± 4×10⁻¹⁵",
+       "text": "(1637 ± 4)×10⁻¹⁵",
        "unit": "s",
        "value": 1.637e-12,
-       "display": "1637 ± 4×10⁻¹⁵ s",
+       "display": "(1637 ± 4)×10⁻¹⁵ s",
        "err_plus": 4e-15,
        "err_minus": 4e-15,
        "pdg_comment": "(Produced by HFLAV)"
@@ -405,10 +405,10 @@
       "ref": {
        "pdgid": "S042T",
        "edition": 2026,
-       "text": "1511.3 ± 2.7×10⁻¹⁵",
+       "text": "(1511.3 ± 2.7)×10⁻¹⁵",
        "unit": "s",
        "value": 1.5113e-12,
-       "display": "1511.3 ± 2.7×10⁻¹⁵ s",
+       "display": "(1511.3 ± 2.7)×10⁻¹⁵ s",
        "err_plus": 2.7e-15,
        "err_minus": 2.7e-15,
        "pdg_comment": "(Produced by HFLAV)"
@@ -2021,10 +2021,10 @@
    "lifetime": {
     "pdgid": "S041T",
     "edition": 2026,
-    "text": "1637 ± 4×10⁻¹⁵",
+    "text": "(1637 ± 4)×10⁻¹⁵",
     "unit": "s",
     "value": 1.637e-12,
-    "display": "1637 ± 4×10⁻¹⁵ s",
+    "display": "(1637 ± 4)×10⁻¹⁵ s",
     "err_plus": 4e-15,
     "err_minus": 4e-15,
     "pdg_comment": "(Produced by HFLAV)"

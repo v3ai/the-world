@@ -23,6 +23,8 @@ def pick(pid, comment=None):
 
 def pretty(text):
     t = text.strip()
+    # PDG writes "1637+-4E-15" for (1637 ± 4)×10⁻¹⁵: the exponent belongs to the value and its error together, so bracket them first
+    t = re.sub(r'^([\d.]+(?:\+-[\d.]+|\+[\d.]+-[\d.]+))E([+-]?\d+)$', r'(\1)E\2', t)
     t = re.sub(r'\+(\d[\d.]*)-(\d[\d.]*)', r' +\1 −\2', t) if '+-' not in t else t
     t = t.replace('+-', ' ± ')
     t = re.sub(r'\s*E\s*([+-]?\d+)', lambda m: '×10' + m.group(1).translate(SUP), t)

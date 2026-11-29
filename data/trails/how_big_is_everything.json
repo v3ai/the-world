@@ -81,6 +81,16 @@
   },
   {
    "title": "A planet and its Moon",
+   "predict": {
+    "q": "How many Earths could fit side by side in the gap between Earth and the Moon?",
+    "options": [
+     "About 3",
+     "About 30",
+     "About 300"
+    ],
+    "answer": 1,
+    "why": "The Moon is about 384,400 kilometres away and Earth is about 12,742 kilometres across, so about thirty Earths fit in the gap. Three would put the Moon only about 38,000 kilometres away, ten times too close."
+   },
    "scale": "1.4 million km across",
    "where": {
     "landmark": "Earth & Moon"
@@ -103,6 +113,16 @@
   },
   {
    "title": "The Solar System",
+   "predict": {
+    "q": "How long does light from the Sun take to reach Earth?",
+    "options": [
+     "About 8 seconds",
+     "About 8 hours",
+     "About 8 minutes"
+    ],
+    "answer": 2,
+    "why": "Sunlight takes about 8 minutes 20 seconds to reach Earth, and over four hours to reach Neptune. Light is very fast, but it is not instant, and the distances are huge."
+   },
    "scale": "15 billion km across",
    "where": {
     "landmark": "Solar system (to Neptune)"
@@ -202,7 +222,7 @@
     "On the largest scales, galaxies gather into clusters and long threads called filaments, around huge nearly empty gaps called voids. The observable universe is about 93 billion light-years across.",
     "Next to a person that is a width of about 5 times ten to the power 26, and it is where this world ends."
    ],
-   "model": "The web itself is an illustration: its threads are random points joined up. Only the labelled galaxies and clusters are at their real positions.",
+   "model": "The web is real: every dot is a galaxy of the 2MASS Redshift Survey, placed by its redshift. Dot sizes and colours are symbols, and the empty band is where our own galaxy hides the view.",
    "notice": "Look at the ruler: the width of the view has grown about twenty-four powers of ten since the first stop.",
    "deeper": [
     {
@@ -218,6 +238,38 @@
  ],
  "answer": "From a person to the whole observable universe is nearly twenty-seven powers of ten, and almost all of the space in between is empty, with matter gathered into small, widely spaced places.",
  "unknown": "The observable universe is only the part whose light has had time to reach us. Whether the whole universe is bigger, and by how much, is not known.",
+ "check": [
+  {
+   "q": "About how far away is Andromeda, the closest big galaxy?",
+   "options": [
+    "About 27,000 light-years",
+    "About 2.5 million light-years",
+    "About 93 billion light-years"
+   ],
+   "answer": 1,
+   "why": "Andromeda is about 2.5 million light-years away, and it is heading our way. 27,000 light-years is the Sun's distance from the centre of our own galaxy."
+  },
+  {
+   "q": "At the Solar System view, why are the planets shown as labelled dots?",
+   "options": [
+    "The real planets are far too small to see at that zoom",
+    "Out there the world is no longer drawn at true size",
+    "The planets are hidden behind the glare of the Sun"
+   ],
+   "answer": 0,
+   "why": "Everything is drawn at its true size, except labels and markers. The real planets are far too small to see at this zoom, so labelled markers show where they are."
+  },
+  {
+   "q": "Each mark on the ruler is a factor of ten. If the needle climbs two marks, how much wider is the view?",
+   "options": [
+    "2 times wider",
+    "20 times wider",
+    "100 times wider"
+   ],
+   "answer": 2,
+   "why": "Each mark multiplies the width by ten, so two marks make it ten times ten, 100 times wider. Four marks, as between the first two stops, make it about ten thousand times wider."
+  }
+ ],
  "next": [
   "where_did_my_atoms_come_from",
   "what_holds_everything_together",

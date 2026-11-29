@@ -41,7 +41,7 @@
   "layers": {
    "basics": "Your brain handles everything you sense, think, feel and do. It is soft, wrinkled and floats in protective fluid inside the skull.",
    "deeper": "It has a cerebrum (two hemispheres joined by the corpus callosum), cerebellum and brainstem. The outer folded layer, the cortex, handles complex functions; deeper structures regulate emotion, memory and body state.",
-   "expert": "Gray matter holds neuronal cell bodies and synapses; white matter is myelinated tracts. The cortex has six layers in most regions and is organized into functionally specialized but interconnected networks. Cerebrospinal fluid and the blood-brain barrier protect it. A proposed 'glymphatic' route along blood vessels may help clear waste, but it rests mainly on animal work and its mechanism is still debated."
+   "expert": "Grey matter holds neuronal cell bodies and synapses; white matter is myelinated tracts. The cortex has six layers in most regions and is organised into functionally specialised but interconnected networks. Cerebrospinal fluid and the blood-brain barrier protect it. A proposed 'glymphatic' route along blood vessels may help clear waste, but it rests mainly on animal work and its mechanism is still debated."
   },
   "facts": [
    [
@@ -788,7 +788,7 @@
   "layers": {
    "basics": "The spinal cord is the main data highway between the brain and the body and runs simple reflexes itself.",
    "deeper": "Dorsal roots carry sensory input, ventral roots carry motor output, with 31 pairs of spinal nerves.",
-   "expert": "Butterfly-shaped gray matter with dorsal, intermediate, ventral horns; ascending (dorsal column, spinothalamic) and descending (corticospinal) tracts."
+   "expert": "Butterfly-shaped grey matter with dorsal, intermediate, ventral horns; ascending (dorsal column, spinothalamic) and descending (corticospinal) tracts."
   },
   "facts": [
    [
@@ -851,7 +851,7 @@
     "≈ 0.4-120 m/s"
    ]
   ],
-  "did_you_know": "The longest single nerve cells can have axons about a meter long.",
+  "did_you_know": "The longest single nerve cells can have axons about a metre long.",
   "certainty": "C1",
   "refs": [
    [

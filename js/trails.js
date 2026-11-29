@@ -18,10 +18,15 @@
        {dir: [x,y,z]} {press: "button text"} {hide: [body part ids]} {hideBody: true} {reveal: id} {wait: ms}
      expect: {frame: "regex on the frame names of the camera chain", thing: "oak"} used by the validator and the tests
      deeper: [{label, node}]                         "go deeper" links that open cards
+     predict: {q, options: [..], answer: i, why}     optional. Asked before the stop's text is shown (predict, observe, explain):
+                                                     the text appears once a guess is made or the visitor skips; `why` explains
+                                                     the answer and, where a wrong option is a common misconception, why it is wrong.
+   Trail field check: [{q, options, answer, why}, ..] optional, shown with the answer: retrieval practice. The best score is kept
+   in this browser only (store key trailchk_<id>) and shown in the Questions list.
    ===================================================================== */
 const TRAILS = {
   list: [], by: {}, ready: null, cur: null, i: 0, token: 0, arrived: false, away: false, startedAt: 0,
-  cardIndex: {}, instant: false, errors: []
+  cardIndex: {}, instant: false, errors: [], answers: {}   // answers: the visitor's choices this visit, '<trail>:<stop>' or '<trail>:c<k>' → option index, -1 for skipped
 };
 
 (function () {
@@ -79,12 +84,15 @@ const TRAILS = {
     if (!el) { el = document.createElement('div'); el.id = 'questions'; el.className = 'pop'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Questions to explore'); document.body.appendChild(el); }
     const themes = []; T.list.forEach(t => { if (!themes.includes(t.theme)) themes.push(t.theme); });
     el.innerHTML = `<button class="qx" aria-label="Close">×</button><h3>Questions</h3><div class="sub">Pick a question. Each one is a short trail of places in this world, with the answer at the end. At any stop you can wander off and explore, then come back.</div>`
-      + themes.map(th => `<div class="qtheme">${esc(th)}</div>` + T.list.filter(t => t.theme === th).map(t => {
-        const r = resumeAt(t);
-        return `<button class="qitem" data-t="${t.id}"><span class="qq">${esc(t.question)}</span><span class="qt">${esc(t.teaser)}</span><span class="qm">${t.stops.length} stops · about ${mins(t)} min · ${esc((t.scales || []).join(' to '))}${r ? `<span class="qr">Continue from stop ${r + 1}</span>` : ''}</span></button>`;
+      + (window.SCALE ? '<button class="qitem qscale" id="qScale"><span class="qq">How big is everything, really?</span><span class="qt">Guess the size of things from a proton to the universe, and see how many of one thing fit across another.</span></button>' : '')
+      + rvHtml() + themes.map(th => `<div class="qtheme">${esc(th)}</div>` + T.list.filter(t => t.theme === th).map(t => {
+        const r = resumeAt(t), ck = t.check && t.check.length ? store.get('trailchk_' + t.id, null) : null;
+        return `<button class="qitem" data-t="${t.id}"><span class="qq">${esc(t.question)}</span><span class="qt">${esc(t.teaser)}</span><span class="qm">${t.stops.length} stops · about ${mins(t)} min · ${esc((t.scales || []).join(' to '))}${r ? `<span class="qr">Continue from stop ${r + 1}</span>` : ''}${ck !== null ? `<span class="qr qc">Checked: ${ck} of ${t.check.length}</span>` : ''}</span></button>`;
       }).join('')).join('');
     el.querySelector('.qx').onclick = closeQ;
-    el.querySelectorAll('.qitem').forEach(b => b.onclick = () => { const t = T.by[b.dataset.t], r = resumeAt(t); closeQ(); T.start(t.id, r || 0); });
+    el.querySelectorAll('.rv-q').forEach(rvWire);
+    const qs = el.querySelector('#qScale'); if (qs) qs.onclick = () => { closeQ(); SCALE.open(); };
+    el.querySelectorAll('.qitem[data-t]').forEach(b => b.onclick = () => { const t = T.by[b.dataset.t], r = resumeAt(t); closeQ(); T.start(t.id, r || 0); });
   }
   function openQ() { buildList(); if (typeof closePops === 'function') closePops(); const e = $q('#questions'); e.classList.add('open'); const b = $q('#bQuestions'); if (b) b.classList.add('on'); e.scrollTop = 0; }
   function closeQ() { const e = $q('#questions'); if (e) e.classList.remove('open'); const b = $q('#bQuestions'); if (b) b.classList.remove('on'); }
@@ -92,11 +100,46 @@ const TRAILS = {
   closePops = function () { _closePops(); closeQ(); };
   T.openList = openQ; T.closeList = closeQ;
 
+  /* ---------- spaced review: questions from trails already walked, brought back after 1, 3, 7 and 21 days ----------
+     Retrieval spread out over days is remembered far better than the same retrieval done at once (Latimier et al. 2021, g = 0.74);
+     a right answer moves a question to the next, longer wait, a wrong one back to a day. Kept only in this browser (store 'review'). */
+  const RV_DAYS = [1, 3, 7, 21], DAY = 864e5;
+  const rvAll = () => store.get('review', {});
+  function rvSeen(key, right) {
+    const R = rvAll(), e = R[key] || { box: -1 };
+    e.box = right ? Math.min(e.box + 1, RV_DAYS.length - 1) : 0; e.due = Date.now() + RV_DAYS[e.box] * DAY; R[key] = e; store.set('review', R); rvBadge();
+  }
+  function rvQ(key) { const m = /^(.+):c(\d+)$/.exec(key), t = m && T.by[m[1]]; return t ? { t, q: (t.check || []).filter(validQ)[+m[2]] } : null; }
+  function rvDue() { const R = rvAll(), now = Date.now(); return Object.keys(R).filter(k => R[k].due <= now).sort((a, b) => R[a].due - R[b].due); }
+  function rvHtml() {
+    const due = rvDue().filter(k => { const x = rvQ(k); return x && validQ(x.q); }).slice(0, 3); if (!due.length) return '';
+    return `<div class="rv"><div class="qtheme">To review</div><p class="rv-sub">${due.length === 1 ? 'A question' : due.length + ' questions'} from trails you walked. Bringing an answer back after a few days is what makes it stick.</p>` + due.map(k => {
+      const { t, q } = rvQ(k);
+      return `<div class="tr-q2 rv-q" data-key="${esc(k)}"><b class="tr-qh">From “${esc(t.question)}”</b><p class="tr-qq">${esc(q.q)}</p><div class="tr-opts" role="group" aria-label="${esc(q.q)}">${q.options.map((o, i) => `<button type="button" data-k="${i}">${esc(o)}</button>`).join('')}</div></div>`;
+    }).join('') + '</div>';
+  }
+  function rvWire(box) {
+    const key = box.dataset.key, x = rvQ(key); if (!x) return;
+    box.querySelectorAll('.tr-opts button').forEach(b => b.onclick = () => {
+      const k = +b.dataset.k, right = k === x.q.answer; rvSeen(key, right);
+      box.querySelectorAll('.tr-opts button').forEach(o => { o.disabled = true; const i = +o.dataset.k; if (i === x.q.answer) o.classList.add('right'); else if (i === k) o.classList.add('wrong'); });
+      const d = RV_DAYS[rvAll()[key].box];
+      box.insertAdjacentHTML('beforeend', `<p class="tr-why"><b>${right ? 'Yes.' : 'Not quite.'}</b> ${esc(x.q.why || '')} <span class="rv-next">It will come back in ${d} day${d > 1 ? 's' : ''}.</span></p>`);
+    });
+  }
+  function rvBadge() {
+    const b = $q('#bQuestions'); if (!b) return; const n = rvDue().length;
+    let s = b.querySelector('.rvn'); if (!n) { if (s) s.remove(); b.title = 'Short guided trails that start from a question'; return; }
+    if (!s) { s = document.createElement('span'); s.className = 'rvn'; b.appendChild(s); }
+    s.textContent = n; b.title = `Short guided trails that start from a question. ${n} question${n > 1 ? 's' : ''} to review.`;
+  }
+  T.reviewDue = rvDue;
+
   /* ---------- the Questions button ---------- */
   function addButton() {
     const nav = $q('#topright'); if (!nav || $q('#bQuestions')) return;
     const b = document.createElement('button'); b.className = 'tb'; b.id = 'bQuestions'; b.textContent = 'Questions'; b.title = 'Short guided trails that start from a question';
-    nav.insertBefore(b, nav.firstChild);
+    nav.insertBefore(b, nav.firstChild); rvBadge();
     b.onclick = e => { e.stopPropagation(); const open = $q('#questions') && $q('#questions').classList.contains('open'); if (open) closeQ(); else { T.load().then(openQ); } };
     ['#bLibrary', '#bTracks'].forEach(s => { const x = $q(s); if (x) x.addEventListener('click', closeQ); });
   }
@@ -243,14 +286,20 @@ const TRAILS = {
     if (!atEnd) {
       const s = t.stops[T.i];
       h += `<div class="tr-step">Stop ${T.i + 1} of ${n}${s.scale ? ' · ' + esc(s.scale) : ''}</div><h3>${s.title}</h3>`;
+      const pk = t.id + ':' + T.i, waiting = validQ(s.predict) && !(pk in T.answers);
+      if (validQ(s.predict)) h += qHtml(s.predict, pk, 'Predict first');
+      h += `<div class="tr-body"${waiting ? ' hidden' : ''}>`;
       if (s.model) h += `<div class="tr-model">${s.model}</div>`;
       h += para(s.text).map(p => `<p>${p}</p>`).join('');
       if (s.notice) h += `<div class="tr-notice"><b>Notice</b>${s.notice}</div>`;
       if (s.deeper && s.deeper.length) h += `<div class="tr-deeper">Go deeper:${s.deeper.map(d => `<button data-n="${esc(d.node)}">${esc(d.label)}</button>`).join('')}</div>`;
+      h += `</div>`;
       h += `<div class="tr-away"><span>You have moved away from this stop.</span><button class="tr-ret">Return to this stop</button></div>`;
     } else {
       h += `<div class="tr-step">The answer</div><h3>${esc(t.question)}</h3><p class="tr-ans">${t.answer}</p>`;
       if (t.unknown) h += `<div class="tr-unk"><b>Still unknown</b>${t.unknown}</div>`;
+      const cq = (t.check || []).filter(validQ);
+      if (cq.length) h += `<div class="tr-check"><b class="tr-ch">Check yourself</b><span class="tr-chs">Answer from memory first: recalling an idea fixes it better than reading it again.</span>${cq.map((q, k) => qHtml(q, t.id + ':c' + k, `Question ${k + 1} of ${cq.length}`)).join('')}<div class="tr-score" aria-live="polite"></div></div>`;
       const nx = (t.next || []).map(id => T.by[id]).filter(Boolean);
       if (nx.length) h += `<div class="tr-next"><b>Where next</b>${nx.map(x => `<button data-t="${x.id}">${esc(x.question)}</button>`).join('')}</div>`;
     }
@@ -264,9 +313,46 @@ const TRAILS = {
     el.querySelectorAll('.tr-deeper button').forEach(b => b.onclick = () => openCard(b.dataset.n));
     el.querySelectorAll('.tr-next button').forEach(b => b.onclick = () => T.start(b.dataset.t, 0));
     const r = el.querySelector('.tr-ret'); if (r) r.onclick = () => T.go(T.i);
+    el.querySelectorAll('.tr-q2').forEach(wireQ); score();
     const pb = $q('#panelBody'); if (pb) pb.scrollTop = 0;   // a new stop is read from its top; the place (its name and what the picture is) follows below in the same panel
   }
 
+  /* ---------- predict first, check yourself ---------- */
+  function validQ(q) { return !!(q && q.q && Array.isArray(q.options) && q.options.length >= 2 && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length); }
+  function findQ(key) {   // the question a block's key names, in the trail being played
+    const t = T.cur; if (!t) return null; const m = /:(c?)(\d+)$/.exec(key); if (!m) return null;
+    return m[1] ? (t.check || []).filter(validQ)[+m[2]] : t.stops[+m[2]] && t.stops[+m[2]].predict;
+  }
+  function qHtml(q, key, head) {
+    const a = T.answers[key], done = a !== undefined, pred = !/:c\d+$/.test(key);
+    let h = `<div class="tr-q2${pred ? ' pred' : ''}${done ? ' done' : ''}" data-key="${esc(key)}"><b class="tr-qh">${esc(head)}</b><p class="tr-qq">${esc(q.q)}</p><div class="tr-opts" role="group" aria-label="${esc(q.q)}">`;
+    h += q.options.map((o, k) => `<button type="button" data-k="${k}"${done ? ' disabled' : ''} class="${done && k === q.answer ? 'right' : ''}${done && k === a && a !== q.answer ? ' wrong' : ''}"${done ? ` aria-pressed="${k === a}"` : ''}>${esc(o)}</button>`).join('') + '</div>';
+    if (done) h += `<p class="tr-why"><b>${a === -1 ? 'The answer:' : a === q.answer ? 'Yes.' : 'Not quite.'}</b> ${a === -1 ? esc(q.options[q.answer]) + '. ' : ''}${esc(q.why || '')}</p>`;
+    else if (pred) h += `<button type="button" class="tr-skip">Skip and read the stop</button>`;
+    return h + '</div>';
+  }
+  function wireQ(box) {
+    const key = box.dataset.key, pick = k => {
+      const q = findQ(key); if (!q || key in T.answers) return;
+      T.answers[key] = k;
+      if (/:c\d+$/.test(key)) rvSeen(key, k === q.answer);
+      const tmp = document.createElement('div'); tmp.innerHTML = qHtml(q, key, box.querySelector('.tr-qh').textContent); const nb = tmp.firstChild;
+      box.replaceWith(nb); wireQ(nb);
+      if (nb.classList.contains('pred')) { const b = nb.parentNode && nb.parentNode.querySelector('.tr-body'); if (b) b.hidden = false; }
+      const f = nb.querySelector('.tr-why'); if (f) { f.setAttribute('tabindex', '-1'); try { f.focus({ preventScroll: false }); } catch (e) { } }
+      score();
+    };
+    box.querySelectorAll('.tr-opts button').forEach(b => b.onclick = () => pick(+b.dataset.k));
+    const sk = box.querySelector('.tr-skip'); if (sk) sk.onclick = () => pick(-1);
+  }
+  function score() {   // the answer screen: how many of the checks were right, kept as the best score for this trail
+    const t = T.cur, el = $q('#trail .tr-score'); if (!t || !el) return;
+    const cq = (t.check || []).filter(validQ), keys = cq.map((_, k) => t.id + ':c' + k);
+    if (!keys.every(k => k in T.answers)) return;
+    const right = cq.filter((q, k) => T.answers[keys[k]] === q.answer).length;
+    el.textContent = right === cq.length ? `All ${cq.length} right.` : `${right} of ${cq.length} right. The stops are still here: the dots below take you back to any of them.`;
+    const best = store.get('trailchk_' + t.id, null); if (best === null || right > best) store.set('trailchk_' + t.id, right);
+  }
   /* has the visitor wandered off? */
   function syncAway() { const a = $q('#trail .tr-away'); if (a) a.classList.toggle('on', !!T.away && !!T.cur && T.i < T.cur.stops.length); }
   setInterval(() => {
