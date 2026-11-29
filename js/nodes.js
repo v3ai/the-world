@@ -399,7 +399,10 @@ FT.organ = {
     const cutMats = [], caps = []; F.cut = true; let nCap = 0;
     seg([['cut', 'Cut open'], ['whole', 'Whole']], 'cut', k => { F.cut = k === 'cut'; caps.forEach(m => { m.visible = F.cut; }); const cp = F.cut ? [plane] : []; cutMats.forEach(m => { m.clippingPlanes = cp; m.needsUpdate = true; }); });
     const off = o.cutAt ? (sag ? o.cutAt.x : o.cutAt.z) : 0;
-    F.update = () => { plane.constant = sag ? sgn * (F.root.position.x + off) : F.root.position.z + off; }; // clipping planes live in world space; the frame root moves with the camera
+    /* clipping planes live in world space, and the frame's root moves (with the camera) and is turned (as the body stands: the woman faces
+       another way than the man). The plane was set as if no body were turned, and cut her organs on a slant to the caps. */
+    const nL = sag ? new V3(-sgn, 0, 0) : new V3(0, 0, -1), pL = sag ? new V3(off, 0, 0) : new V3(0, 0, off), _n = new V3(), _p = new V3();
+    F.update = () => { _n.copy(nL).applyQuaternion(F.root.quaternion); _p.copy(pL).applyQuaternion(F.root.quaternion).add(F.root.position); plane.setFromNormalAndCoplanarPoint(_n, _p); };
     // a hit on the half that has been cut away does not count
     F.chooseHit = cands => { let best = null; for (const c of cands) { if (F.cut && plane.distanceToPoint(c.hit.point) < 0) continue; if (!best || c.pri > best.pri) best = c; } return best; };
     const her = o.who === 'woman';
@@ -418,6 +421,14 @@ FT.organ = {
     const fill = () => { // needs the body's meshes: if they are still loading, fill in when they arrive
       if (dead || F.filled) return;
       const c = F.pos.clone(), P = { radius: o.R }, mir = o.mirror ? -1 : 1;
+      const fillCap = (geo, col) => {   // a cut face only (no surface drawn), painted after every part's, where none has painted
+        const sm = side => new THREE.MeshBasicMaterial({ side, colorWrite: false, depthWrite: false, depthTest: false, clippingPlanes: [plane], stencilWrite: true, stencilFunc: THREE.AlwaysStencilFunc, stencilZPass: THREE.InvertStencilOp, stencilZFail: THREE.InvertStencilOp, stencilFail: THREE.InvertStencilOp });
+        geo.computeBoundingSphere(); const bs = geo.boundingSphere, e0 = -1e6 + 9.5e5 + (nCap++ % 13) * 3, eb = new THREE.Mesh(geo, sm(THREE.BackSide)), ef = new THREE.Mesh(geo, sm(THREE.FrontSide));
+        const cap = new THREE.Mesh(new THREE.PlaneGeometry(bs.radius * 2.4, bs.radius * 2.4), new THREE.MeshStandardMaterial({ color: col, roughness: .85, metalness: 0, side: THREE.DoubleSide, depthFunc: THREE.LessDepth, stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc, stencilFail: THREE.ReplaceStencilOp, stencilZFail: THREE.ReplaceStencilOp, stencilZPass: THREE.ReplaceStencilOp }));
+        if (sag) { cap.rotation.y = Math.PI / 2; cap.position.set(off, bs.center.y, bs.center.z); } else cap.position.set(bs.center.x, bs.center.y, off);
+        eb.renderOrder = e0; ef.renderOrder = e0 + 1; cap.renderOrder = e0 + 2;
+        [eb, ef, cap].forEach(m => { m.raycast = () => { }; m.visible = F.cut; caps.push(m); F.add(m); });
+      };
       const addMesh = (geo, col, nodeId, pri, title, shell, partId) => {
         // the three meshes of a cut-open part are painted in a fixed order (ink, lit inside, outside: renderOrder below), so all three stay in the blended pass
         const outer = new THREE.Mesh(geo, illoMat(col, { extra: { clippingPlanes: F.cut ? [plane] : [], transparent: true } }));
@@ -456,6 +467,10 @@ FT.organ = {
       o.meshes.forEach(mid => (body.detail && body.detail[mid] || []).forEach(p => det.push(p)));
       (o.with || []).forEach(mid => { const src = body.parts[mid]; if (!src) return; const g = src.g.userData.main.geometry.clone(); g.translate(-c.x, -c.y, -c.z); addMesh(g, BLK.on ? BLK.colorOf(src.p, body.who) : (src.p.color ? new THREE.Color(src.p.color).getHex() : 0xc0392b), nodeForMesh(mid), 1, src.p.name); });   // a view's other parts (the woman's uterus: its tubes, ovaries, ligaments)
       if (det.length) det.filter(p => !/cavity/.test(p.id)).forEach(p => { const g = decodePart(p); g.translate(-c.x, -c.y, -c.z); addMesh(g, BLK.on ? BLK.colorOf(p, body.who) : p.color ? new THREE.Color(p.color).getHex() : 0xc0392b, nodeForMesh(p.id) || o.organ, 1, p.name, false, p.id); });
+      /* Drawn from its pieces (her brain: lobes, white matter, deep nuclei), an organ's cut has gaps where the reduced pieces do not quite meet,
+         and the back walls showed through them. The whole organ's own closed surface fills them, painted last and only where no piece has
+         painted (depth less, not equal), in the colour of what lies between the pieces (in the brain, grey matter). */
+      if (det.length && BLK.on) o.meshes.forEach(mid => { const src = body.parts[mid]; if (!src) return; const g = src.g.userData.main.geometry.clone(); g.translate(-c.x, -c.y, -c.z); fillCap(ENVELOPE_FILL[o.organ] ? envelopeGeo(g, .002) : g, cutFace(mid, BLK.colorOf(src.p, body.who)).col); });   // the brain's whole surface is a folded shell, not a solid: its envelope fills
       else o.meshes.forEach(mid => { const src = body.parts[mid]; if (!src) return; const g = src.g.userData.main.geometry.clone(); g.translate(-c.x, -c.y, -c.z); addMesh(g, BLK.on ? BLK.colorOf(src.p, body.who) : PART_COL[mid] || (src.p.color ? new THREE.Color(src.p.color).getHex() : 0) || SYS_COL[src.p.system] || 0xcccccc, o.organ, 1, src.p.name, (o.shell || []).includes(mid), mid); });
       if (/^lung_/.test(o.organ)) { // the lung: its wall (schematic, see lungShellGeo) around its airway tree and the main airways
         o.meshes.forEach(mid => { const src = body.parts[mid], sh = src && src.g.userData.shell; if (!sh) return; const g = sh.geometry.clone(); g.translate(-c.x, -c.y, -c.z); addMesh(g, BLK.on ? BLK.colorOf(src.p) : 0xf0b3c0, o.organ, 1, nodeTitle(o.organ), true); });

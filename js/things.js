@@ -171,6 +171,7 @@ function thInked(geo, color, o = {}) {   // like inked(), but the outline respec
   if (!TH_LK.on) { const ol = new THREE.Mesh(geo, thOutlineMat(o.ink, o.w, o.sway)); ol.userData.outline = true; g.add(ol); g.userData.ol = ol; ol.matrixAutoUpdate = false; }   // under the realistic look there is no ink: edges come from light (DESIGN 3.10)
   return g;
 }
+const TH_CARD_DEPTH = new Map();   // a card texture's depth material for the shadow map
 let _thShadowTex = null;
 function thShadowTex() {
   if (_thShadowTex) return _thShadowTex;
@@ -1209,6 +1210,9 @@ class ThingObj {
         im.userData.keptIdx = kept;
       } else { im = new THREE.InstancedMesh(geo, mat, sh.n); im.instanceMatrix = sh.mat; if (sh.col) im.instanceColor = sh.col; }
       im.frustumCulled = false; g = im; g.userData.main = im;
+      /* a card (a leaf, a blade) casts the shadow of what is drawn on it, not of its whole square: three r128's shadow pass does not carry the
+         map and alpha test over, so an oak's crown cast a solid mass of square tiles, with stepped edges, instead of a dappled shade */
+      if (pd.card && ex.map) im.customDepthMaterial = TH_CARD_DEPTH.get(ex.map) || TH_CARD_DEPTH.set(ex.map, new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: ex.map, alphaTest: .5 })).get(ex.map);
       const BI = this.bundle.instances[pd.instances];   // occlusion per instance (a leaf deep in the crown): one attribute on the shared geometry, so not for a placement that keeps only some instances
       if (TH_LK.on && BI && BI.ao && !kept && (!geo.userData.aoi || geo.userData.aoi === pd.instances)) { if (!geo.attributes.thAOi) geo.setAttribute('thAOi', new THREE.InstancedBufferAttribute(thUnpack4(this.bundle.buf, BI.ao, BI.n), 1, true)); geo.userData.aoi = pd.instances; }
     } else if (pd.flow) {
@@ -2095,7 +2099,7 @@ function thPlace(id, def, pl0, i, ix, defs) {
   f.noFade = true; f.coRender = true; f.coMax = h.coMax || Rm * 800; f.pinned = true; f.isThing = true; f.proxy = null; f.thHost = h; f.thFar = !h.keep;
   if (h.place) f.place = () => h.place(f);
   FR.things.push(f);
-  if (!FR['thing_' + id]) { FR['thing_' + id] = f; if (def.ruler) EXT_LANDMARKS.push({ label: def.ruler.label, D: def.ruler.D, frame: f, side: true, go: then => flyTo(f, thLocalToFrame(def, pl, def.ruler.at || [0, (def.height_m || 0) * .5, 0]), def.ruler.D, then) }); }
+  if (!FR['thing_' + id]) { FR['thing_' + id] = f; if (def.ruler) EXT_LANDMARKS.push({ label: def.ruler.label, D: def.ruler.D, frame: f, side: true, go: then => flyTo(f, thLocalToFrame(def, pl, def.ruler.at || [0, (def.height_m || 0) * .5, 0]), def.ruler.D, then, def.ruler.dir ? new V3(...def.ruler.dir) : undefined) }); }   // ruler.dir: the side it is seen from (toward the eye, in the thing's frame)
   return f;
 }
 /* A placement is {at:[x,z], y?, rot, scale, seed}. `on: {thing, placement, at:[x,y,z]}` instead of at/y puts it on another thing's placement, at a point given in that

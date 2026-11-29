@@ -54,6 +54,9 @@ The frontier list (`data/knowledge/frontier.json`) has 33 entries, re-dated wher
 - **No black islands.** Every zoomed-in scene sits in what surrounds it, faded into a haze of its own colour (DESIGN.md, section 3): the skin cell packed among its neighbouring keratinocytes (cut ones show their nucleus and mitochondria in section); blood cells in plasma, leaf cells in the leaf, DNA and molecules from it in the nucleoplasm, molecules in water, a gas in air, a crystal in more of itself, a tissue block in more of its tissue; skin, soil, sand, rock, ice, the Moon and Mars running to the horizon under their sky (arm hairs lie along the skin, 8 mm long); organs cut open with the park out of focus behind; the CPU core, logic gates and transistor among copies of themselves.
 - **Organs cut open are solid.** The cut faces are filled in the colour of the cut tissue (stencil caps), not hollow shells; the brain is a grey cortex round white matter, its folds smoothed from the reduced mesh.
 - **The park's hills** carry as much variety in their turf as the flat lawn.
+- **Shadows.** Leaves and other card-drawn plants cast the shadow of what is drawn on them (three r128's shadow pass ignored the cut-out, so an oak's crown cast a mass of square tiles with stepped edges); the woman casts a shadow (only the man did).
+- **Organs cut open on a turned body** are cut square to it (the plane assumed an unturned body); the woman's brain section is filled where her reduced parts do not meet.
+- **The pond** is seen from a low angle on arrival, so its water shows its ripples and the sky in it, not a dark disc seen from overhead.
 
 ## 2. Why these features, and what the evidence says
 

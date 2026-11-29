@@ -536,7 +536,7 @@ void main(){
      so its skin's geometry is drawn into the map as a stand-in that the camera never sees (it draws nothing in the main pass). Measured:
      counts only; the map costs one depth pass over the casters on a redraw, none on other frames. Not done: a penumbra that widens with
      distance (r128's soft shadow is one constant blur), and the parts that move (a wagging tail, swaying leaves) cast where they were. */
-  const SHF = { drawn: new V3(), have: false, c: new V3(), half: 0, dir: new V3(), sig: '', ax: new V3(), ay: new V3(), az: new V3(), t: new V3(), proxy: null, size: 0 };
+  const SHF = { drawn: new V3(), have: false, c: new V3(), half: 0, dir: new V3(), sig: '', ax: new V3(), ay: new V3(), az: new V3(), t: new V3(), proxy: null, px: {}, size: 0 };
   L.shadowFit = (F, sun, SH) => {
     if (!PBR || typeof cam === 'undefined' || typeof convertP !== 'function') return null;
     const size = quality === 'low' ? 1024 : 2048;
@@ -548,7 +548,7 @@ void main(){
     const tex = 2 * half / size, u = Math.round(T.dot(ax) / tex) * tex, v = Math.round(T.dot(ay) / tex) * tex, w = T.dot(az);
     const c = _v.copy(ax).multiplyScalar(u).addScaledVector(ay, v).addScaledVector(az, w);
     let sig = ''; for (const f of drawn) if (f.type === 'thing' && f.T && f.parent === F) sig += (f._merged && !f._culled ? f.T.tier : 'x');
-    if (SHF.proxy) sig += SHF.proxy.visible ? 'p' : '';
+    for (const k in SHF.px) sig += SHF.px[k].visible ? 'p' + k : '';
     const moved = SHF.half !== half || c.distanceTo(SHF.c) > 6 * tex || sig !== SHF.sig || SHF.drawn.distanceToSquared(d) > 1e-6 || !SHF.have;
     const R = (moved ? half : SHF.half) * 3 + 60;
     if (moved) { SHF.c.copy(c); SHF.half = half; SHF.sig = sig; SHF.drawn.copy(d); SHF.have = true; SHF.pending = true; }
@@ -561,21 +561,24 @@ void main(){
   };
   L.shadowDrawn = () => { SHF.pending = false; };
   /* the person's shadow: the skin of the anatomical body, drawn only into the park's shadow map */
-  function personProxy(F) {
-    const B = FR.body, sk = B && B.built && B.partsReady && B.parts && B.parts.skin; if (!sk || SHF.proxy) return;
+  /* each person (the man, FR.body; the woman, FR.body_f: she cast none) */
+  function personProxy(F, key) {
+    const B = FR[key], sk = B && B.built && B.partsReady && B.parts && B.parts.skin; if (!sk || SHF.px[key]) return;
     const main = sk.g.userData.main; if (!main || !main.geometry) return;
     const g = new THREE.BufferGeometry(); g.setAttribute('position', main.geometry.attributes.position); if (main.geometry.index) g.setIndex(main.geometry.index); g.boundingSphere = main.geometry.boundingSphere;
-    B.root.updateMatrixWorld(true); const M = new THREE.Matrix4().copy(B.root.matrixWorld).invert().multiply(main.matrixWorld);
+    F.root.updateMatrixWorld(true); B.root.updateMatrixWorld(true); const M = new THREE.Matrix4().copy(F.root.matrixWorld).invert().multiply(main.matrixWorld);   // the skin in the park's own coordinates, wherever the person stands
     const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0, side: THREE.DoubleSide })); m.matrixAutoUpdate = false; m.matrix.copy(M); m.castShadow = true; m.userData.noPick = true; m.frustumCulled = false;
     let n = 0; m.onBeforeRender = () => { n = g.drawRange.count; g.drawRange.count = 0; }; m.onAfterRender = () => { g.drawRange.count = n; };   // never drawn in the picture: only into the shadow map
-    F.root.add(m); SHF.proxy = m;
-    const d0 = B.onDispose; B.onDispose = function () { if (d0) d0.call(this); if (SHF.proxy) { if (SHF.proxy.parent) SHF.proxy.parent.remove(SHF.proxy); SHF.proxy = null; } };
+    F.root.add(m); SHF.px[key] = m;
+    const d0 = B.onDispose; B.onDispose = function () { if (d0) d0.call(this); const p = SHF.px[key]; if (p) { if (p.parent) p.parent.remove(p); delete SHF.px[key]; } };
   }
   let tCast = 0, tScan = 0;
   function shadowCasters(now) {   // things in the park cast into its map once their model has arrived; the person once the body has
     if (!PBR || now - tCast < 500) return; tCast = now; const F = FR_park(); if (!F || !drawn.includes(F)) return;
-    if (!SHF.proxy && PERF.flags.shadows) personProxy(F);
-    if (SHF.proxy) SHF.proxy.visible = !!(FR.body && FR.body.built && FR.body.alpha > .5);
+    for (const key of ['body', 'body_f']) {
+      if (!SHF.px[key] && PERF.flags.shadows && FR[key] && drawn.includes(FR[key])) personProxy(F, key);
+      if (SHF.px[key]) SHF.px[key].visible = !!(FR[key] && FR[key].built && FR[key].alpha > .5);
+    }
     if (now - tScan < 2000) return; tScan = now; let added = 0;   // a thing builds the meshes of a detail tier when it first needs them: look again every two seconds
     for (const f of drawn) {
       const T = f.type === 'thing' && f.parent === F && f.T; if (!T) continue;
