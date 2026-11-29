@@ -28,8 +28,8 @@
   patch at random); the classes' places are the data's.
 
 ### The ground's height round Greenwich Park (made by tools/region/london_terrain.py)
-- assets/textures/london_dtm_6km.png: the Environment Agency's LIDAR Composite Digital Terrain Model (1 m, read at 10 m from its web
-  coverage service, https://environment.data.gov.uk/), resampled to the park's grid. "Contains public sector information licensed under the
+- assets/textures/london_dtm_6km.png (and london_dtm_24km.png, 12 km round the park at 80 m): the Environment Agency's LIDAR Composite
+  Digital Terrain Model (1 m, read at 10 m and 40 m from its web coverage service, https://environment.data.gov.uk/), resampled to the park's grid. "Contains public sector information licensed under the
   Open Government Licence v3.0" (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). © Environment Agency copyright
   and/or database right.
 

@@ -1591,50 +1591,70 @@ function townscape(F, seed, L, opt = {}) {
      ([x, z, crown radius, height]) in place of drawing them; garden, the share of back gardens with a tree */
   const cov = L ? (x, z) => londonCover(L[0] + x / 1000, L[1] + z / 1000) : () => 50;
   const built = (x, z) => L ? londonBuilt(L[0] + x / 1000, L[1] + z / 1000) : 1;
-  const clr2 = (opt.clear || 0) * (opt.clear || 0);
+  const clr = opt.clear !== undefined ? opt.clear : L ? 16 : 0, clr2 = clr * clr;   // (in London a little open ground where you land: the districts' houses do not leave a crossroads there)
   const houseOK = (x, z) => { if (x * x + z * z < clr2) return false; const c = cov(x, z); return (c === 50 || c === 10 || !c) && built(x, z) >= .15; };
-  const r = rng(seed * 13 + 5), a0 = r() * Math.PI, ca = Math.cos(a0), sa = Math.sin(a0), RAD = 1500, SP = 66, m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromAxisAngle(new V3(0, 1, 0), -a0), col = new THREE.Color();
-  const W = (u, v) => [u * ca - v * sa, u * sa + v * ca], drop = opt.hgt || ((x, z) => -(x * x + z * z) / 12742000);   // street coordinates (u along, v across) to the frame's
+  /* DISTRICTS. In London the streets are laid out by district: squares of 520 m on a grid fixed to the park (km east and south), each with
+     its own seed and its own direction of streets, so every frame that draws a piece of London (the park's surroundings, a landscape landed
+     in anywhere) builds the same houses there, and the streets turn from one district to the next instead of running as one grid for
+     kilometres. Elsewhere (no map) one district round where you stand, a cross street there. */
+  const RAD = 1500, SP = 66, m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), col = new THREE.Color(), YA = new V3(0, 1, 0);
+  const drop = opt.hgt || ((x, z) => -(x * x + z * z) / 12742000);
+  const hsh = (i, j, k) => { let h = (Math.imul(i, 374761393) + Math.imul(j, 668265263) + Math.imul(k, 1442695041)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const OX = L ? L[0] * 1000 : 0, OZ = L ? L[1] * 1000 : 0, TILE = 520, tiles = [];
+  if (L) { for (let i = Math.floor((OX - RAD) / TILE); i <= Math.floor((OX + RAD) / TILE); i++) for (let j = Math.floor((OZ - RAD) / TILE); j <= Math.floor((OZ + RAD) / TILE); j++) {
+      const cx = (i + .5) * TILE - OX, cz = (j + .5) * TILE - OZ; if (Math.hypot(Math.max(0, Math.abs(cx) - TILE / 2), Math.max(0, Math.abs(cz) - TILE / 2)) > RAD) continue;
+      tiles.push({ r: rng(1 + Math.floor(hsh(i, j, 1) * 2147483000)), cx, cz, E: TILE * .75, inT: (x, z) => Math.abs(x - cx) <= TILE / 2 && Math.abs(z - cz) <= TILE / 2 }); } }
+  else tiles.push({ r: rng(seed * 13 + 5), cx: 0, cz: 0, E: RAD, inT: () => true, mid: true });
+  const inR = (x, z) => x * x + z * z <= RAD * RAD;
   const roofG = (() => { const P = [-.5, 0, .5, .5, 0, .5, .5, .4, 0, -.5, 0, .5, .5, .4, 0, -.5, .4, 0, .5, 0, -.5, -.5, 0, -.5, -.5, .4, 0, .5, 0, -.5, -.5, .4, 0, .5, .4, 0, -.5, 0, -.5, -.5, 0, .5, -.5, .4, 0, .5, 0, .5, .5, 0, -.5, .5, .4, 0];
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.computeVertexNormals(); return g; })();   // a gable roof, ridge along the street, rising 0.4 of its scale
   /* albedos in linear light (about what a spectrometer gives): yellow London stock and red brick, white and cream render, pebbledash;
      slate, concrete tile and clay tile roofs; concrete and brick flats */
   const WALL = [[.30, .25, .18], [.24, .20, .15], [.27, .22, .16], [.28, .16, .11], [.23, .13, .09], [.62, .60, .55], [.55, .50, .40], [.38, .37, .34]], ROOF = [[.13, .13, .14], [.15, .15, .16], [.20, .19, .18], [.30, .15, .09], [.26, .13, .08]], FLAT = [[.35, .34, .31], [.42, .40, .36], [.28, .17, .12]];
   const walls = [], roofs = [], trees = [], roads = [];
-  const xs = []; for (let u = -RAD - 200, k = 0; u < RAD + 200; k++) { xs.push(u); u += 150 + r() * 50; }   // the cross streets (one at 0, where you stand)
-  const x0 = xs.reduce((b, u) => Math.abs(u) < Math.abs(b) ? u : b, 1e9); for (let i = 0; i < xs.length; i++) xs[i] -= x0;
-  for (let k = -Math.ceil(RAD / SP); k <= Math.ceil(RAD / SP); k++) {
-    const v0 = k * SP; roads.push([-RAD, v0, RAD, v0, 11]);
-    const planes = r() < .4;   // an avenue of plane trees
-    for (let s = -1; s <= 1; s += 2) {
-      const vf = v0 + s * 8.5;   // the front of the houses: half the street, the pavement and a front garden
-      for (let b = 0; b + 1 < xs.length; b++) {
-        let u = xs[b] + 6, uEnd = xs[b + 1] - 6; if (uEnd - u < 20) continue;
-        const mid = W((u + uEnd) / 2, vf + s * 5); if (Math.hypot(mid[0], mid[1]) > RAD) continue;
-        if (r() < .06) {   // a block of flats: one slab, five to ten storeys, a flat roof
-          const h = 15 + r() * 15, d = 12 + r() * 4, len = Math.min(uEnd - u, 40 + r() * 50), c = W(u + len / 2, vf + s * d / 2);
-          if (!houseOK(c[0], c[1])) continue;
-          walls.push([c[0], c[1], len, h, d, FLAT[Math.floor(r() * FLAT.length)]]); continue;
+  for (const T of tiles) {
+    const r = T.r, a0 = r() * Math.PI, ca = Math.cos(a0), sa = Math.sin(a0), qa = new THREE.Quaternion().setFromAxisAngle(YA, -a0), E = T.E;
+    const W = (u, v) => [T.cx + u * ca - v * sa, T.cz + u * sa + v * ca];   // the district's street coordinates (u along, v across) to the frame's
+    const ok = (x, z) => T.inT(x, z) && inR(x, z);
+    const inD = (u, len, v, dv) => [[u, v], [u + len, v], [u, v + dv], [u + len, v + dv]].every(([a, b]) => { const p = W(a, b); return T.inT(p[0], p[1]); });   // a house's whole footprint in its own district (none runs into the next one's streets)
+    const xs = []; for (let u = -E - 200; u < E + 200;) { xs.push(u); u += 150 + r() * 50; }   // the cross streets
+    if (T.mid) { const x0 = xs.reduce((b, u) => Math.abs(u) < Math.abs(b) ? u : b, 1e9); for (let i = 0; i < xs.length; i++) xs[i] -= x0; }   // (one at 0, where you stand)
+    const ph = T.mid ? 0 : r() * SP;
+    for (let k = -Math.ceil(E / SP) - 1; k <= Math.ceil(E / SP); k++) {
+      const v0 = k * SP + ph; roads.push([-E, v0, E, v0, 11, W, ok]);
+      const planes = r() < .4;   // an avenue of plane trees
+      for (let s = -1; s <= 1; s += 2) {
+        const vf = v0 + s * 8.5;   // the front of the houses: half the street, the pavement and a front garden
+        for (let b = 0; b + 1 < xs.length; b++) {
+          let u = xs[b] + 6, uEnd = xs[b + 1] - 6; if (uEnd - u < 20) continue;
+          const mid = W((u + uEnd) / 2, vf + s * 5); if (Math.hypot(mid[0] - T.cx, mid[1] - T.cz) > E + 120) continue;   // (nothing here may depend on where the frame is, or the districts would differ between frames)
+          if (r() < .06) {   // a block of flats: one slab, five to ten storeys, a flat roof
+            const h = 15 + r() * 15, d = 12 + r() * 4, len = Math.min(uEnd - u, 40 + r() * 50), c = W(u + len / 2, vf + s * d / 2), fc = FLAT[Math.floor(r() * FLAT.length)];
+            if (!inD(u, len, vf, s * d) || !ok(c[0], c[1]) || !houseOK(c[0], c[1])) continue;
+            walls.push([c[0], c[1], len, h, d, fc, qa]); continue;
+          }
+          while (u < uEnd - 8) {
+            const n = 2 + Math.floor(r() * 7), w = 4.8 + r() * 1.4, len = Math.min(n * w, uEnd - u), h = r() < .18 ? 9 + r() * 1.5 : 5.6 + r() * 1.8, d = 8.5 + r() * 2;
+            const c = W(u + len / 2, vf + s * d / 2), wc = WALL[Math.floor(r() * WALL.length)], rc = ROOF[Math.floor(r() * ROOF.length)], here = inD(u, len, vf, s * d) && ok(c[0], c[1]) && houseOK(c[0], c[1]);
+            if (here) { walls.push([c[0], c[1], len, h, d, wc, qa]); roofs.push([c[0], c[1], len, h, d, rc, qa]); }
+            for (let t = 0; t < len / 9; t++) { const p = r() < (opt.garden !== undefined ? opt.garden : .75), tu = r(), tv = r(), tr = r(), th = r(); if (here && p) { const tg = W(u + tu * len, vf + s * (d + 4 + tv * 11)); trees.push([tg[0], tg[1], 2 + tr * 3.5, 4 + th * 9]); } }   // trees in the back gardens (London is about a fifth tree canopy)
+            u += len + (r() < .15 ? 1.5 + r() * 3 : 0);
+          }
+          if (planes) for (let t = xs[b] + 12; t < xs[b + 1] - 10; t += 11 + r() * 3) { const p = W(t, v0 + s * 4.6), tr = r(), th = r(); if (ok(p[0], p[1]) && houseOK(p[0], p[1])) trees.push([p[0], p[1], 3.2 + tr * 1.6, 8 + th * 5]); }
         }
-        while (u < uEnd - 8) {
-          const n = 2 + Math.floor(r() * 7), w = 4.8 + r() * 1.4, len = Math.min(n * w, uEnd - u), h = r() < .18 ? 9 + r() * 1.5 : 5.6 + r() * 1.8, d = 8.5 + r() * 2;
-          const c = W(u + len / 2, vf + s * d / 2), wc = WALL[Math.floor(r() * WALL.length)];
-          if (!houseOK(c[0], c[1])) { u += len; continue; }
-          walls.push([c[0], c[1], len, h, d, wc]); roofs.push([c[0], c[1], len, h, d, ROOF[Math.floor(r() * ROOF.length)]]);
-          for (let t = 0; t < len / 9; t++) if (r() < (opt.garden !== undefined ? opt.garden : .75)) { const tg = W(u + r() * len, vf + s * (d + 4 + r() * 11)); trees.push([tg[0], tg[1], 2 + r() * 3.5, 4 + r() * 9]); }   // trees in the back gardens (London is about a fifth tree canopy)
-          u += len + (r() < .15 ? 1.5 + r() * 3 : 0);
-        }
-        if (planes) for (let t = xs[b] + 12; t < xs[b + 1] - 10; t += 11 + r() * 3) { const p = W(t, v0 + s * 4.6); if (houseOK(p[0], p[1])) trees.push([p[0], p[1], 3.2 + r() * 1.6, 8 + r() * 5]); }
       }
     }
+    for (const u of xs) roads.push([u, -E - 70, u, E + 70, 10, W, ok]);
   }
-  for (const u of xs) roads.push([u, -RAD, u, RAD, 10, 1]);
-  /* woods and park trees where the map has tree crowns and little is built: one tree every 13 m or so, out to 1.2 km (further off the
-     ground's own colour and the haze stand for them); among buildings, a share of the tree pixels are extra street and garden trees */
-  if (L && !opt.trees) for (let gx = -1200; gx <= 1200; gx += 13) for (let gz = -1200; gz <= 1200; gz += 13) {
-    const x = gx + (r() - .5) * 10, z = gz + (r() - .5) * 10; if (x * x + z * z > 1.44e6 || trees.length > 22000 || cov(x, z) !== 10) continue;
-    const b = built(x, z); if (b < .15) trees.push([x, z, 3 + r() * 3.5, 9 + r() * 12]); else if (r() < .3) trees.push([x, z, 2.5 + r() * 3, 6 + r() * 8]);
-  }
+  /* woods and park trees where the map has tree crowns and little is built: one tree every 13 m or so on a grid fixed to London, out to
+     1.2 km (further off the ground's own colour and the haze stand for them), the nearest 14,000; among buildings, a share of the tree
+     pixels are extra street and garden trees */
+  if (L && !opt.trees) { const wt = [];
+    for (let ix = Math.ceil((OX - 1200) / 13); ix * 13 <= OX + 1200; ix++) for (let iz = Math.ceil((OZ - 1200) / 13); iz * 13 <= OZ + 1200; iz++) {
+      const x = ix * 13 - OX + (hsh(ix, iz, 2) - .5) * 10, z = iz * 13 - OZ + (hsh(ix, iz, 3) - .5) * 10; if (x * x + z * z > 1.44e6 || cov(x, z) !== 10) continue;
+      const b = built(x, z), h4 = hsh(ix, iz, 4), h5 = hsh(ix, iz, 5); if (b < .15) wt.push([x, z, 3 + h4 * 3.5, 9 + h5 * 12]); else if (hsh(ix, iz, 6) < .3) wt.push([x, z, 2.5 + h4 * 3, 6 + h5 * 8]);
+    }
+    wt.sort((p, s2) => p[0] * p[0] + p[1] * p[1] - s2[0] * s2[0] - s2[1] * s2[1]); trees.push(...wt.slice(0, 14000)); }
   const inst = (geo, list, mat, fn) => { const im = new THREE.InstancedMesh(geo, mat, list.length); list.forEach((e, i) => { fn(e); im.setMatrixAt(i, m4); }); im.castShadow = im.receiveShadow = true; F.add(im); return im; };
   const wm = smat(0xffffff, { roughness: .9 }), rm = smat(0xffffff, { roughness: .8 });
   /* the fronts and backs: sash windows (white frames, dark glass), a front door, measured in metres on each wall (a terrace of n houses has
@@ -1666,10 +1686,10 @@ function townscape(F, seed, L, opt = {}) {
 	}`).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n\troughnessFactor = mix( roughnessFactor, 0.12, fcGl );');
   };
   wm.customProgramCacheKey = () => 'townfacade';
-  const wi = inst(new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0), walls, wm, ([x, z, l, h, d]) => m4.compose(new V3(x, drop(x, z), z), q, new V3(l, h, d)));
+  const wi = inst(new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0), walls, wm, ([x, z, l, h, d, , qa]) => m4.compose(new V3(x, drop(x, z), z), qa, new V3(l, h, d)));
   const lin = c => LOOK.on ? c : c.convertLinearToSRGB();   // an instance's colour is used as it is: linear light under the look; the plain look's colours are sRGB
-  walls.forEach((e, i) => wi.setColorAt(i, lin(col.setRGB(...e[5]).multiplyScalar(.9 + .2 * ((i * 7919) % 13) / 13))));
-  const ri = inst(roofG, roofs, rm, ([x, z, l, h, d]) => m4.compose(new V3(x, drop(x, z) + h, z), q, new V3(l, 7, d)));
+  walls.forEach((e, i) => wi.setColorAt(i, lin(col.setRGB(...e[5]).multiplyScalar(.9 + .2 * (Math.abs(Math.round((e[0] + OX) * 7.3 + (e[1] + OZ) * 3.1)) % 13) / 13))));   // (by where the house stands in London, so that every frame shades it the same)
+  const ri = inst(roofG, roofs, rm, ([x, z, l, h, d, , qa]) => m4.compose(new V3(x, drop(x, z) + h, z), qa, new V3(l, 7, d)));
   roofs.forEach((e, i) => ri.setColorAt(i, lin(col.setRGB(...e[5]))));
   F.pick(wi, 'building', 2); F.pick(ri, 'building', 2);
   wi.userData.info = ri.userData.info = { title: 'Houses', tag: 'A typical London street (illustrative)', body: '<p>Most of London\'s houses are terraces: rows of two- or three-storey houses sharing side walls, built from the 1840s to the 1930s of brick (yellow London stock or red), many rendered white, with slate or clay-tile roofs and long back gardens. These are a typical pattern, not the real buildings here.</p>', note: 'Illustrative: not the real streets or buildings at this spot.' };
@@ -1677,17 +1697,23 @@ function townscape(F, seed, L, opt = {}) {
   // the trees: a round crown on a trunk (or handed to the caller, which draws its own)
   if (opt.trees) opt.trees.push(...trees);
   else {
-  const crown = inst(new THREE.IcosahedronGeometry(1, 1), trees, smat(0xffffff, { roughness: .95, flatShading: true }), ([x, z, rr, h]) => m4.compose(new V3(x, drop(x, z) + h - rr * .7, z), q, new V3(rr, rr * .9, rr)));
-  trees.forEach((e, i) => crown.setColorAt(i, lin(col.setRGB(.06 + .025 * ((i * 31) % 7) / 7, .11 + .035 * ((i * 17) % 5) / 5, .04))));   // a broadleaf canopy, linear
-  const trunk = inst(new THREE.CylinderGeometry(.18, .26, 1, 5).translate(0, .5, 0), trees, smat(0x4a3b2e, { roughness: 1 }), ([x, z, rr, h]) => m4.compose(new V3(x, drop(x, z), z), q, new V3(1, h - rr * 1.2, 1)));
-  F.pick(crown, 'tree', 2); crown.userData.madeOf = 'leaf';
+  /* near the middle (where you land) a rounder crown on a trunk, casting a shadow; further off a coarser crown, no trunk and no shadow of its own
+     (at 400 m a tree is a few pixels across): 14,000 trees were 4.7 million triangles a frame, drawn twice over for the shadows */
+  const NEAR2 = 350 * 350, nearT = trees.filter(t => t[0] * t[0] + t[1] * t[1] < NEAR2), farT = trees.filter(t => t[0] * t[0] + t[1] * t[1] >= NEAR2);
+  const cm = smat(0xffffff, { roughness: .95, flatShading: true }), cpose = ([x, z, rr, h]) => m4.compose(new V3(x, drop(x, z) + h - rr * .7, z), q, new V3(rr, rr * .9, rr));
+  const tint = (im, list) => list.forEach((e, i) => { const k = Math.round(Math.abs((e[0] + OX) * 7 + (e[1] + OZ) * 13)); im.setColorAt(i, lin(col.setRGB(.06 + .025 * (k % 7) / 7, .11 + .035 * (k % 5) / 5, .04))); });   // a broadleaf canopy, linear
+  for (const [list, det, sh] of [[nearT, 1, true], [farT, 0, false]]) if (list.length) {
+    const crown = inst(new THREE.IcosahedronGeometry(1, det), list, cm, cpose); crown.castShadow = sh; tint(crown, list);
+    F.pick(crown, 'tree', 2); crown.userData.madeOf = 'leaf';
+  }
+  if (nearT.length) inst(new THREE.CylinderGeometry(.18, .26, 1, 5).translate(0, .5, 0), nearT, smat(0x4a3b2e, { roughness: 1 }), ([x, z, rr, h]) => m4.compose(new V3(x, drop(x, z), z), q, new V3(1, h - rr * 1.2, 1)));
   }
   // the streets: tarmac, following the curve of the ground in 50-m steps
   const pos = [], idx = [];
-  for (const [ua, va, ub, vb, wd] of roads) {
+  for (const [ua, va, ub, vb, wd, W, ok] of roads) {
     const Lr = Math.hypot(ub - ua, vb - va), du = (ub - ua) / Lr, dv = (vb - va) / Lr, n = Math.ceil(Lr / (opt.hgt ? 20 : 50)), o = pos.length / 3;
     for (let i = 0; i <= n; i++) for (const s of [-1, 1]) { const u = ua + du * Lr * i / n - dv * s * wd / 2, v = va + dv * Lr * i / n + du * s * wd / 2, p = W(u, v); pos.push(p[0], drop(p[0], p[1]) + (opt.hgt ? .25 : .06), p[1]); }
-    for (let i = 0; i < n; i++) { const m = W(ua + du * Lr * (i + .5) / n, va + dv * Lr * (i + .5) / n); if (!houseOK(m[0], m[1])) continue; const A = o + i * 2; idx.push(A, A + 1, A + 2, A + 1, A + 3, A + 2); }   // a street runs where the houses are
+    for (let i = 0; i < n; i++) { const m = W(ua + du * Lr * (i + .5) / n, va + dv * Lr * (i + .5) / n); if (!ok(m[0], m[1]) || !houseOK(m[0], m[1])) continue; const A = o + i * 2; idx.push(A, A + 1, A + 2, A + 1, A + 3, A + 2); }   // a street runs where the houses are
   }
   const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); rg.setIndex(idx); rg.computeVertexNormals();
   const tri = idx.slice(0, 3).map(i => new V3().fromArray(pos, i * 3));
@@ -1701,6 +1727,15 @@ FT.landscape = {
     const B = BIOME[o.biome] || BIOME.grass, r = rng(o.biome.length * 31 + 3);
     const hemi = new THREE.HemisphereLight(0xcfe6ff, 0x4a4a3a, .6); F.add(hemi); const sun = new THREE.DirectionalLight(0xfff1d6, 1.2); F.add(sun); F.add(sun.target);
     const col = new THREE.Color(), gcol = B.g ? B.g.map(c => new THREE.Color(c)) : null;
+    /* in London the ground is the real ground (the lidar, relative to where you land), not a flat plain */
+    if (o.london && !o._lwait && !(LONDON_COVER()[0].d && LONDON_DTM().d)) { o._lwait = true; londonReady().then(() => { if (F.built) { const was = drawn.includes(F); F.dispose(); if (was) F.ensure(); } }); }   // (built before London's maps came, as when an address leads straight here: built again once they have)
+    const LH = o.london && typeof londonHeight === 'function' ? (() => { const h0 = londonHeight(o.london[0], o.london[1]); return h0 === null ? null : (x, z) => londonHeight(o.london[0] + x / 1000, o.london[1] + z / 1000) - h0; })() : null;
+    /* the height of the ground mesh itself (4 km each way, a vertex every 50 m, two triangles a square split from (x, z+50) to (x+50, z), as
+       three.js's plane is): the houses, the streets and the fine patch where you stand follow it, not the lidar between its vertices, or a
+       street sinks under the mesh on one slope and a house floats over it on the next */
+    const LHm = LH ? (() => { const S = 50, H = 4000, C = new Map(), at = (i, j) => { const k = i * 4096 + j; let v = C.get(k); if (v === undefined) { v = LH(i * S - H, j * S - H); C.set(k, v); } return v; };
+      return (x, z) => { const u = (x + H) / S, v = (z + H) / S, i = Math.floor(u), j = Math.floor(v), fu = u - i, fv = v - j, a = at(i, j), b = at(i, j + 1), c = at(i + 1, j + 1), d = at(i + 1, j);
+        return fu + fv <= 1 ? a + (d - a) * fu + (b - a) * fv : c + (b - c) * (1 - fu) + (d - c) * (1 - fv); }; })() : null;
     const terrain = (Rr, seg) => {
       const geo = new THREE.PlaneGeometry(Rr * 2, Rr * 2, seg, seg); geo.rotateX(-Math.PI / 2); const pa = geo.attributes.position, cols = [];
       for (let i = 0; i < pa.count; i++) {
@@ -1708,7 +1743,7 @@ FT.landscape = {
         let h = (Math.sin(x * .0021) * Math.cos(z * .0017) + .5 * Math.sin(x * .0063 + 1) * Math.sin(z * .0051)) * (B.h || 0);
         if (B.dunes) h += Math.pow(Math.abs(Math.sin(x * .006 + Math.sin(z * .002) * 2)), 1.5) * 18;
         if (B.craters) [[300, 200, 120], [-800, 400, 300], [100, -900, 200], [-60, -40, 25]].forEach(([cx, cz, cr]) => { const d = Math.hypot(x - cx, z - cz) / cr; if (d < 1.3) h += d < 1 ? -cr * .18 * (1 - d * d) : cr * .06 * (1.3 - d) / .3; });
-        h *= smooth(0, 60, dd); // flat where you stand
+        if (LH) h = LHm(x, z); else h *= smooth(0, 60, dd); // flat where you stand (in London the real ground, which is 0 there)
         pa.setY(i, h - dd * dd / 12742000 * 1); // Earth-curvature drop
         const c = gcol[(Math.floor(Math.abs(Math.sin(x * .013) * Math.cos(z * .011) * 7 + Math.sin(x * .07 + z * .05) * 2)) % gcol.length)]; const v = Rr / seg < 2 ? .9 + .1 * Math.abs(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453 % 1) : 1;   // a little lighter or darker from metre to metre, with no pattern (a 4-m sine here drew mown stripes; on the far ground's 50-m grid there is no detail to draw)
         cols.push(c.r * v, c.g * v, c.b * v);
@@ -1734,7 +1769,7 @@ FT.landscape = {
       for (let i = 0; i < B.trees; i++) { const a = r() * TAU, d = 40 + Math.sqrt(r()) * 3500, s = .7 + r() * .8; m4.makeScale(s, s * (.8 + r() * .5), s).setPosition(Math.cos(a) * d, -d * d / 12742000, Math.sin(a) * d); tr.setMatrixAt(i, m4); tk.setMatrixAt(i, m4); tr.setColorAt(i, col.setHSL(.28 + r() * .06, .45, .18 + r() * .1)); }
       F.add(tr); F.add(tk); F.pick(tr, 'tree', 2); tr.userData.madeOf = 'leaf';
     }
-    if (B.city) { townscape(F, Math.round(o.seed || 7), o.london); if (o.london && ground) londonGround(F, [ground, F.root.children.find(m => m.isMesh && m !== ground && m.userData === ground.userData)], o.london); }
+    if (B.city) { townscape(F, Math.round(o.seed || 7), o.london, LH ? { hgt: (x, z) => LHm(x, z) - (x * x + z * z) / 12742000 - .1 } : {});   /* (a house's foot 10 cm into the ground; a street 15 cm over it) */ if (o.london && ground) londonGround(F, [ground, F.root.children.find(m => m.isMesh && m !== ground && m.userData === ground.userData)], o.london); }
     if (B.rocks) { const rm = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), smat(0x6e3a22, { roughness: 1, flatShading: true }), 400), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(); for (let i = 0; i < 400; i++) { const a = r() * TAU, d = 3 + Math.sqrt(r()) * 300, s = .1 + Math.pow(r(), 3) * 1.5; q.setFromEuler(new THREE.Euler(r() * 6, r() * 6, r() * 6)); m4.compose(new V3(Math.cos(a) * d, s * .3, Math.sin(a) * d), q, new V3(s, s * .7, s)); rm.setMatrixAt(i, m4); } F.add(rm); F.pick(rm, 'rock', 2); rm.userData.madeOf = 'rock'; }
     const sky = B.sky ? skyDome(F, B.sky, 30000) : null;
     if (B.sky) { F.env = { opaque: true, bg: 0x000000 }; F.daylight = true; }
@@ -1742,7 +1777,7 @@ FT.landscape = {
     if (o.biome === 'cloudtops') { F.blurb = `${bn} has no solid surface. This is an illustration of its cloud tops, at the level where the pressure is about 1 bar (Earth's sea-level air pressure)${GAS[bn] || ''}. Going down, the gas only gets denser and hotter: there is no ground to stand on.`; F.note = 'Illustration only: a made-up cloud deck, not an image. The real clouds lie in layers, with ammonia ice highest, then ammonium hydrosulfide, then water.'; }
     else if (o.biome === 'venus') { F.blurb = 'Venus\'s surface: about 740 K (467 °C) and 93 bar, under a thick cloud deck, on volcanic plains of basalt. Lit by the real Sun for the date shown, though very little sunlight actually reaches the ground.'; F.note = 'Illustrative: the ground, the sky and the light are generic. Known: the temperature and pressure, and that the plains are basalt (measured by Venera and Vega landers).'; }
     else if (o.body && o.body !== 'Earth') { F.blurb = `A generic ${o.biome === 'icemoon' ? 'icy' : 'rocky'} landscape standing in for ${bn}. Lit by the real Sun for the date shown.`; F.note = `Illustrative: this is generic procedural terrain, not a map or photograph of ${bn}. Its real surface is not drawn.`; }
-    else if (B.city && o.london) { F.blurb = 'London, lit by the real Sun for this place and time.'; F.note = 'Where the houses, woods, open grass and water are follows the land-cover map (ESA WorldCover 2021, 10 m: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, CC BY 4.0). The houses, streets and trees themselves are a typical London pattern of terraces, flats and plane trees, not the real buildings at this spot.'; }
+    else if (B.city && o.london) { F.blurb = 'London, lit by the real Sun for this place and time.'; F.note = 'Where the houses, woods, open grass and water are follows the land-cover map (ESA WorldCover 2021, 10 m: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, CC BY 4.0). The houses, streets and trees themselves are a typical London pattern of terraces, flats and plane trees, not the real buildings at this spot. ' + (LH ? ' Within 12 km of Greenwich Park the ground rises and falls as the real ground does (the Environment Agency\'s lidar terrain model, 10 to 80 m apart: contains public sector information licensed under the Open Government Licence v3.0).' : ''); }
     else if (B.city) { F.blurb = 'A street in London, lit by the real Sun for this place and time.'; F.note = 'Illustrative: the land-cover map says this ground is built up, so a typical London townscape stands here: streets of two- and three-storey terraced houses with back gardens, a few blocks of flats, street trees. They are not the real streets or buildings at this spot.'; }
     else F.blurb = 'Earth\'s surface, lit by the real Sun for this place and time.';
     F.update = () => {
@@ -1760,24 +1795,31 @@ FT.landscape = {
 };
 /* London's land cover (ESA WorldCover 2021: tools/region/london_landcover.py), the class under a point, from two greyscale maps centred on
    the park (12 and 60 km each way, 1024 pixels): read once into memory when the region above London is first built. 0 while they load and
-   beyond them. */
-const LONDON_COVER = (() => { let maps = null; return () => maps || (maps = [['london_cover_classes_12km.png', 12], ['london_cover_classes_60km.png', 60]].map(([f, half]) => {
+   beyond them. The 12-km map is fetched at once (the park's surroundings need it); the 60-km one when the region is first seen (wide = true). */
+const LONDON_COVER = (() => { let maps = null; const go = []; return (wide) => { if (!maps) maps = [['london_cover_classes_12km.png', 12], ['london_cover_classes_60km.png', 60]].map(([f, half], k) => {
   const M = { half, d: null, n: 0 }, im = new Image();
-  M.ready = new Promise(res => { im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d'); g.drawImage(im, 0, 0); M.d = g.getImageData(0, 0, c.width, c.height).data; M.n = c.width; res(); }; im.onerror = () => res(); });
-  im.src = 'assets/textures/' + f; return M; })); })();
-/* the real height of the ground 3 km round the park (the Environment Agency's lidar terrain model, bare ground, 10 m: tools/region/
-   london_terrain.py), in metres above sea level; outside it, the height at its edge */
+  M.ready = new Promise(res => { im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0); M.d = g.getImageData(0, 0, c.width, c.height).data; M.n = c.width; res(); }; im.onerror = () => res(); });
+  go[k] = () => { if (!im.src) im.src = 'assets/textures/' + f; }; return M; });
+  go[0](); if (wide) go[1](); return maps; }; })();
+/* the real height of the ground round the park (the Environment Agency's lidar terrain model, bare ground: tools/region/london_terrain.py),
+   in metres above sea level: 10 m apart within 3 km, 80 m apart out to 12 km; beyond that the height at the wide map's edge (in the haze) */
 const LONDON_DTM = (() => { let M = null; return () => M || (M = (() => {
-  const T = { d: null, n: 0, half: 3 }, im = new Image();
-  T.ready = new Promise(res => { im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d'); g.drawImage(im, 0, 0); const px = g.getImageData(0, 0, c.width, c.height).data, h = new Float32Array(c.width * c.height);
-    for (let i = 0; i < h.length; i++) h[i] = (px[i * 4] * 256 + px[i * 4 + 1]) / 100 - 10; T.d = h; T.n = c.width; res(); }; im.onerror = () => res(); });
-  im.src = 'assets/textures/london_dtm_6km.png'; return T; })()); })();
+  const one = (file, half) => { const T = { d: null, n: 0, half }, im = new Image();
+    T.ready = new Promise(res => { im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0); const px = g.getImageData(0, 0, c.width, c.height).data, h = new Float32Array(c.width * c.height);
+      for (let i = 0; i < h.length; i++) h[i] = (px[i * 4] * 256 + px[i * 4 + 1]) / 100 - 10; T.d = h; T.n = c.width; res(); }; im.onerror = () => res(); });
+    im.src = 'assets/textures/' + file; return T; };
+  const A = one('london_dtm_6km.png', 3), B = one('london_dtm_24km.png', 12);
+  return { A, B, get d() { return A.d || B.d; }, ready: Promise.all([A.ready, B.ready]) }; })()); })();
+function dtmAt(T, x, z) { const n = T.n, d = T.d, q = v => Math.min(n - 1.001, Math.max(0, (v / T.half * .5 + .5) * n - .5));
+  const fx = q(x), fz = q(z), i = Math.floor(fx), j = Math.floor(fz), a = fx - i, b = fz - j;
+  return d[j * n + i] * (1 - a) * (1 - b) + d[j * n + i + 1] * a * (1 - b) + d[(j + 1) * n + i] * (1 - a) * b + d[(j + 1) * n + i + 1] * a * b; }
 function londonHeight(x, z) {   // x km east, z km south of the park
-  const T = LONDON_DTM(); if (!T.d) return null; const n = T.n, q = v => Math.min(n - 1.001, Math.max(0, (v / T.half * .5 + .5) * n - .5));
-  const fx = q(x), fz = q(z), i = Math.floor(fx), j = Math.floor(fz), a = fx - i, b = fz - j, d = T.d;
-  return d[j * n + i] * (1 - a) * (1 - b) + d[j * n + i + 1] * a * (1 - b) + d[(j + 1) * n + i] * (1 - a) * b + d[(j + 1) * n + i + 1] * a * b;
+  const { A, B } = LONDON_DTM(); if (!A.d) return B.d ? dtmAt(B, x, z) : null;
+  const e = Math.max(Math.abs(x), Math.abs(z)); if (!B.d || e < 2.6) return dtmAt(A, x, z);
+  const hb = dtmAt(B, x, z); if (e >= 2.95) return hb;
+  const t = (e - 2.6) / .35, s = t * t * (3 - 2 * t); return dtmAt(A, x, z) * (1 - s) + hb * s;   // (the two maps meet over the last 350 m of the fine one)
 }
-const londonReady = () => Promise.all(LONDON_COVER().map(M => M.ready).concat([LONDON_DTM().ready])).then(() => !!LONDON_COVER()[0].d);
+const londonReady = () => Promise.all([LONDON_COVER()[0].ready, LONDON_DTM().ready]).then(() => !!LONDON_COVER()[0].d);
 /* how built up the ground round a point is: the share of built-up pixels over 250 m (km east and south of the park), kept per 50-m cell */
 const LBUILT = {};
 function londonBuilt(x, z) {
@@ -1848,7 +1890,7 @@ FT.region = {
     mat.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n gl_FragColor.a *= smoothstep(1.0, 0.75, length(vUv-0.5)*2.0);'); };
     let m = new THREE.Mesh(geo, mat);
     if (o.isPark) {
-      LONDON_COVER();
+      LONDON_COVER(); DEFER.when(F, () => LONDON_COVER(true));   // (the wide map when the region is first drawn)
       /* Above London the ground is what really covers it: ESA WorldCover 2021 (10 m, CC BY 4.0), drawn in the colours each kind of cover has
          from the air in summer (tools/region/london_landcover.py). Three pictures, north up, centred on the park: 12 km round it (12 m a
          pixel), the city and 60 km round it (59 m a pixel), and the land and sea out to 600 km (1.2 km a pixel), under them, so the ground runs on to the haze at the horizon. Both

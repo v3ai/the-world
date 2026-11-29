@@ -167,7 +167,7 @@ ${C.normal_fragment_maps}
   /* a colour map as DETAIL: each channel is scaled so that its mean is one half; the shader multiplies by two. The model keeps the colour it was given and takes the photograph's variation. */
   function detailTex(file) {
     const t = flat(128, 128, 128);
-    track(new Promise(res => texLd.load(TEXDIR + file, src => { res(); const im = src.image, cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; const x = cv.getContext('2d'); x.drawImage(im, 0, 0);
+    track(new Promise(res => texLd.load(TEXDIR + file, src => { res(); const im = src.image, cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; const x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0);
       const d = x.getImageData(0, 0, cv.width, cv.height), a = d.data, n = a.length / 4, m = [0, 0, 0]; for (let i = 0; i < a.length; i += 4) { m[0] += a[i]; m[1] += a[i + 1]; m[2] += a[i + 2]; }
       const k = m.map(v => 127.5 / Math.max(1, v / n)); for (let i = 0; i < a.length; i += 4) { a[i] = Math.min(255, a[i] * k[0]); a[i + 1] = Math.min(255, a[i + 1] * k[1]); a[i + 2] = Math.min(255, a[i + 2] * k[2]); }
       x.putImageData(d, 0, 0); t.image = cv; t.needsUpdate = true; src.dispose(); }, undefined, e => { console.warn('look: texture', file); res(); })));

@@ -284,7 +284,7 @@ const CON_NAMES = { And: 'Andromeda', Ant: 'Antlia', Aps: 'Apus', Aqr: 'Aquarius
 FT.neighborhood = {
   build(F) {
     const sky = SPX.on ? SPX.skyMesh() : null; if (sky) { F.add(sky); F.update = () => SPX.skyStep(F, sky); }
-    loadStars().then(({ f, meta, con }) => {
+    DEFER.when(F, () => loadStars().then(({ f, meta, con }) => {   // (fetched when the neighbourhood is first seen, or in the background after the start)
       if (!F.built) return;
       const n = f.length / 6, pos = new Float32Array(n * 3), mag = new Float32Array(n), col = new Float32Array(n * 3);
       for (let i = 0; i < n; i++) { const x = f[i * 6], y = f[i * 6 + 1], z = f[i * 6 + 2]; pos[i * 3] = x; pos[i * 3 + 1] = z; pos[i * 3 + 2] = -y; mag[i] = f[i * 6 + 3]; const c = bvColor(f[i * 6 + 4]); col.set(c.slice(0, 3), i * 3); }
@@ -367,7 +367,7 @@ FT.neighborhood = {
         if (sky) SPX.skyStep(F, sky);
         if (F._sxStarL && F._sxSunL) SPX.starLabelsClear(F._sxStarL, F._sxSunL);
       };
-    });
+    }));
     const sunh = spaceHit(.0005, { id: 'sun', priority: 3, radius: 1e-6, center: () => new V3(), zoomTo: () => { flyTo(FR.solar, new V3(), 1.5e13); } }, { px: 14 }); F.add(sunh); F.pickables.push(sunh);
     const sun = markerSprite(0xfff1c8, 10); F.add(sun); F._sxSunL = spaceLabel(F, sunh, 'Sun', 100, { cls: 'you', always: true });
     seg([['off', 'No constellations'], ['on', 'Constellation lines']], store.get('const', false) ? 'on' : 'off', k => { store.set('const', k === 'on'); if (F.conLines) F.conLines.visible = k === 'on'; });
@@ -798,7 +798,7 @@ FT.earth = {
     F.add(new THREE.AmbientLight(0x223355, .08));
     const sl = new THREE.DirectionalLight(0xffffff, 1.0); F.add(sl); F.add(sl.target); // 1.0: the lit half of the Moon stays below white, so craters and maria show
     const R = 6.371, spin = new THREE.Group(); F.add(spin); F.spin = spin;
-    const day = SPX.on ? SPX.earthDay() : tex('earth_day.jpg', t => { const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d'); g.drawImage(t.image, 0, 0, 1024, 512); EARTH_PIX = g.getImageData(0, 0, 1024, 512); });
+    const day = SPX.on ? SPX.earthDay() : tex('earth_day.jpg', t => { const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(t.image, 0, 0, 1024, 512); EARTH_PIX = g.getImageData(0, 0, 1024, 512); });
     const mat = SPX.on ? SPX.earthMat(day) : new THREE.ShaderMaterial({
       uniforms: { tDay: { value: day }, tNight: { value: tex('earth_night.jpg') }, tSpec: { value: tex('earth_water_mask.png') }, uSun: { value: new V3(1, 0, 0) }, uOpacity: { value: 1 } },
       vertexShader: LDV(`varying vec2 vUv; varying vec3 vN; varying vec3 vW; void main(){ vUv=uv; vN=normalize(mat3(modelMatrix)*normal); vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`),
@@ -959,7 +959,7 @@ const SPX = (() => {
       let done; const p = new Promise(r => { done = r; }); PEND.add(p); p.then(() => PEND.delete(p));
       const t = ld.load('assets/textures/' + file, tt => done(tt), undefined, () => { console.warn('space look: no texture', file); done(null); });
       t.anisotropy = 8; c = CACHE[file] = { t, p };
-    }
+    } else DEFER.claim('assets/textures/' + file);
     if (cb) c.p.then(tt => { if (tt) cb(tt); });
     return c.t;
   }
@@ -1115,7 +1115,7 @@ vec3 sxZenith( vec3 up, vec3 s ) {
 }`;
   X.ATM_GLSL = ATM;
   X.earthDay = () => X.map(HIGH ? 'look_earth_day_3600.jpg' : 'look_earth_day_2k.jpg', t => {   // the picking of land, sea and ice (biomeAtUV) reads this map's colours
-    const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d'); g.drawImage(t.image, 0, 0, 1024, 512); EARTH_PIX = g.getImageData(0, 0, 1024, 512);
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(t.image, 0, 0, 1024, 512); EARTH_PIX = g.getImageData(0, 0, 1024, 512);
   });
   /* the globe. tPack: R water, G cloud cover (one sample picture), B night lights (display brightness of the composite) */
   X.earthMat = day => new THREE.ShaderMaterial({

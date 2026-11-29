@@ -393,9 +393,9 @@ function thLkImg(file) { return new Promise((res, rej) => (TH_LK.ld || (TH_LK.ld
 /* a colour map as DETAIL, as the foundation's own sets are: each channel scaled to a mean of one half (the shader doubles it), so the
    part keeps the colour its data gives and takes the photograph's variation (DESIGN 3.5). `mask`: only where it is opaque counts. */
 function thLkDetail(img, mask, grid) {   // grid [columns, rows]: an atlas, each cell scaled to the same mean (one photographed leaf does not carry its own hue into the crown)
-  const cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height; const x = cv.getContext('2d'); x.drawImage(img, 0, 0);
+  const cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height; const x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
   const d = x.getImageData(0, 0, cv.width, cv.height), a = d.data, W = cv.width, H = cv.height, gc = grid ? grid[0] : 1, gr = grid ? grid[1] : 1;
-  let mk = null; if (mask) { const c2 = document.createElement('canvas'); c2.width = cv.width; c2.height = cv.height; const y = c2.getContext('2d'); y.drawImage(mask, 0, 0, cv.width, cv.height); mk = y.getImageData(0, 0, cv.width, cv.height).data; }
+  let mk = null; if (mask) { const c2 = document.createElement('canvas'); c2.width = cv.width; c2.height = cv.height; const y = c2.getContext('2d', { willReadFrequently: true }); y.drawImage(mask, 0, 0, cv.width, cv.height); mk = y.getImageData(0, 0, cv.width, cv.height).data; }
   const cell = i => { const p = i >> 2, px = p % W, py = (p / W) | 0; return Math.min(gr - 1, (py * gr / H) | 0) * gc + Math.min(gc - 1, (px * gc / W) | 0); };
   const m = [], n = []; for (let c = 0; c < gc * gr; c++) { m.push([0, 0, 0]); n.push(0); }
   for (let i = 0; i < a.length; i += 4) { if (mk && mk[i] < 128) continue; const c = cell(i); m[c][0] += a[i]; m[c][1] += a[i + 1]; m[c][2] += a[i + 2]; n[c]++; }
@@ -495,7 +495,7 @@ function thLkLeaves() {
        middle distance has the mass of a real one and not a speckle with sky through every gap. The leaves are drawn back to front: those
        underneath are darker (shaded by the ones over them), and each differs a little in brightness and hue, as real leaves do (age, sun
        or shade leaf). Its outline stays ragged, made of leaf edges. */
-    const S = 512, rc = document.createElement('canvas'), ra = document.createElement('canvas'); rc.width = rc.height = ra.width = ra.height = S; const g = rc.getContext('2d'), ga = ra.getContext('2d'); let sd = 7; const rn = () => (sd = (sd * 1664525 + 1013904223) >>> 0) / 4294967296;
+    const S = 512, rc = document.createElement('canvas'), ra = document.createElement('canvas'); rc.width = rc.height = ra.width = ra.height = S; const g = rc.getContext('2d'), ga = ra.getContext('2d', { willReadFrequently: true }); let sd = 7; const rn = () => (sd = (sd * 1664525 + 1013904223) >>> 0) / 4294967296;
     g.fillStyle = 'rgb(128,128,128)'; g.fillRect(0, 0, S, S); ga.fillStyle = '#000'; ga.fillRect(0, 0, S, S);
     const NL = 110;   // dense enough that a crown of overlapping tufts is opaque but for its edge and a few gaps, as a July oak's is
     for (let k = 0; k < NL; k++) {
@@ -510,7 +510,7 @@ function thLkLeaves() {
     for (const t of [TH_LEAF.atlas, TH_LEAF.alpha, TH_LEAF.normal, TH_LEAF.rosette, TH_LEAF.rosetteA]) t.anisotropy = 4;
     /* each card shows its leaf filling it, as the drawn outline did: the leaf's own box in its cell, widened to the card's shape (0.7
        wide to 1 long), so the photograph is neither stretched nor left small in an empty margin */
-    const R = document.createElement('canvas'), RW = 192, RH = 128; R.width = RW; R.height = RH; const rg = R.getContext('2d'); rg.drawImage(o, 0, 0, RW, RH); const A = rg.getImageData(0, 0, RW, RH).data;
+    const R = document.createElement('canvas'), RW = 192, RH = 128; R.width = RW; R.height = RH; const rg = R.getContext('2d', { willReadFrequently: true }); rg.drawImage(o, 0, 0, RW, RH); const A = rg.getImageData(0, 0, RW, RH).data;
     TH_LEAF.rects = [];
     for (let c = 0; c < 6; c++) {
       const cx = (c % 3) * RW / 3, cy = (1 - Math.floor(c / 3)) * RH / 2; let x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1;
@@ -2118,7 +2118,7 @@ function thSweep() {
 }
 WORLD_EXT.push(async FR => {
   const ix = await thLoadIndex(); FR.things = FR.things || []; const defs = {};
-  for (const e of ix.things || []) { try { defs[e.id] = await thLoadDef(e.id); } catch (err) { console.error('thing data missing', e.id, err); } }
+  await Promise.all((ix.things || []).map(e => thLoadDef(e.id).then(d => { defs[e.id] = d; }, err => console.error('thing data missing', e.id, err))));   // all at once (placed below in the index's order)
   for (const e of ix.things || []) {
     const def = defs[e.id]; if (!def) continue;
     const inPark = (e.placements || []).some(pl => !pl.in || pl.in === 'park');

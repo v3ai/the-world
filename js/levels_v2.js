@@ -869,11 +869,11 @@ const PKL = (() => {
   function flat(c) { const cv = document.createElement('canvas'); cv.width = cv.height = 2; const x = cv.getContext('2d'); x.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`; x.fillRect(0, 0, 2, 2); const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; }
   /* a texture of assets/look, a flat stand-in until it arrives. detail: each channel scaled to a mean of one half (DESIGN 3.5: the surface keeps its own colour) */
   function tx(file, o = {}) {
-    const key = file + (o.detail ? ':d' : ''); if (cache[key]) return cache[key];
+    const key = file + (o.detail ? ':d' : ''); if (cache[key]) { DEFER.claim(DIR + file); return cache[key]; }
     const t = cache[key] = flat(o.normal ? [128, 128, 255] : [128, 128, 128]);
     track(new Promise(res => ld.load(DIR + file, src => {
       let im = src.image;
-      if (o.detail) { const cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; const x = cv.getContext('2d'); x.drawImage(im, 0, 0);
+      if (o.detail) { const cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; const x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0);
         const d = x.getImageData(0, 0, cv.width, cv.height), a = d.data, n = a.length / 4, m = [0, 0, 0]; for (let i = 0; i < a.length; i += 4) { m[0] += a[i]; m[1] += a[i + 1]; m[2] += a[i + 2]; }
         const k = m.map(v => 127.5 / Math.max(1, v / n)); for (let i = 0; i < a.length; i += 4) { a[i] = Math.min(255, a[i] * k[0]); a[i + 1] = Math.min(255, a[i + 1] * k[1]); a[i + 2] = Math.min(255, a[i + 2] * k[2]); }
         x.putImageData(d, 0, 0); im = cv; }
@@ -883,7 +883,7 @@ const PKL = (() => {
   }
   K.tx = tx;
   /* uniforms shared by every material below (one object each, so a change reaches all) */
-  const U = { uCover: { value: null }, uParkC: { value: new V3() }, uT: { value: 0 }, uNz: { value: null }, uMask: { value: null }, uEarth: { value: null }, uEarthCol: { value: new THREE.Color(0x6a5a48) }, uSunUp: { value: 1 }, uSunVis: { value: 1 }, uUnder: { value: 0 } };
+  const U = { uCover: { value: null }, uCoverOn: { value: 0 }, uParkC: { value: new V3() }, uT: { value: 0 }, uNz: { value: null }, uMask: { value: null }, uEarth: { value: null }, uEarthCol: { value: new THREE.Color(0x6a5a48) }, uSunUp: { value: 1 }, uSunVis: { value: 1 }, uUnder: { value: 0 } };
   const nz = () => U.uNz.value || (U.uNz.value = TEX ? tx('cloud_noise_256.png') : flat([128, 128, 128]));
   const PARKC = `uniform vec3 uParkC;\nvarying vec3 lkPk;\nvarying vec3 lkPn;\n`;
   const PARKV = `\n\tlkPk = ( modelMatrix * vec4( transformed, 1.0 ) ).xyz + uParkC;\n\tlkPn = normalize( mat3( modelMatrix ) * objectNormal );`;
@@ -910,18 +910,15 @@ vec3 pkMacro( vec2 p, float dist, float slope, out float lkW ) {
    a faint line where two meet (a hedge or ditch, within about 2 km), and darker ground in the woods, where the far trees stand (the same slow noise as the trees'
    woods: pkWood is farTrees' wood()). Invented, not the real land: the park's note says so. */
 float pkWood( vec2 p ) { return sin( p.x * 0.0061 + 1.7 ) * sin( p.y * 0.0053 + 0.3 ) + 0.7 * sin( p.x * 0.0143 - p.y * 0.011 + 2.4 ) + 0.45 * sin( p.x * 0.031 + p.y * 0.027 ); }
-#ifdef PK_COVER
-uniform sampler2D uCover;
-#endif
+uniform sampler2D uCover; uniform float uCoverOn;   // (a switch, not a define: the ground's shader is compiled once, before the maps come)
 vec3 pkCover( vec2 p ) {
 	float r = length( p ), far = smoothstep( 110.0, 220.0, r );
-	#ifdef PK_COVER
+	if ( uCoverOn > 0.5 )
 	/* round London: what really covers the ground (ESA WorldCover: the land-cover map's colours, js/world_matter.js COVER_GROUND), over the
 	   lawn's own colour; a little lighter or darker every 60 m */
 	{ vec3 cv = pow( texture2D( uCover, vec2( p.x / 24000.0 + 0.5, 0.5 - p.y / 24000.0 ) ).rgb, vec3( 2.2 ) ) / vec3( 0.098, 0.184, 0.047 );   // (a sampler of our own is not decoded from sRGB as a material's map is)
 	  float hv = sin( p.x * 0.013 + 1.3 ) * sin( p.y * 0.011 + 0.4 ) + 0.5 * sin( p.x * 0.031 - p.y * 0.027 );
 	  return mix( vec3( 1.0 ), cv * ( 1.0 + 0.04 * hv ), smoothstep( 200.0, 320.0, r ) ); }
-	#endif
 	vec2 q = mat2( 0.9, 0.44, -0.44, 0.9 ) * p / vec2( 170.0, 120.0 ), id = floor( q ), f = fract( q );
 	float h = fract( sin( dot( id, vec2( 127.1, 311.7 ) ) ) * 43758.5453 ), h2 = fract( h * 7.13 + 0.31 );
 	vec3 c = h < 0.4 ? vec3( 1.0 ) : h < 0.65 ? vec3( 1.38, 1.2, 0.68 ) : h < 0.85 ? vec3( 0.74, 0.92, 0.66 ) : vec3( 1.18, 0.88, 0.64 );
@@ -988,7 +985,7 @@ vec3 pkHaze( vec3 c, vec3 pp, vec3 eye ) {
     else { U.uTurf = U.uTurfN = { value: flat([128, 128, 255]) }; U.uEarth.value = flat([128, 128, 128]); }
     nz(); if (!U.uMask.value) U.uMask.value = flat([0, 0, 0]);
     LK.patch(m, 'pkturf', sh => {
-      for (const k of ['uParkC', 'uNz', 'uMask', 'uEarth', 'uEarthCol', 'uTurf', 'uTurfN', 'uSunUp', 'uSunVis', 'uCover']) sh.uniforms[k] = U[k]; Object.assign(sh.uniforms, CS);
+      for (const k of ['uParkC', 'uNz', 'uMask', 'uEarth', 'uEarthCol', 'uTurf', 'uTurfN', 'uSunUp', 'uSunVis', 'uCover', 'uCoverOn']) sh.uniforms[k] = U[k]; Object.assign(sh.uniforms, CS);
       sh.vertexShader = PARKC + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>' + PARKV);
       sh.fragmentShader = PARKC + CS_DECL + 'uniform sampler2D uNz; uniform sampler2D uMask; uniform sampler2D uEarth; uniform vec3 uEarthCol; uniform sampler2D uTurf; uniform sampler2D uTurfN; uniform float uSunUp; uniform float uSunVis;\n' + MACRO + sh.fragmentShader
         .replace('#include <map_fragment>', `
@@ -1598,15 +1595,32 @@ void main() {
      built-up ground, from 300 m out; the far trees are placed again by the map, with the streets' trees; the ground beyond takes the map's
      colours. Within 300 m the park is as it was: its own lawn, oaks, pond and hills. */
   function londonPark(F, c, g) {
-    K.london = true;
+    K.london = true; const t0 = performance.now();
     /* the real ground: the park's middle stands on its own level lawn (the Observatory's hill is 45 m above the sea); from 170 m out the
        ground goes over to the lidar's, relative to that, down the escarpment to Greenwich and the river, level on Blackheath */
-    const h0 = londonHeight(0, 0); if (h0 !== null) { DTM = (x, z) => londonHeight(Math.max(-2.97, Math.min(2.97, x / 1000)), Math.max(-2.97, Math.min(2.97, z / 1000))) - h0; if (K.rim) K.rim(); }
-    const extra = []; townscape(F, 11, [0, 0], { hgt: (x, z) => hgt(x, z) - .1, clear: 300, trees: extra, garden: .3 }); K.extraTrees = extra;
-    for (const m of [...(K.farTrees || []), K.farTreesFar, K.blobs, K.hedges]) if (m) { g.remove(m); const i = c.pickables.indexOf(m); if (i >= 0) c.pickables.splice(i, 1); }
-    K.hedges = null; farTrees(g, c);
-    const t = londonGroundTex(); if (t && K.turf) { U.uCover.value = t; K.turf.defines.PK_COVER = ''; K.turf.needsUpdate = true; }
-    F.note = F.note.replace(/Beyond the park the ground[^.]*\./, 'Beyond the park (from 300 m out) the houses, woods and open ground are where the land-cover map puts them (ESA WorldCover 2021, CC BY 4.0), on the real ground (the Environment Agency\'s lidar, 10 m: contains public sector information licensed under the Open Government Licence v3.0), down the hill to the river and level on Blackheath; the houses and trees themselves are typical, not the real ones, and the hills inside the park are invented.');
+    const h0 = londonHeight(0, 0); if (h0 !== null) { DTM = (x, z) => londonHeight(x / 1000, z / 1000) - h0; if (K.rim) K.rim(); }
+    const extra = [], n0 = F.root.children.length; townscape(F, 11, [0, 0], { hgt: (x, z) => hgt(x, z) - .1, clear: 300, trees: extra, garden: .3 }); K.extraTrees = extra;
+    /* the houses and streets take the park's own haze, as its ground and trees do (three.js's fog, linear from the eye, greyed them out a
+       kilometre off while the trees beside them kept their colour) */
+    if (on) for (const o of F.root.children.slice(n0)) if (o.material) { const m = o.material;
+      LK.patch(m, 'pkwpos', sh => { sh.uniforms.uParkC = U.uParkC;
+        sh.vertexShader = 'uniform vec3 uParkC; varying vec3 lkPk;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+	{ vec4 pkw = vec4( transformed, 1.0 );
+	#ifdef USE_INSTANCING
+		pkw = instanceMatrix * pkw;
+	#endif
+		lkPk = ( modelMatrix * pkw ).xyz + uParkC; }`);
+        sh.fragmentShader = 'varying vec3 lkPk;\n' + sh.fragmentShader; });
+      hazeOn(m, 'pkhaze', 'lkPk'); }
+    /* the new trees are made first, then the invented ones go (and their buffers with them): a failure on the way leaves the old ones standing */
+    const old = [...(K.farTrees || []), K.farTreesFar, K.blobs, K.hedges].filter(Boolean), hedges = K.hedges;
+    K.hedges = null; try { farTrees(g, c); } catch (e) { K.hedges = hedges; throw e; }
+    const keep = new Set(); for (const m of [...(K.farTrees || []), K.farTreesFar, K.blobs].filter(Boolean)) { keep.add(m); m.traverse(o => { if (o.geometry) keep.add(o.geometry); }); }
+    for (const m of old) if (!keep.has(m)) { g.remove(m); const i = c.pickables.indexOf(m); if (i >= 0) c.pickables.splice(i, 1);
+      m.traverse(o => { if (o.isInstancedMesh && o.dispose) o.dispose(); if (o.geometry && !keep.has(o.geometry)) o.geometry.dispose(); }); }
+    K.londonMs = Math.round(performance.now() - t0);   // (how long the dressing took on the main thread: the load profile reads it)
+    const t = londonGroundTex(); if (t && K.turf) { U.uCover.value = t; U.uCoverOn.value = 1; }
+    F.note = F.note.replace(/Beyond the park the ground[^.]*\./, 'Beyond the park (from 300 m out) the houses, woods and open ground are where the land-cover map puts them (ESA WorldCover 2021, CC BY 4.0), on the real ground (the Environment Agency\'s lidar, 10 m apart within 3 km and 80 m out to 12 km: contains public sector information licensed under the Open Government Licence v3.0), down the hill to the river and level on Blackheath. The houses and trees themselves are typical, not the real ones, laid out in invented streets. Within about 300 m of you the ground is the park\'s own invented lawn and hills on level ground, not its real slope: the real hill falls about 35 m to the river, most of it 100 to 300 m north of the Observatory, and that fall is squeezed into the ring where the two meet.');
   }
   K.londonPark = londonPark;
   /* ---------- 5. the park frame: hooks set up once, and its step ---------- */
@@ -1857,7 +1871,7 @@ function earthCanvases() {
   g.save(); pathPolys(g, WATER, W, H); g.fillStyle = '#1d5a8c'; g.fill(); g.restore();
   g.save(); pathPolys(g, ICE, W, H); g.fillStyle = '#eef4fa'; g.fill(); g.restore();
   g.fillStyle = 'rgba(235,243,250,.92)'; g.beginPath(); g.moveTo(0, 0); for (let x = 0; x <= W; x += 16) g.lineTo(x, (90 - 79 - Math.sin(x * .013) * 2 - Math.sin(x * .041) * 1.2) / 180 * H); g.lineTo(W, 0); g.fill();
-  const mW = W / 4, mH = H / 4, mask = document.createElement('canvas'); mask.width = mW; mask.height = mH; const m = mask.getContext('2d');
+  const mW = W / 4, mH = H / 4, mask = document.createElement('canvas'); mask.width = mW; mask.height = mH; const m = mask.getContext('2d', { willReadFrequently: true });
   m.fillStyle = '#000'; m.fillRect(0, 0, mW, mH); pathPolys(m, LAND, mW, mH); m.fillStyle = '#f00'; m.fill(); pathPolys(m, WATER, mW, mH); m.fillStyle = '#000'; m.fill(); pathPolys(m, ICE, mW, mH); m.fillStyle = '#0f0'; m.fill(); m.fillRect(0, 0, mW, (11 / 180) * mH);
   const rough = document.createElement('canvas'); rough.width = mW; rough.height = mH; const rg = rough.getContext('2d');
   rg.fillStyle = '#6e6e6e'; rg.fillRect(0, 0, mW, mH); pathPolys(rg, LAND, mW, mH); rg.fillStyle = '#e6e6e6'; rg.fill(); pathPolys(rg, WATER, mW, mH); rg.fillStyle = '#6e6e6e'; rg.fill();

@@ -62,6 +62,19 @@ The frontier list (`data/knowledge/frontier.json`) has 33 entries, re-dated wher
 - **Greenwich Park stands in London.** Beyond its own 300 m (its lawn, oaks, pond and hills) the park is surrounded by what the land-cover map has there: the real park's woods, the open heath of Blackheath to the south, streets of houses round both, the Thames and the Isle of Dogs beyond, on the real ground from 170 m out (the Environment Agency's lidar, 10 m): the park's hill stands 45 m above the river, the escarpment falls to Greenwich, Blackheath is level with it. It was ringed by invented fields, hedgerows, woods and ridges.
 - **Every landscape's ground** lost a 4-m colour ripple that drew mown stripes across it, and a hover no longer lights a 120-m square of it.
 
+### Fourth round: loading and London's streets (29 Nov 2026)
+
+- **The first picture comes in about half the time.** On a 25 Mbit/s connection, measured in a test browser: the park appears after 4.5 s, where it took 8.4 s, and its London surroundings are ready after 16 s, where they took 37 s; the first minute fetches 21 MB, where it fetched 39 MB.
+  - **Pictures are fetched for what is seen.** The start builds every scene from the universe down to the park, and each asked for its pictures (the planets' maps, the Moon's, the Milky Way's): 10 MB before the park's own. A picture asked for by a scene not yet drawn is now fetched when that scene is first drawn, and the rest follow in the background once the start is quiet, nearest scenes first (not when the browser asks to save data; `?defer=0` turns it off). A flight fetches the pictures of where it is going as it sets off; a picture held in a shared cache is fetched as soon as a frame that is seen asks for it. The 3.5-MB star catalogue waits for the stars' scene in the same way.
+  - **The start's data is asked for all at once.** The steps of the start each waited for their data before the next asked for its own: nine waits in a row. All of it is now asked for at the outset.
+  - **Pictures read back into the program are kept in memory** (`willReadFrequently`): reading a map's pixels back from the graphics card stalled the page for seconds in some browsers.
+  - **The park's ground no longer recompiles** when London's map arrives (a switch in place of a compile-time define), and the wide land-cover map is fetched only when the region above London is first seen.
+- **London's streets are laid out by district.** Squares of 520 m on a grid fixed to the park, each with its own street direction, so the streets turn from one district to the next, and the park's surroundings and a landscape landed in anywhere build the same houses where they overlap (they did not: a landing near the park swapped one street plan for another). A house stands wholly in its district, and is shaded by where it stands, so every frame draws it alike.
+- **London's ground is real out to 12 km.** A second lidar map (80 m apart, 140 KB) carries the park's ground past 3 km, where the edge of the first map was smeared outwards, and London landscapes now stand on the real ground too, not a plain; their houses and streets follow the ground's own mesh (they sank into it on one slope and floated over the next). A landscape reached straight from an address before London's maps have come is built again once they have.
+- **A London landscape draws 640,000 triangles, not 4.7 million.** Trees beyond 350 m are coarser, without trunks and without shadows of their own, and there are at most 14,000 of them in the woods.
+- **The park's houses take the park's own haze**, as its ground and trees do; three.js's fog greyed them out a kilometre off.
+- The invented trees round the park are freed when the real ones replace them (they stayed in memory), and the replacement is made before the old ones go.
+
 ## 2. Why these features, and what the evidence says
 
 Ordered by learning gained per hour of work. Effect sizes are from meta-analyses unless marked.
@@ -123,8 +136,9 @@ See [DESKTOP.md](DESKTOP.md): first a module bootstrap and the move from three.j
 - **The dog in the park** is still a pale, blobby stand-in. A better model needs a choice of source (a licensed scan, or one made for the site): rollout step 16 of DESIGN.md.
 - **The brain's white matter is drawn, not measured.** The man's brain data has the cortex's folds but nothing inside them; the white matter is a smooth solid under the folds (the note says so). The woman's data has real white-matter parts, not yet used in her brain view.
 - **Neighbours of a chip part are copies of it**, not the real rest of the die; the notes say so.
-- **The park's middle is invented.** Within 170 to 300 m of you the lawn, its hills, pond and oaks are an invented layout on level ground, not the real park's slopes, paths and avenues (Blackheath Avenue, the Observatory). The London landscapes away from the park are still flat; the lidar covers 3 km round it.
-- **London's buildings are typical, not real.** The real streets and buildings (OpenStreetMap, ODbL) and the ground's real height (the Environment Agency's lidar, OGL) would be the next step.
+- **The park's middle is invented.** Within 170 to 300 m of you the lawn, its hills, pond and oaks are an invented layout on level ground, not the real park's slopes, paths and avenues (Blackheath Avenue, the Observatory). The real fall from the Observatory to the river is squeezed into the ring (170 to 330 m) where the invented middle meets the lidar. The lidar covers 12 km round it (10 m within 3 km, 80 m beyond).
+- **London's buildings are typical, not real.** The real streets and buildings (OpenStreetMap, ODbL), baked into one compact file for a few kilometres round the park, would be the next step. Street trees and woods away from the park are faceted crowns, not the park's leafy boards.
+- **The start still fetches every topic card** (3.8 MB of JSON in data/nodes, about a quarter of that compressed) before the first picture; they could come after it.
 - **The haze at the horizon of a landscape on Earth** is a darker blue than the sky above it, so it reads as a band of sea.
 - **The generic grass and forest landscapes** (away from London) are flat colour and cone trees.
 

@@ -39,11 +39,12 @@ const TEX = {};
 const TEXCB = {};
 function tex(name, cb) { // every caller's callback fires, also when the texture is already requested or loaded
   if (!TEX[name]) { TEXCB[name] = []; TEX[name] = texLoader.load('assets/textures/' + name, t => { TEXCB[name].splice(0).forEach(f => f(t)); TEXCB[name] = null; }); TEX[name].anisotropy = 8; }
+  else DEFER.claim('assets/textures/' + name);   // (already asked for, maybe by a frame not yet seen: this caller may need it now)
   if (cb) { if (TEXCB[name]) TEXCB[name].push(cb); else cb(TEX[name]); }
   return TEX[name];
 }
 const DATA = {};
-function getJSON(path) { return DATA[path] || (DATA[path] = fetch(path).then(r => r.json()).catch(e => { delete DATA[path]; throw e; })); } // a failed fetch is not cached
+function getJSON(path) { const p = DATA[path] || (DATA[path] = fetch(path).then(r => r.json()).catch(e => { delete DATA[path]; throw e; })), F = DEFER.frame(); return F ? DEFER.bind(p, F) : p; } // a failed fetch is not cached; a fetch for an unseen frame's build keeps that frame as the owner of the pictures its callbacks ask for (DEFER, js/engine.js)
 // orientation helpers (J2000)
 const EPS = 23.4392911 * Math.PI / 180;
 const eq3 = (x, y, z) => new V3(x, z, -y);                    // equatorial xyz → three (Y = north)

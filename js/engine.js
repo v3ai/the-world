@@ -193,6 +193,59 @@ addEventListener('resize', resize);
 const FT = {};           // frame type registry: FT[type] = { build(F, opts) }
 const compileQ = [];     // frames built since the last tick: their shaders are compiled before they are first seen (compileStep)
 let building = null;     // frame currently being built (for seg/actBtn/labels)
+/* LOADING ONLY WHAT IS SEEN. At start every frame from the universe down to the park is built, and each asked for its pictures: 38 MB, the
+   park's own surroundings waiting a minute behind the planets' maps on an ordinary connection. A picture asked for while a frame that has
+   never been drawn is being built is now fetched when that frame is first drawn; once the start is up and quiet, the rest are fetched in
+   the background, nearest frames first (not when the browser asks to save data). The caller gets its texture at once and its callback as
+   before; until the picture comes the texture is empty, which only an unseen frame ever shows.
+   A picture kept in a shared cache (tex(), the space look's maps, the park's) can be handed on to another frame: the cache then claims it
+   (DEFER.claim(url)), and it is fetched now, or when that frame is drawn, whichever is first. A frame let go before it was drawn fetches its
+   pictures then (a cache may still hold them), and when the background fetch is done every picture still waiting is fetched. */
+const DEFER = (() => {
+  const D = { on: !/[?&]defer=0/.test(location.search), pending: 0, started: false, owner: null, jobs: new Map() };
+  const load0 = THREE.TextureLoader.prototype.load;
+  THREE.TextureLoader.prototype.load = function (url, onLoad, onProgress, onError) {
+    const F = building || D.owner;
+    if (!D.on || !F || F._drawnOnce) return load0.call(this, url, onLoad, onProgress, onError);
+    const t = new THREE.Texture(), self = this; let done = false;
+    const go = () => { if (done) return; done = true; if (D.jobs.get(url) === go) D.jobs.delete(url);
+      D.pending++; load0.call(self, url, s => { D.pending--; t.image = s.image; t.format = s.format; t.needsUpdate = true; if (onLoad) onLoad(t); }, onProgress, e => { D.pending--; if (onError) onError(e); }); };
+    go.tex = true; D.jobs.set(url, go); (F._deferQ || (F._deferQ = [])).push(go);
+    return t;
+  };
+  D.claim = url => { const go = D.jobs.get(url); if (!go) return; const F = D.frame(); if (F) (F._deferQ || (F._deferQ = [])).push(go); else go(); };
+  D.release = F => { if (F._deferQ) F._deferQ.splice(0).forEach(go => { if (go.tex) go(); }); };   // (a frame let go unseen: its pictures, not its other work)
+  /* a frame's build often goes on after its data comes (getJSON(...).then(...)): the callbacks of a fetch made while an unseen frame was
+     being built run with that frame as the owner of the pictures they ask for (D.owner; `building` itself is left alone) */
+  D.bind = (p, F) => {
+    const run = f => f && (v => { const o = D.owner; D.owner = F; try { return f(v); } finally { D.owner = o; } });
+    const w = q => ({ then: (a, b) => w(q.then(run(a), run(b))), catch: b => w(q.catch(run(b))), finally: c => w(q.finally(c)) });
+    return w(p);
+  };
+  D.frame = () => { const F = building || D.owner; return D.on && F && !F._drawnOnce ? F : null; };
+  /* work for a frame that is only worth doing once it is seen (the 3.5-MB star catalogue): now if it has been drawn, else then */
+  D.when = (F, fn) => { if (!D.on || !F || F._drawnOnce) return fn(); (F._deferQ || (F._deferQ = [])).push(fn); };
+  const flush = f => { if (f && f._deferQ && f._deferQ.length) f._deferQ.splice(0).forEach(go => go()); };
+  D.toward = F => { const up = new Set(); for (let f = cam.A; f; f = f.parent) up.add(f); for (let f = F; f; f = f.parent) { flush(f); if (up.has(f)) break; } for (let f = cam.A; f && !(F === f); f = f.parent) { flush(f); if (f === F) break; } };
+  D.flushDrawn = list => { for (const f of list) if (f._deferQ && f._deferQ.length) flush(f); };
+  /* the background fetch: once the first scene has been drawn, after a quiet spell, one frame's pictures at a time, nearest first, each
+     step when the browser is idle */
+  const later = (fn, ms) => setTimeout(() => window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 2000 }) : fn(), ms);
+  D.idle = () => {
+    if (D.started || !D.on) return; D.started = true;
+    const save = navigator.connection && navigator.connection.saveData; if (save) return;
+    const step = () => {
+      if (D.pending > 0) return later(step, 400);
+      const all = []; const walk = f => { if (f._deferQ && f._deferQ.length) all.push(f); f.children.forEach(walk); }; if (typeof ROOT !== 'undefined' && ROOT) walk(ROOT);
+      if (!all.length) { D.on = false; [...D.jobs.values()].forEach(go => go()); return; }   // (all fetched, and any picture of a frame outside the tree: from now on a picture is fetched when it is asked for, as before)
+      const here = typeof cam !== 'undefined' && cam.A ? Math.log10(cam.A.unit * cam.A.radius) : 0;
+      all.sort((a, b) => Math.abs(Math.log10(a.unit * a.radius) - here) - Math.abs(Math.log10(b.unit * b.radius) - here));
+      flush(all[0]); later(step, 300);
+    };
+    later(step, 4000);
+  };
+  return D;
+})();
 const _cc = new THREE.Vector3();
 class Frame {
   constructor(o) {
@@ -241,7 +294,7 @@ class Frame {
     (this.labels || []).forEach(l => l.el.remove()); (this.uiEls || []).forEach(e => e.remove());
     if (this.onDispose) this.onDispose();
     if (this.root.parent) this.root.parent.remove(this.root); mergedSet.delete(this); this._merged = false; // it may be sitting in its parent's scene
-    this.built = false; this.scene = null; this.root = null; this._drawnOnce = false; this._pkB = null;
+    this.built = false; this.scene = null; this.root = null; this._drawnOnce = false; this._pkB = null; if (this._deferQ) DEFER.release(this); this._deferQ = null;
     this.pickables = []; this.labels = []; this.uiEls = []; this.mats = null; this.update = null; this._lt = null; this._ltN = -1;
   }
 }
@@ -617,6 +670,7 @@ function renderFramesTight(r) {
   for (const f of mergedSet) if (!f._culled && f.parent._drawnOnce) f._drawnOnce = true;
 }
 function renderFrames(r) {
+  DEFER.flushDrawn(drawn); if (mergedSet.size) DEFER.flushDrawn(mergedSet); if (!DEFER.started && drawn.length) DEFER.idle();
   if (DEPTH === 'tight') return renderFramesTight(r);
   r.setClearColor(0x000000, 1); r.clear(true, true, true);
   drawn.forEach((f, i) => {
@@ -1034,6 +1088,7 @@ function orthoUp() { cam.dir.normalize(); cam.up.sub(cam.dir.clone().multiplySca
 /* dir (optional): the direction to look from on arrival, from the target to the camera, in the frame's coordinates (a ruler stop that must show a plane from
    above: the planets' orbits were seen edge-on, as crossing lines, when the camera happened to arrive in their plane). The view turns as it flies. */
 function flyTo(frame, pointLocal, Dgoal, then, dir) {
+  if (DEFER.on && frame) DEFER.toward(frame);   // (the pictures of where the flight ends, and of the scenes it passes through, as it sets off)
   if (typeof navFlyHook === 'function') navFlyHook(); // remember where we were, for Back
   zoom.pending = 0; zoom.pivot = null; anchored.length = 0; camHold = null; ztDrop('flight');
   chainOf(frame).reverse().forEach(f => { f.ensure(); if (f.place) f.place(); }); // the whole path must exist and be in position

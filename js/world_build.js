@@ -2,6 +2,15 @@
 /* ================= ASSEMBLE THE WORLD ================= */
 const MPC = 3.0856775814913673e22, KPC = 3.0856775814913673e19, PC = 3.0856775814913673e16, AU = 1.495978707e11;
 async function buildWorld() {
+  /* the data the start waits for, asked for all at once: each loader keeps its promise, so the steps below (and the world's extensions,
+     run one after another) find it on its way or already come, instead of each fetch waiting for the one before (a chain of nine on a
+     slow connection, five seconds before the first picture) */
+  const pre = f => { try { const p = f(); if (p && p.catch) p.catch(() => { }); } catch (e) { } };
+  pre(() => loadAnatomyIndex()); pre(() => loadAnatomyIndex('data/anatomy_f/')); pre(() => loadNodes());
+  if (typeof thLoadIndex === 'function') pre(() => thLoadIndex().then(ix => (ix.things || []).forEach(e => pre(() => thLoadDef(e.id)))));
+  if (typeof CELLS !== 'undefined') pre(() => CELLS.load());
+  if (typeof DESCENT !== 'undefined') pre(() => DESCENT.load());
+  if (typeof PX !== 'undefined' && PX.load) pre(() => PX.load());
   const [solar, elements] = await Promise.all([getJSON('data/solar.json'), getJSON('data/elements.json').catch(() => [])]);
   SOLAR = solar;
   const catMap = { 'noble gas': 'noble', 'alkali metal': 'alkali', 'alkaline earth metal': 'alkaline', 'metalloid': 'metalloid', 'halogen': 'halogen', 'transition metal': 'transition', 'post-transition metal': 'post', 'nonmetal': 'nonmetal' };
