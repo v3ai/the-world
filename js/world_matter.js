@@ -1454,6 +1454,7 @@ const MICRO = {
   cloudtops: { title: 'Cloud tops of a gas giant', blurb: 'Inside a giant planet\'s upper atmosphere, about 1 mm across: the gas is mostly hydrogen and helium. The cloud particles and haze that colour the planet are not drawn here.', air: 'giant', child: 'gas' },
   rock: { title: 'Rock surface', blurb: 'Granite-like rock: interlocking crystals of quartz, feldspar and mica.', ground: ['#a9a39b', '#8f8a84', '#c8c2b8', '#5f5b57', '#e6dfd2'], cells: 40, crystal: 'quartz' },
   basalt: { title: 'Basalt', blurb: 'Basalt is a dark volcanic rock made of tiny crystals (mostly pyroxene and feldspar). Landers on Venus measured rock compositions similar to basalts, and radar maps show lava plains across most of the planet.', ground: ['#4f4a44', '#5d5750', '#3f3b37', '#6b645b'], cells: 40, crystal: 'forsterite' },
+  brick: { title: 'Brick', blurb: 'A brick, about 1 mm across: clay and sand fired at about 1000 °C. Grains of quartz sand sit in a body of fused clay, part glass, coloured red by iron oxide (London\'s yellow stock bricks have chalk in the clay), with pores between.', ground: ['#9a5a40', '#8a4e37', '#a8674a', '#b98a5e'], grains: ['#e0d3bd', '#cdb89a', '#b06a48', '#7c3a21'], n: 180, crystal: 'quartz' },
   metal: { title: 'Metal surface', blurb: 'Polished iron under a microscope shows grains — each a single crystal of atoms in a cubic lattice.', ground: ['#9aa3ad', '#8c96a1', '#a7b0b9'], cells: 26, crystal: 'iron_bcc' },
 };
 /* over (optional): {title, blurb, crystal, material} from the materials table: the same picture standing for another material of the same kind (aluminium grains drawn
@@ -1558,6 +1559,7 @@ const BIOME = {
   desert: { g: ['#d9b77f', '#e3c48e', '#cfa86c'], dunes: true, sky: 1, micro: 'sand', h: 30 },
   ice: { g: ['#eef6fb', '#dfeef8', '#f7fbff'], sky: 1, micro: 'ice', h: 20 },
   rock: { g: ['#8f8a84', '#a19a90', '#7b746c'], sky: 1, micro: 'rock', h: 120 },
+  city: { g: ['#4a5a35', '#4d5c37', '#485834'], city: true, sky: 1, micro: 'soil', h: 0 },   // streets of houses: the ground between them is gardens (the streets are drawn on it)
   ocean: { water: true, sky: 1, micro: 'ocean' },
   moonrock: { g: ['#7d7d7d', '#8c8c8c', '#6c6c6c'], craters: true, sky: 0, micro: 'regolith', h: 15 },
   icemoon: { g: ['#c9d3dc', '#dbe3ea', '#b4c0cb'], craters: true, sky: 0, micro: 'ice', h: 15 },   // an airless icy body (the colours are illustrative)
@@ -1577,6 +1579,118 @@ function skyDome(F, kind, R) {
   }));
   F.add(m); return m;
 }
+/* A typical London townscape, for built-up ground (the region's land cover says where): parallel streets 66 m apart, each lined both sides
+   by terraces of two- or three-storey houses (5 to 6 m a house, 9 m deep, set 3 m back from an 11-m street), back gardens of about 15 m
+   between the rows, a cross street every 150 to 200 m, a block of flats here and there, plane trees along some streets and trees in the
+   gardens. Generic, not the buildings at this spot: the note says so. Streets cross where you land. */
+function townscape(F, seed, L) {
+  /* L: where this landscape is, in km east and south of Greenwich Park: then the land cover decides what stands where. Houses (and their
+     streets) where the ground is built up, or is tree crowns among buildings (a leafy street); open ground (grass, heath, fields, water)
+     stays open; woods where it is trees with almost nothing built round. Without L (or beyond the map), houses everywhere. */
+  const cov = L ? (x, z) => londonCover(L[0] + x / 1000, L[1] + z / 1000) : () => 50, bf = {};
+  const built = (x, z) => { if (!L) return 1; const i = Math.round(x / 50), j = Math.round(z / 50), key = i + ',' + j;
+    if (bf[key] === undefined) { let n = 0, t = 0; for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) { const c = cov((i + a) * 50, (j + b) * 50); if (c) { t++; if (c === 50) n++; } } bf[key] = t ? n / t : 1; }
+    return bf[key]; };
+  const houseOK = (x, z) => { const c = cov(x, z); return (c === 50 || c === 10 || !c) && built(x, z) >= .15; };
+  const r = rng(seed * 13 + 5), a0 = r() * Math.PI, ca = Math.cos(a0), sa = Math.sin(a0), RAD = 1500, SP = 66, m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromAxisAngle(new V3(0, 1, 0), -a0), col = new THREE.Color();
+  const W = (u, v) => [u * ca - v * sa, u * sa + v * ca], drop = (x, z) => -(x * x + z * z) / 12742000;   // street coordinates (u along, v across) to the frame's
+  const roofG = (() => { const P = [-.5, 0, .5, .5, 0, .5, .5, .4, 0, -.5, 0, .5, .5, .4, 0, -.5, .4, 0, .5, 0, -.5, -.5, 0, -.5, -.5, .4, 0, .5, 0, -.5, -.5, .4, 0, .5, .4, 0, -.5, 0, -.5, -.5, 0, .5, -.5, .4, 0, .5, 0, .5, .5, 0, -.5, .5, .4, 0];
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.computeVertexNormals(); return g; })();   // a gable roof, ridge along the street, rising 0.4 of its scale
+  /* albedos in linear light (about what a spectrometer gives): yellow London stock and red brick, white and cream render, pebbledash;
+     slate, concrete tile and clay tile roofs; concrete and brick flats */
+  const WALL = [[.30, .25, .18], [.24, .20, .15], [.27, .22, .16], [.28, .16, .11], [.23, .13, .09], [.62, .60, .55], [.55, .50, .40], [.38, .37, .34]], ROOF = [[.13, .13, .14], [.15, .15, .16], [.20, .19, .18], [.30, .15, .09], [.26, .13, .08]], FLAT = [[.35, .34, .31], [.42, .40, .36], [.28, .17, .12]];
+  const walls = [], roofs = [], trees = [], roads = [];
+  const xs = []; for (let u = -RAD - 200, k = 0; u < RAD + 200; k++) { xs.push(u); u += 150 + r() * 50; }   // the cross streets (one at 0, where you stand)
+  const x0 = xs.reduce((b, u) => Math.abs(u) < Math.abs(b) ? u : b, 1e9); for (let i = 0; i < xs.length; i++) xs[i] -= x0;
+  for (let k = -Math.ceil(RAD / SP); k <= Math.ceil(RAD / SP); k++) {
+    const v0 = k * SP; roads.push([-RAD, v0, RAD, v0, 11]);
+    const planes = r() < .4;   // an avenue of plane trees
+    for (let s = -1; s <= 1; s += 2) {
+      const vf = v0 + s * 8.5;   // the front of the houses: half the street, the pavement and a front garden
+      for (let b = 0; b + 1 < xs.length; b++) {
+        let u = xs[b] + 6, uEnd = xs[b + 1] - 6; if (uEnd - u < 20) continue;
+        const mid = W((u + uEnd) / 2, vf + s * 5); if (Math.hypot(mid[0], mid[1]) > RAD) continue;
+        if (r() < .06) {   // a block of flats: one slab, five to ten storeys, a flat roof
+          const h = 15 + r() * 15, d = 12 + r() * 4, len = Math.min(uEnd - u, 40 + r() * 50), c = W(u + len / 2, vf + s * d / 2);
+          if (!houseOK(c[0], c[1])) continue;
+          walls.push([c[0], c[1], len, h, d, FLAT[Math.floor(r() * FLAT.length)]]); continue;
+        }
+        while (u < uEnd - 8) {
+          const n = 2 + Math.floor(r() * 7), w = 4.8 + r() * 1.4, len = Math.min(n * w, uEnd - u), h = r() < .18 ? 9 + r() * 1.5 : 5.6 + r() * 1.8, d = 8.5 + r() * 2;
+          const c = W(u + len / 2, vf + s * d / 2), wc = WALL[Math.floor(r() * WALL.length)];
+          if (!houseOK(c[0], c[1])) { u += len; continue; }
+          walls.push([c[0], c[1], len, h, d, wc]); roofs.push([c[0], c[1], len, h, d, ROOF[Math.floor(r() * ROOF.length)]]);
+          for (let t = 0; t < len / 9; t++) if (r() < .75) { const tg = W(u + r() * len, vf + s * (d + 4 + r() * 11)); trees.push([tg[0], tg[1], 2 + r() * 3.5, 4 + r() * 9]); }   // trees in the back gardens (London is about a fifth tree canopy)
+          u += len + (r() < .15 ? 1.5 + r() * 3 : 0);
+        }
+        if (planes) for (let t = xs[b] + 12; t < xs[b + 1] - 10; t += 11 + r() * 3) { const p = W(t, v0 + s * 4.6); if (houseOK(p[0], p[1])) trees.push([p[0], p[1], 3.2 + r() * 1.6, 8 + r() * 5]); }
+      }
+    }
+  }
+  for (const u of xs) roads.push([u, -RAD, u, RAD, 10, 1]);
+  /* woods and park trees where the map has tree crowns and little is built: one tree every 13 m or so, out to 1.2 km (further off the
+     ground's own colour and the haze stand for them); among buildings, a share of the tree pixels are extra street and garden trees */
+  if (L) for (let gx = -1200; gx <= 1200; gx += 13) for (let gz = -1200; gz <= 1200; gz += 13) {
+    const x = gx + (r() - .5) * 10, z = gz + (r() - .5) * 10; if (x * x + z * z > 1.44e6 || trees.length > 22000 || cov(x, z) !== 10) continue;
+    const b = built(x, z); if (b < .15) trees.push([x, z, 3 + r() * 3.5, 9 + r() * 12]); else if (r() < .3) trees.push([x, z, 2.5 + r() * 3, 6 + r() * 8]);
+  }
+  const inst = (geo, list, mat, fn) => { const im = new THREE.InstancedMesh(geo, mat, list.length); list.forEach((e, i) => { fn(e); im.setMatrixAt(i, m4); }); im.castShadow = im.receiveShadow = true; F.add(im); return im; };
+  const wm = smat(0xffffff, { roughness: .9 }), rm = smat(0xffffff, { roughness: .8 });
+  /* the fronts and backs: sash windows (white frames, dark glass), a front door, measured in metres on each wall (a terrace of n houses has
+     n bays of 5.4 m: a door and a window below, two windows above; flats a window every 3.3 m on every floor, 2.9 m a storey). The side
+     walls are blank, as a terrace's end walls mostly are. */
+  wm.onBeforeCompile = sh => {
+    sh.vertexShader = 'varying vec3 fcP; varying vec3 fcN; varying vec3 fcS;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+	#ifdef USE_INSTANCING
+		fcS = vec3( length( instanceMatrix[0].xyz ), length( instanceMatrix[1].xyz ), length( instanceMatrix[2].xyz ) );
+	#else
+		fcS = vec3( 1.0 );
+	#endif
+	fcP = position * fcS; fcN = normal;`);
+    sh.fragmentShader = 'varying vec3 fcP; varying vec3 fcN; varying vec3 fcS;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+	float fcGl = 0.0;
+	if ( abs( fcN.z ) > 0.5 && fcP.y > 0.05 ) {
+		float flats = step( 12.0, fcS.y ), bay = mix( 5.4, 3.3, flats ), st = 2.9;
+		float bi = floor( ( fcP.x + fcS.x * 0.5 ) / bay ), bx = ( fcP.x + fcS.x * 0.5 ) - bi * bay, fl = floor( fcP.y / st ), fy = fcP.y - fl * st;
+		float hb = fract( sin( bi * 12.9898 + fcS.x * 3.1 + fcS.y ) * 43758.5453 );
+		float room = step( fl * st + 2.4, fcS.y - 0.3 ) * step( bi * bay + bay - 0.3, fcS.x );
+		vec4 w1 = flats > 0.5 ? vec4( 0.6, 2.7, 0.9, 2.3 ) : vec4( 0.6, 2.0, fl < 0.5 ? 0.8 : 0.95, 2.35 ), w2 = flats > 0.5 ? vec4( -1.0 ) : fl < 0.5 ? vec4( 3.5, 4.5, 0.0, 2.2 ) : vec4( 3.3, 4.6, 0.95, 2.35 );
+		#define FC_IN( b, e ) ( step( b.x + e, bx ) * step( bx, b.y - e ) * step( b.z + e, fy ) * step( fy, b.w - e ) )
+		float o1 = FC_IN( w1, 0.0 ), g1 = FC_IN( w1, 0.09 ), o2 = FC_IN( w2, 0.0 ), g2 = FC_IN( w2, 0.09 ), door = ( flats < 0.5 && fl < 0.5 ) ? 1.0 : 0.0;
+		vec3 dc = hb < 0.25 ? vec3( 0.02, 0.04, 0.09 ) : hb < 0.5 ? vec3( 0.12, 0.02, 0.02 ) : hb < 0.75 ? vec3( 0.02, 0.06, 0.03 ) : vec3( 0.015 );
+		float frame = room * clamp( o1 - g1 + ( o2 - g2 ) * ( 1.0 - door ), 0.0, 1.0 ), glass = room * clamp( g1 + g2 * ( 1.0 - door ), 0.0, 1.0 ), dr = room * g2 * door;
+		diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.6, 0.6, 0.57 ), frame );
+		diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.02, 0.025, 0.03 ), glass );
+		diffuseColor.rgb = mix( diffuseColor.rgb, dc, dr ); fcGl = glass;
+	}`).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n\troughnessFactor = mix( roughnessFactor, 0.12, fcGl );');
+  };
+  wm.customProgramCacheKey = () => 'townfacade';
+  const wi = inst(new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0), walls, wm, ([x, z, l, h, d]) => m4.compose(new V3(x, drop(x, z), z), q, new V3(l, h, d)));
+  const lin = c => LOOK.on ? c : c.convertLinearToSRGB();   // an instance's colour is used as it is: linear light under the look; the plain look's colours are sRGB
+  walls.forEach((e, i) => wi.setColorAt(i, lin(col.setRGB(...e[5]).multiplyScalar(.9 + .2 * ((i * 7919) % 13) / 13))));
+  const ri = inst(roofG, roofs, rm, ([x, z, l, h, d]) => m4.compose(new V3(x, drop(x, z) + h, z), q, new V3(l, 7, d)));
+  roofs.forEach((e, i) => ri.setColorAt(i, lin(col.setRGB(...e[5]))));
+  F.pick(wi, 'building', 2); F.pick(ri, 'building', 2);
+  wi.userData.info = ri.userData.info = { title: 'Houses', tag: 'A typical London street (illustrative)', body: '<p>Most of London\'s houses are terraces: rows of two- or three-storey houses sharing side walls, built from the 1840s to the 1930s of brick (yellow London stock or red), many rendered white, with slate or clay-tile roofs and long back gardens. These are a typical pattern, not the real buildings here.</p>', note: 'Illustrative: not the real streets or buildings at this spot.' };
+  wi.userData.madeOf = ri.userData.madeOf = 'brick';
+  // the trees: a round crown on a trunk
+  const crown = inst(new THREE.IcosahedronGeometry(1, 1), trees, smat(0xffffff, { roughness: .95, flatShading: true }), ([x, z, rr, h]) => m4.compose(new V3(x, drop(x, z) + h - rr * .7, z), q, new V3(rr, rr * .9, rr)));
+  trees.forEach((e, i) => crown.setColorAt(i, lin(col.setRGB(.06 + .025 * ((i * 31) % 7) / 7, .11 + .035 * ((i * 17) % 5) / 5, .04))));   // a broadleaf canopy, linear
+  const trunk = inst(new THREE.CylinderGeometry(.18, .26, 1, 5).translate(0, .5, 0), trees, smat(0x4a3b2e, { roughness: 1 }), ([x, z, rr, h]) => m4.compose(new V3(x, drop(x, z), z), q, new V3(1, h - rr * 1.2, 1)));
+  F.pick(crown, 'tree', 2); crown.userData.madeOf = 'leaf';
+  // the streets: tarmac, following the curve of the ground in 50-m steps
+  const pos = [], idx = [];
+  for (const [ua, va, ub, vb, wd] of roads) {
+    const Lr = Math.hypot(ub - ua, vb - va), du = (ub - ua) / Lr, dv = (vb - va) / Lr, n = Math.ceil(Lr / 50), o = pos.length / 3;
+    for (let i = 0; i <= n; i++) for (const s of [-1, 1]) { const u = ua + du * Lr * i / n - dv * s * wd / 2, v = va + dv * Lr * i / n + du * s * wd / 2, p = W(u, v); pos.push(p[0], drop(p[0], p[1]) + .06, p[1]); }
+    for (let i = 0; i < n; i++) { const m = W(ua + du * Lr * (i + .5) / n, va + dv * Lr * (i + .5) / n); if (!houseOK(m[0], m[1])) continue; const A = o + i * 2; idx.push(A, A + 1, A + 2, A + 1, A + 3, A + 2); }   // a street runs where the houses are
+  }
+  const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); rg.setIndex(idx); rg.computeVertexNormals();
+  const tri = idx.slice(0, 3).map(i => new V3().fromArray(pos, i * 3));
+  if (tri.length === 3 && new V3().subVectors(tri[1], tri[0]).cross(new V3().subVectors(tri[2], tri[0])).y < 0) { for (let i = 0; i < idx.length; i += 3) { const t = idx[i + 1]; idx[i + 1] = idx[i + 2]; idx[i + 2] = t; } rg.setIndex(idx); rg.computeVertexNormals(); }
+  const road = new THREE.Mesh(rg, smat(0x3f4042, { roughness: .92, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); road.receiveShadow = true; F.add(road); F.pick(road, 'road', 1);
+  road.userData.info = { title: 'A street', tag: 'Tarmac (illustrative)', body: '<p>A road surface of asphalt: crushed stone and sand held together by bitumen, a tar-like residue of crude oil.</p>' }; road.userData.madeOf = 'rock';
+}
 function landscapeFrame(biome, pos, quat, body) { return new Frame({ landOn: true, fineD: 4, fineNext: biome === 'cloudtops' ? 'the gas itself' : biome === 'ocean' ? 'a drop of the water' : 'a close-up of what the ground is made of', type: 'landscape', name: biome === 'cloudtops' ? `${body} cloud tops (no solid surface)` : body ? `${body} surface` : 'Landscape', unit: 1, radius: 4000, r0: 2e-4, r1: 4e4, spawnD: .02, up: new V3(0, 1, 0), maxPolar: Math.PI / 2 - .02, pos: pos.clone(), quat: quat || new THREE.Quaternion(), opts: { biome, body } }); }
 FT.landscape = {
   build(F, o) {
@@ -1592,7 +1706,7 @@ FT.landscape = {
         if (B.craters) [[300, 200, 120], [-800, 400, 300], [100, -900, 200], [-60, -40, 25]].forEach(([cx, cz, cr]) => { const d = Math.hypot(x - cx, z - cz) / cr; if (d < 1.3) h += d < 1 ? -cr * .18 * (1 - d * d) : cr * .06 * (1.3 - d) / .3; });
         h *= smooth(0, 60, dd); // flat where you stand
         pa.setY(i, h - dd * dd / 12742000 * 1); // Earth-curvature drop
-        const c = gcol[(Math.floor(Math.abs(Math.sin(x * .013) * Math.cos(z * .011) * 7 + Math.sin(x * .07 + z * .05) * 2)) % gcol.length)]; const v = .85 + .15 * Math.sin(x * .9 + z * 1.3);
+        const c = gcol[(Math.floor(Math.abs(Math.sin(x * .013) * Math.cos(z * .011) * 7 + Math.sin(x * .07 + z * .05) * 2)) % gcol.length)]; const v = Rr / seg < 2 ? .9 + .1 * Math.abs(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453 % 1) : 1;   // a little lighter or darker from metre to metre, with no pattern (a 4-m sine here drew mown stripes; on the far ground's 50-m grid there is no detail to draw)
         cols.push(c.r * v, c.g * v, c.b * v);
       }
       geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3)); geo.computeVertexNormals();
@@ -1608,12 +1722,15 @@ FT.landscape = {
       ground = terrain(4000, 160); F.add(ground); F.pick(ground, 'ground', 0); ground.userData.madeOf = B.micro;
       ground.userData.info = { title: o.body ? `${o.body} surface` : 'The ground', tag: o.biome === 'venus' ? 'About 740 K, about 93 bar' : o.biome, body: `<p>${MICRO[B.micro] ? MICRO[B.micro].blurb : ''}</p>`, note: o.body && o.body !== 'Earth' ? 'The terrain you see is a generic illustration, not a map of this place.' : undefined };
       const near = terrain(60, 120); near.position.y = .02; F.add(near); F.pick(near, 'ground', 0); near.userData = ground.userData;
+      if (B.city) ground.receiveShadow = near.receiveShadow = true;   // the houses' and trees' shadows on the gardens
+      near.material.dispose(); near.material = ground.material;   // one material: the hover mark lights the whole ground, not a 120-m square of it (the realistic look gives some worlds' two parts their own again)
     }
     if (B.trees) {
       const tr = new THREE.InstancedMesh(new THREE.ConeGeometry(3, 12, 7).translate(0, 8, 0), smat(0x2d5a27, { roughness: .9, flatShading: true }), B.trees), tk = new THREE.InstancedMesh(new THREE.CylinderGeometry(.35, .45, 3, 6).translate(0, 1.5, 0), smat(0x5a3f2a), B.trees), m4 = new THREE.Matrix4();
       for (let i = 0; i < B.trees; i++) { const a = r() * TAU, d = 40 + Math.sqrt(r()) * 3500, s = .7 + r() * .8; m4.makeScale(s, s * (.8 + r() * .5), s).setPosition(Math.cos(a) * d, -d * d / 12742000, Math.sin(a) * d); tr.setMatrixAt(i, m4); tk.setMatrixAt(i, m4); tr.setColorAt(i, col.setHSL(.28 + r() * .06, .45, .18 + r() * .1)); }
       F.add(tr); F.add(tk); F.pick(tr, 'tree', 2); tr.userData.madeOf = 'leaf';
     }
+    if (B.city) { townscape(F, Math.round(o.seed || 7), o.london); if (o.london && ground) londonGround(F, [ground, F.root.children.find(m => m.isMesh && m !== ground && m.userData === ground.userData)], o.london); }
     if (B.rocks) { const rm = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), smat(0x6e3a22, { roughness: 1, flatShading: true }), 400), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(); for (let i = 0; i < 400; i++) { const a = r() * TAU, d = 3 + Math.sqrt(r()) * 300, s = .1 + Math.pow(r(), 3) * 1.5; q.setFromEuler(new THREE.Euler(r() * 6, r() * 6, r() * 6)); m4.compose(new V3(Math.cos(a) * d, s * .3, Math.sin(a) * d), q, new V3(s, s * .7, s)); rm.setMatrixAt(i, m4); } F.add(rm); F.pick(rm, 'rock', 2); rm.userData.madeOf = 'rock'; }
     const sky = B.sky ? skyDome(F, B.sky, 30000) : null;
     if (B.sky) { F.env = { opaque: true, bg: 0x000000 }; F.daylight = true; }
@@ -1621,6 +1738,8 @@ FT.landscape = {
     if (o.biome === 'cloudtops') { F.blurb = `${bn} has no solid surface. This is an illustration of its cloud tops, at the level where the pressure is about 1 bar (Earth's sea-level air pressure)${GAS[bn] || ''}. Going down, the gas only gets denser and hotter: there is no ground to stand on.`; F.note = 'Illustration only: a made-up cloud deck, not an image. The real clouds lie in layers, with ammonia ice highest, then ammonium hydrosulfide, then water.'; }
     else if (o.biome === 'venus') { F.blurb = 'Venus\'s surface: about 740 K (467 °C) and 93 bar, under a thick cloud deck, on volcanic plains of basalt. Lit by the real Sun for the date shown, though very little sunlight actually reaches the ground.'; F.note = 'Illustrative: the ground, the sky and the light are generic. Known: the temperature and pressure, and that the plains are basalt (measured by Venera and Vega landers).'; }
     else if (o.body && o.body !== 'Earth') { F.blurb = `A generic ${o.biome === 'icemoon' ? 'icy' : 'rocky'} landscape standing in for ${bn}. Lit by the real Sun for the date shown.`; F.note = `Illustrative: this is generic procedural terrain, not a map or photograph of ${bn}. Its real surface is not drawn.`; }
+    else if (B.city && o.london) { F.blurb = 'London, lit by the real Sun for this place and time.'; F.note = 'Where the houses, woods, open grass and water are follows the land-cover map (ESA WorldCover 2021, 10 m: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, CC BY 4.0). The houses, streets and trees themselves are a typical London pattern of terraces, flats and plane trees, not the real buildings at this spot.'; }
+    else if (B.city) { F.blurb = 'A street in London, lit by the real Sun for this place and time.'; F.note = 'Illustrative: the land-cover map says this ground is built up, so a typical London townscape stands here: streets of two- and three-storey terraced houses with back gardens, a few blocks of flats, street trees. They are not the real streets or buildings at this spot.'; }
     else F.blurb = 'Earth\'s surface, lit by the real Sun for this place and time.';
     F.update = () => {
       const s = sunDirIn(F); sun.position.copy(s).multiplyScalar(100); const day = smooth(-.1, .15, s.y); sun.intensity = (o.body && o.body !== 'Earth' ? .95 : 1.25) * day; hemi.intensity = .08 + .55 * day;
@@ -1629,12 +1748,57 @@ FT.landscape = {
     F.spawn = (T, hint) => {
       const id = hint && hint.id || (B.cloud ? 'cloudtop' : B.water ? 'ocean' : 'ground');
       if (typeof DESCENT !== 'undefined') { const q = { id, what: o.body ? `the surface of ${o.body}` : 'the ground', u: {} }; if (DESCENT.known(F, q)) return DESCENT.spawnFor(F, q, T); }   // what this body's surface is made of: data/descent/assign/landscape.json
-      const kind = id === 'tree' ? 'leaf' : id === 'ocean' ? 'ocean' : id === 'cloudtop' ? 'cloudtops' : id === 'rock' ? (o.biome === 'mars' ? 'mars' : 'rock') : B.micro;   // cloud tops lead into the giant's own gas (they used to lead into Earth's air)
+      const kind = id === 'tree' ? 'leaf' : id === 'building' ? 'brick' : id === 'road' ? 'rock' : id === 'ocean' ? 'ocean' : id === 'cloudtop' ? 'cloudtops' : id === 'rock' ? (o.biome === 'mars' ? 'mars' : 'rock') : B.micro;   // cloud tops lead into the giant's own gas (they used to lead into Earth's air)
       return microFrame(kind, T);
     };
     if (PKL.on) PKL.landscape(F, o, B, { ground, near: F.root.children.find(m => m.isMesh && m !== ground && m.userData === ground.userData), sun, sky, rocks: B.rocks ? F.pickables.find(m => m.userData.id === 'rock') : null });   // the realistic look (js/levels_v2.js)
   }
 };
+/* London's land cover (ESA WorldCover 2021: tools/region/london_landcover.py), the class under a point, from two greyscale maps centred on
+   the park (12 and 60 km each way, 1024 pixels): read once into memory when the region above London is first built. 0 while they load and
+   beyond them. */
+const LONDON_COVER = (() => { let maps = null; return () => maps || (maps = [['london_cover_classes_12km.png', 12], ['london_cover_classes_60km.png', 60]].map(([f, half]) => {
+  const M = { half, d: null, n: 0 }, im = new Image();
+  im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d'); g.drawImage(im, 0, 0); M.d = g.getImageData(0, 0, c.width, c.height).data; M.n = c.width; };
+  im.src = 'assets/textures/' + f; return M; })); })();
+function londonCover(x, z) {   // x km east, z km south of the park
+  for (const M of LONDON_COVER()) { if (!M.d || Math.abs(x) >= M.half || Math.abs(z) >= M.half) continue; const i = Math.floor((x / M.half * .5 + .5) * M.n), j = Math.floor((z / M.half * .5 + .5) * M.n); return M.d[(j * M.n + i) * 4]; }
+  return 0;
+}
+/* the ground of a London landscape coloured by what covers it (the 12-km class map, 23 m a pixel, blended): gardens and paving among
+   the houses, grass and heath, the floor of a wood, fields, water. sRGB. */
+const COVER_GROUND = { 0: [85, 101, 69], 10: [59, 74, 44], 20: [85, 96, 58], 30: [100, 116, 67], 40: [125, 122, 82], 50: [84, 91, 68], 60: [133, 125, 108], 80: [46, 60, 64], 90: [78, 93, 62], 100: [100, 102, 84] };
+function londonGround(F, meshes, L) {
+  /* beyond the landscape's 4 km: the region's picture of London and 60 km round it, a little lower, so the city runs on into the haze (it
+     used to end at a blue band of sky below the horizon) */
+  const fg = new THREE.PlaneGeometry(120000, 120000, 96, 96).rotateX(-Math.PI / 2), fp = fg.attributes.position;
+  for (let i = 0; i < fp.count; i++) { const x = fp.getX(i) - L[0] * 1000, z = fp.getZ(i) - L[1] * 1000; fp.setXYZ(i, x, -(x * x + z * z) / 12742000 - 1.5, z); }
+  fg.computeVertexNormals();
+  const far = new THREE.Mesh(fg, smat(0xffffff, { roughness: .95, map: tex('london_landcover_2048.jpg') })); F.add(far); far.receiveShadow = false;
+  const M = LONDON_COVER()[0]; if (!M.d) return;
+  const t = canvasTex('london_ground', M.n, M.n, (g, w, h) => { const im = g.createImageData(w, h); for (let i = 0; i < w * h; i++) { const c = COVER_GROUND[M.d[i * 4]] || COVER_GROUND[0]; im.data[i * 4] = c[0]; im.data[i * 4 + 1] = c[1]; im.data[i * 4 + 2] = c[2]; im.data[i * 4 + 3] = 255; } g.putImageData(im, 0, 0); });
+  t.encoding = renderer.outputEncoding; t.needsUpdate = true;
+  for (const m of meshes) {
+    if (!m) continue; const g = m.geometry, p = g.attributes.position, uv = [], cl = g.attributes.color;
+    for (let i = 0; i < p.count; i++) { uv.push((L[0] + p.getX(i) / 1000 + M.half) / (2 * M.half), 1 - (L[1] + p.getZ(i) / 1000 + M.half) / (2 * M.half)); if (cl) cl.setXYZ(i, 1, 1, 1); }   // the map gives the colour
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); if (cl) cl.needsUpdate = true;
+    m.material.map = t; m.material.needsUpdate = true;
+  }
+}
+const COVER_BIOME = { 10: 'forest', 50: 'city', 80: 'ocean' };   // WorldCover classes: 10 trees, 50 built-up, 80 water; the rest (grass, crops, shrubs, marsh, bare) grass
+/* the landscape for a point: the mix of cover over about 500 m round it (one 23-m pixel is too noisy). Seen from a satellite, London's
+   leafy suburbs are mostly the crowns of garden and street trees, with roofs between: so a sixth or more built up is a townscape, and
+   only ground that is nearly all trees and almost unbuilt is a wood. Else the commonest class. */
+function londonBiome(x, z) {
+  const n = {}; let k = 0;
+  for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) { const c = londonCover(x + i * .05, z + j * .05); if (c) { n[c] = (n[c] || 0) + 1; k++; } }
+  if (!k) return 'grass';
+  const f = c => (n[c] || 0) / k;
+  if (f(50) >= .15) return 'city';
+  if (f(10) >= .7) return 'forest';
+  const top = +Object.keys(n).filter(c => c !== '10').reduce((a, b) => n[a] >= n[b] ? a : b, '30');
+  return COVER_BIOME[top] || 'grass';
+}
 /* ---------- region (unit km): a 40-km patch of the surface ---------- */
 FT.region = {
   build(F, o) {
@@ -1654,13 +1818,38 @@ FT.region = {
     const geo = new THREE.CircleGeometry(40, 128); geo.rotateX(-Math.PI / 2);
     const mat = new THREE.MeshStandardMaterial({ map: t, roughness: .95, transparent: true, depthWrite: false });
     mat.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n gl_FragColor.a *= smoothstep(1.0, 0.75, length(vUv-0.5)*2.0);'); };
-    const m = new THREE.Mesh(geo, mat); F.add(m); F.pick(m, B.water ? 'ocean' : 'land', 0); m.userData.madeOf = B.micro;
-    m.userData.info = { title: o.isPark ? 'Greenwich, London (schematic tile)' : 'Earth\'s surface', tag: `${o.lat.toFixed(2)}°, ${o.lon.toFixed(2)}° · schematic`, body: o.isPark ? '<p>An 80-km-wide patch around Greenwich Park. <b>The picture is a schematic stand-in, not a map:</b> the grey blocks, the river line and the green patch are a generated pattern, not London\'s real streets, buildings or Thames. Keep zooming to land in the park.</p>' : '<p>An 80-km-wide patch of the surface, coloured by the land type under it on the globe map. It is an illustrative tile, not a map of this place. Keep zooming to land here.</p>', note: 'Schematic: not real streets, buildings or rivers.' };
+    let m = new THREE.Mesh(geo, mat);
+    if (o.isPark) {
+      LONDON_COVER();
+      /* Above London the ground is what really covers it: ESA WorldCover 2021 (10 m, CC BY 4.0), drawn in the colours each kind of cover has
+         from the air in summer (tools/region/london_landcover.py). Three pictures, north up, centred on the park: 12 km round it (12 m a
+         pixel), the city and 60 km round it (59 m a pixel), and the land and sea out to 600 km (1.2 km a pixel), under them, so the ground runs on to the haze at the horizon. Both
+         follow the Earth's curve (60 km out the ground is 0.3 km lower; 850 km out, 56). It was an 80-km disc of generated pattern, mostly
+         green, ending in the globe's blur: an island. */
+      const curve = (g, n) => { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, -(x * x + z * z) / (2 * 6371)); } g.computeVertexNormals(); return g; };
+      const land = (file, half, seg, frag) => {
+        const g = curve(new THREE.PlaneGeometry(2 * half, 2 * half, seg, seg).rotateX(-Math.PI / 2), seg);
+        const mt = new THREE.MeshStandardMaterial({ map: tex(file), roughness: .95, transparent: true, depthWrite: false, depthTest: false });
+        mt.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n' + frag); };
+        mt.customProgramCacheKey = () => frag; // three caches programs by the hook's source text, the same for both: without this the near ground ran the far one's shader (a 10-km hole round the park)
+        const lm = new THREE.Mesh(g, mt); F.add(lm); return lm;
+      };
+      const far = land('london_landcover_far_1024.jpg', 600, 96, '{ vec2 q = abs( vUv - 0.5 ) * 1200.0; if ( max( q.x, q.y ) < 52.0 ) discard; gl_FragColor.a *= smoothstep( 600.0, 470.0, max( q.x, q.y ) ); }');
+      m = land('london_landcover_2048.jpg', 60, 128, '{ vec2 q = abs( vUv - 0.5 ) * 120.0; gl_FragColor.a *= smoothstep( 60.0, 53.0, max( q.x, q.y ) ); }');
+      const inner = land('london_landcover_near_2048.jpg', 12, 96, '{ vec2 q = abs( vUv - 0.5 ) * 24.0; gl_FragColor.a *= smoothstep( 12.0, 10.0, max( q.x, q.y ) ); }');   // the last km of the way down: 12 m a pixel
+      far.renderOrder = 0; m.renderOrder = 1; inner.renderOrder = 2; F.pick(inner, 'land', 0); inner.userData.madeOf = B.micro;
+      F.pick(far, 'land', 0); far.userData.madeOf = B.micro;
+      /* the haze toward the horizon, as from some tens of km up: the light of the sky scattered between the eye and the far ground */
+      F.scene.fog = new THREE.FogExp2(0xa9b6c2, 1 / 380);
+      const u1 = F.update; F.update = () => { if (u1) u1(); const s = sunDirIn(F), d = smooth(-.12, .25, s.y); F.scene.fog.color.setRGB(.05 + .61 * d, .06 + .65 * d, .08 + .68 * d); };
+    } else F.add(m);
+    F.pick(m, B.water ? 'ocean' : 'land', 0); m.userData.madeOf = B.micro;
+    m.userData.info = { title: o.isPark ? 'Greenwich, London' : 'Earth\'s surface', tag: o.isPark ? `${o.lat.toFixed(2)}°, ${o.lon.toFixed(2)}° · land cover, ESA WorldCover 2021` : `${o.lat.toFixed(2)}°, ${o.lon.toFixed(2)}° · schematic`, body: o.isPark ? '<p>London and the land round it, as it is covered: built-up ground, woods and trees, grass, fields and water, each where the European Space Agency\'s WorldCover map (from Sentinel satellite images, 10 m detail) puts it. The colours are those each kind of cover typically has from the air in summer, so this is a map made to look like the ground, not a photograph: every field is one colour, chosen at random. Find the Thames winding east to its estuary, the reservoirs west of the city, and the green belt. Keep zooming to land in the park.</p><p class="src">© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium (CC BY 4.0).</p>' : '<p>An 80-km-wide patch of the surface, coloured by the land type under it on the globe map. It is an illustrative tile, not a map of this place. Keep zooming to land here.</p>', note: o.isPark ? 'Land cover from ESA WorldCover 2021; colours typical, not measured.' : 'Schematic: not real streets, buildings or rivers.' };
     if (o.isPark) { const pk = markerSprite(0xffd166, 10); pk.position.y = .01; F.add(pk); F.label(pk, 'Greenwich Park', { cls: 'you', always: true }); }
     F.update = () => { const s = sunDirIn(F); sun.position.copy(s).multiplyScalar(100); };
-    F.blurb = o.isPark ? 'Above London and Greenwich Park, where your journey started. The ground picture is a schematic tile, not a map.' : `Earth's surface at ${o.lat.toFixed(1)}°, ${o.lon.toFixed(1)}° (${o.biome}). The ground picture is an illustrative tile, not a map.`;
+    F.blurb = o.isPark ? 'Above London and Greenwich Park, where your journey started. The ground shows what really covers the land: city, woods, fields and water.' : `Earth's surface at ${o.lat.toFixed(1)}°, ${o.lon.toFixed(1)}° (${o.biome}). The ground picture is an illustrative tile, not a map.`;
     // the blocks, the river and the park are drawn on London's tile only: elsewhere (open sea, a desert) the note must not speak of them
-    F.note = (o.isPark ? 'Schematic: the blocks, river and park are a generated pattern, not real streets or buildings.' : `Illustrative: the ${B.water ? 'sea' : 'ground'} is a generated pattern of patches in the colours of this kind of surface, not a map or a photograph.`) + ' The sky colour follows the Sun and altitude. The globe\'s own map is blurry below about 100 km (4096 by 2048 pixels for the whole Earth).';
+    F.note = (o.isPark ? 'The ground is real land cover (ESA WorldCover 2021, 10 m: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, CC BY 4.0) drawn in typical summer colours, not a photograph: where the city, woods, fields and water are is true; each field\'s colour is chosen at random.' : `Illustrative: the ${B.water ? 'sea' : 'ground'} is a generated pattern of patches in the colours of this kind of surface, not a map or a photograph.`) + ' The sky colour follows the Sun and altitude. The globe\'s own map is blurry below about 100 km (4096 by 2048 pixels for the whole Earth).';
     // a sky above the tile: blue by day, black above about 100 km and at night; the stars of the parent frames show through at night and from high up
     const dome = skyDome(F, 1, 1500); dome.geometry.dispose(); dome.geometry = new THREE.SphereGeometry(1500, 32, 16, 0, TAU, 0, Math.PI / 2 + .09); dome.renderOrder = -1;
     const baseUp = F.update; F.update = () => { baseUp(); const s = sunDirIn(F); dome.material.uniforms.uSun.value.copy(s); dome.material.uniforms.uOpacity.value = (1 - smooth(3e4, 1.2e5, cam.D)) * F.alpha; dome.visible = cam.D < 1.3e5; };
@@ -1668,7 +1857,13 @@ FT.region = {
     F.spawn = (T) => {
       // a zoom that is aimed at the park (its pivot is in the park, though the middle of the view is still a little way off) is on its way into the park: no generic grassland is put in its way
       if (o.isPark) { const pv = zoom.pivot && anchored.includes(zoom.pivot) ? zoom.pivot.p : T; if (Math.hypot(pv.x, pv.z) < .52) return null; }
-      return landscapeFrame(o.isPark ? 'grass' : o.biome, T.clone().setY(0), null, 'Earth');
+      if (!o.isPark) return landscapeFrame(o.biome, T.clone().setY(0), null, 'Earth');
+      /* round London, the land cover under the point decides: woods, streets of houses, open water (the estuary and the sea), else grass
+         and fields. On the Thames itself (a river 200 to 700 m wide in a city) you land on the nearer bank. */
+      let x = T.x, z = T.z, c = londonCover(x, z);
+      if (c === 80 && Math.max(Math.abs(x), Math.abs(z)) < 30) for (let rr = .05; rr < 1.2 && c === 80; rr += .05) for (let a = 0; a < 16; a++) { const cc = londonCover(T.x + Math.cos(a / 16 * TAU) * rr, T.z + Math.sin(a / 16 * TAU) * rr); if (cc && cc !== 80) { c = cc; x = T.x + Math.cos(a / 16 * TAU) * rr; z = T.z + Math.sin(a / 16 * TAU) * rr; break; } }
+      const lon = Math.max(Math.abs(x), Math.abs(z)) < 10.3;   // within 10 km of the park, everything round the landing follows the land cover (the 12-km map reaches 1.5 km past it)
+      const f = landscapeFrame(lon ? 'city' : c === 80 ? 'ocean' : londonBiome(x, z), new V3(x, 0, z), null, 'Earth'); f.opts.seed = Math.abs(Math.round(x * 97 + z * 61)); if (lon) f.opts.london = [x, z]; return f;
     };
     F.spawnD = 2500;
   }

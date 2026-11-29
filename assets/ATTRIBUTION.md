@@ -19,6 +19,14 @@
   ApJS 199, 26), VizieR catalogue J/ApJS/199/26 (doi:10.26093/cds/vizier.21990026), read from the CfA VizieR mirror. Facts (positions and
   redshifts) converted by tools/astro/galaxies_2mrs.py; cite the paper and VizieR.
 
+### London's land cover (made by tools/region/london_landcover.py)
+- assets/textures/london_landcover_near_2048.jpg, london_landcover_2048.jpg, london_landcover_far_1024.jpg (pictures of the ground 12, 60 and
+  600 km round Greenwich Park) and london_cover_classes_12km.png, london_cover_classes_60km.png (the classes themselves): derived from ESA
+  WorldCover 10 m 2021 v200 (https://esa-worldcover.org), read from ESA's open copy on AWS (s3://esa-worldcover). Licence: CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021)
+  processed by ESA WorldCover consortium." Each class is drawn in a typical summer colour of our choosing (fields and roofs a colour per
+  patch at random); the classes' places are the data's.
+
 ### Textures (assets/textures/)
 Solar System Scope textures, credit: "Solar System Scope / INOVE" (https://www.solarsystemscope.com/textures/), license CC BY 4.0
 (site states "Distributed under Attribution 4.0 International license ... use, adapt, and share for any purpose, even commercially"; based on NASA/USGS/SDO imagery).

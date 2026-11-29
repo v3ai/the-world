@@ -57,6 +57,9 @@ The frontier list (`data/knowledge/frontier.json`) has 33 entries, re-dated wher
 - **Shadows.** Leaves and other card-drawn plants cast the shadow of what is drawn on them (three r128's shadow pass ignored the cut-out, so an oak's crown cast a mass of square tiles with stepped edges); the woman casts a shadow (only the man did).
 - **Organs cut open on a turned body** are cut square to it (the plane assumed an unturned body); the woman's brain section is filled where her reduced parts do not meet.
 - **The pond** is seen from a low angle on arrival, so its water shows its ripples and the sky in it, not a dark disc seen from overhead.
+- **London is real ground.** Above Greenwich the land is ESA WorldCover 2021's land cover (10 m), drawn in typical summer colours: the Thames, the city, the reservoirs, the green belt and the estuary are where they are, out to the haze at the horizon 600 km off (tools/region/london_landcover.py). It was an 80-km disc of generated pattern ending in the globe's blur.
+- **Landing anywhere in London** lands in what is there: within 10 km of the park, houses and streets stand where the map says the ground is built up, woods where it is wooded, and open ground (Blackheath, parks, the river) stays open, on ground coloured by its cover. The houses are a typical pattern of terraces with sash windows, flats and plane trees (the note says they are not the real buildings). Further out a built-up spot gets the same streets everywhere, a wood the forest landscape, the estuary water. Zooming into a house leads into brick. It used to be grass with cone trees in the middle of the city.
+- **Every landscape's ground** lost a 4-m colour ripple that drew mown stripes across it, and a hover no longer lights a 120-m square of it.
 
 ## 2. Why these features, and what the evidence says
 
@@ -119,6 +122,10 @@ See [DESKTOP.md](DESKTOP.md): first a module bootstrap and the move from three.j
 - **The dog in the park** is still a pale, blobby stand-in. A better model needs a choice of source (a licensed scan, or one made for the site): rollout step 16 of DESIGN.md.
 - **The brain's white matter is drawn, not measured.** The man's brain data has the cortex's folds but nothing inside them; the white matter is a smooth solid under the folds (the note says so). The woman's data has real white-matter parts, not yet used in her brain view.
 - **Neighbours of a chip part are copies of it**, not the real rest of the die; the notes say so.
+- **The park's own surroundings are invented.** The park is ringed by fields, hedges and woods; the real Greenwich Park has the town of Greenwich to the north and Blackheath to the south, which the London landscapes now show. Bringing the park into line needs its own pass (its far trees, hedges and land cover shader, js/levels_v2.js).
+- **London's buildings are typical, not real.** The real streets and buildings (OpenStreetMap, ODbL) and the ground's real height (the Environment Agency's lidar, OGL) would be the next step.
+- **The haze at the horizon of a landscape on Earth** is a darker blue than the sky above it, so it reads as a band of sea.
+- **The generic grass and forest landscapes** (away from London) are flat colour and cone trees.
 
 - **Check-script warnings that were already there.** `tools/check_content.py` reports 7 problems in cell cards: dangling `related` and `parents` ids, and three phrases in a builder's voice. `tools/astro/check.py` looks for `data/stars/stars.bin`, which no longer exists. Both were the same before this round. The browser test of every trail stop (`tools/trails/test_trails.py`) passes 96 of 100 stops; stops 4 to 7 of "Why is a leaf green?" fail with `no button: Plant cell`, exactly as before this round.
 - **CelesTrak refuses repeated downloads.** It answers 403 to an address that fetches the same elements more than once in two hours. A visitor's browser caches them for six hours, but many fresh test browsers in a row trip it, and the browser then logs a console error (the trail UI test counts console errors).
