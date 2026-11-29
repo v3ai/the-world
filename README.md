@@ -9,7 +9,7 @@ It is a static site with no build step: HTML, CSS, JavaScript and JSON files, dr
 ## How to use it
 
 - **Zoom.** Scroll, or pinch on a phone, to move toward whatever is under the pointer. Drag to look around. The arrow keys orbit and + and - zoom. The +/- buttons at the bottom of the scene zoom toward the middle of the view while held.
-- **Two pictures.** The default picture is illustrated. The **Realistic** button in the top bar (or `?look=2` in the address) switches to a more photographic picture; the page reloads and the choice is kept in your browser. Every feature works in both.
+- **Two pictures.** The default picture is realistic: real light, materials and surroundings, so a zoomed-in scene sits in what really surrounds it (a cell in tissue, a molecule in water or in the nucleus, a transistor among its neighbours), never in a black void. The **Realistic** button in the top bar (or `?look=1` in the address) switches to the illustrated picture; `?look=2` forces the realistic one. The page reloads and the choice is kept in your browser. Phones and `fx=low` get the realistic picture's cheaper quality level. Every feature works in both.
 - **Select.** A single click or tap selects a thing, frames it and shows its card in the one panel on the right. A click on empty space or the sky deselects. A drag is never a click.
 - **Look inside.** A double click or double tap, or the "Look inside" button on a card, shows what is inside the thing: its cut-open view if it has one, otherwise the next level down at that point. When there is no closer view, the panel says so. "See it from further out" goes back up one level.
 - **The panel.** Everything to read is in the panel: the path of places you are in (each step flies out; Back returns to the previous place and card), a question trail while one plays, the card of the selected thing, the place card, and notes on what the picture is. A card has Basics, Deeper and Expert tabs, facts, what the thing is made of and part of, textbook sections, open questions and the certainty tag. Minimise folds the panel to a tab at the edge; it then stays folded until you click a thing or the tab. On a phone it is a sheet that you drag up by its handle.
@@ -108,7 +108,7 @@ tools/               scripts that made and check the data
 |---|---|
 | `perf.js` | URL switches, always-on counters and the performance meter; loaded first |
 | `engine.js` | nested real-scale frames, camera, zoom to cursor, picking, labels |
-| `look.js` | the realistic picture (`?look=2`): lighting, materials and sky |
+| `look.js` | the realistic picture (the default; `?look=1` for the illustrated one): lighting, materials and sky |
 | `helpers.js` | shared drawing helpers: canvas textures, materials, point clouds |
 | `content.js`, `content_extra.js` | cards for scene objects written as code (`INFO`) |
 | `refs.js` | generated table of OpenStax section links |

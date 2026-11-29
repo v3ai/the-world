@@ -940,7 +940,7 @@ const REP = (() => {
       const id = o.m; F.env = { opaque: true, bg: 0x060b14 };
       F.add(new THREE.HemisphereLight(0xdfe8ff, 0x302040, 1.0)); const dl = new THREE.DirectionalLight(0xffffff, 1.0); dl.position.set(5, 8, 6); F.add(dl);
       const holder = new THREE.Group(); F.add(holder);
-      if (typeof MD !== 'undefined') { MD.kind(F, 'Model'); MD.stage(F, { near: .7, far: 2.6 }); }
+      if (typeof MD !== 'undefined') { MD.kind(F, 'Model'); MD.stage(F, { near: .7, far: 2.6, medium: 'nucleoplasm' }); }
       F.note = 'Model: each part is one protein chain of a measured structure, drawn as a smooth surface about 0.4 nm fine, in place as the structure has it. Colours tell the chains apart; they are not real colours. Parts the structure does not resolve (flexible ends and loops) are missing.';
       F.blurb = 'The parts of one machine of DNA replication. Click a part for its name and job; double-click it to go on into the protein it is made of.';
       load().then(() => {

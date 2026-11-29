@@ -48,6 +48,13 @@ The frontier list (`data/knowledge/frontier.json`) has 33 entries, re-dated wher
 - **Live space weather and the Sun today.** Two rows of section 4 (`js/live.js`).
 - **Navigation.** The Standard Model view is held flat and upright by default; a drag slides across the table, and a button frees it to turn in 3D. A double click on something already on the screen now flies straight to it: it used to back out first (from 14 m to 41 m before diving into a leaf at 2.5 cm). A click on a new thing no longer first flies to the thing selected before.
 
+### Third round: real surroundings (29 Nov 2026)
+
+- **The realistic picture is the default** (`?look=1` or the Realistic button for the illustrated one); phones get its cheaper level.
+- **No black islands.** Every zoomed-in scene sits in what surrounds it, faded into a haze of its own colour (DESIGN.md, section 3): the skin cell packed among its neighbouring keratinocytes (cut ones show their nucleus and mitochondria in section); blood cells in plasma, leaf cells in the leaf, DNA and molecules from it in the nucleoplasm, molecules in water, a gas in air, a crystal in more of itself, a tissue block in more of its tissue; skin, soil, sand, rock, ice, the Moon and Mars running to the horizon under their sky (arm hairs lie along the skin, 8 mm long); organs cut open with the park out of focus behind; the CPU core, logic gates and transistor among copies of themselves.
+- **Organs cut open are solid.** The cut faces are filled in the colour of the cut tissue (stencil caps), not hollow shells; the brain is a grey cortex round white matter, its folds smoothed from the reduced mesh.
+- **The park's hills** carry as much variety in their turf as the flat lawn.
+
 ## 2. Why these features, and what the evidence says
 
 Ordered by learning gained per hour of work. Effect sizes are from meta-analyses unless marked.
@@ -105,6 +112,10 @@ Ordered by learning gained per hour of work. Effect sizes are from meta-analyses
 See [DESKTOP.md](DESKTOP.md): first a module bootstrap and the move from three.js r128 to r187 (in two hops, with screenshot comparisons), then an Electron edition with local high-definition data packs. WebGPU comes in only where it pays.
 
 ## 6. Known gaps that remain
+
+- **The dog in the park** is still a pale, blobby stand-in. A better model needs a choice of source (a licensed scan, or one made for the site): rollout step 16 of DESIGN.md.
+- **The brain's white matter is drawn, not measured.** The man's brain data has the cortex's folds but nothing inside them; the white matter is a smooth solid under the folds (the note says so). The woman's data has real white-matter parts, not yet used in her brain view.
+- **Neighbours of a chip part are copies of it**, not the real rest of the die; the notes say so.
 
 - **Check-script warnings that were already there.** `tools/check_content.py` reports 7 problems in cell cards: dangling `related` and `parents` ids, and three phrases in a builder's voice. `tools/astro/check.py` looks for `data/stars/stars.bin`, which no longer exists. Both were the same before this round. The browser test of every trail stop (`tools/trails/test_trails.py`) passes 96 of 100 stops; stops 4 to 7 of "Why is a leaf green?" fail with `no button: Plant cell`, exactly as before this round.
 - **CelesTrak refuses repeated downloads.** It answers 403 to an address that fetches the same elements more than once in two hours. A visitor's browser caches them for six hours, but many fresh test browsers in a row trip it, and the browser then logs a console error (the trail UI test counts console errors).

@@ -14,7 +14,7 @@
      merge=0|1             draw far things inside their parent's scene
      idle=0|1              drop to a low frame rate when nothing moves
      look=1|2              the illustrated (1) or the realistic (2) picture (docs/DESIGN.md section 3; js/look.js); reloads the page. Without it the
-                           visitor's last choice with the Realistic button in the top bar is used (kept in localStorage as world.look; illustrated at first)
+                           visitor's last choice with the Realistic button in the top bar is used (kept in localStorage as world.look; realistic at first)
      lookq=high|low        its quality level (fx=low implies low); reloads the page
      lookoff=a,b           parts of it switched off, to judge each alone: pbr tone sky env tex sss rig shadow glow ui labels
                            (env, shadow, glow and labels change live; the others reload the page)
@@ -29,7 +29,7 @@ const PERF = (() => {
   const dprQ = q.get('dpr'), dprN = dprQ !== null && isFinite(+dprQ) && +dprQ > 0 ? clampN(+dprQ, .25, 4) : null;
   function clampN(x, a, b) { return Math.max(a, Math.min(b, x)); }
   /* the visitor's own choice of picture, kept between visits (the Realistic button in the top bar sets it) */
-  function lookPref() { try { return localStorage.getItem('world.look') === '2' ? '2' : '1'; } catch (e) { return '1'; } }
+  function lookPref() { try { return localStorage.getItem('world.look') === '1' ? '1' : '2'; } catch (e) { return '2'; } }   // realistic unless the visitor chose the illustrated picture
   const flags = {
     stats: q.get('stats') === '1',
     fx,
@@ -42,7 +42,7 @@ const PERF = (() => {
     merge: get('merge', ['0', '1'], '1') === '1',
     idle: get('idle', ['0', '1'], '1') === '1',
     look: get('look', ['1', '2'], lookPref()),   // the address wins; otherwise what the visitor last chose with the Realistic button
-    lookq: get('lookq', ['low', 'high'], fx === 'low' ? 'low' : 'high'),
+    lookq: get('lookq', ['low', 'high'], fx === 'low' || Math.min(screen.width, screen.height) <= 600 ? 'low' : 'high'),   // a phone gets the cheap level unless asked
     lookoff: (q.get('lookoff') || '').split(',').map(s => s.trim()).filter(Boolean).sort().join(','),
     looksky: get('looksky', ['sky', 'photo', 'overcast'], 'sky'),
     lookexp: isFinite(+q.get('lookexp')) && +q.get('lookexp') > 0 ? clampN(+q.get('lookexp'), .1, 8) : .9,

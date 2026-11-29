@@ -138,7 +138,28 @@ function blendNormals(g, rounds) {
   }
   g.attributes.normal.needsUpdate = true;
 }
-function decodePart(p) {
+/* Taubin smoothing (a shrink step, then a slightly larger swell step, so the volume is kept), over vertices welded by position.
+   The brain's surface in the anatomy data is reduced to about 4,500 triangles a hemisphere, far too few for its folds (a gyrus is about
+   a centimetre across): the reduction left them as sharp creases, like crumpled paper. Smoothed, they read as the soft, rounded folds
+   the brain has. */
+function taubin(g, it) {
+  const P = g.attributes.position, n = P.count, key = new Map(), w = new Int32Array(n);
+  for (let i = 0; i < n; i++) { const k = Math.round(P.getX(i) * 2e4) + ',' + Math.round(P.getY(i) * 2e4) + ',' + Math.round(P.getZ(i) * 2e4); if (!key.has(k)) key.set(k, i); w[i] = key.get(k); }
+  const nb = Array.from({ length: n }, () => new Set()), I = g.index.array;
+  for (let t = 0; t < I.length; t += 3) for (let e = 0; e < 3; e++) { const a = w[I[t + e]], b = w[I[t + (e + 1) % 3]]; if (a !== b) { nb[a].add(b); nb[b].add(a); } }
+  const X = new Float32Array(n * 3); for (let i = 0; i < n; i++) { X[3 * i] = P.getX(i); X[3 * i + 1] = P.getY(i); X[3 * i + 2] = P.getZ(i); }
+  const T = new Float32Array(n * 3);
+  for (let s = 0; s < it * 2; s++) {
+    const f = s & 1 ? -.53 : .5;
+    for (let i = 0; i < n; i++) { if (w[i] !== i || !nb[i].size) continue; let x = 0, y = 0, z = 0; for (const j of nb[i]) { x += X[3 * j]; y += X[3 * j + 1]; z += X[3 * j + 2]; } const m = nb[i].size; T[3 * i] = X[3 * i] + f * (x / m - X[3 * i]); T[3 * i + 1] = X[3 * i + 1] + f * (y / m - X[3 * i + 1]); T[3 * i + 2] = X[3 * i + 2] + f * (z / m - X[3 * i + 2]); }
+    for (let i = 0; i < n; i++) if (w[i] === i && nb[i].size) { X[3 * i] = T[3 * i]; X[3 * i + 1] = T[3 * i + 1]; X[3 * i + 2] = T[3 * i + 2]; }
+  }
+  for (let i = 0; i < n; i++) { const j = w[i]; P.setXYZ(i, X[3 * j], X[3 * j + 1], X[3 * j + 2]); }
+  P.needsUpdate = true; g.computeVertexNormals(); g.computeBoundingSphere(); return g;
+}
+const SMOOTH_PARTS = /^(cerebrum|cerebral_white_matter|cerebellum)/;
+function decodePart(p) { const g = decodePart0(p); return SMOOTH_PARTS.test(p.id || '') ? taubin(g, 6) : g; }
+function decodePart0(p) {
   if (p.dec) return geoFromArrays(p.dec, true);
   const n = p.pos.length / 3, pos = new Float32Array(p.pos.length), s = p.scale, o = p.offset;
   for (let i = 0; i < n; i++) { pos[i * 3] = p.pos[i * 3] * s[0] + o[0]; pos[i * 3 + 1] = p.pos[i * 3 + 1] * s[1] + o[1]; pos[i * 3 + 2] = p.pos[i * 3 + 2] * s[2] + o[2]; }
@@ -238,7 +259,9 @@ FT.body = {
     const modes = [['auto', 'Auto'], ['skin', 'Skin'], ['muscles', 'Muscles'], ['skeleton', 'Skeleton'], ['organs', 'Organs'], ['nervous', 'Nerves'], ['circulatory', 'Heart & vessels']];
     F.modeSeg = seg(modes, F.mode, k => { F.mode = k; store.set('bodyMode', k); applyMode(F); if (her && k === 'muscles' && typeof BODY_F_MUSCLES !== 'undefined') toast(BODY_F_MUSCLES); });
     F.showAllBtn = actBtn('Show everything', () => { F.hidden.clear(); F.reveal = null; applyMode(F); toast('Everything is back.'); }); F.showAllBtn.style.display = 'none';
-    F.env = { bg: BLK.on ? BLK.BG : 0x0e1422, opaque: false };
+    /* Close to the body (an organ cut open, the head) the park is no longer drawn, and its background used to be a black void. A camera this
+       close to someone standing in the park sees the park behind them out of focus: the sky above, the haze of the far trees, the grass. */
+    F.env = BLK.on ? { bg: 0x8c9a94, grad: [0x86a3c0, 0x8c9a94, 0x3f5232], opaque: false } : { bg: 0x0e1422, opaque: false };
     if (BLK.on) F.note = BLK.NOTE; if (her) F.note = BODY_F_NOTE + (BLK.on ? ' ' + BODY_F_NOTE_REAL : '') + ' ' + BODY_BOTH_NOTE;
     F.placeAs = () => { const pk = FR.park; if (!FR.body_f || !pk || !F.C) return null; return F.C.distanceTo(F.center || V3Z) > 5 ? BODY_PEOPLE : null; };   // (engine_ui.js updateCaption)
     if (her) F.gapNote = () => { if (!F.partsReady || cam.D > 3.5 || bodyFocus(F)) return ''; const k = F.mode === 'auto' ? (F._layer && F._layer !== 'skin' ? 'auto' : '') : F.mode; return BODY_F_GAP[k] || ''; };
@@ -325,6 +348,26 @@ function pulse(F, t) { // emissive: the current process step pulses, the hovered
 }
 
 /* ---------- organ frame: a cut-open organ with labeled inner parts ---------- */
+/* The colour of a part's cut face in the realistic look, and its tier (lower tiers are painted first, so a part inside another paints over
+   it). Fresh brain cut through: grey matter (the cortex, and the deep nuclei) is a greyish pink-tan, white matter a creamy white; the
+   surface of the brain is pinker, from the blood in its vessels. Anything else: its surface colour, a little darker. */
+const CUT_FACE = [[/white_matter|corpus_callosum|optic/, 0xe9e0d0, 1], [/thalamus|basal_ganglia|hippocampus|amygdala|hypothalamus|pineal/, 0xa8877f, 2], [/cerebrum|lobe|cingulate|cerebellum|brain/, 0xa98e87, 0], [/brainstem|spinal/, 0xd9cfc0, 1]];
+/* The inside of a part whose data is only its outer pieces, as a solid: from the part's centre, how far the part reaches in each direction
+   (an icosphere pushed out to the furthest vertex in a narrow cone round each of its directions), smoothed, then drawn in by `inset`.
+   The man's cerebrum (BodyParts3D) is some thirty separate gyri with nothing inside them; this is the white matter they wrap. */
+function envelopeGeo(geo, inset) {
+  const P = geo.attributes.position, n = P.count, c = new V3(); geo.computeBoundingSphere(); c.copy(geo.boundingSphere.center);
+  const S = new THREE.IcosahedronGeometry(1, 4), sp = S.attributes.position, m = sp.count, D = [], R = new Float32Array(m), v = new V3(), d = new V3(), cosA = Math.cos(.16);
+  for (let i = 0; i < n; i++) { v.fromBufferAttribute(P, i).sub(c); const L = v.length(); if (L > 1e-9) D.push(v.x / L, v.y / L, v.z / L, L); }
+  for (let j = 0; j < m; j++) { d.fromBufferAttribute(sp, j).normalize(); let r = 0; for (let k = 0; k < D.length; k += 4) { const ct = D[k] * d.x + D[k + 1] * d.y + D[k + 2] * d.z; if (ct > cosA) r = Math.max(r, D[k + 3] * ct); } R[j] = r; }
+  const key = new Map(), w = new Int32Array(m); for (let j = 0; j < m; j++) { const k = sp.getX(j).toFixed(4) + ',' + sp.getY(j).toFixed(4) + ',' + sp.getZ(j).toFixed(4); if (!key.has(k)) key.set(k, j); w[j] = key.get(k); }
+  const nb = Array.from({ length: m }, () => []); for (let t = 0; t < m; t += 3) for (let e = 0; e < 3; e++) { const a = w[t + e], b = w[t + (e + 1) % 3]; nb[a].push(b); nb[b].push(a); }
+  for (let it = 0; it < 4; it++) { const T = R.slice(); for (let j = 0; j < m; j++) if (w[j] === j && nb[j].length) { let s = 0; for (const k of nb[j]) s += R[k]; T[j] = (R[j] + s / nb[j].length) / 2; } R.set(T); }
+  for (let j = 0; j < m; j++) { d.fromBufferAttribute(sp, j).normalize(); const r = Math.max(0, R[w[j]] - inset); sp.setXYZ(j, c.x + d.x * r, c.y + d.y * r, c.z + d.z * r); }
+  S.computeVertexNormals(); S.computeBoundingSphere(); return S;
+}
+const ENVELOPE_FILL = { brain: { col: 0xe9e0d0, inset: .005 } };   // organ: the colour and inset of the solid its pieces wrap
+function cutFace(id, col) { const r = CUT_FACE.find(c => c[0].test(id || '')); return r ? { col: r[1], tier: r[2] } : { col: new THREE.Color(col).multiplyScalar(.92).getHex(), tier: 0 }; }
 // The left lung, kidney and eye have no hotspot data of their own: they reuse the right-hand organ's (mirrored), which is anatomically fair.
 const ORGAN_MIRROR = { lung_l: 'lung_r', kidney_l: 'kidney_r', eye_l: 'eye_r' };
 function makeOrganFrames(body, A) { // built from the anatomy index, so the frames exist before any mesh has loaded
@@ -353,15 +396,15 @@ FT.organ = {
     renderer.localClippingEnabled = true;
     const sag = o.cut === 'sagittal', sgn = o.cutAt && o.cutAt.x + F.pos.x < 0 ? -1 : 1;   // sagittal: keep the half towards the midline, seen from the side
     const plane = new THREE.Plane(sag ? new V3(-sgn, 0, 0) : new V3(0, 0, -1), 0); // keep the back half: cut along the frontal plane
-    const cutMats = []; F.cut = true;
-    seg([['cut', 'Cut open'], ['whole', 'Whole']], 'cut', k => { F.cut = k === 'cut'; const cp = F.cut ? [plane] : []; cutMats.forEach(m => { m.clippingPlanes = cp; m.needsUpdate = true; }); });
+    const cutMats = [], caps = []; F.cut = true; let nCap = 0;
+    seg([['cut', 'Cut open'], ['whole', 'Whole']], 'cut', k => { F.cut = k === 'cut'; caps.forEach(m => { m.visible = F.cut; }); const cp = F.cut ? [plane] : []; cutMats.forEach(m => { m.clippingPlanes = cp; m.needsUpdate = true; }); });
     const off = o.cutAt ? (sag ? o.cutAt.x : o.cutAt.z) : 0;
     F.update = () => { plane.constant = sag ? sgn * (F.root.position.x + off) : F.root.position.z + off; }; // clipping planes live in world space; the frame root moves with the camera
     // a hit on the half that has been cut away does not count
     F.chooseHit = cands => { let best = null; for (const c of cands) { if (F.cut && plane.distanceToPoint(c.hit.point) < 0) continue; if (!best || c.pri > best.pri) best = c; } return best; };
     const her = o.who === 'woman';
     F.blurb = her ? `${nodeTitle(o.organ)}, cut open: the woman's, from the 3D models of her sections. Click a yellow marker or any part to learn what it does.` : `${nodeTitle(o.organ)}, cut open. A model of a typical adult, simplified. Click a yellow marker or any part to learn what it does.${/^lung_/.test(o.organ) ? ' ' + LUNG_NOTE : ''}`;
-    if (BLK.on) F.note = 'Model: built from anatomical data (BodyParts3D), cut along one plane and lit as in a studio. Tissue colours are those of living tissue, approximately; the cut is drawn as the surfaces the data has, not as solid tissue.';
+    if (BLK.on) F.note = 'Model: built from anatomical data (BodyParts3D), cut along one plane. Tissue colours are those of living tissue, approximately; the cut faces are filled in the colour of the cut tissue (the data has only surfaces).' + (ENVELOPE_FILL[o.organ] ? ' The white matter inside the brain is drawn as a smooth solid under the folds of the cortex: the data has the folds but not what they wrap.' : '') + ' Behind it, the park, out of focus.';
     if (her) F.note = 'Model: the woman\'s ' + nodeTitle(o.organ).toLowerCase() + ', from the Human Reference Atlas\'s 3D models of her frozen sections (Visible Human Female), cut along one plane' + (BLK.on ? ' and lit as in a studio' : '') + '. ' + (o.organ === 'breast' ? 'Her left breast, cut from top to bottom through the nipple and seen from her left side; the fat round the gland is drawn see-through. The inside of the breast is a sculpted reference model placed in her body, not traced from her sections. ' : o.organ === 'brain' ? 'The brain is another woman\'s (Allen human brain atlas), mirrored and resized to fit her. ' : '') + 'Tissue colours are those of living tissue, approximately; the cut is drawn as the surfaces the data has, not as solid tissue. Markers are placed at the parts of her model they name' + (o.hot ? ', or where a part has none, at the nearest point of the organ.' : '.');
     F.onDispose = () => { dead = true; if (body.focus === F) body.focus = null; };
     F.spawn = (T, hint) => {
@@ -375,7 +418,7 @@ FT.organ = {
     const fill = () => { // needs the body's meshes: if they are still loading, fill in when they arrive
       if (dead || F.filled) return;
       const c = F.pos.clone(), P = { radius: o.R }, mir = o.mirror ? -1 : 1;
-      const addMesh = (geo, col, nodeId, pri, title, shell) => {
+      const addMesh = (geo, col, nodeId, pri, title, shell, partId) => {
         // the three meshes of a cut-open part are painted in a fixed order (ink, lit inside, outside: renderOrder below), so all three stay in the blended pass
         const outer = new THREE.Mesh(geo, illoMat(col, { extra: { clippingPlanes: F.cut ? [plane] : [], transparent: true } }));
         if (shell) { outer.material.opacity = .38; outer.material.depthWrite = false; } // a see-through wall: what is inside it shows
@@ -387,12 +430,33 @@ FT.organ = {
         if (shell) { ol.visible = false; inner.material.opacity = .9; inner.material.emissive.multiplyScalar(1.6); if (BLK.on) { inner.visible = false; BLK.ghost(outer.material, .85, 1); } }
         const g = new THREE.Group(); g.add(outer, inner, ol); g.userData = { id: nodeId, node: NODE[nodeId] ? nodeId : null, priority: pri, madeOf: 'tissue', title: title || nodeTitle(nodeId) }; g.userData.main = outer;
         F.add(g); F.pickables.push(g); regMesh(nodeId, g); cutMats.push(outer.material, inner.material, ol.material);
+        /* Realistic look: the cut is solid tissue. The anatomy data has only surfaces, so a cut used to show the inside of hollow shells (the
+           brain like crumpled sheets). The cut face is filled the classic way: two passes count, per pixel, how many times the clipped
+           surface is crossed (back faces up, front faces down: nothing is drawn); a plane on the cut is then painted, in the part's own
+           colour, only where the count says the pixel lies inside the part, and resets the count. Bigger parts are painted first, so a part
+           inside another (white matter in the cortex) paints over it; the faces are all on one plane, so the later one wins the depth test. */
+        if (BLK.on && !shell) {
+          geo.computeBoundingSphere(); const cut = cutFace(partId || nodeId, col), bs = geo.boundingSphere, ord = -1e6 + cut.tier * 1e5 + Math.round((1 - Math.min(1, bs.radius / (P.radius * 1.5))) * 1000) * 40 + (nCap++ % 13) * 3;
+          const sm = (side, op) => new THREE.MeshBasicMaterial({ side, colorWrite: false, depthWrite: false, depthTest: false, clippingPlanes: [plane], stencilWrite: true, stencilFunc: THREE.AlwaysStencilFunc, stencilZPass: op, stencilZFail: op, stencilFail: op });
+          const back = new THREE.Mesh(geo, sm(THREE.BackSide, THREE.InvertStencilOp)), front = new THREE.Mesh(geo, sm(THREE.FrontSide, THREE.InvertStencilOp));   // even-odd: each crossing flips the count, so a surface wound the wrong way somewhere still counts
+          back.renderOrder = ord; front.renderOrder = ord + 1;
+          const cc = new THREE.Color(cut.col), capM = new THREE.MeshStandardMaterial({ color: cc, roughness: .85, metalness: 0, side: THREE.DoubleSide, stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc, stencilFail: THREE.ReplaceStencilOp, stencilZFail: THREE.ReplaceStencilOp, stencilZPass: THREE.ReplaceStencilOp });
+          const cap = new THREE.Mesh(new THREE.PlaneGeometry(bs.radius * 2.4, bs.radius * 2.4), capM); cap.renderOrder = ord + 2;
+          if (sag) { cap.rotation.y = Math.PI / 2; cap.position.set(off, bs.center.y, bs.center.z); } else cap.position.set(bs.center.x, bs.center.y, off);
+          [back, front, cap].forEach(m => { m.raycast = () => { }; m.visible = F.cut; caps.push(m); g.add(m); });
+          const ef = ENVELOPE_FILL[o.organ]; if (ef && !partId.includes('_lobe') && o.meshes.includes(partId)) {   // ... and the solid inside its pieces, painted last and only where none of them is (depth: less, not equal)
+            const eg = envelopeGeo(geo, ef.inset), eb = new THREE.Mesh(eg, sm(THREE.BackSide, THREE.InvertStencilOp)), efr = new THREE.Mesh(eg, sm(THREE.FrontSide, THREE.InvertStencilOp)), e0 = 9e5 + (nCap++ % 13) * 3;
+            const ecm = capM.clone(); ecm.color.setHex(ef.col); ecm.depthFunc = THREE.LessDepth; const ecap = cap.clone(); ecap.material = ecm;
+            eb.renderOrder = -1e6 + e0; efr.renderOrder = -1e6 + e0 + 1; ecap.renderOrder = -1e6 + e0 + 2;
+            [eb, efr, ecap].forEach(m => { m.raycast = () => { }; m.visible = F.cut; caps.push(m); g.add(m); });
+          }
+        }
       };
       const det = [];
       o.meshes.forEach(mid => (body.detail && body.detail[mid] || []).forEach(p => det.push(p)));
       (o.with || []).forEach(mid => { const src = body.parts[mid]; if (!src) return; const g = src.g.userData.main.geometry.clone(); g.translate(-c.x, -c.y, -c.z); addMesh(g, BLK.on ? BLK.colorOf(src.p, body.who) : (src.p.color ? new THREE.Color(src.p.color).getHex() : 0xc0392b), nodeForMesh(mid), 1, src.p.name); });   // a view's other parts (the woman's uterus: its tubes, ovaries, ligaments)
-      if (det.length) det.filter(p => !/cavity/.test(p.id)).forEach(p => { const g = decodePart(p); g.translate(-c.x, -c.y, -c.z); addMesh(g, BLK.on ? BLK.colorOf(p, body.who) : p.color ? new THREE.Color(p.color).getHex() : 0xc0392b, nodeForMesh(p.id) || o.organ, 1, p.name); });
-      else o.meshes.forEach(mid => { const src = body.parts[mid]; if (!src) return; const g = src.g.userData.main.geometry.clone(); g.translate(-c.x, -c.y, -c.z); addMesh(g, BLK.on ? BLK.colorOf(src.p, body.who) : PART_COL[mid] || (src.p.color ? new THREE.Color(src.p.color).getHex() : 0) || SYS_COL[src.p.system] || 0xcccccc, o.organ, 1, src.p.name, (o.shell || []).includes(mid)); });
+      if (det.length) det.filter(p => !/cavity/.test(p.id)).forEach(p => { const g = decodePart(p); g.translate(-c.x, -c.y, -c.z); addMesh(g, BLK.on ? BLK.colorOf(p, body.who) : p.color ? new THREE.Color(p.color).getHex() : 0xc0392b, nodeForMesh(p.id) || o.organ, 1, p.name, false, p.id); });
+      else o.meshes.forEach(mid => { const src = body.parts[mid]; if (!src) return; const g = src.g.userData.main.geometry.clone(); g.translate(-c.x, -c.y, -c.z); addMesh(g, BLK.on ? BLK.colorOf(src.p, body.who) : PART_COL[mid] || (src.p.color ? new THREE.Color(src.p.color).getHex() : 0) || SYS_COL[src.p.system] || 0xcccccc, o.organ, 1, src.p.name, (o.shell || []).includes(mid), mid); });
       if (/^lung_/.test(o.organ)) { // the lung: its wall (schematic, see lungShellGeo) around its airway tree and the main airways
         o.meshes.forEach(mid => { const src = body.parts[mid], sh = src && src.g.userData.shell; if (!sh) return; const g = sh.geometry.clone(); g.translate(-c.x, -c.y, -c.z); addMesh(g, BLK.on ? BLK.colorOf(src.p) : 0xf0b3c0, o.organ, 1, nodeTitle(o.organ), true); });
         const br = body.parts.bronchi, tr = body.parts.trachea;

@@ -2215,7 +2215,8 @@ FT.tissue2 = {
     /* under the realistic look a tissue is a model in the studio, like the cell and the molecules (world_matter.js, MD): the graphite ground
        and its depth cue, the studio's lamp, materials of a kind, see-through layers as films, no ink outlines, and the note says Model */
     const TS = typeof MD !== 'undefined' && MD.on;
-    if (TS) { MD.kind(F, 'Model', 'Colours are a code to tell the parts apart.'); MD.stage(F, { near: .8, far: 2.6 }); }
+    if (TS) { const id = (o && o.id) || '', med = /^(pond_)/.test(id) ? 'water' : /^soil_/.test(id) ? 'soil' : /^licell_/.test(id) ? 'solid' : /^(flower_|grass_|leaf_|oak_|root_|wood_)/.test(id) ? 'leaf' : 'tissue';   // what the block of tissue is part of: more of itself all round
+      MD.kind(F, 'Model', 'Colours are a code to tell the parts apart.'); MD.stage(F, { near: .8, far: 2.6, medium: med }); }
     F.update = dt => { if (cam.A === F) { F._age = (F._age || 0) + dt; if (F._age < 1.8) cam.T.multiplyScalar(Math.exp(-dt * 4)); } };   // arriving by scroll-zoom: glide to the scene instead of staying where the cursor was
     /* What a structure is made of: its own `deeper`, else its `material` (js/descent.js). With the pointer between structures, the nearest one answers:
        a descent in a tissue never ends in the gap between two cells. */

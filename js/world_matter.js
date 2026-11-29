@@ -83,14 +83,46 @@ const MD = {
   },
   /* a model's stage: graphite ground, and fog in the ground's colour from just in front of the model to a few of its sizes behind,
      so the far side of a crowd falls back (fog is mixed after the tone curve and encoding in r128, so it meets the ground exactly) */
+  /* What a model is in. A thing at this scale is never in an empty black room: a skin cell is packed among other cells in living tissue, DNA
+     lies in the crowded water of the nucleus, a molecule in water. Each medium is the colour that surrounds the model, a little lighter
+     above (the light comes from above) and darker below, and the colour far parts fade into, as things fade with distance under water.
+     The colours are muted and darker than the model's parts, so the parts keep their contrast; they evoke the medium, they are not
+     measurements (living tissue seen from inside has no single colour). `studio` is the old graphite room, kept for diagrams and for a
+     model with no surroundings of its own (a molecule shown alone, as in a textbook figure). */
+  MEDIA: {
+    studio: [0x1b1e22, 0x16191c, 0x101214],
+    tissue: [0x6a5450, 0x4f3e3b, 0x33282a],       // living animal tissue: cells pressed against cells, rosy and translucent
+    plasma: [0x76683f, 0x584d2f, 0x3a331f],       // blood plasma: pale straw
+    leaf: [0x4d683a, 0x3a4f2d, 0x27361f],         // the inside of a leaf: green with chloroplasts
+    nucleoplasm: [0x4c4562, 0x3a3450, 0x28243a],  // the inside of a nucleus: crowded with chromatin (violet, the nucleus's code colour)
+    cytoplasm: [0x4a4e4f, 0x393d3e, 0x27292a],    // the inside of a cell, crowded with proteins
+    water: [0x3d5864, 0x2f454e, 0x203038],        // water, for a molecule in solution
+    air: [0x7d93a6, 0x5f7486, 0x435360],          // air, for a gas: the sky's blue, dimmed
+    soil: [0x5e4c3a, 0x46392c, 0x2f261d],         // soil: mineral grains, water and air in its pores
+    solid: [0x55585c, 0x42454a, 0x2e3034],        // more of the same solid all round (a crystal, a battery's layers)
+  },
+  /* the medium of a scene by where it is: the first frame up its chain that says (a molecule opened from DNA lies in the nucleus) */
+  mediumUp(F, dflt) { for (let f = F.parent; f; f = f.parent) { if (f.type === 'dna' || f.type === 'repm') return 'nucleoplasm'; if (f.type === 'gas') return 'air'; if (f.type === 'liquid') return 'water'; if (f.medium && f.medium !== 'studio') return f.medium; if (f.type === 'park' || f.type === 'body') break; } return dflt; },
+  _medTex: {},
+  mediumTex(name) {
+    if (MD._medTex[name]) return MD._medTex[name];
+    const M = MD.MEDIA[name], cv = document.createElement('canvas'); cv.width = 4; cv.height = 256; const g = cv.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256), hx = c => '#' + c.toString(16).padStart(6, '0');
+    gr.addColorStop(0, hx(M[0])); gr.addColorStop(.5, hx(M[1])); gr.addColorStop(1, hx(M[2])); g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
+    const t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; t.magFilter = t.minFilter = THREE.LinearFilter; t.generateMipmaps = false;
+    return (MD._medTex[name] = t);
+  },
+  /* a model's stage: the medium it sits in (above), and fog in the medium's colour from just in front of the model to a few of its sizes
+     behind, so the far side of a crowd falls back into it (fog is mixed after the tone curve and encoding in r128, so it meets the
+     background exactly). o.medium names the medium; without one, the studio. */
   stage(F, o) {
     if (!MD.on) return; o = o || {};
     if (F.exposure === undefined) F.exposure = MD.EXPOSURE; if (F._lkKeyI === undefined) F._lkKeyI = MD.KEY;
-    F.env = Object.assign({}, F.env || {}, { opaque: true, bg: MD.BG }); if (F.scene.background && F.scene.background.isColor) F.scene.background.setHex(MD.BG);
-    const fog = new THREE.Fog(MD.BG, 1e9, 2e9); F.scene.fog = fog; const near = o.near || .9, far = o.far || 3.2, u0 = F.update;
+    const med = MD.MEDIA[o.medium] ? o.medium : 'studio', BG = MD.MEDIA[med][1], grad = med === 'studio' ? null : MD.MEDIA[med], tex = null; F.medium = med;
+    F.env = Object.assign({}, F.env || {}, { opaque: true, bg: BG, grad }); F.scene.background = null;   // the engine clears to bg and draws the medium's gradient (drawGrad, js/engine.js)
+    const fog = new THREE.Fog(BG, 1e9, 2e9); F.scene.fog = fog; const near = o.near || .9, far = o.far || 3.2, u0 = F.update;
     F.update = function (dt, t) { if (u0) u0.call(this, dt, t); if (F._mdTick) F._mdTick();
-      const bg = F.scene.background; if (bg && bg.isColor && bg.getHex() !== MD.BG) { bg.setHex(MD.BG); F.env = Object.assign({}, F.env, { bg: MD.BG }); }   // the ground stays the family's (a later dressing may set its own)
-      if (F.scene.fog !== fog) F.scene.fog = fog; if (fog.color.getHex() !== MD.BG) fog.color.setHex(MD.BG);
+      if (F.scene.background || F.env.bg !== BG || F.env.grad !== grad) { F.scene.background = null; F.env = Object.assign({}, F.env, { bg: BG, grad }); }   // the medium stays (a later dressing may set its own ground)
+      if (F.scene.fog !== fog) F.scene.fog = fog; if (fog.color.getHex() !== BG) fog.color.setHex(BG);
       if (cam.A === F) { const d = cam.D / F.unit; fog.near = d * near; fog.far = d * far; } else { fog.near = 1e9; fog.far = 2e9; } };
   },
   /* every model material: the kind's roughness, the room's share cut, and a depth cue that stops short of the ground: far parts lose at
@@ -1061,7 +1093,7 @@ FT.mol = {
     seg([['bs', 'Ball and stick'], ['sf', 'Space-filling']], style, k => { style = k; store.set('molStyle', k); load(F.opts.mol); });
     atomAtt(F, 2.5e-9); F.spawn = (T, hint) => spawnAtomFrom(F, T, hint, 1e-2);
     F.update = (dt) => { holder.rotation.y += dt * .05 * smooth(3e-9, 5e-9, cam.D); };   // the slow turn comes to rest before the zoom starts to close on an atom
-    MD.stage(F, { near: .85, far: 2.6 });
+    MD.stage(F, { near: .85, far: 2.6, medium: MD.mediumUp(F, 'water') });
   }
 };
 /* ---------- crystal lattice (unit Å) ---------- */
@@ -1114,7 +1146,7 @@ FT.crystal = {
       uiEl(sl); uiEl(mg); if (typeof uiFrame !== 'undefined' && uiFrame === F) { uiFrame = null; }
     });
     atomAtt(F, 2.5e-9); F.spawn = (T, hint) => spawnAtomFrom(F, T, hint, 1e-2);
-    MD.stage(F, { near: .8, far: 2.6 });
+    MD.stage(F, { near: .8, far: 2.6, medium: 'solid' });
   }
 };
 /* ---------- liquid water (unit Å) ---------- */
@@ -1163,7 +1195,7 @@ FT.liquid = {
     F.blurb = 'Liquid water: a ball about 3 nm across cut from the bulk, every atom shown.';
     F.note = 'Model, not a simulation: random positions at the true density (33 molecules per nm³), orientations tuned to form hydrogen bonds. Real molecules never stop moving. Atoms are drawn at a quarter of their true size so the bonds show.' + (MD.on ? ' Colours follow the CPK convention: oxygen red, hydrogen white.' : '');
     atomAtt(F, 2.5e-9); F.spawn = (T, hint) => spawnAtomFrom(F, T, hint, 1e-2);
-    MD.kind(F, 'Model'); MD.stage(F, { near: .75, far: 2.4 });
+    MD.kind(F, 'Model'); MD.stage(F, { near: .75, far: 2.4, medium: 'water' });
   }
 };
 /* ---------- gas (air, or a gas giant's hydrogen and helium) — unit nm ---------- */
@@ -1223,7 +1255,7 @@ FT.gas = {
       mols.forEach(m => { m.p.addScaledVector(m.v, s); if (m.p.length() > R) m.p.multiplyScalar(-.98); m.d.applyAxisAngle(new V3(0, 1, 0), dt * .3); m.q.setFromUnitVectors(new V3(0, 1, 0), m.d); });
       place();
     };
-    MD.kind(F, 'Model'); MD.stage(F, { near: .6, far: 3.5 });
+    MD.kind(F, 'Model'); MD.stage(F, { near: .6, far: 3.5, medium: 'air' });
     // the molecules are what a zoom ends on: below 8 nm (when only a handful are in view) it converges on the one nearest the pointer, however empty the gas between
     F.att = {
       D: 8e-9,
@@ -1331,7 +1363,7 @@ FT.nucleus = {
 /* ---------- DNA (unit nm) & cell (unit µm) via v2 ---------- */
 v2frame('dna', 'dna', () => 1 / 2.4, (F, c) => {
   F.blurb = 'DNA, the double helix. Choose "Chromatin packing" to see how it is wound round proteins.';
-  if (MD.on) { MD.restyleDNA(F, c); MD.kind(F, 'Model', 'Colours are a code: A green, T red, G yellow, C blue; the backbone pale (sugar) and ochre (phosphate).'); MD.stage(F, { near: .85, far: 2.4 }); }
+  if (MD.on) { MD.restyleDNA(F, c); MD.kind(F, 'Model', 'Colours are a code: A green, T red, G yellow, C blue; the backbone pale (sugar) and ochre (phosphate).'); MD.stage(F, { near: .85, far: 2.4, medium: 'nucleoplasm' }); }
   F.spawn = (T, hint) => {
     const id = hint && hint.id || '';
     if (typeof REP !== 'undefined') { const r = REP.spawn(F, T, hint); if (r) return r; }   // a machine of replication: its parts (js/replication.js)
@@ -1350,7 +1382,7 @@ v2frame('cell', 'cell', (c) => c.opts.type === 'bacterium' ? .1 : 10 / 12, (F, c
     bacterium: 'A rod-shaped bacterium, about 2 µm long. It has no nucleus: its DNA floats in the cell as a tangle called the nucleoid.',
   };
   F.name = (F.opts && F.opts.cname) || NAMES[kind]; F.blurb = (F.opts && F.opts.blurb) || BLURBS[kind];
-  if (MD.on) { MD.restyleCell(F, c); MD.kind(F, 'Model', F._mdc ? undefined : kind === 'plant' ? 'Colours are a code to tell the parts apart (living cells are nearly colourless); only the chloroplasts\' green is their real colour.' : 'Colours are a code to tell the parts apart: living cells are nearly colourless.' + (kind === 'bacterium' ? '' : ' The membrane\'s edge shows its two layers, drawn far thicker than they are.')); MD.stage(F, { near: .75, far: 2.4 }); if (F._mdc) MDC.note(F, F._mdc); }
+  if (MD.on) { MD.restyleCell(F, c); MD.kind(F, 'Model', F._mdc ? undefined : kind === 'plant' ? 'Colours are a code to tell the parts apart (living cells are nearly colourless); only the chloroplasts\' green is their real colour.' : 'Colours are a code to tell the parts apart: living cells are nearly colourless.' + (kind === 'bacterium' ? '' : ' The membrane\'s edge shows its two layers, drawn far thicker than they are.')); MD.stage(F, { near: .75, far: 2.4, medium: kind === 'plant' ? 'leaf' : kind === 'bacterium' ? 'water' : 'tissue' }); if (F._mdc) MDC.note(F, F._mdc); }
   const nuc0 = c.nucPos.clone();
   F.chooseHit = cands => {
     let best = null; for (const k of cands) if (!best || k.pri > best.pri) best = k;
@@ -1404,6 +1436,9 @@ const FUNGAL = { type: 'animal', cname: 'Fungal cell (drawn as a generic animal-
 const DIATOM = { type: 'plant', cname: 'Diatom cell (drawn as a generic plant-type cell)', blurb: 'A diatom is a single-celled alga. Like a plant cell it has a nucleus and chloroplasts; it lives in a two-part shell of silica (glass), which is not drawn here.', note: 'The diatom\'s silica shell is not drawn.' };
 const ALGA = { type: 'plant', cname: 'Green alga cell (drawn as a generic plant-type cell)', blurb: 'A single-celled green alga, close kin of land plants: nucleus, chloroplasts and a cell wall.', note: 'Real algal cells are often rounder and have one large chloroplast; this is the generic plant cell.' };
 const POLLEN = { type: 'plant', cname: 'Pollen grain (drawn as a generic plant-type cell)', blurb: 'A pollen grain is a tiny plant body inside a tough wall of sporopollenin; it carries the male cells. The scene shows a generic plant cell, not its real structure.', note: 'A pollen grain is not like a leaf cell: this generic plant cell stands in for it.' };
+/* the sky over a micro scene's surface, as [top, horizon haze, bottom] (drawGrad, js/engine.js): Earth's daylight haze; on the Moon a black
+   sky; on Mars the butterscotch dust. The far surface fades into the middle colour at the horizon. */
+const MICRO_SKY = { earth: [0x8fb0d0, 0xc8d0d4, 0xa9a49c], regolith: [0x000000, 0x0b0b0b, 0x050505], mars: [0xb08a66, 0xcfae8a, 0x8f6c50] };
 const MICRO = {
   skin: { title: 'Skin surface', blurb: 'Your skin, about 1 mm across: the outer layer is flattened dead cells (corneocytes, tens of µm across) that flake off all the time. A hair is roughly 50 to 100 µm thick.', ground: ['#e9b59b', '#e2a98e', '#efc0a6', '#dca089'], cells: 30, hair: 3, bact: 40, child: 'cell' },
   fur: { title: 'Dog skin and fur', blurb: 'Fur, about 1 mm across: each hair is a tube of dead keratin cells about 50–100 µm thick.', ground: ['#c9a27e', '#b8916e', '#d6b08b'], cells: 30, hair: 40, bact: 20, child: 'cell' },
@@ -1434,11 +1469,23 @@ FT.micro = {
     if (M.ground) {
       const t = M.cells ? voronoiTex('vor_' + o.kind, M.ground, M.cells * 3, 5, 7) : canvasTex('grd_' + o.kind, 256, 256, (g, w, h) => { const rr = rng(3); g.fillStyle = M.ground[0]; g.fillRect(0, 0, w, h); for (let i = 0; i < 3000; i++) { g.fillStyle = M.ground[i % M.ground.length]; g.globalAlpha = .4; g.fillRect(rr() * w, rr() * h, 2 + rr() * 4, 2 + rr() * 4); } }, { wrap: true });
       t.repeat.set(4, 4);
+      const zf = (x, y) => (Math.sin(x * .02) * Math.cos(y * .017) * (M.cells ? 4 : 2)) + (o.kind === 'skin' ? -6 * Math.exp(-Math.pow((x * .7 + y * .7) % 260 / 22, 2)) : 0);
       const geo = new THREE.CircleGeometry(800, 96); const pa = geo.attributes.position;
-      for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), y = pa.getY(i); pa.setZ(i, (Math.sin(x * .02) * Math.cos(y * .017) * (M.cells ? 4 : 2)) + (o.kind === 'skin' ? -6 * Math.exp(-Math.pow((x * .7 + y * .7) % 260 / 22, 2)) : 0)); }
+      for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), y = pa.getY(i); pa.setZ(i, zf(x, y)); }
       geo.computeVertexNormals();
       const gm = new THREE.Mesh(geo, smat(0xffffff, { map: t, roughness: .8 })); gm.rotation.x = -Math.PI / 2; F.add(gm);
       F.pick(gm, 'microsurface', 1); gm.userData.info = info; gm.userData.madeOf = M.crystal ? 'crystal' : 'cell'; gm.userData.cellOpts = { type: M.child === 'plantcell' ? 'plant' : 'animal' };
+      /* The surface does not stop at the edge of the patch: it carries on, the same surface, out to 6 cm, where the haze has hidden it. The disc
+         used to end at 0.8 mm in a black void, as if the patch of skin were cut out and held up in the dark. Rings widen outward (the view
+         needs less detail further off); the ripples die away past the patch; the texture runs on at the same scale. */
+      { const K = 44, A = 96, R0 = 800, R1 = 6e4, P = [], U = [], I = [];
+        for (let k = 0; k <= K; k++) { const rr = R0 * Math.pow(R1 / R0, k / K), fall = Math.exp(-(rr - R0) / 700); for (let i = 0; i <= A; i++) { const a = i / A * TAU, x = Math.cos(a) * rr, y = Math.sin(a) * rr; P.push(x, y, zf(x, y) * fall); U.push(x / 1600 + .5, y / 1600 + .5); } }
+        for (let k = 0; k < K; k++) for (let i = 0; i < A; i++) { const q = k * (A + 1) + i; I.push(q, q + A + 1, q + 1, q + 1, q + A + 1, q + A + 2); }
+        const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); rg.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); rg.setIndex(I); rg.computeVertexNormals();
+        const ring = new THREE.Mesh(rg, gm.material); ring.rotation.x = -Math.PI / 2; F.add(ring); F.pick(ring, 'microsurface', 1); Object.assign(ring.userData, { info, madeOf: gm.userData.madeOf, cellOpts: gm.userData.cellOpts }); }
+      /* above it, the sky of the world it is on, and the haze the far surface fades into at the horizon (MICRO_SKY) */
+      const SK = MICRO_SKY[o.kind] || MICRO_SKY.earth; F.env = { opaque: true, bg: SK[1], grad: SK }; F.scene.fog = new THREE.Fog(SK[1], 1e9, 2e9);
+      const u0 = F.update; F.update = function (dt, tt) { if (u0) u0.call(this, dt, tt); const fg = F.scene.fog; if (!fg) return; if (cam.A === F) { const d = cam.D / F.unit; fg.near = Math.max(1500, d * 4); fg.far = Math.max(2.4e4, d * 40); } else { fg.near = 1e9; fg.far = 2e9; } };
     }
     const sg = new THREE.IcosahedronGeometry(1, 1);
     if (M.grains) {
@@ -1450,7 +1497,15 @@ FT.micro = {
       F.add(im); F.pick(im, 'grain', 2); im.userData.info = { title: 'Mineral grain', tag: M.title, body: `<p>${M.blurb}</p><p>Zoom into a grain to see its crystal lattice.</p>` }; im.userData.madeOf = 'crystal';
     }
     if (M.hair) {
-      for (let i = 0; i < M.hair; i++) { const a = r() * TAU, d = Math.sqrt(r()) * 600, h = 400 + r() * 600; const c = new THREE.Mesh(new THREE.CylinderGeometry(35, 38, h, 24), smat(o.kind === 'fur' ? 0x8a6340 : 0x3b2a20, { roughness: .8 })); c.position.set(Math.cos(a) * d, h / 2 - 10, Math.sin(a) * d); c.rotation.set((r() - .5) * 1.4, 0, (r() - .5) * 1.4); F.add(c); F.pick(c, 'hair', 2); c.userData.info = { title: 'Hair', tag: 'Keratin fiber, ~70 µm thick', body: '<p>A hair is a rope of dead cells packed with keratin protein, covered in overlapping scales (the cuticle). It grows from a follicle about 1 cm per month.</p>' }; c.userData.madeOf = 'protein'; }
+      /* Hairs as they lie on an arm or a dog: leaning over in one direction (the grain), bending further as they grow, 5 to 12 mm long on the
+         arm (a dog's coat: 1 to 3 cm), about 70 µm thick. The arm has about 25 hairs to the square centimetre (drawn out to 1.5 cm); the dog
+         many more (drawn out to 4 mm, at the patch's own count). They used to stand straight up and stop under a millimetre. */
+      const fur = o.kind === 'fur', Rh = fur ? 4000 : 15000, n = fur ? Math.round(M.hair * (4000 / 600) ** 2) : Math.round(Math.PI * 1.5 * 1.5 * 25), L0 = fur ? 16000 : 8000;
+      const pts = []; for (let k = 0; k <= 24; k++) { const s = k / 24; pts.push(new V3((.86 * s + .08 * s * s) * L0, (.5 * s - .3 * s * s) * L0, 0)); }   // leaves the skin at about 30 degrees and lies lower as it grows
+      const hg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, 35, 8, false), hm = new THREE.InstancedMesh(hg, smat(fur ? 0x8a6340 : 0x3b2a20, { roughness: .8 }), n), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), grain = r() * TAU;
+      for (let i = 0; i < n; i++) { const a = r() * TAU, d = Math.sqrt(r()) * Rh, s = .6 + r() * .8; q.setFromAxisAngle(new V3(0, 1, 0), grain + (r() - .5) * .9); m4.compose(new V3(Math.cos(a) * d, -10, Math.sin(a) * d), q, new V3(s, s * (.75 + r() * .5), s)); hm.setMatrixAt(i, m4); }
+      hm.instanceMatrix.needsUpdate = true; hm.frustumCulled = false; F.add(hm); F.pick(hm, 'hair', 2);
+      hm.userData.info = { title: 'Hair', tag: 'Keratin fiber, ~70 µm thick', body: '<p>A hair is a rope of dead cells packed with keratin protein, covered in overlapping scales (the cuticle). It grows from a follicle about 1 cm per month.</p>' }; hm.userData.madeOf = 'protein';
     }
     if (M.stoma) {
       for (let i = 0; i < M.stoma; i++) { const a = r() * TAU, d = Math.sqrt(r()) * 650, s = new THREE.Group(); s.position.set(Math.cos(a) * d, 2, Math.sin(a) * d); s.rotation.y = r() * 6; [-1, 1].forEach(k => { const g = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 12), smat(0x3f8f35, { roughness: .6 })); g.scale.set(14, 6, 5); g.position.z = k * 5; s.add(g); }); F.add(s); F.pick(s, 'stoma', 2); s.userData.info = { title: 'Stoma', tag: 'A leaf\'s breathing pore', body: '<p>Two curved guard cells swell with water to open the pore and shrink to close it, balancing CO₂ intake against water loss. A leaf has thousands per square centimeter.</p>' }; s.userData.madeOf = 'cell'; s.userData.cellOpts = { type: 'plant', cname: 'Guard cell (plant cell)' }; }

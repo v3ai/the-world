@@ -493,7 +493,7 @@ void main(){
       L.body = { F, key: l.dir[0], home: l.dir[0].position.clone().normalize() }; bodyLight();
     },
     cell(F) {
-      const BG = 0x0d1115; F.env = Object.assign({}, F.env, { bg: BG, opaque: true }); if (F.scene.background && F.scene.background.isColor) F.scene.background.setHex(BG); if (F.scene.fog) F.scene.fog.color.setHex(BG);
+      if (!F.medium) { const BG = 0x0d1115; F.env = Object.assign({}, F.env, { bg: BG, opaque: true }); if (F.scene.background && F.scene.background.isColor) F.scene.background.setHex(BG); if (F.scene.fog) F.scene.fog.color.setHex(BG); }   // a model with a medium (MD.stage) keeps it
       F.root.traverse(o => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => unglow(m, .36)); });
     },
   };

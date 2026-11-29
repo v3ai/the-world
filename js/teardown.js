@@ -68,6 +68,29 @@ if (LOOK.on) {
     const tex = TL.tex(key, 256, 256, (g, w, h) => { const r = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); r.addColorStop(0, '#7a7a7e'); r.addColorStop(.5, '#46464a'); r.addColorStop(1, '#101012'); g.fillStyle = r; g.fillRect(0, 0, w, h); g.shadowColor = 'rgba(0,0,0,.95)'; g.shadowBlur = w * .035; g.fillStyle = '#000'; g.fillRect((w - fw / size * w) / 2, (h - fh / size * h) / 2, fw / size * w, fh / size * h); }, true);
     const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), TL.mat('matte', 0xffffff, { map: tex, roughness: .9 })); m.position.z = z; m.userData.ground = true; F.add(m); return m;
   };
+  /* What is round a piece of a chip is more of the chip: a core has other cores and caches about it, a row of logic gates more rows, a
+     transistor more transistors. The scene's own parts as they stand when this is called (not what moves, added after) are repeated on a
+     grid, `sx` by `sy` apart, as instanced copies (one draw each, nothing to click), and fade into the haze of the die. The studio floor,
+     which ended in black, goes. jy0: the first row (a transistor cut open keeps the space in front of its cut clear). */
+  TL.surround = (F, sx, sy, o = {}) => {
+    const lo = typeof PERF !== 'undefined' && PERF.flags && PERF.flags.lookq === 'low' ? .5 : 1;   // the cheap level (phones): half as far each way, a quarter of the copies
+    const nx = Math.ceil((o.nx || 5) * lo), ny = Math.ceil((o.ny || 5) * lo), jy0 = o.jy0 !== undefined ? o.jy0 : -ny, off = [];
+    for (let j = jy0; j <= ny; j++) for (let i = -nx; i <= nx; i++) if (i || j) off.push(new THREE.Matrix4().makeTranslation(i * sx, j * sy, 0));
+    F.root.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(F.root.matrixWorld).invert(), list = [];
+    F.root.traverse(m => { if (m.isMesh && !m.isInstancedMesh && m.visible && !(m.userData && m.userData.ground)) list.push(m); else if (m.userData && m.userData.ground) m.visible = false; });
+    const out = new THREE.Group(); out.name = 'surround';
+    for (const m of list) {
+      let v = true; for (let p = m; p && p !== F.root; p = p.parent) if (!p.visible) v = false; if (!v || (m.material && (m.material.colorWrite === false || m.material.toneMapped === false))) continue;
+      const rel = new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld), im = new THREE.InstancedMesh(m.geometry, m.material, off.length);
+      const dim = new THREE.Color().setScalar(o.dim || .72); off.forEach((t, k) => { im.setMatrixAt(k, new THREE.Matrix4().multiplyMatrices(t, rel)); im.setColorAt(k, dim); }); im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; /* the copies a little darker, so the one the scene is about stands out */ im.frustumCulled = false; im.raycast = () => { }; out.add(im);
+    }
+    F.add(out); if (o.say !== false) F.note = (F.note || '') + ' ' + (o.say || 'Round it, darker copies of the same model stand in for the rest of the chip.');
+    const G = o.grad || [0x5d5c6c, 0x4a4957, 0x2f2e38]; F.env = Object.assign({}, F.env, { bg: G[1], grad: G, opaque: true }); F.scene.fog = new THREE.Fog(G[1], 1e9, 2e9);
+    const R = Math.hypot(sx, sy);   // the haze follows the camera (set before each draw: the scene's own update is assigned after this)
+    const haze = () => { const fg = F.scene.fog; if (!fg) return; if (cam.A === F) { const d = Math.max(cam.D / F.unit, R * .5); fg.near = d * 1.4 + R * .5; fg.far = d * 4.5 + R * 2; } else { fg.near = 1e9; fg.far = 2e9; } };
+    out.children.forEach(c => { c.onBeforeRender = haze; });
+    return out;
+  };
   /* the wiring side of a chip as a photograph shows it: a fine metal pattern over glassy layers that tint what they cover (thin-film interference).
      Packed map: G roughness, B metalness (r128 reads those channels); metal lines metalness 1, the gaps between them are dielectric. */
   const DIE_PAL = { logic: ['#7a7794', '#f4e8d0'], sram: ['#85836a', '#f6ead0'], io: ['#678590', '#f6ecd6'], bus: ['#857b74', '#f2e6d2'], fill: ['#74758a', '#e2d9ca'] };
@@ -364,6 +387,7 @@ FT.core = {
     });
     // the pipeline: glowing instruction tokens hopping between stages
     const path = [new V3(-480, 300, LOOK.on ? 9 : 20), new V3(-10, 300, LOOK.on ? 9 : 20), new V3(-10, -30, LOOK.on ? 9 : 20), new V3(420, 200, LOOK.on ? 9 : 20), new V3(180, -330, LOOK.on ? 9 : 20), new V3(-10, -30, LOOK.on ? 9 : 20)];
+    if (LOOK.on) TL.surround(F, 1500, 1100, { nx: 8, ny: 10 });   // the die round the core
     const toks = [...Array(6)].map((_, i) => { const col = [0xffd166, 0x6ee7ff, 0xff8fb1, 0x9be37b, 0xb388ff, 0xffa94d][i], t = LOOK.on ? TL.part(new THREE.BoxGeometry(40, 40, 6), new THREE.MeshBasicMaterial({ color: col, toneMapped: false })) : inked(new THREE.BoxGeometry(40, 40, 20), col); if (LOOK.on) t.userData.marker = true; F.add(t); return t; });
     const pl = new THREE.Group(); pl.userData = { id: 'core_pipeline', node: NODE.core_pipeline ? 'core_pipeline' : null, priority: 2.5, info: partInfo('core_pipeline', 'Pipeline', 'Instructions move through stages like an assembly line; several are in flight at once.') }; toks.forEach(t => pl.attach(t)); F.add(pl); F.pickables.push(pl); regMesh('core_pipeline', pl);
     F.label(toks[0], 'Instructions in the pipeline', { offset: new V3(0, 40, 0) });
@@ -413,7 +437,7 @@ FT.cells = {
     F.floorD = 4e-7; let hlCell = null;
     const r = rng(5), rows = 14, W = 3600;
     const cellCols = [0x4f7cc9, 0x45a77a, 0x9b6bd6, 0xc9a24f, 0xd9774a, 0x5aa2d9];
-    if (LOOK.on) hlCell = cellsLook(F, r, rows, W, cellCols);
+    if (LOOK.on) { hlCell = cellsLook(F, r, rows, W, cellCols); const v = hlCell ? hlCell.visible : true; if (hlCell) hlCell.visible = false; TL.surround(F, W, rows * CELL_H, { nx: 5, ny: 7 }); if (hlCell) hlCell.visible = v; }   // more rows of cells all round (the adder only once)
     else {
     for (let y = 0; y < rows; y++) {
       let x = -W / 2;
@@ -497,6 +521,7 @@ FT.finfet = {
     [-1, 1].forEach(s => { add(new THREE.BoxGeometry(40, 22, 50), 0xa3c4e6, s < 0 ? 'finfet_source' : 'finfet_drain', s < 0 ? 'Source' : 'Drain', new V3(s * 40, 0, 26), 'Heavily doped silicon grown on the fin: where electrons enter (source) and leave (drain).'); add(new THREE.BoxGeometry(6, 64, 62), 0xd4d4d4, null, 'Spacer', new V3(s * 11, 0, 31), 'Insulating spacers separate the gate from source and drain.', true, .5); });
     if (LOOK.on) { tearPart(F, new THREE.BoxGeometry(160, 60, 20).translate(0, 30, 0), 0, null, '', new V3(0, 0, -10), { mat: TL.mat('polymer', new THREE.Color().setRGB(.36, .36, .38)) }); TL.ground(F, 1600, -20.5, 160, 120); F.note = 'A model of one transistor, cut in half. The blue dots are markers for electrons: real electrons have no size, and in the channel they form a thin layer of charge. In the OFF state a voltage barrier, not an absence of electrons, holds them back, and a small leakage current still flows.'; }
     else tearPart(F, new THREE.BoxGeometry(160, 120, 20), 0x6b7383, null, '', new V3(0, 0, -10));
+    if (LOOK.on) TL.surround(F, 160, 60, { nx: 9, ny: 14, jy0: 0, dim: .8, say: 'Beside and behind it, darker copies stand in for its neighbours: on a real chip the gates run on across many fins, closer together than drawn here.', grad: [0x5c5d66, 0x484951, 0x2e2f35] });   // more transistors beside and behind it: the gates run on across the fins behind
     // electrons flowing source → drain through the channel
     const eG = new THREE.SphereGeometry(1.4, 10, 8), eIM = LOOK.on ? new THREE.InstancedMesh(eG, new THREE.MeshBasicMaterial({ color: 0x6ee7ff, toneMapped: false }), 30) : null, eM = new THREE.Matrix4();
     if (eIM) { eIM.userData.marker = true; eIM.frustumCulled = false; F.add(eIM); }

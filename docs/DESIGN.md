@@ -5,7 +5,7 @@ This is how The World looks and why. It is written so that someone who has never
 The system exists in two forms today:
 
 - **This document**, which is the specification.
-- **A prototype**, `css/look.css` and `js/look.js`, switched on with `?look=2` in the address and off by default. It applies the interface to the start view, a card and its figure, the lists, search and the ruler, and the realistic picture to the park, the body, the park's things, the cell, the atom's models, molecules and crystals. The rollout plan at the end moves it, part by part, into the engine and the main stylesheet. `?look=2&lookoff=tex,sss` switches named parts off again so that each can be judged alone on a real graphics card (the list is at the top of `js/look.js`); `?look=2&lookq=low` is the cheap level; `?look=2&theme=dark` shows the dark interface.
+- **A prototype**, `css/look.css` and `js/look.js`, on by default since November 2026 (`?look=1` in the address, or the Realistic button, for the illustrated picture). It applies the interface to the start view, a card and its figure, the lists, search and the ruler, and the realistic picture to the park, the body, the park's things, the cell, the atom's models, molecules and crystals. The rollout plan at the end moves it, part by part, into the engine and the main stylesheet. `?look=2&lookoff=tex,sss` switches named parts off again so that each can be judged alone on a real graphics card (the list is at the top of `js/look.js`); `?look=2&lookq=low` is the cheap level; `?look=2&theme=dark` shows the dark interface.
 
 Values in this document are the values in the prototype. Where the two differ, the document is right and the prototype is wrong.
 
@@ -264,7 +264,7 @@ Realism is a way of drawing. It is never a claim. The first rule stands above it
 | The Sun, planets, moons | photographed | real global maps (NASA and others), one Sun as the only light, a dark night side, no fill | weather today; surface detail finer than the map |
 | Earth from orbit down to a landscape | photographed | real imagery, a physically computed sky, haze | the actual park: the scene is a model of a place, not a scan of it |
 | The park, the body, animals, plants | visible, and familiar to everyone | real light and sky for the date and time; photographed surface detail; skin, leaves and wax that let light through; soft shadows | a photograph. The models are built from typical measurements, so close up they are good models, not specimens. |
-| Tissues, cells, organelles (0.1 mm to 0.1 µm) | visible only by microscope, mostly without colour | a physical model on a bench: studio light, believable wet or matte materials, depth | "what a cell looks like". Colour is a convention. Counts and crowding are far below the real thing unless the note says otherwise. |
+| Tissues, cells, organelles (0.1 mm to 0.1 µm) | visible only by microscope, mostly without colour | a physical model in its place: in the tissue, fluid or medium round it, believable wet or matte materials, depth | "what a cell looks like". Colour is a convention. Counts and crowding are far below the real thing unless the note says otherwise. |
 | Molecules, crystals (nm) | no appearance: smaller than the wavelength of light | a model kit photographed well: true geometry, true relative sizes, conventional element colours | colour, surface, shine: all convention. A ball is not an atom's surface. |
 | The atom | a probability density | the dot cloud, which is a plot of data, drawn as a plot | an object. It is not lit, not shaded, has no material. |
 | Nucleus, proton, quarks | no picture at all | a diagram, drawn plainly as a diagram | anything that looks like a photograph. Gloss on a quark is a false statement. |
@@ -277,7 +277,7 @@ Each rule here is checked in the merge list (section 6).
 
 - **Every scene carries a kind:** *As it looks* (the park, a planet), *Model* (a cell, a molecule) or *Diagram* (the proton, the atom's cloud). The kind is the first words of the scene's note in the panel: "Model: a generic animal cell...". A model or diagram never loses that word, however good the render.
 - **Colours with no physical basis are named as a convention** where they are shown: "Colours follow the CPK convention", "Organelle colours are a code, listed below". The convention must be legible: if the note says carbon is dark grey, it is dark grey on screen.
-- **A model is lit like a model:** a studio, a neutral ground, no sky. Daylight is kept for things that stand in daylight. The ground alone tells a visitor which kind of picture this is.
+- **A thing is shown where it is, never in a void.** A zoomed-in scene sits in what really surrounds it, faded into a haze of its own colour (MD.MEDIA, `js/world_matter.js`; drawn by `drawGrad`, `js/engine.js`, outside the tone curve): a skin cell packed among its neighbours in tissue, a blood cell in plasma, a leaf cell in the leaf, DNA and its molecules in the nucleoplasm, a molecule in water, a gas in air, a crystal in more of itself; a surface (skin, soil, sand, rock, the Moon) runs on to the horizon under that world's sky; an organ cut open, close to a body standing in the park, has the park behind it out of focus; a CPU core, a row of logic gates or a transistor has more of the chip round it (`TL.surround`, `js/teardown.js`). What surrounds is darker or hazier than the subject, so the subject keeps its contrast, and the note says what was added. A diagram (the proton, the nucleus, the Standard Model) keeps a plain ground. This replaced the earlier rule (a studio, a neutral ground) in November 2026: the graphite ground read as a black island.
 - **Nothing is added for atmosphere that could be read as data:** no floating specks, no star field behind a molecule, no lens flare, no depth-of-field blur that hides what is there.
 - **Stand-ins stay labelled.** The photographed bark is a Korean oak's on an English oak; the boulder's surface is sandstone on a boulder its card calls granite. Both are said in `assets/ATTRIBUTION.md`, and a stand-in that a visitor could be misled by is said in the thing's note.
 - **Scale, "not to scale" and "drawn thicker than real" stay** exactly as now.
@@ -389,7 +389,7 @@ Not done, and not possible at this cost: true subsurface scattering (ears and no
 
 ### 3.12 The realism foundation: what a scene calls
 
-`js/look.js` is part of the engine: it is loaded right after `js/engine.js`, and the engine calls it. It is on with `?look=2` and **off by default**; off, `LOOK` exists with inert members (`LOOK.on` is false) and nothing is drawn differently. `js/look_ui.js`, loaded last, holds only the interface prototype (root classes, label colour, the ruler's tiers, the card's lead, figures on a plate). The names below are the one vocabulary for every scene plan in `notes/realism` (where a plan says `ENV.get`, `lin()`, `shaderPatch` or `q=`, read these).
+`js/look.js` is part of the engine: it is loaded right after `js/engine.js`, and the engine calls it. It is **on by default** (`?look=1`, or the visitor's choice with the Realistic button, turns it off); off, `LOOK` exists with inert members (`LOOK.on` is false) and nothing is drawn differently. `js/look_ui.js`, loaded last, holds only the interface prototype (root classes, label colour, the ruler's tiers, the card's lead, figures on a plate). The names below are the one vocabulary for every scene plan in `notes/realism` (where a plan says `ENV.get`, `lin()`, `shaderPatch` or `q=`, read these).
 
 **Decisions that every scene relies on**
 
@@ -515,7 +515,7 @@ More sets (skies, ground, bark and rock, water, planets, deep space, models) are
 | level | what is on | for |
 |---|---|---|
 | `low` (`?lookq=low`) | linear light, ACES, standard materials, the computed sky as environment, Sun shadow as `shadows=` says | phones, integrated graphics |
-| `high` (default with `?look=2`) | plus surface textures, light-through cues, the studio photograph | laptops and desktops |
+| `high` (the default on a computer) | plus surface textures, light-through cues, the studio photograph | laptops and desktops |
 | top (not built) | plus planar reflection on the pond, screen-space occlusion | a discrete graphics card; behind `fx=high` |
 
 Every part has a switch (`?look=2&lookoff=tex,sss,env,sky,tone,rig,shadow,glow,pbr,ui,labels`), so each can be judged alone on a real graphics card; the meter (Shift+P) has a toggle per part and rows for quality, sky and exposure. The existing switches (`shadows`, `bloom`, `dpr`, `outline`, `fx`) keep their meaning.
@@ -592,7 +592,7 @@ For any new screen, control, scene or model. If an answer is no, it is not ready
 - [ ] Is every colour either the thing's sourced colour, a real map, or a convention that the screen names?
 - [ ] Can each claim in the note be checked by looking at the picture?
 - [ ] Is there anything decorative that could be read as data? Remove it.
-- [ ] Is a model lit as a model (studio, neutral ground), and only a thing that stands in daylight lit by the sky?
+- [ ] Does the scene sit in what really surrounds it (no black void), with the subject still the clearest thing, and does the note say what was added round it?
 - [ ] Is every stand-in (a texture of another species or rock, a generic cell) said?
 
 **Light and material**

@@ -71,7 +71,7 @@ const CELLS = (() => {
     illo: { membrane: 0xf0b9c9, cytosol: 0x3a1a30, nucleus: 0x9a7ee0, chromatin: 0x6c4fb0, nucleolus: 0x4c3290, mito: 0xf08a5e, er: 0x7fb5dc, nissl: 0x6e93e6, golgi: 0xf0c85a,
       lysosome: 0xb7c06e, vesicle: 0xe7d39a, haemoglobin: 0xd8463c, rbc: 0xe0584a, spectrin: 0xf3c9a6, myofibril: 0xe07a7a, sarcoplasm: 0xc86a72, myelin: 0xf4efe2, axon: 0xf2d36b,
       dendrite: 0xf2c46a, soma: 0xf2c46a, spine: 0xf7d98a, bouton: 0xffe08a, keratin: 0xf0d68e, desmosome: 0x9c6b46, melanin: 0x5a3a22, lamellar: 0xcfe7f0, cell: 0xf2c7a8, neighbour: 0xe8c2a8, lipid: 0xf4d97a, disc: 0x5a2f3a, bile: 0x8fae3e, glycogen: 0xc0587e, dense: 0x3a1f2c, collagen: 0xe9e1cf, dust: 0x2a2624, debris: 0x8a6a4a, wall: 0xd6e3b0, chloroplast: 0x4f9a3a, grana: 0x2f6a28, vacuole: 0xbfe0d8 },
-    real: { membrane: 0xd8c9c6, cytosol: 0x4a4c52, nucleus: 0x8e86b5, chromatin: 0x6f6496, nucleolus: 0x5d4d86, mito: 0xcf8a5f, er: 0x8aa2ad, nissl: 0x7d93b8, golgi: 0xc6a55c,
+    real: { membrane: 0xd8c9c6, cytosol: 0x8d807b, nucleus: 0x8e86b5, chromatin: 0x6f6496, nucleolus: 0x5d4d86, mito: 0xcf8a5f, er: 0x8aa2ad, nissl: 0x7d93b8, golgi: 0xc6a55c,
       lysosome: 0xa3a77f, vesicle: 0xd2c7a2, haemoglobin: 0x9c2f2a, rbc: 0xb8433a, spectrin: 0xd9b89a, myofibril: 0xb76b66, sarcoplasm: 0xa45f62, myelin: 0xe9e4d6, axon: 0xcdb48c,
       dendrite: 0xcdb48c, soma: 0xcdb48c, spine: 0xd8c29a, bouton: 0xdcc58e, keratin: 0xd5bd84, desmosome: 0x7d5a40, melanin: 0x4a3222, lamellar: 0xb9cdd3, cell: 0xcdb7a4, neighbour: 0xbfae9e, lipid: 0xe2c46a, disc: 0x4c2a30, bile: 0x7f9a44, glycogen: 0xa45a74, dense: 0x2e2328, collagen: 0xd8d0bf, dust: 0x2b2826, debris: 0x7d644a, wall: 0xb9c49a, chloroplast: 0x3f7a2e, grana: 0x2a5524, vacuole: 0xa9c4bf },
   };
@@ -299,7 +299,7 @@ const CELLS = (() => {
     ctx.inst(disc, 'nissl', 'nissl', 1.3, mats); ctx.counts.nissl = pts.length; if (pts.length) ctx.anchor('nissl', pts.reduce((a, b) => b.z > a.z ? b : a), ctx.parts.nissl ? ctx.pname('nissl', 'Nissl') : 'Nissl body', 2.2, 1.5);
   }
   /* the inside of the cut cell: its far wall seen from within, in the cytosol tint; a click on it is on the cytosol */
-  function cytosolBack(ctx, geo) { const m = new THREE.Mesh(geo, ctx.mat('cytosol', { side: THREE.BackSide, rough: .9, glow: .02, kind: 'matte' })); m.matrixAutoUpdate = false; m.scale.setScalar(.996); m.updateMatrix(); ctx.G.add(m); ctx.tag(m, 'cytosol', -.5); return m; }
+  function cytosolBack(ctx, geo) { const m = new THREE.Mesh(geo, ctx.mat('cytosol', { side: THREE.BackSide, rough: .9, glow: .02, kind: 'matte' })); if (look() === 'real' && m.material.emissive) { m.material = m.material.clone(); m.material.emissive.copy(m.material.color).multiplyScalar(.32); }   /* realistic: the light that comes through the tissue fills the cut cell (the wall stands in the shade of the cell's own membrane, and was nearly black) */ m.matrixAutoUpdate = false; m.scale.setScalar(.996); m.updateMatrix(); ctx.G.add(m); ctx.tag(m, 'cytosol', -.5); return m; }
 
   /* ================= THE SHAPES ================= */
   const SHAPE = {};
@@ -390,7 +390,7 @@ const CELLS = (() => {
     if (!lid) apicalFringe(ctx);
     /* desmosomes: plaques on the surface; keratin bundles run in from them and round the nucleus */
     if (P.desmosomes) desmosomes(ctx, P.desmosomes, !!km);
-    if (P.neighbours && !lid) neighbours(ctx, shell);   // a flat cell's neighbours would lie in the plane of its cut, over the edges of the view
+    if (P.neighbours && !lid) (look() === 'real' ? tissue : neighbours)(ctx, shell);   // a flat cell's neighbours would lie in the plane of its cut, over the edges of the view
     if (lid) ctx.counts.cutFlat = 1;
   };
   /* the nucleus (or nuclei) a spec asks for. Its axes: size_um (a {value} or a bare list), else its volume share and the shape word. The axes follow the
@@ -524,6 +524,36 @@ const CELLS = (() => {
     ctx.anchor('neighbour', new V3(.36 * w + w * .3, -.22 * w - w * .2, -(h + .25)), ctx.pname('neighbour', 'Neighbouring cell'), 1.8, w); ctx.counts.stacked = 3;
   }
   /* the cells round it, behind the cut, faint: it is one of a layer */
+  /* The realistic look: the cell in its tissue. A cell of this kind is never alone: it is pressed on every side by others like it. They are
+     drawn round it on an offset lattice of its own size, each one this cell's shape turned and sized a little differently, out to about four
+     cells, on every side but the viewer's (where this cell is cut open). Those in the plane of the cut are cut too, showing their cytoplasm and
+     nucleus as a tissue section does; those behind are closed membranes with their nuclei showing faintly through. They fade into the
+     tissue's colour with distance (MD.stage). Their number and packing are illustrative; their size and shape are this cell's. */
+  function tissue(ctx) {
+    const P = ctx.P, w = P.width_um, h = P.height_um, r = ctx.r, body = [], caps = [], nucM = [], mitoM = [], Z3 = new V3(0, 0, 1);
+    const base = starGeo(d => { const t = ctx.rad(d) * .97; return new V3(t, t, t); }, 28, 20);
+    const n0 = ctx.nuclei[0], nax = n0 ? n0.ax.clone() : new V3(w * .2, h * .2, w * .2), q = new THREE.Quaternion(), Y = new V3(0, 1, 0), pos = new V3(), sc = new V3();
+    for (let k = 0; k >= -3; k--) for (let j = -2; j <= 2; j++) for (let i = -4; i <= 4; i++) {
+      if (!i && !j && !k) continue;
+      const x = (i + (j & 1 ? .5 : 0) + (k & 1 ? .25 : 0) + (r() - .5) * .16) * w * 1.02, y = (j + (r() - .5) * .12) * h * 1.02, z = k * w;
+      if (Math.hypot(x / w, y / h, z / w * 1.2) > 4.3) continue;
+      const s = .92 + r() * .14, sy = s * (.92 + r() * .16), a = r() * TAU, g = base.clone();
+      g.rotateY(a); g.scale(s, sy, s); g.translate(x, y, z);
+      if (k === 0) { const kk = cutZ(g, true); body.push([kk.body]); if (kk.cap) caps.push([kk.cap]); } else body.push([g]);
+      q.setFromAxisAngle(k === 0 ? Z3 : Y, k === 0 ? (r() - .5) * .8 : a); pos.set(x + (r() - .5) * w * .12, y - h * .05 + (r() - .5) * h * .1, k === 0 ? .03 : z); sc.copy(nax).multiplyScalar(s); if (k === 0) sc.z *= .04;   // a cut nucleus is a flat section, turned in the plane of the cut
+      nucM.push(new THREE.Matrix4().compose(pos, q, sc));
+      if (k === 0) for (let m = 0; m < 16; m++) {   // the section through its cytoplasm shows its mitochondria
+        const u = (r() - .5) * w * .8, v = (r() - .5) * h * .75; if ((u / nax.x) ** 2 + (v / nax.y) ** 2 < 1.4) continue;
+        const qm = new THREE.Quaternion().setFromAxisAngle(Z3, r() * TAU); mitoM.push(new THREE.Matrix4().compose(new V3(x + u, y + v, .02), qm, new V3(.45 + r() * .5, .16, .02)));
+      }
+    }
+    base.dispose();
+    const mesh = new THREE.Mesh(MDC.merge(body), ctx.mat('neighbour', { film: [.1, .5], kind: 'wet' })); mesh.matrixAutoUpdate = false; mesh.renderOrder = 2; ctx.G.add(mesh); ctx.tag(mesh, 'neighbour', -.2);
+    if (caps.length) { const cm = new THREE.Mesh(MDC.merge(caps), ctx.mat('cytosol', { film: [.72, .72], kind: 'matte' })); cm.matrixAutoUpdate = false; cm.renderOrder = 1; ctx.G.add(cm); ctx.tag(cm, 'neighbour', -.2); }
+    if (mitoM.length) ctx.inst(new THREE.SphereGeometry(1, 10, 6), 'mito', 'neighbour', -.2, mitoM);
+    const ng = new THREE.SphereGeometry(1, 18, 12); ctx.inst(ng, 'nucleus', 'neighbour', -.2, nucM);
+    ctx.anchor('neighbour', new V3(w * 1.05, h * .3, 0), ctx.pname('neighbour', 'Neighbouring cell'), 1.8, w); ctx.counts.neighbours = nucM.length;
+  }
   function neighbours(ctx, shell) {
     const P = ctx.P, w = P.width_um, gb = [];
     const offs = ctx.lid ? [[.87, .5, 0], [-.87, .5, 0], [0, -1, 0], [.87, -.5, 0]] : [[.87, 0, -.5], [-.87, 0, -.5], [0, 0, -1]];   // the cells behind it in its layer (beside it, for a flat cell cut through its plane)
@@ -1085,6 +1115,8 @@ const CELLS = (() => {
   function features(ctx) { for (const sp of ctx.S.special || []) { const f = FEATURE[sp.kind]; if (f) { try { f(ctx, sp); } catch (e) { console.error('cells: feature failed', ctx.S.id, sp.kind, e); } } } }
 
   /* ---------- the frame ---------- */
+  /* what each cell lives in (MD.MEDIA): solid tissue unless listed. Blood cells float in plasma; the palisade cell lies in a leaf. */
+  Z.MEDIUM = { red_blood_cell: 'plasma', red_blood_cell_dog: 'plasma', platelet: 'plasma', lymphocyte_b: 'plasma', lymphocyte_t: 'plasma', neutrophil: 'plasma', palisade_cell: 'leaf' };
   Z.build = (F, o) => {
     const S = Z.S[o.spec]; if (!S) return false;
     const L = look();
@@ -1102,7 +1134,7 @@ const CELLS = (() => {
     /* the name, the one-line summary, the card, the note (it begins "Model"), and "About this picture" */
     F.name = S.name; F.blurb = S.blurb; if (typeof NODE !== 'undefined' && S.card && NODE[S.card]) F.info = NODE[S.card];
     F.note = S.note;
-    if (L === 'real') { MD.kind(F, 'Model'); MD.stage(F, { near: .75, far: 2.6 }); }
+    if (L === 'real') { MD.kind(F, 'Model'); MD.stage(F, { near: .75, far: 2.6, medium: Z.MEDIUM[S.id] || 'tissue' }); }
     about(F, ctx);
     /* the DNA anchor (the ruler's DNA stop hangs from the nucleus of the skin cell) */
     const n0 = ctx.nuclei[0]; const nucP = n0 ? n0.c.clone().applyQuaternion(ctx.G.quaternion) : new V3();

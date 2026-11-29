@@ -572,6 +572,20 @@ function frameReach(f) {
 /* depth=tight: each depth group in slices, far to near. A slice's far plane is the next slice's near plane (with 0.2% overlap, so the
    seam cannot show a crack; in the overlap a see-through surface is blended twice, which is why it is kept that thin and far away); three.js culls objects outside a slice, and a merged child whose bound does not reach into a slice is
    hidden for it (its instanced meshes are not culled by three). The cameras get their whole range back afterwards, for picking and labels. */
+/* A frame's background as a gradient (env.grad: [top, middle, bottom] colours as shown on screen): drawn over the cleared screen before the
+   scene, outside the tone curve, so it is exactly the colours given and meets fog of the middle colour (fog is mixed after the curve). Used
+   for the medium a model sits in (MD.stage). A scene's own texture background would pass through the tone curve and come out far darker. */
+const _grad = { scene: null, cam: null, mat: null };
+function drawGrad(r, g) {
+  if (!_grad.scene) {
+    _grad.mat = new THREE.ShaderMaterial({ uniforms: { uT: { value: new THREE.Color() }, uM: { value: new THREE.Color() }, uB: { value: new THREE.Color() } }, depthTest: false, depthWrite: false, toneMapped: false,
+      vertexShader: 'varying float vY; void main(){ vY = position.y * 0.5 + 0.5; gl_Position = vec4( position.xy, 0.0, 1.0 ); }',
+      fragmentShader: 'uniform vec3 uT, uM, uB; varying float vY; void main(){ vec3 c = vY > 0.5 ? mix( uM, uT, ( vY - 0.5 ) * 2.0 ) : mix( uB, uM, vY * 2.0 ); gl_FragColor = vec4( c, 1.0 ); }' });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), _grad.mat); m.frustumCulled = false; _grad.scene = new THREE.Scene(); _grad.scene.add(m); _grad.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  }
+  const u = _grad.mat.uniforms; u.uT.value.setHex(g[0]); u.uM.value.setHex(g[1]); u.uB.value.setHex(g[2]);
+  const ac = r.autoClear; r.autoClear = false; const tm = r.toneMapping; r.render(_grad.scene, _grad.cam); r.toneMapping = tm; r.autoClear = ac; r.clearDepth();
+}
 function renderFramesTight(r) {
   r.setClearColor(0x000000, 1); r.clear(true, true, true);
   for (let i = 0; i < drawn.length;) {
@@ -589,7 +603,7 @@ function renderFramesTight(r) {
         for (const f of G) {
           const bg = f.scene.background, c = f.cam, n0 = c.near, f0 = c.far;
           if (i > 0 || f !== drawn[0] || s < n - 1) f.scene.background = null;
-          else if (f.env && f.env.bg !== undefined && !bg) { r.setClearColor(f.env.bg, 1); r.clear(true, true, true); }
+          else if (f.env && f.env.bg !== undefined && !bg) { r.setClearColor(f.env.bg, 1); r.clear(true, true, true); if (f.env.grad) drawGrad(r, f.env.grad); }
           c.near = pn; c.far = pf; c.updateProjectionMatrix();
           if (LOOK.on) r.toneMappingExposure = LOOK.exposureOf(f);
           r.render(f.scene, c); PERF._renders++; f._drawnOnce = true;
@@ -609,7 +623,7 @@ function renderFrames(r) {
     if (!f.scene || f._culled || f._merged) return; // a merged frame is drawn inside its parent's scene
     const bg = f.scene.background;
     if (i > 0) f.scene.background = null;
-    else if (f.env && f.env.bg !== undefined && !bg) { r.setClearColor(f.env.bg, 1); r.clear(true, true, true); }
+    else if (f.env && f.env.bg !== undefined && !bg) { r.setClearColor(f.env.bg, 1); r.clear(true, true, true); if (f.env.grad) drawGrad(r, f.env.grad); }
     if (!f._share) r.clearDepth();
     if (LOOK.on) r.toneMappingExposure = LOOK.exposureOf(f);   // realistic look: the page's exposure times the frame's own
     r.render(f.scene, f.cam); PERF._renders++; f._drawnOnce = true;

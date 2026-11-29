@@ -901,7 +901,7 @@ vec3 pkMacro( vec2 p, float dist, float slope, out float lkW ) {
 	float g1 = pkGN( mat2( 0.921, 0.389, -0.389, 0.921 ) * p / 210.0 + 0.37 ), g2 = pkGN( mat2( 0.565, -0.825, 0.825, 0.565 ) * p / 77.0 + 3.71 );
 	float nr = 1.0 - smoothstep( 90.0, 320.0, dist ), t3 = ( texture2D( uNz, mat2( -0.208, 0.978, -0.978, -0.208 ) * p / 29.0 + 0.53 ).r - 0.53 ) * nr;
 	lkW = smoothstep( -0.3, 0.3, g2 * 1.4 + t3 );
-	float m = ( g1 * 0.7 + g2 * 0.4 + t3 * 0.45 ) * ( 1.0 - 0.6 * smoothstep( 0.06, 0.3, slope ) );
+	float m = ( g1 * 0.7 + g2 * 0.4 + t3 * 0.45 ) * ( 1.0 - 0.15 * smoothstep( 0.06, 0.3, slope ) ) + 0.22 * smoothstep( 0.05, 0.25, slope ) * pkGN( p / 23.0 + 7.1 );   // a slope drains: drier, paler patches on it, as much variety as the flat lawn (it used to be damped to one even green)
 	float dry = smoothstep( 0.1, 0.42, m ), lush = smoothstep( -0.08, -0.4, m );
 	float cl = ( texture2D( uNz, mat2( 0.788, -0.616, 0.616, 0.788 ) * p / 13.3 + 0.19 ).r - 0.53 ) * nr;   // tufts and clumps, near only
 	return mix( vec3( 1.0 ), vec3( 1.12, 1.06, 0.84 ), dry ) * mix( 1.0, 0.88, lush ) * ( 1.0 + 0.18 * cl );
