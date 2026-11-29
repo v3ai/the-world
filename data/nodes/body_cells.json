@@ -42,7 +42,7 @@
     "≈ 10³-10⁴"
    ]
   ],
-  "did_you_know": "Some neurons in your leg are about a meter long, the longest cells in the body.",
+  "did_you_know": "Some nerve cells are longer than a metre: a touch neuron from your big toe reaches all the way to your brainstem.",
   "certainty": "C1",
   "refs": [
    [
@@ -1005,8 +1005,8 @@
   "summary": "The cell that builds the connective-tissue fibres.",
   "layers": {
    "basics": "Fibroblasts make collagen and repair wounds.",
-   "deeper": "When a wound forms they divide, migrate in, lay down collagen and pull the edges together; the repaired tissue is denser and less organized than the original.",
-   "expert": "Activated to myofibroblasts in wound healing; collagen I/III synthesis; ECM remodeling by MMPs."
+   "deeper": "When a wound forms they divide, migrate in, lay down collagen and pull the edges together; the repaired tissue is denser and less organised than the original.",
+   "expert": "Activated to myofibroblasts in wound healing; collagen I/III synthesis; ECM remodelling by MMPs."
   },
   "facts": [
    [
@@ -1046,9 +1046,9 @@
   ],
   "related": [],
   "mesh": null,
-  "summary": "A retinal cell specialized for dim light.",
+  "summary": "A retinal cell specialised for dim light.",
   "layers": {
-   "basics": "Rods let you see at night, but only in shades of gray.",
+   "basics": "Rods let you see at night, but only in shades of grey.",
    "deeper": "They contain a light-catching pigment (rhodopsin) stacked in discs.",
    "expert": "≈ 9.2×10⁷ per eye (78–107 million; Curcio et al. 1990); single-photon sensitivity; rhodopsin with 11-cis-retinal; phototransduction via transducin-PDE6 cascade; hyperpolarizes in light."
   },
@@ -1193,7 +1193,7 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "The female gamete, the largest human cell.",
+  "summary": "The female gamete, one of the largest human cells.",
   "layers": {
    "basics": "The egg carries half the genetic instructions and nutrients that start a new person.",
    "deeper": "It is surrounded by a protective coat and cells.",

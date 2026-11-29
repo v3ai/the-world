@@ -6,6 +6,7 @@
  "ids": {
   "cmb": "cmb",
   "filament": "cosmic_web",
+  "galaxy2mrs": "galaxy",
   "localgroup": "marker",
   "cluster_Great Attractor": "region_of_space"
  },

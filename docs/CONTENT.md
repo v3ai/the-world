@@ -193,13 +193,20 @@ It prints `0 figure keys with no card` on the current data. To look at figures, 
 
 Each stop has exactly one `where` out of `landmark`, `node`, `place`, `view`, `deep`, `sm` and `scene`, and says in `model` what on the screen is exact and what is a model. Set `"starter": true` on a trail to offer it on the first-visit help screen (three trails do).
 
+**Predict first and Check yourself.** Two optional fields turn reading into thinking. Both use one shape, `{"q": "...?", "options": ["...", "...", "..."], "answer": 2, "why": "..."}`: 2 to 4 options, `answer` the index of the one right option, and `why` explaining it and, where a wrong option is a common misconception, saying plainly why it is wrong.
+
+- A stop's `predict` is asked before the stop's text is shown (predict, observe, explain): the text appears once a guess is made or the visitor skips. Put it on a stop whose own text and scene reveal something surprising (how far the Moon is in Earth-widths, how little of a proton's mass its quarks carry). Not on the first stop. Every trail has two.
+- The trail's `check` (3 questions) is shown with the answer, as retrieval practice: one key fact, one mechanism, one applied to a new case. The best score is kept in the visitor's browser only and shown in the Questions list.
+
+Questions take their facts from the trail's own text or the cards it names, never new ones. A wrong option may state a myth on purpose: the banned-phrasing guard reads only the question, the right option and `why`.
+
 **Check.**
 
 ```
 node tools/trails/check_trails.mjs
 ```
 
-It works without a browser and exits 1 on any error. It checks the schema, 5 to 9 stops, 2 or 3 existing `next` trails, every landmark label, card id, place key, molecule, crystal, frame, thing part, mode, tissue scene, element and Standard Model mode named, and warns about long text, a missing source and a question that does not end with "?". Landmark labels, frame keys and scene-object card ids that exist only at run time are read from `tools/trails/registry.json`, which `tools/trails/dump_registry.py` writes from the running app; a trail that uses a new one fails until the registry has it. On the current data it prints `15 trails, 100 stops` and `OK: no errors`. Add the trail to the search index afterwards (`node tools/search/build.mjs`); trails are search results.
+It works without a browser and exits 1 on any error. It checks the schema (including each `predict` and `check` question: a question mark, 2 to 4 distinct options, a valid `answer`, a `why`, no exclamation marks), 5 to 9 stops, 2 or 3 existing `next` trails, every landmark label, card id, place key, molecule, crystal, frame, thing part, mode, tissue scene, element and Standard Model mode named, and warns about long text, a missing source and a question that does not end with "?". Landmark labels, frame keys and scene-object card ids that exist only at run time are read from `tools/trails/registry.json`, which `tools/trails/dump_registry.py` writes from the running app; a trail that uses a new one fails until the registry has it. On the current data it prints `15 trails, 100 stops` and `OK: no errors`. Add the trail to the search index afterwards (`node tools/search/build.mjs`); trails are search results.
 
 `tools/trails/test_trails.py` (every stop in a browser) and `tools/trails/test_ui.py` (the player) need the browser harness.
 
@@ -523,6 +530,27 @@ node tools/descent/check.mjs
 
 The first checks one spec: the fields above, the note's wording, the shape's parameters against their ranges, that every number says whether it is measured and that a measured one has an opened source, that each part's material and card exist, that `reached` names real places and that each of them leads to this very cell, and that the inventory marks it. The second checks every spec and the inventory (it prints `inventory: 108 cell types, 49 with a spec` and `OK`). The third confirms the descent table still resolves, now with the spec scenes. A browser test (`t_cells.py`, in the headless-browser harness, which is not in this repository) builds exemplar specs, double-clicks one of their parts, then for every wired cell double-clicks the tissue structure that leads to it and checks the cell that opens, and takes pictures in each look.
 
+## A common idea, corrected (misconception block)
+
+`data/knowledge/misconceptions.json` is a list. Each entry is shown, under the card's facts, on every card it names (`misHtml` in `js/engine_ui.js`; up to three per card):
+
+```json
+{ "id": "seasons_from_distance", "idea": "Summer is hot because the Earth is closer to the Sun then.",
+  "truth": "The seasons come from the tilt of the Earth's axis, about 23.4°. ...",
+  "why": "The Earth is closest to the Sun in early January ... which distance alone could never explain.",
+  "cards": ["earth", "earthPlanet", "sunSky", "orbits_kepler"], "certainty": "C1",
+  "sources": [{ "title": "What causes the seasons? (NASA Space Place)", "url": "https://spaceplace.nasa.gov/seasons/en/" }] }
+```
+
+- `idea` is the wrong idea as people hold it, in their words, not a straw man. `truth` is one or two sentences. `why` is the evidence: how we know, with a number, an experiment or something to try at home, not a restatement.
+- `cards` are card ids of any kind: hand-written cards (`js/content*.js`), topic cards (`data/nodes`) and knowledge-map topics (`data/knowledge/nodes.json`).
+- `certainty` uses the knowledge map's scale (C1 settled to C4 open). Use C2 where the facts are firm but the framing is a matter of definition (how many senses there are).
+- Every source needs a title and an https link that was opened and checked.
+
+The sizes in the scale games are in `data/scale/things.json`: `{id, name, q (the question, ending in ?), m (metres), dim (across, long, tall, thick or away), everyday (true for the familiar marks on the strip), go (a search id to fly to), basis (where the number comes from)}`.
+
+`node tools/knowledge/check_misconceptions.mjs` checks both files: every card id exists, every search id is in the index, the text fields are present and not overlong, sources have https links.
+
 ## Other checks that run without a browser
 
 These were run on the current data. All exit 0 unless noted.
@@ -539,6 +567,7 @@ These were run on the current data. All exit 0 unless noted.
 | `python3 tools/atom/check_elements.py` | `elements checked: 118 \| anomalies: 20`, `all checks passed` |
 | `python3 tools/particles/check_particles.py` | `OK: 17 particles, 12 hadrons, 31 decays balanced, 41 nodes, 41 figures, all references resolve` |
 | `node tools/labtest/circuit_solver_test.mjs` | `67 passed, 0 failed` |
+| `node tools/knowledge/check_misconceptions.mjs` | `40 misconceptions on 116 cards; 38 sizes for the scale games`, `OK: no errors` |
 | `python3 tools/bio_nodes/validate.py` | exits 1: two biology cards have one fact where the rule is 2 to 5 |
 
 Not usable from a clone: `tools/ee_nodes/validate.py` reads a syllabus file from `/mnt/user-data/`, and `tools/knowledge/check.py` and `tools/knowledge/build_nodes.py` read `work/scripts_knowledge/`, which does not exist (`check.py` then checks nothing and prints `0 0`). Knowledge-map cards (`data/knowledge/nodes.json`) have no working generator or validator in the repository; edit the file directly and keep the fields of an existing entry (`id`, `title`, `level`, `scale_m`, `certainty`, `domain`, `basics`, `deeper`, `expert`, `regime`, `emerges_from`, `explains`, `evidence`, `frontier`, `refs`, `sim`). The card check above reads this file only to confirm that `kn` links resolve.

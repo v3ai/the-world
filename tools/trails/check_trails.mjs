@@ -39,6 +39,17 @@ const ids = new Set(trails.map(t => t.id));
 const sentences = s => String(s).replace(/<[^>]+>/g, ' ').split(/(?<=[.!?])\s+/).filter(Boolean);
 const plain = s => String(s).replace(/<[^>]+>/g, '');
 const wc = s => plain(s).split(/\s+/).filter(Boolean).length;
+// a question asked in a trail (a stop's `predict`, or one of the trail's `check`): one right option among 2 to 4, a reason
+function checkQ(where, q) {
+  if (!q || typeof q !== 'object') { err(where, 'question must be an object {q, options, answer, why}'); return; }
+  if (!q.q || !/\?$/.test(q.q.trim())) err(where, 'q must be a question ending with ?');
+  if (!Array.isArray(q.options) || q.options.length < 2 || q.options.length > 4) err(where, 'options must be a list of 2 to 4');
+  else { if (new Set(q.options.map(o => String(o).trim().toLowerCase())).size !== q.options.length) err(where, 'two options are the same'); if (q.options.some(o => !String(o).trim())) err(where, 'empty option'); }
+  if (!Number.isInteger(q.answer) || !Array.isArray(q.options) || q.answer < 0 || q.answer >= q.options.length) err(where, 'answer must be the index of one of the options');
+  if (!q.why || wc(q.why) < 4) err(where, 'why must explain the answer');
+  if (q.why && wc(q.why) > 70) warn(where, `why is ${wc(q.why)} words (long)`);
+  if (/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]|!/u.test([q.q, q.why, ...(q.options || [])].join(' '))) err(where, 'emoji or exclamation mark in a question');
+}
 
 for (const t of trails) {
   const T = t.id || t._file;
@@ -106,7 +117,9 @@ for (const t of trails) {
     if (e.frame !== undefined) { try { new RegExp(e.frame); } catch (x) { err(S, 'expect.frame is not a regex'); } }
     if (e.thing !== undefined && !things[e.thing] && !frames.has('thing_' + e.thing)) err(S, 'expect.thing unknown ' + e.thing);
     if (e.frame === undefined && e.thing === undefined) err(S, 'expect needs frame or thing');
+    if (s.predict !== undefined) { if (i === 0) warn(S, 'predict on the first stop: there is nothing seen yet to predict from'); checkQ(S + ' predict', s.predict); }
   });
+  if (t.check !== undefined) { if (!Array.isArray(t.check) || !t.check.length || t.check.length > 5) err(T, 'check must be a list of 1 to 5 questions'); else t.check.forEach((q, k) => checkQ(`${T} check ${k + 1}`, q)); }
 }
 
 // ---- guard against known errors and myth phrasings (found by the scientific referee; do not reintroduce)
@@ -138,6 +151,9 @@ const BANNED = [
 for (const t of trails) {
   const fields = [['teaser', t.teaser], ['answer', t.answer], ['unknown', t.unknown]];
   (t.stops || []).forEach((s, i) => ['title', 'text', 'notice', 'model'].forEach(k => fields.push([`stop ${i + 1} ${k}`, s[k]])));
+  const qText = q => q ? [q.q, ...(q.options || []).filter((o, k) => k === q.answer), q.why].join(' ') : '';   // only the right option counts: a wrong one may state the myth on purpose
+  (t.stops || []).forEach((s, i) => { if (s.predict) fields.push([`stop ${i + 1} predict`, qText(s.predict)]); });
+  (t.check || []).forEach((q, k) => fields.push([`check ${k + 1}`, qText(q)]));
   const stopText = (name) => { const m = /^stop (\d+)/.exec(name); if (!m) return ''; const s = t.stops[m[1] - 1]; return [s.title, [].concat(s.text || []).join(' '), s.notice, s.model].join(' '); };
   for (const [name, val] of fields) {
     const v = [].concat(val || []).join(' ');

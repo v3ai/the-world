@@ -1168,7 +1168,7 @@
   ],
   "summary": "Bookkeeping for amounts of molecules.",
   "layers": {
-   "basics": "A mole is 6.022×10²³ particles. Molarity (M) is moles per litre, and you can dilute a stock using C1V1 = C2V2.",
+   "basics": "A mole is exactly 6.02214076×10²³ particles, fixed by definition since 2019. Molarity (M) is moles per litre, and you can dilute a stock using C1V1 = C2V2.",
    "deeper": "Biologists prepare buffers and media from molecular weights: mass = molarity × volume × MW. Serial dilutions (e.g. 1:10) cover many orders of magnitude.",
    "expert": "Real solutions are not ideal at high ionic strength; activity differs from concentration. In cell culture and enzyme assays, final concentrations after mixing are the numbers that matter."
   },

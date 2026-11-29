@@ -115,6 +115,16 @@
   },
   {
    "title": "The hidden fungus",
+   "predict": {
+    "q": "Which part of a fungus is its main body?",
+    "options": [
+     "The cap and stem that you see",
+     "A web of fine threads in the ground",
+     "The spores it sheds"
+    ],
+    "answer": 1,
+    "why": "The fungus itself is the mycelium, a web of fine threads in the ground. The mushroom is only its fruit, built to release spores, the way an apple tree makes apples."
+   },
    "scale": "about 1 m",
    "where": {
     "view": {
@@ -151,6 +161,16 @@
   },
   {
    "title": "The partnership",
+   "predict": {
+    "q": "In one Arctic tundra study, about how much of the plants' nitrogen did their fungal partners supply?",
+    "options": [
+     "Under 5 percent",
+     "About a quarter",
+     "About 61 to 86 percent"
+    ],
+    "answer": 2,
+    "why": "The fungi supplied about 61 to 86 percent of the plants' nitrogen, and received about 8 to 17 percent of their photosynthetic carbon. In the wild the amounts vary a lot."
+   },
    "scale": "about 0.4 mm",
    "where": {
     "deep": {
@@ -187,6 +207,38 @@
  ],
  "answer": "A mushroom is the short-lived fruit of a fungus whose real body is a web of fine threads in the soil, and which often trades minerals and water for sugar with the roots of trees.",
  "unknown": "How much sugar and how many minerals actually pass between a fungus and a tree in the wild varies a lot, and the exact amounts are still being measured.",
+ "check": [
+  {
+   "q": "About how long is a fly agaric spore?",
+   "options": [
+    "About 9 to 13 micrometres",
+    "About 9 to 13 millimetres",
+    "About 9 to 13 nanometres"
+   ],
+   "answer": 0,
+   "why": "Fly agaric spores are white and oval, about 9 to 13 micrometres long. A spore is a single cell, far smaller than a seed."
+  },
+  {
+   "q": "Why does a mushroom have many thin gills under its cap?",
+   "options": [
+    "They catch light to make food",
+    "They give far more surface for making spores",
+    "They soak up water from the air"
+   ],
+   "answer": 1,
+   "why": "Each gill is lined on both sides with cells that make spores, so many thin plates give far more surface than a flat underside would. A fungus has no chlorophyll and cannot make food from light."
+  },
+  {
+   "q": "Why is a fungus not a plant?",
+   "options": [
+    "It grows only in the shade of trees",
+    "It is too small to count as a plant",
+    "It has no chlorophyll and absorbs its food"
+   ],
+   "answer": 2,
+   "why": "A fungus has no chlorophyll and cannot make food from light. It absorbs its food, and genetically it is closer kin to animals than to plants."
+  }
+ ],
  "next": [
   "how_does_a_tree_lift_water",
   "why_does_a_bee_visit_a_flower",

@@ -565,7 +565,7 @@
 "domain": "Classical mechanics",
 "basics": "Every mass attracts every other with a force that weakens with the square of the distance. It holds planets in orbit and makes things fall.",
 "deeper": "Near Earth the pull is about 9.8 m/s² for everything, regardless of mass. Newton's law was the first law to unite earthly and heavenly motion.",
-"expert": "F = G m₁m₂/r², G = 6.67430(15)×10⁻¹¹ N m² kg⁻² (CODATA 2018); g = GM/R² ≈ 9.81 m/s²; v_esc = √(2GM/r).",
+"expert": "F = G m₁m₂/r², G = 6.67430(15)×10⁻¹¹ N m² kg⁻² (CODATA 2018 and 2022); g = GM/R² ≈ 9.81 m/s²; v_esc = √(2GM/r).",
 "regime": "Breaks down near compact objects and at cosmological distances where general relativity matters.",
 "emerges_from": [
 "newton_laws"
@@ -2647,7 +2647,7 @@
 "domain": "Particle physics",
 "basics": "The Standard Model lists the known elementary particles (quarks, leptons, force carriers and the Higgs) and three of the four forces. It is tested to extraordinary precision but is known to be incomplete.",
 "deeper": "It has 12 matter particles in three generations and gauge bosons for the strong, weak and electromagnetic forces. It omits gravity, dark matter and neutrino masses as normally written.",
-"expert": "Gauge group SU(3)_C×SU(2)_L×U(1)_Y; ~19 free parameters (more with neutrino masses); m_W=80.377 GeV (PDG average; CDF 2022 measured 80.434 GeV, in tension), m_Z=91.19 GeV, m_H≈125 GeV.",
+"expert": "Gauge group SU(3)_C×SU(2)_L×U(1)_Y; ~19 free parameters (more with neutrino masses); m_W=80.3625±0.0077 GeV (PDG 2026; CDF 2022's 80.4335 GeV disagrees with ATLAS, CMS and LHCb and is left out of the average), m_Z=91.19 GeV, m_H≈125 GeV.",
 "regime": "Valid up to at least TeV energies; new physics must exist for gravity and dark matter.",
 "emerges_from": [
 "group_symmetry",
@@ -2791,7 +2791,7 @@
 "domain": "Particle physics",
 "basics": "A field filling space gives mass to W and Z bosons and to the fundamental matter particles. The Higgs boson, found in 2012, is a ripple of that field.",
 "deeper": "It explains why the weak force is short-range, but not why particle masses have their pattern. Only a small part of everyday mass comes from the Higgs.",
-"expert": "⟨φ⟩=v/√2, v=246 GeV; m_W=gv/2; m_f=y_f v/√2; m_H=125.20±0.11 GeV (PDG 2024).",
+"expert": "⟨φ⟩=v/√2, v=246 GeV; m_W=gv/2; m_f=y_f v/√2; m_H=125.13±0.11 GeV (PDG 2026).",
 "regime": "Measured couplings (W, Z, top, bottom, tau, muon) agree with the Standard Model at the ~5–25 % level; the charm, light-quark and self-couplings are not yet measured precisely.",
 "emerges_from": [
 "standard_model",
@@ -2831,7 +2831,7 @@
 "domain": "Particle physics",
 "basics": "Neutrinos are nearly massless particles that barely interact. About 60 billion solar neutrinos pass through every square centimetre each second, so several hundred trillion pass through a person every second, and they change type (flavour) as they travel.",
 "deeper": "Flavour oscillation proves they have mass, which the original Standard Model lacked. Their absolute mass scale and whether they are their own antiparticles remain unknown.",
-"expert": "Two-flavour approximation: P(ν_α→ν_β)=sin²2θ·sin²(1.27 Δm²[eV²]·L[km]/E[GeV]); the real three-flavour case adds matter effects and a CP phase. Δm²₂₁≈7.5×10⁻⁵ eV², |Δm²₃₁|≈2.5×10⁻³ eV²; Σm_ν<0.07–0.12 eV (95 %, ΛCDM, model-dependent); direct limit m_νe<0.45 eV (KATRIN 2024).",
+"expert": "Two-flavour approximation: P(ν_α→ν_β)=sin²2θ·sin²(1.27 Δm²[eV²]·L[km]/E[GeV]); the real three-flavour case adds matter effects and a CP phase. Δm²₂₁≈7.5×10⁻⁵ eV², |Δm²₃₁|≈2.5×10⁻³ eV²; Σm_ν<0.064 eV (95 %, ΛCDM with DESI DR2 and the CMB; model-dependent); direct limit m_νe<0.45 eV (90 %, KATRIN, Science 2025).",
 "regime": "Oscillation parameters well measured; ordering and absolute scale open.",
 "emerges_from": [
 "standard_model"
@@ -2846,12 +2846,12 @@
 {
 "text": "Mass ordering unknown",
 "status": "open",
-"as_of": "2023-12"
+"as_of": "2026-11"
 },
 {
 "text": "Dirac versus Majorana nature unknown",
 "status": "open",
-"as_of": "2023-12"
+"as_of": "2026-11"
 }
 ],
 "refs": [
@@ -3079,7 +3079,7 @@
 "domain": "Nuclear physics",
 "basics": "Protons and neutrons are each made of three valence quarks plus a sea of gluons and quark-antiquark pairs, with a charge radius of about 0.84 femtometres. The neutron is slightly heavier and decays outside nuclei.",
 "deeper": "Most of their mass is energy of the strong field. Measurements of the proton radius from muonic hydrogen and electron scattering have largely converged.",
-"expert": "m_p=938.272 MeV/c², m_n=939.565 MeV/c²; r_p≈0.84 fm (charge radius); τ_n≈878.4 s (PDG); bottle ≈877.8 s, beam ≈888 s, a gap of ~10 s.",
+"expert": "m_p=938.272 MeV/c², m_n=939.565 MeV/c²; r_p=0.84075(64) fm (charge radius, CODATA 2022); τ_n=878.3±0.4 s (PDG 2026); bottle 877.8±0.3 s, beam 888.1±2.0 s, about 5σ apart.",
 "regime": "Composite particles; probe energies above ~1 GeV resolve quarks.",
 "emerges_from": [
 "quarks_leptons",
@@ -3096,7 +3096,7 @@
 {
 "text": "Neutron lifetime discrepancy between methods",
 "status": "open",
-"as_of": "2023-12"
+"as_of": "2026-11"
 }
 ],
 "refs": [
@@ -4925,7 +4925,7 @@
 "certainty": "C2",
 "domain": "Biochemistry",
 "basics": "A protein is a chain of amino acids that folds into a specific 3D shape set by its sequence. The shape allows it to act as an enzyme, motor, channel or building block.",
-"deeper": "Four levels: sequence, local helices and sheets, overall fold and multi-chain assemblies. Folding is driven by hiding oily groups and forming hydrogen bonds. Many proteins also have flexible disordered regions.",
+"deeper": "Four levels: sequence, local helices and sheets, overall fold and multi-chain assemblies. Folding is driven by hiding oily groups and forming hydrogen bonds. Many proteins also have flexible disordered regions. Since 2020, networks such as AlphaFold predict the fold of most single proteins from their sequence: over 200 million predictions are public, and the 2024 Nobel Prize in Chemistry went to this work and to protein design. Predicting motion, disorder and the effect of a mutation is still hard.",
 "expert": "Peptide bond 0.133 nm; α-helix 3.6 residues/turn, 0.54 nm pitch; Levinthal paradox: a ~150-residue chain has ~10³⁰⁰ possible conformations yet folds in ms–s; ΔG_fold≈−20 to −60 kJ/mol.",
 "regime": "Prediction of static folds is now accurate; dynamics and design remain challenging.",
 "emerges_from": [
@@ -4945,9 +4945,9 @@
 ],
 "frontier": [
 {
-"text": "Full dynamics of folding and multi-conformation states",
+"text": "Full dynamics of folding and multi-conformation states; predicting how mutations and partners change a structure",
 "status": "open",
-"as_of": "2023-12"
+"as_of": "2026-11"
 }
 ],
 "refs": [
@@ -5187,7 +5187,7 @@
 "domain": "Molecular biology",
 "basics": "DNA is a double helix of two strands, with the bases A-T and G-C pairing across the middle. Its sequence stores genetic information and it is copied before cells divide.",
 "deeper": "Each strand serves as a template for a new partner (semi-conservative replication), carried out by DNA polymerase, whose proofreading brings errors to about 1 per 10⁷ bases; mismatch repair then cuts this to about 1 per 10⁹–10¹⁰.",
-"expert": "Helix diameter 2.0 nm, 0.34 nm per base pair, 10.5 bp per turn; human genome ≈3.1×10⁹ bp per haploid set (≈6.2×10⁹ bp in a diploid cell), which at 0.34 nm per bp is ≈2 m of DNA per cell; final error rate ≈10⁻⁹–10⁻¹⁰ after proofreading and mismatch repair.",
+"expert": "Helix diameter 2.0 nm, 0.34 nm per base pair, 10.5 bp per turn; human genome ≈3.1×10⁹ bp per haploid set (≈6.1×10⁹ bp in a diploid cell), which at 0.34 nm per bp is ≈2 m of DNA per cell; final error rate ≈10⁻⁹–10⁻¹⁰ after proofreading and mismatch repair.",
 "regime": "Universal in cellular life; some viruses use RNA genomes.",
 "emerges_from": [
 "intermolecular_forces",
@@ -5344,8 +5344,8 @@
 "certainty": "C1",
 "domain": "Molecular biology",
 "basics": "DNA is wrapped around protein spools (nucleosomes) and folded into chromosomes. Humans have 46 chromosomes holding about 20,000 protein-coding genes.",
-"deeper": "Only about 1–2 % of the genome codes for protein; the rest includes regulatory regions, repeats and RNA genes. The first gap-free sequence of a human genome (CHM13, without a Y chromosome) was published in 2022, and a complete Y chromosome followed in 2023.",
-"expert": "Nucleosome: 147 bp around 8 histones; 3.1 Gbp; ≈20 000 protein-coding genes; mitochondrial genome 16.6 kb.",
+"deeper": "Only about 1–2 % of the genome codes for protein; the rest includes regulatory regions, repeats and RNA genes. The first gap-free sequence of a human genome (CHM13, without a Y chromosome) was published in 2022, and a complete Y chromosome followed in 2023. Since 2023 a human pangenome has added many people's genomes to the single reference; its 2025 release covers 232 people from around the world.",
+"expert": "Nucleosome: 147 bp around 8 histones; 3.1 Gbp; ≈19 400 protein-coding genes (GENCODE; the count shifts a little with each release); mitochondrial genome 16.6 kb.",
 "regime": "Function of much non-coding DNA is still being mapped.",
 "emerges_from": [
 "dna_structure"
@@ -5385,7 +5385,7 @@
 "certainty": "C1",
 "domain": "Biotechnology",
 "basics": "CRISPR is a bacterial immune system adapted as a tool to edit DNA at chosen sites. It is used in research, agriculture and the first approved gene-editing therapy.",
-"deeper": "A guide RNA directs the Cas9 enzyme to a matching DNA sequence and cuts it, after which cells repair the cut. Careful design limits off-target edits.",
+"deeper": "A guide RNA directs the Cas9 enzyme to a matching DNA sequence and cuts it, after which cells repair the cut. Careful design limits off-target edits. Casgevy (2023) was the first approved CRISPR therapy, and in 2025 a base editor designed for one baby's mutation was delivered to his liver (Musunuru et al., NEJM 2025).",
 "expert": "20-nt guide RNA; PAM NGG for SpCas9; edit efficiencies vary 10–90 %.",
 "regime": "Off-target effects and delivery limit therapies.",
 "emerges_from": [
@@ -5400,7 +5400,7 @@
 {
 "text": "Safe delivery and long-term effects",
 "status": "open",
-"as_of": "2023-12"
+"as_of": "2026-11"
 }
 ],
 "refs": [
@@ -5518,7 +5518,7 @@
 "domain": "Cell biology",
 "basics": "All living things are made of cells, cells come from other cells, and a cell is the smallest unit that can live on its own. Cells range from bacteria to neurons.",
 "deeper": "Prokaryotic cells lack a nucleus; eukaryotic cells contain organelles. Cells keep their internal chemistry different from outside by controlling what crosses the membrane.",
-"expert": "Bacterium 1–5 μm, animal cell 10–30 μm, human egg ≈100 μm; ≈3×10¹³ human cells (reference adult; older estimates ≈3.7×10¹³).",
+"expert": "Bacterium 1–5 μm, animal cell 10–30 μm, human egg ≈100 μm; ≈3–3.6×10¹³ human cells in an adult (Sender et al. 2016; Hatton et al. 2023: ≈3.6×10¹³ for a 70 kg man, ≈2.8×10¹³ for a 60 kg woman).",
 "regime": "Viruses are not cells.",
 "emerges_from": [
 "biomolecules_overview",
@@ -6333,7 +6333,7 @@
 "domain": "Biology",
 "basics": "Humans have about 200 classically named cell types (the Human Cell Atlas has already told apart more than 500, and the true number is still being worked out), arranged in four tissue kinds: epithelial, connective, muscle and nervous. They differ mostly in which genes are active, not in their DNA (exceptions include lymphocytes, whose receptor genes are rearranged, and red blood cells, which lose their nucleus).",
 "deeper": "Stem cells can renew themselves and give rise to specialised cells. Induced pluripotent stem cells show that adult cells can be reprogrammed.",
-"expert": "≈30×10¹² cells in a human (Sender et al. 2016; older estimates ≈37×10¹²); iPSC via Oct4, Sox2, Klf4, c-Myc (Yamanaka 2006).",
+"expert": "≈30–36×10¹² cells in an adult human (Sender et al. 2016; Hatton et al. 2023); iPSC via Oct4, Sox2, Klf4, c-Myc (Yamanaka 2006).",
 "regime": "Cell-type counts depend on the classification scheme.",
 "emerges_from": [
 "gene_regulation",
@@ -6792,7 +6792,7 @@
 ],
 "certainty": "C1",
 "domain": "Physiology",
-"basics": "Skin is the body's largest organ, forming a waterproof barrier that regulates temperature and senses touch. Its outer layer is made of dead keratin-filled cells that constantly shed.",
+"basics": "Skin is the body's heaviest organ, forming a waterproof barrier that regulates temperature and senses touch. Its outer layer is made of dead keratin-filled cells that constantly shed.",
 "deeper": "Melanin absorbs UV; sweat glands cool by evaporation. Skin renews roughly every month.",
 "expert": "Area ≈1.7–2 m²; epidermis thickness 0.05–1.5 mm; sweat evaporation ≈2.4 MJ/kg.",
 "regime": "Thickness and pigment vary across body and individuals.",
@@ -9737,7 +9737,7 @@
 "domain": "Galactic astronomy",
 "basics": "Our galaxy is a barred spiral of a few hundred billion stars about 100,000 light-years across, with the Sun about 27,000 light-years from the centre. The Sun orbits the centre once in about 230 million years; stars closer in orbit faster.",
 "deeper": "Stars orbit the centre once every ~230 million years. A supermassive black hole, Sgr A*, sits at the centre.",
-"expert": "Disk diameter ≈30 kpc; R☉≈8.2 kpc; v_circ≈230 km/s; M_stars≈6×10¹⁰ M☉; Sgr A* ≈4.3×10⁶ M☉; halo mass ≈10¹² M☉.",
+"expert": "Disk diameter ≈30 kpc; R☉ = 8.277 ± 0.009 kpc (GRAVITY 2022); v_circ≈230 km/s; M_stars≈6×10¹⁰ M☉; Sgr A* ≈4.3×10⁶ M☉; halo mass ≈10¹² M☉.",
 "regime": "Mass of halo depends on dark matter modelling.",
 "emerges_from": [
 "star_formation",
@@ -10011,7 +10011,7 @@
 "domain": "Cosmology",
 "basics": "Two ways of measuring how fast the universe expands, one from the early universe and one from nearby objects, give different answers. Whether this is new physics or measurement error is unresolved.",
 "deeper": "Proposed fixes include early dark energy or extra relativistic particles, none confirmed.",
-"expert": "Planck 2018 ΛCDM: H₀=67.4±0.5 km/s/Mpc; SH0ES Cepheid-SN ladder ≈73 km/s/Mpc (≈5σ gap).",
+"expert": "CMB with ΛCDM: H₀=67.4±0.5 km/s/Mpc (Planck 2018), 67.24±0.35 (Planck, ACT and SPT combined); local distance network 73.50±0.81 (2026), about 7σ apart; red-giant (CCHP) ladder 70.4±1.9.",
 "regime": "The tension depends on the calibration route: Cepheid and supernova ladders give ≈73 km/s/Mpc, CMB-based ΛCDM gives ≈67.4, and TRGB/JWST analyses (CCHP) give values in between. The apparent tension is about 5σ for the Cepheid ladder and smaller for TRGB. The open-questions list has newer measurements.",
 "emerges_from": [
 "expansion_hubble",
@@ -10027,7 +10027,7 @@
 {
 "text": "New physics versus unrecognised systematics",
 "status": "open",
-"as_of": "2023-12"
+"as_of": "2026-11"
 }
 ],
 "refs": [
@@ -10188,7 +10188,7 @@
 "domain": "Cosmology",
 "basics": "A brief period of extremely rapid expansion in the first fraction of a second may explain why the universe is so flat and uniform and how structure began.",
 "deeper": "Quantum fluctuations stretched to cosmic size become the seeds of galaxies. Signs in gravitational-wave polarisation have not been detected.",
-"expert": "N≳60 e-folds; scalar spectral index n_s=0.965±0.004; tensor-to-scalar r<0.036 (95 %).",
+"expert": "N≳60 e-folds; scalar spectral index n_s=0.965±0.004 (Planck 2018), 0.974±0.003 (ACT DR6 with Planck, lensing and DESI BAO, 2025); tensor-to-scalar r<0.036 (95 %).",
 "regime": "Not directly confirmed; alternatives exist.",
 "emerges_from": [
 "big_bang",
@@ -10205,7 +10205,7 @@
 {
 "text": "Primordial B-modes not detected",
 "status": "open",
-"as_of": "2023-12"
+"as_of": "2026-11"
 }
 ],
 "refs": [
@@ -10316,7 +10316,7 @@
 "domain": "Cosmology",
 "basics": "Models predict that the first stars lit up about 100–200 million years after the Big Bang. They have not yet been observed directly. Their ultraviolet light gradually split the neutral gas between galaxies into ions. By about a billion years the universe was largely reionised.",
 "deeper": "JWST now sees galaxies from within the first few hundred million years.",
-"expert": "Reionisation midpoint z≈7.7±0.7; optical depth τ≈0.054; first stars z≈20–30.",
+"expert": "Farthest confirmed galaxy MoM-z14 at z=14.44, seen ≈280 million years after the Big Bang (2025); reionisation midpoint z≈7.7±0.7; optical depth τ≈0.054; first stars z≈20–30.",
 "regime": "Sources of reionisation still debated.",
 "emerges_from": [
 "big_bang",
@@ -12075,7 +12075,7 @@
 "domain": "Ecology",
 "basics": "Flowers advertise to insects and birds with colour and scent, and the animals carry pollen between plants. About 75 % of food crops benefit from animal pollination.",
 "deeper": "Bees see ultraviolet and see patterns we cannot. Co-evolution has produced matched shapes, like long tongues and tubular flowers.",
-"expert": "≈90 % of flowering plants animal-pollinated; honey bee flies ≈6.7 m/s, wingbeat ≈230 Hz; 35 % of crop production volume depends on pollinators.",
+"expert": "≈90 % of flowering plants animal-pollinated; honey bee flies ≈6.7 m/s, wingbeat ≈230 Hz; crops that benefit from animal pollination are ≈35 % of world crop volume and ≈75 % of leading crop types (Klein et al. 2007), but losing all pollinators would cut total production by ≈3–8 % (Aizen et al. 2009), most in fruit, nuts and vegetables.",
 "regime": "Pollinator declines are documented in places.",
 "emerges_from": [
 "natural_selection",
@@ -12115,7 +12115,7 @@
 "domain": "Biology",
 "basics": "Animals range from sponges to mammals; most species are insects. Fungi are neither plants nor animals and decompose and partner with plant roots.",
 "deeper": "Vertebrates have backbones; arthropods have jointed legs and exoskeletons. Fungal networks (mycelium) can span hectares.",
-"expert": "≈1 M described insect species; ≈66 000 vertebrate; ≈150 000 fungi described; blue whale ≈150 t.",
+"expert": "≈1 M described insect species; ≈75 000 described vertebrates (about half of them fishes; IUCN Red List 2025); ≈150 000 fungi described; blue whale ≈150 t.",
 "regime": "Classification updated by genomics.",
 "emerges_from": [
 "speciation_biodiversity"

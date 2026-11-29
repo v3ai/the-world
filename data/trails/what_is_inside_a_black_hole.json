@@ -78,6 +78,16 @@
   },
   {
    "title": "The edge, not a surface",
+   "predict": {
+    "q": "How big does the dark shadow of a black hole look, next to its event horizon?",
+    "options": [
+     "Exactly the same size",
+     "About 2.6 times wider",
+     "Much smaller"
+    ],
+    "answer": 1,
+    "why": "Gravity bends light so much that the shadow looks about 2.6 times wider than the horizon itself. The horizon is a point of no return, not a surface."
+   },
    "scale": "view about 300 million km",
    "where": {
     "landmark": "Black hole Sgr A*"
@@ -108,6 +118,16 @@
   },
   {
    "title": "Falling in",
+   "predict": {
+    "q": "Watching from far away, what would you see as a probe falls into a black hole?",
+    "options": [
+     "It seems to freeze at the edge, redder and dimmer",
+     "It vanishes in a flash as it crosses",
+     "It speeds up and crosses in an instant"
+    ],
+    "answer": 0,
+    "why": "Its light gets redder and dimmer, and it seems to freeze at the edge. For the probe itself nothing special happens there, and it falls through in finite time."
+   },
    "scale": "view about 300 million km",
    "where": {
     "landmark": "Black hole Sgr A*"
@@ -166,6 +186,38 @@
  ],
  "answer": "Nobody knows: we can measure a black hole from outside, but what lies inside the event horizon, and what happens at the centre, would need a tested quantum theory of gravity, and there is none.",
  "unknown": "Nobody knows what the interior of a black hole is like, whether information that falls in is lost, or whether Hawking radiation, which is predicted but has not been observed, is real.",
+ "check": [
+  {
+   "q": "About how much mass does Sagittarius A* have?",
+   "options": [
+    "About 4.3 times the Sun's",
+    "About 4.3 billion times the Sun's",
+    "About 4.3 million times the Sun's"
+   ],
+   "answer": 2,
+   "why": "Sagittarius A*, at the centre of our galaxy, has about 4.3 million times the mass of the Sun."
+  },
+  {
+   "q": "How do we know there is a black hole at the centre of our galaxy?",
+   "options": [
+    "We have seen light escaping from inside it",
+    "Stars such as S2 orbit a very heavy, very small object",
+    "It blocks out every star near the centre"
+   ],
+   "answer": 1,
+   "why": "We cannot see the black hole, but we can track stars orbiting it. Their paths showed that a very heavy, very small object must be in the middle. No light leaves a black hole."
+  },
+  {
+   "q": "What is inside the event horizon of a black hole?",
+   "options": [
+    "Nobody knows: it needs a tested quantum theory of gravity",
+    "A solid core of crushed stars",
+    "A tunnel to another universe"
+   ],
+   "answer": 0,
+   "why": "General relativity predicts that it breaks down at the centre. Describing the inside needs a theory joining gravity with quantum physics, and nobody has one that has been tested."
+  }
+ ],
  "next": [
   "how_big_is_everything",
   "what_holds_everything_together",

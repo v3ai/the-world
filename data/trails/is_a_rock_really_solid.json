@@ -125,6 +125,16 @@
   },
   {
    "title": "An atom is not empty",
+   "predict": {
+    "q": "Atoms are often called mostly empty space. Is that a good picture?",
+    "options": [
+     "Yes: electrons are tiny balls with gaps between",
+     "No: each electron is a cloud that fills the atom",
+     "Yes: everything is packed into the nucleus"
+    ],
+    "answer": 1,
+    "why": "It is misleading. The electrons are not tiny balls with gaps between them: each is spread out as a cloud of probability that fills the atom."
+   },
    "scale": "about 0.5 nanometres",
    "where": {
     "landmark": "Oxygen atom"
@@ -151,6 +161,16 @@
   },
   {
    "title": "The tiny, dense core",
+   "predict": {
+    "q": "The nucleus holds nearly all of an atom's mass. How much narrower is it than the atom?",
+    "options": [
+     "Tens of thousands of times narrower",
+     "About a hundred times narrower",
+     "About half as wide"
+    ],
+    "answer": 0,
+    "why": "The nucleus is tens of thousands of times narrower than the atom, yet holds nearly all of its mass. The atom's size is set by the electron cloud around it."
+   },
    "scale": "about 20 femtometres",
    "where": {
     "landmark": "Oxygen nucleus"
@@ -173,6 +193,38 @@
  ],
  "answer": "A rock is solid because its atoms are bound into a rigid arrangement, crystals in the case of granite, and atoms cannot be pushed together because their electron clouds repel and the Pauli principle forbids squeezing electrons into the same state. An atom is not empty, since its electron cloud fills it.",
  "unknown": "Nothing here is in doubt. How the electrons are spread out between nucleus and cloud is described by quantum mechanics, but what an electron is \"really doing\" between measurements is argued about.",
+ "check": [
+  {
+   "q": "Which minerals make up most of the grains in granite?",
+   "options": [
+    "Salt, chalk and clay",
+    "Quartz, feldspar and mica",
+    "Iron, quartz and coal"
+   ],
+   "answer": 1,
+   "why": "Granite is a tight mosaic of crystals, mostly quartz, feldspar and mica, which grew until they met their neighbours."
+  },
+  {
+   "q": "Why can two atoms not be pressed into the same place?",
+   "options": [
+    "Their hard nuclei bump into each other",
+    "Gravity between them pushes them apart",
+    "Their electrons repel and cannot share the same state"
+   ],
+   "answer": 2,
+   "why": "Their electrons repel each other, and the Pauli principle says no two electrons can share exactly the same state. It is the electron clouds, not the tiny nuclei, that keep atoms apart."
+  },
+  {
+   "q": "What sets how big an atom is?",
+   "options": [
+    "Its electron cloud",
+    "The size of its nucleus",
+    "The number of its neutrons"
+   ],
+   "answer": 0,
+   "why": "The nucleus is tens of thousands of times narrower than the atom. The rest of the atom's size is set by its electron cloud, and it is the clouds that make a rock solid."
+  }
+ ],
  "next": [
   "what_holds_everything_together",
   "how_does_my_phone_think",

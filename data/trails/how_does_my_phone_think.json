@@ -53,6 +53,16 @@
   },
   {
    "title": "The main chip",
+   "predict": {
+    "q": "Roughly how many transistors are on a phone's main chip?",
+    "options": [
+     "Ten to twenty thousand",
+     "Ten to twenty million",
+     "Ten to twenty billion"
+    ],
+    "answer": 2,
+    "why": "A system-on-chip like this holds roughly ten to twenty billion transistors, on a die of silicon of roughly 100 square millimetres."
+   },
    "scale": "about 2 cm",
    "where": {
     "landmark": "Phone processor"
@@ -125,6 +135,16 @@
   },
   {
    "title": "The simplest circuit",
+   "predict": {
+    "q": "A chip's inverter is holding its value, not switching. How much current flows through it?",
+    "options": [
+     "A steady, large current",
+     "Hardly any, apart from a little leakage",
+     "As much as while it switches"
+    ],
+    "answer": 1,
+    "why": "Only one of its two switches is on at a time, so hardly any current flows while it holds its value, only a brief surge when it switches. That is why chips can have billions of gates."
+   },
    "scale": "about 600 nanometres",
    "where": {
     "node": "cmos_inverter"
@@ -193,6 +213,38 @@
  ],
  "answer": "A phone does not think: it follows instructions, and every step is made of billions of tiny silicon switches that a voltage turns on and off, letting electrons flow.",
  "unknown": "Nothing about how the chip works is mysterious. What is open is how much smaller and faster such switches can be made before atoms and heat set the limit.",
+ "check": [
+  {
+   "q": "What is it called when many instructions are in progress at once, like cars on an assembly line?",
+   "options": [
+    "Caching",
+    "Pipelining",
+    "Multiplexing"
+   ],
+   "answer": 1,
+   "why": "A core fetches each instruction, works out what it means and carries it out. Overlapping these steps for many instructions at once is called pipelining."
+  },
+  {
+   "q": "What turns a fin-shaped transistor on?",
+   "options": [
+    "A voltage on the gate attracts electrons into the fin",
+    "Light falling on the silicon frees electrons",
+    "Heat from the current opens the fin"
+   ],
+   "answer": 0,
+   "why": "The gate wraps around three sides of the fin. A voltage on it attracts electrons into the fin and turns the switch on. Remove the voltage and it turns off."
+  },
+  {
+   "q": "A NAND gate has one input at 1 and the other at 0. What is its output?",
+   "options": [
+    "0",
+    "It cannot give an answer",
+    "1"
+   ],
+   "answer": 2,
+   "why": "A NAND gate gives 0 only when both of its inputs are 1. Here one input is 0, so the output is 1."
+  }
+ ],
  "next": [
   "is_a_rock_really_solid",
   "what_holds_everything_together",

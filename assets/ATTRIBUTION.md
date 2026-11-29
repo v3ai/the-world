@@ -8,6 +8,17 @@
 - data/stars/constellations.json: constellation line segments from Stellarium's "modern" sky culture
   (https://github.com/Stellarium/stellarium/tree/master/skycultures/modern), Stellarium team. License: CC BY-SA 4.0 (text and data). Mapped via HIP ids to HYG indices.
 
+### The sky beyond our galaxy (made by the scripts in tools/astro)
+- assets/textures/cmb_planck_smica_2k.jpg: the cosmic microwave background, from the Planck PR2 SMICA map (COM_CMB_IQU-smica_1024_R2.02_full.fits,
+  ESA Planck Legacy Archive, downloaded from the IRSA mirror). Credit: ESA, Planck Collaboration. Licence: ESA archive terms, CC BY-NC 3.0 IGO
+  (non-commercial; commercial use needs ESA's permission). "Based on observations obtained with Planck (http://www.esa.int/Planck), an ESA science
+  mission with instruments and contributions directly funded by ESA Member States, NASA, and Canada." Resampled by tools/astro/cmb.py to an
+  equirectangular Galactic map and coloured with our own temperature code. A public-domain alternative is the WMAP 9-year ILC map (NASA LAMBDA;
+  Bennett et al. 2013, ApJS 208, 20), which the same script also takes.
+- data/cosmos/2mrs.json, 2mrs_names.json: positions, types and names of 42,294 galaxies from the 2MASS Redshift Survey (Huchra et al. 2012,
+  ApJS 199, 26), VizieR catalogue J/ApJS/199/26 (doi:10.26093/cds/vizier.21990026), read from the CfA VizieR mirror. Facts (positions and
+  redshifts) converted by tools/astro/galaxies_2mrs.py; cite the paper and VizieR.
+
 ### Textures (assets/textures/)
 Solar System Scope textures, credit: "Solar System Scope / INOVE" (https://www.solarsystemscope.com/textures/), license CC BY 4.0
 (site states "Distributed under Attribution 4.0 International license ... use, adapt, and share for any purpose, even commercially"; based on NASA/USGS/SDO imagery).

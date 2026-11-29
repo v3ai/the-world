@@ -59,6 +59,16 @@
   },
   {
    "title": "A wave",
+   "predict": {
+    "q": "Is the Wi-Fi signal from your phone the same kind of wave as light?",
+    "options": [
+     "No: it is a sound wave too high to hear",
+     "Yes: it is the same wave, with a longer wavelength",
+     "No: it is a stream of electrons"
+    ],
+    "answer": 1,
+    "why": "Wi-Fi is the same kind of wave as light, an electromagnetic wave. At 2.4 gigahertz its wavelength is about 12 centimetres, far longer than the 400 to 700 nanometres of visible light."
+   },
    "scale": "your phone, about 30 cm",
    "where": {
     "landmark": "Your phone"
@@ -88,6 +98,16 @@
   },
   {
    "title": "The glow of hot matter",
+   "predict": {
+    "q": "The Sun's glow is strongest near 500 nanometres. What colour does sunlight look overall?",
+    "options": [
+     "Green, its strongest wavelength",
+     "Red, like a heated metal",
+     "White, as it covers all visible colours"
+    ],
+    "answer": 2,
+    "why": "The glow peaks near 500 nanometres, but it covers all the visible colours at once, and together they look white."
+   },
    "scale": "view about 3 million km",
    "where": {
     "landmark": "The Sun"
@@ -225,6 +245,38 @@
  ],
  "answer": "Light is a wave of electric and magnetic fields whose wavelength sets its colour, moving at 299,792,458 metres per second in empty space and given out and taken in as packets called photons. Hot matter glows with a mixture of wavelengths, while single atoms give out single colours.",
  "unknown": "Light behaves as a wave in some experiments and as particles in others. The theory that unites the two, quantum electrodynamics, is one of the best tested in science, but what a photon is beyond what the equations say is still argued about.",
+ "check": [
+  {
+   "q": "What range of wavelengths is visible light?",
+   "options": [
+    "About 400 to 700 nanometres",
+    "About 4 to 7 nanometres",
+    "About 400 to 700 centimetres"
+   ],
+   "answer": 0,
+   "why": "Visible light runs from about 400 nanometres, violet, to about 700 nanometres, red. Your eye sees each wavelength as a colour."
+  },
+  {
+   "q": "Why does a hydrogen atom give out light in sharp lines of one colour?",
+   "options": [
+    "Its nucleus vibrates at a single rate",
+    "Its electron can have only certain amounts of energy",
+    "It is hotter than other atoms"
+   ],
+   "answer": 1,
+   "why": "The electron can only have certain amounts of energy. When it drops to a lower one, the atom gives out one photon with exactly the energy lost, so only certain colours appear."
+  },
+  {
+   "q": "A metal is heated until it glows red. What happens to its glow as it gets hotter still?",
+   "options": [
+    "It goes from red to white",
+    "It stays red but gets dimmer",
+    "It turns green, then goes out"
+   ],
+   "answer": 0,
+   "why": "The hotter matter is, the bluer the mixture of light it gives out. So a heated metal goes red, then white, as it gets hotter."
+  }
+ ],
  "next": [
   "why_is_a_leaf_green",
   "where_does_the_suns_energy_come_from",

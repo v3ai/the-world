@@ -79,6 +79,16 @@
   },
   {
    "title": "The pacemaker",
+   "predict": {
+    "q": "What sets the rhythm of your heartbeat?",
+    "options": [
+     "Signals sent from the brain",
+     "A cluster of cells in the heart itself",
+     "The pressure of blood filling it"
+    ],
+    "answer": 1,
+    "why": "The beat does not wait for a signal from the brain. A small cluster of special cells in the right atrium, the sinoatrial node, fires and sets the rhythm."
+   },
    "scale": "about 4 cm",
    "where": {
     "node": "sa_node"
@@ -201,6 +211,16 @@
   },
   {
    "title": "The fuel",
+   "predict": {
+    "q": "The body holds only about 50 grams of ATP at a time. How much does it turn over in a day?",
+    "options": [
+     "About 50 grams",
+     "About 5 kilograms",
+     "About 50 to 70 kilograms"
+    ],
+    "answer": 2,
+    "why": "It turns over roughly 50 to 70 kilograms a day, a thousand times or more what it holds. Each ATP is split to power work and rebuilt from food, again and again."
+   },
    "scale": "about 2 nanometres",
    "where": {
     "place": "mol:atp"
@@ -223,6 +243,38 @@
  ],
  "answer": "Your heart beats because a pacemaker in it fires regular electrical signals that make its muscle cells contract together, powered by ATP made in their mitochondria.",
  "unknown": "The beat is well understood. What is still studied is why the rhythm sometimes fails, and how to repair damaged heart muscle, which does not regrow much.",
+ "check": [
+  {
+   "q": "About how many times does a heart beat in a day?",
+   "options": [
+    "About 100,000",
+    "About 10,000",
+    "About 1 million"
+   ],
+   "answer": 0,
+   "why": "The heart squeezes about 100,000 times a day. Over a lifetime that adds up to roughly 2.5 to 3 billion beats."
+  },
+  {
+   "q": "What do the valves between the heart's chambers do?",
+   "options": [
+    "They set the rhythm of the beat",
+    "They act as one-way doors for the blood",
+    "They store blood between beats"
+   ],
+   "answer": 1,
+   "why": "The valves are one-way doors, so the blood always moves in the same direction. The rhythm is set by the sinoatrial node, not the valves."
+  },
+  {
+   "q": "A left ventricle holds 120 millilitres and squeezes out 55 to 70 percent. About how much leaves each beat?",
+   "options": [
+    "All 120 millilitres",
+    "About 10 to 20 millilitres",
+    "About 65 to 85 millilitres"
+   ],
+   "answer": 2,
+   "why": "55 percent of 120 millilitres is about 66, and 70 percent is about 84. So roughly 65 to 85 millilitres leaves each beat, and the rest stays in the ventricle."
+  }
+ ],
  "next": [
   "what_am_i_made_of",
   "how_does_my_phone_think",

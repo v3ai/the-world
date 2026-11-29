@@ -58,7 +58,7 @@ const Q_EQ_TO_GAL = (() => {   // equatorial three → galactic three (GC = +X, 
   const m = new THREE.Matrix4().set(cols[0][0], cols[1][0], cols[2][0], 0, cols[0][1], cols[1][1], cols[2][1], 0, cols[0][2], cols[1][2], cols[2][2], 0, 0, 0, 0, 1);
   return new THREE.Quaternion().setFromRotationMatrix(m);
 })();
-const SUN_GAL = new V3(-8.2, 0.0208, 0); // kpc, galactocentric (three)
+const SUN_GAL = new V3(-8.277, 0.0208, 0); // kpc, galactocentric (three): R0 = 8.277 kpc (GRAVITY 2022, A&A 657, L12), 20.8 pc above the plane (Bennett and Bovy 2019)
 function eclFromEqj(v) { return new V3(v.x, v.y, v.z).applyQuaternion(Q_EQ_TO_ECL); } // for already-three vectors
 function astroDate() { return new Date(simTime); }
 function helio3(body) { // heliocentric ecliptic three-coords, AU

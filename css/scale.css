@@ -1,0 +1,40 @@
+/* Scale games (js/scale.js): the "How big?" pop */
+#scalepop { width: 420px }
+#scalepop .sg-tabs { margin: 4px 0 12px }
+#scalepop .sg-q { font: 600 18px/1.35 var(--serif); color: var(--ink); margin: 0 0 12px }
+#scalepop .sg-lab { display: block; font: 13.5px var(--sans); color: var(--ink-2); margin-bottom: 4px }
+#scalepop .sg-lab span { color: var(--muted) }
+#scalepop input[type=range] { width: 100%; accent-color: var(--accent) }
+#scalepop .sg-ends { display: flex; justify-content: space-between; font: 11.5px var(--sans); color: var(--muted); margin-top: 2px }
+#scalepop .sg-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 4px }
+#scalepop .zoom { border: 1px solid var(--accent); background: var(--accent); color: #fff; padding: 7px 13px; border-radius: var(--r-panel); font: 500 13px var(--sans); cursor: pointer }
+#scalepop .zoom:hover { background: #173f75 }
+#scalepop .zoom.alt { background: var(--paper); color: var(--accent) }
+#scalepop .zoom:disabled { opacity: .45; cursor: default }
+#scalepop .sg-ans { margin-top: 12px; padding: 12px; background: var(--paper-2); border-radius: var(--r-ctl) }
+#scalepop .sg-ans p { margin: 0 0 8px; font: 14px/1.5 var(--serif); color: var(--ink-2) }
+#scalepop .sg-v { font: 15px/1.5 var(--serif); color: var(--ink) }
+#scalepop .sg-hint, #scalepop .sg-basis { font-size: 13.5px; color: var(--muted) }
+#scalepop .sg-rule { border-left: 2px solid var(--accent); padding-left: 10px }
+#scalepop .sg-score { margin-top: 12px; font: 12.5px/1.45 var(--sans); color: var(--muted) }
+#scalepop .sg-pick { display: grid; gap: 8px }
+#scalepop .sg-pick label { display: grid; gap: 3px; font: 12.5px var(--sans); color: var(--muted) }
+#scalepop select { padding: 7px 8px; border: 1px solid var(--rule); border-radius: var(--r-ctl); background: var(--paper); color: var(--ink); font: 14px var(--sans) }
+#scalepop .sg-svg { display: block; width: 160px; height: 160px; margin: 6px auto 10px }
+#scalepop .sg-c1 { fill: none; stroke: var(--accent); stroke-width: 1.5 }
+#scalepop .sg-c2 { fill: var(--ink); stroke: none }
+/* the strip from a proton to the universe */
+#scalepop .sg-strip { position: relative; height: 72px; margin: 24px 10px 6px }
+#scalepop .sg-bar { position: absolute; left: 0; right: 0; top: 30px; height: 2px; background: var(--rule) }
+#scalepop .sg-mk { position: absolute; top: 26px; transform: translateX(-50%) }
+#scalepop .sg-mk i { display: block; width: 1px; height: 10px; margin: 0 auto; background: var(--muted) }
+#scalepop .sg-mk b { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); font: 400 10px var(--sans); color: var(--muted); white-space: nowrap }
+#scalepop .sg-mk.lo b { top: 24px }
+#scalepop .sg-mk.lo i { height: 20px }
+#scalepop .sg-pin { position: absolute; top: 22px; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; border: 2px solid var(--paper) }
+#scalepop .sg-pin.t { background: var(--accent) }
+#scalepop .sg-pin.g { background: #c2571a }
+#scalepop .sg-pin em { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); font: 600 10.5px var(--sans); font-style: normal; white-space: nowrap; color: var(--ink-2) }
+#scalepop .sg-pin.g em { bottom: 26px }
+@media (max-width: 600px) { #scalepop { width: auto; left: 8px; right: 8px } }
+@media (max-width: 760px) { #bScale { display: none } }   /* no room in a phone's top bar: the games open from the top of the Questions list */

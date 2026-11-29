@@ -250,7 +250,7 @@
   "summary": "Mineralized connective tissue that is hard yet living.",
   "layers": {
    "basics": "Bone is a living material, mostly collagen strengthened with calcium phosphate crystals.",
-   "deeper": "Cells within bone sense strain and direct remodeling, and blood vessels run through it.",
+   "deeper": "Cells within bone sense strain and direct remodelling, and blood vessels run through it.",
    "expert": "About 65% mineral (hydroxyapatite), ≈ 25% organic (mostly collagen I) and ≈ 10% water by weight; osteon structure; whole-skeleton turnover ≈ 10% per year, far faster in spongy bone than in cortical bone."
   },
   "facts": [
@@ -351,7 +351,7 @@
   "layers": {
    "basics": "Muscles are bundles of long fibres that shorten when told to.",
    "deeper": "Each muscle fibre is a giant multinucleated cell packed with striped contractile units.",
-   "expert": "Fibres bundled into fascicles with endomysium, perimysium, epimysium; each fibre holds many myofibrils built of repeating sarcomeres, in which myosin heads pull on actin filaments; satellite cells repair; motor-unit organization."
+   "expert": "Fibres bundled into fascicles with endomysium, perimysium, epimysium; each fibre holds many myofibrils built of repeating sarcomeres, in which myosin heads pull on actin filaments; satellite cells repair; motor-unit organisation."
   },
   "facts": [
    [
@@ -486,7 +486,7 @@
   "summary": "Tissue of neurons and supporting glial cells.",
   "layers": {
    "basics": "Neurons send signals; glial cells feed, insulate and protect them.",
-   "deeper": "Gray matter is cell-body rich and white matter holds myelinated fibres.",
+   "deeper": "Grey matter is cell-body rich and white matter holds myelinated fibres.",
    "expert": "Neurons, astrocytes, oligodendrocytes, microglia (CNS); Schwann cells (PNS); the glia:neuron ratio is ≈ 1:1 across the whole human brain but differs between regions (about 85 billion non-neuronal cells to 86 billion neurons in one count)."
   },
   "facts": [

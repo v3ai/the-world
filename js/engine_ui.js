@@ -291,6 +291,14 @@ function wireTabs() {
     infoEl.querySelectorAll('.lay').forEach(l => l.hidden = +l.dataset.i !== i);
   });
 }
+/* Common ideas that are wrong (data/knowledge/misconceptions.json): each names the idea plainly, then says what is true and why. Text that does
+   this teaches better than an explanation alone (refutation text: Schroeder and Kucera 2022, g = 0.41). Shown on every card the entry names. */
+let MIS = [], MIS_BY = {};
+fetch('data/knowledge/misconceptions.json').then(r => r.ok ? r.json() : []).catch(() => []).then(L => { MIS = L || []; MIS.forEach(m => (m.cards || []).forEach(c => (MIS_BY[c] = MIS_BY[c] || []).push(m))); });
+function misHtml(...ids) {
+  const L = []; ids.flat().forEach(i => (MIS_BY[i] || []).forEach(m => { if (!L.includes(m)) L.push(m); }));
+  return L.slice(0, 3).map(m => `<div class="mis"><div class="mh">A common idea</div><p class="mi">${m.idea}</p><div class="mh">What is true</div><p class="mt">${m.truth}</p><p class="mw">${m.why}</p>${(m.sources || []).length ? `<p class="ms">${m.sources.slice(0, 2).map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.title} ↗</a>`).join(' · ')}</p>` : ''}</div>`).join('');
+}
 function cardHtml(s) {
   const sec = (label, body) => body ? `<div class="refs"><div class="rh">${label}</div>${body}</div>` : '';
   let h = `<div class="cardhead"><div class="tag">${s.tag || ''}</div></div><h2>${s.title}</h2>`; // Back is in the panel's head, once
@@ -298,6 +306,7 @@ function cardHtml(s) {
   h += (s.figure || '') + (s.core || '') + (s.track || '');
   h += layered([['Basics', s.basics ? `<div class="body">${s.basics}</div>` : ''], ['Deeper', s.deeper ? `<div class="body"><p>${s.deeper}</p></div>` : ''], ['Expert', s.expert ? `<div class="body expert"><p>${s.expert}</p></div>` : '']]);
   if (s.facts && s.facts.length) h += '<dl>' + s.facts.map(f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('') + '</dl>';
+  h += s.mis || '';
   if (s.note) h += `<div class="note">${s.note}</div>`;
   if (s.buttons) h += `<div class="btnrow">${s.buttons}</div>`;
   h += s.after || '';
@@ -481,7 +490,7 @@ function showInfoFor(h) {
   const spec = {
     tag: d.tag || '', title: d.title, basics: (d.body || '') + (d.fun ? `<div class="fun"><b>Did you know?</b>${d.fun}</div>` : ''), deeper: dp.d, expert: dp.x, facts: d.facts, note: d.note, sci: true,
     look: !h.noZoom, buttons: (ud.madeOf ? `<button class="zoom alt" id="madeBtn">See what it is made of</button>` : '') + (h.elSym ? `<button class="zoom" id="atomBtn">Fly to ${(ELJ[h.elSym] || {}).name || h.elSym} atoms</button>` : ''),
-    books: dp.r && dp.r.length ? dp.r.map(refChip).join('') : '',
+    books: dp.r && dp.r.length ? dp.r.map(refChip).join('') : '', mis: misHtml(id),
   };
   openPanel(cardHtml(spec), { key: 'info:' + (id || d.title), reopen: () => showInfoFor(h) });
   wireLookBtns(h);
@@ -504,7 +513,7 @@ function showNode(id) {
     figure: '<div class="vzh" id="vizHost"></div>', basics, deeper: n.deeper, expert: n.expert,
     madeLabel: 'What it emerges from', made: link(n.emerges_from), howLabel: 'What it explains', how: link(n.explains),
     books: n.refs && n.refs.length ? n.refs.slice(0, 6).map(r => bookRef(r[0], r[1])).join('') : '',
-    open: fr || fr2 ? `<ul class="ev">${fr}${fr2}</ul>` : '', cert: n.certainty,
+    open: fr || fr2 ? `<ul class="ev">${fr}${fr2}</ul>` : '', cert: n.certainty, mis: misHtml(id),
   };
   infoState = { kn: id };
   openPanel(cardHtml(spec), { key: 'kn:' + id, reopen: () => showNode(id) }); if (window.mountViz) mountViz($('#vizHost'), id);
@@ -634,6 +643,7 @@ function bodyPlaces() {
   // (the Moon is put in its place by the Earth frame's update, which runs only while that frame is drawn: from the park its position was still the origin, and the flight ended at the Earth with no Moon in sight)
   P.push({ title: 'The Moon', sub: 'Earth\'s moon: fly there', alias: 'moon', go: () => { const E = FR.earth; chainOf(E).reverse().forEach(f => { f.ensure(); if (f.place) f.place(); }); if (E.update) E.update(0, clock, E); const m = E.moon || E.pickables.find(x => x.userData && x.userData.id === 'moon'); if (m && m.position.lengthSq() > 0) flyTo(E, m.position.clone(), 1.2e7); else flyTo(E, new V3(), 1.4e9); } });
   P.push({ title: 'International Space Station', sub: 'Fly there', alias: 'iss', go: () => { FR.earth.ensure(); const m = FR.earth.pickables.find(x => x.userData && x.userData.id === 'iss'); if (m) flyTo(FR.earth, m.position.clone(), 2e3); } });
+  P.push({ title: 'Stars with planets', sub: 'The stars near the Sun known to have planets: fly there', alias: 'exoplanets exoplanet planets', go: () => { store.set('exo', true); flyTo(FR.nb, new V3(), 3.1e18, () => { const b = [...document.querySelectorAll('.seg button')].find(x => x.textContent === 'Stars with planets'); if (b) b.click(); }); } });
   const park = { dog: 'Dog', tree: 'Tree', pond: 'Pond', flower: 'Flowers', bee: 'Honeybee', mushroom: 'Mushroom', bird: 'Bird', cloud: 'Cloud' };
   const thingName = { dog: 'Dog', tree: 'English oak', flower: 'Meadow buttercup', bee: 'Honey bee worker', mushroom: 'Fly agaric' }; // the park's animals and plants are `thing` frames (js/things.js)
   for (const id in park) P.push({ title: (INFO[id] && INFO[id].title) || park[id], sub: 'In Greenwich Park: fly there', go: () => { FR.park.ensure();
@@ -869,6 +879,7 @@ function loop(now) {
   if (fly) stepFly(dtCam);
   applyZoom(dtCam);
   if (!pointers.size && !fly) levelUp(dt);
+  { const lk = !fly && viewLock(cam.A); if (lk) { const a = 1 - Math.exp(-dtCam * 7); cam.dir.lerp(lk.dir, a).normalize(); cam.up.lerp(lk.up, a).normalize(); } }   // a locked diagram settles straight-on and upright (viewLock, js/engine.js)
   orthoUp();
   reanchor();
   computeActive();

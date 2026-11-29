@@ -93,6 +93,16 @@
   },
   {
    "title": "The strong force holds the nucleus",
+   "predict": {
+    "q": "The 8 protons in an oxygen nucleus all push each other apart. What holds them together?",
+    "options": [
+     "Gravity between them",
+     "The electrons around the nucleus",
+     "The leftover of the strong force"
+    ],
+    "answer": 2,
+    "why": "The leftover of the strong force beats the electric push at this tiny range, though it fades within a few femtometres. Gravity between single particles is far too weak."
+   },
    "scale": "about 20 femtometres",
    "where": {
     "landmark": "Oxygen nucleus"
@@ -140,6 +150,16 @@
   },
   {
    "title": "The weak force changes things",
+   "predict": {
+    "q": "What does the weak force hold together?",
+    "options": [
+     "Nothing: it changes one particle into another",
+     "The protons inside a nucleus",
+     "The planets in their orbits"
+    ],
+    "answer": 0,
+    "why": "Despite its name, the weak force does not hold anything together. It changes one particle into another, which makes beta decay happen and powers the Sun's slow fusion."
+   },
    "scale": "below 10 attometres",
    "where": {
     "sm": {}
@@ -170,6 +190,38 @@
  ],
  "answer": "Gravity holds the large things together, the electric force holds atoms and molecules together, and the strong force holds nuclei and protons together, while the weak force changes particles and powers the Sun. In the Sun, gravity pulling in is balanced by the pressure of hot gas pushing out.",
  "unknown": "Gravity has no tested quantum theory, so we do not know how to describe it in the same language as the other three forces.",
+ "check": [
+  {
+   "q": "How much stronger is the electric push between two protons than their gravity?",
+   "options": [
+    "About 10 times",
+    "About 10 to the power 36 times",
+    "About a million times"
+   ],
+   "answer": 1,
+   "why": "The electric push between two protons is about 10 to the power 36 times stronger than their gravitational pull on each other."
+  },
+  {
+   "q": "Gravity is extremely weak between particles. Why does it win for big things?",
+   "options": [
+    "Charges in matter cancel out, while mass only adds up",
+    "Big things have stronger gravity in each particle",
+    "The other forces switch off for big things"
+   ],
+   "answer": 0,
+   "why": "The electric charges in everyday matter cancel out, while mass only ever adds up. So for big things such as planets and stars, gravity wins."
+  },
+  {
+   "q": "Which force holds the atoms of a crystal of salt together?",
+   "options": [
+    "The strong force",
+    "Gravity",
+    "The electric force"
+   ],
+   "answer": 2,
+   "why": "Atoms join by sharing electrons, and sometimes by pulling opposite electric charges together, as in salt. Both are the electric force."
+  }
+ ],
  "next": [
   "is_a_rock_really_solid",
   "where_does_the_suns_energy_come_from",

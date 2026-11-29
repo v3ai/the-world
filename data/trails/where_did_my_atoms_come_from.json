@@ -114,6 +114,16 @@
   },
   {
    "title": "Stars and their deaths",
+   "predict": {
+    "q": "Where were most of the carbon and oxygen atoms in you made?",
+    "options": [
+     "In the Sun, which formed the Earth",
+     "In the first minutes of the universe",
+     "In earlier stars, before the Sun was born"
+    ],
+    "answer": 2,
+    "why": "They were made in earlier stars and thrown into space when those stars died. The Sun will make carbon and oxygen only late in its life."
+   },
    "scale": "view about 50 light-years",
    "where": {
     "landmark": "Nearest stars"
@@ -140,6 +150,16 @@
   },
   {
    "title": "The first nuclei and atoms",
+   "predict": {
+    "q": "Where were the hydrogen nuclei in the water in your body made?",
+    "options": [
+     "In the first second of the universe",
+     "In the core of the Sun",
+     "In a supernova explosion"
+    ],
+    "answer": 0,
+    "why": "Protons, the nuclei of hydrogen, formed within the first second of the universe. The oxygen in the same water came later, from stars."
+   },
    "scale": "view about 200 billion light-years",
    "where": {
     "landmark": "Observable universe"
@@ -171,6 +191,38 @@
  ],
  "answer": "The hydrogen in you was made in the Big Bang, and most of the heavier atoms, such as the carbon and oxygen, were made inside stars and thrown into space when they died.",
  "unknown": "How much of the heaviest elements, such as gold, comes from neutron star mergers and how much from other kinds of supernova is still debated, and the lithium made in the Big Bang is about three times less than predicted.",
+ "check": [
+  {
+   "q": "About what share of your body's mass is just six elements?",
+   "options": [
+    "About 50 percent",
+    "About 99 percent",
+    "About 75 percent"
+   ],
+   "answer": 1,
+   "why": "About 99 percent of your body's mass is oxygen, carbon, hydrogen, nitrogen, calcium and phosphorus."
+  },
+  {
+   "q": "What makes an atom oxygen and not carbon or iron?",
+   "options": [
+    "Where in the universe it was made",
+    "The weight of its neutrons",
+    "The number of protons in its nucleus"
+   ],
+   "answer": 2,
+   "why": "Oxygen has eight protons in its nucleus. Atoms of the same element are identical in the ways that matter, whether they are in your breath, in a rock or in a star."
+  },
+  {
+   "q": "Gold is heavier than iron. Which of these could have made it?",
+   "options": [
+    "Fusion in the Sun's core today",
+    "A rapid route in events such as neutron star collisions",
+    "The first few minutes of the universe"
+   ],
+   "answer": 1,
+   "why": "Elements heavier than iron come by a slow route in old giant stars and a rapid one in violent events such as neutron star collisions. How much gold comes from mergers is still debated."
+  }
+ ],
  "next": [
   "where_does_the_suns_energy_come_from",
   "what_holds_everything_together",

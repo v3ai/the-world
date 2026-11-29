@@ -28,11 +28,11 @@
    "microbiome"
   ],
   "mesh": null,
-  "summary": "An adult human is a single organism built from about 30 trillion human cells organized into tissues, organs and eleven cooperating organ systems.",
+  "summary": "An adult human is a single organism built from about 30 to 36 trillion human cells organised into tissues, organs and eleven cooperating organ systems.",
   "layers": {
    "basics": "Your body is a layered machine. Cells form tissues, tissues form organs, and organs team up in organ systems that move you, feed you, protect you and think.",
    "deeper": "Roughly 50-60% of adult body mass is water. The systems constantly trade signals and materials: the nervous and endocrine systems coordinate, the cardiovascular system delivers, and the skin, kidneys and lungs keep the internal environment stable (homeostasis).",
-   "expert": "Typical reference adult: about 30 trillion human cells for a 70 kg reference man (Sender et al., 2016; estimates differ between studies and with body size and sex) and a comparable number of resident microbes (roughly 1:1, not the old 10:1). Core temperature is regulated near 37 C, plasma pH near 7.40, and blood glucose near 5 mmol/L through negative-feedback loops."
+   "expert": "Typical reference adult: about 36 trillion human cells for a 70 kg reference man and 28 trillion for a 60 kg woman (Hatton et al., 2023; Sender et al., 2016 gave 30 trillion; estimates differ between studies and with body size and sex) and a comparable number of resident microbes (roughly 1:1, not the old 10:1). Core temperature is regulated near 37 C, plasma pH near 7.40, and blood glucose near 5 mmol/L through negative-feedback loops."
   },
   "facts": [
    [
@@ -99,7 +99,7 @@
   "summary": "The skin and its hair, nails and glands form a waterproof, self-repairing outer barrier.",
   "layers": {
    "basics": "Your skin keeps water in and germs out, helps control temperature through sweat, and lets you feel touch. Hair and nails are made of tough keratin.",
-   "deeper": "The skin is the body's largest organ. Its layers (epidermis, dermis, hypodermis) house sensory receptors, sweat and oil glands, hair follicles, and a vascular network that can shunt blood to shed or hold heat. It also makes vitamin D3 when UVB reaches the epidermis.",
+   "deeper": "The skin is the body's heaviest organ. Its layers (epidermis, dermis, hypodermis) house sensory receptors, sweat and oil glands, hair follicles, and a vascular network that can shunt blood to shed or hold heat. It also makes vitamin D3 when UVB reaches the epidermis.",
    "expert": "Barrier function depends on the stratum corneum 'bricks and mortar' of corneocytes and lamellar lipids (ceramides, cholesterol, free fatty acids). Melanocytes transfer melanosomes to keratinocytes to shield nuclei from UV. Thermoregulation uses eccrine sweating (rates rise steeply in hard exercise or heat and differ with fitness and acclimatisation) and arteriovenous anastomoses."
   },
   "facts": [
@@ -178,7 +178,7 @@
   "summary": "Bones, cartilage and joints support the body, protect organs, anchor muscles and store minerals.",
   "layers": {
    "basics": "Your skeleton is a living frame. Bones hold you up, shield the brain and heart, give muscles something to pull on, and make blood cells inside their marrow.",
-   "deeper": "An adult has about 206 named bones, split into the axial skeleton (skull, spine, rib cage) and the appendicular skeleton (limbs and girdles). Bone is constantly remodeled, and it is the body's main reservoir of calcium and phosphate.",
+   "deeper": "An adult has about 206 named bones, split into the axial skeleton (skull, spine, rib cage) and the appendicular skeleton (limbs and girdles). Bone is constantly remodelled, and it is the body's main reservoir of calcium and phosphate.",
    "expert": "Bone is a composite of type I collagen and carbonated hydroxyapatite. Remodeling couples osteoclast resorption with osteoblast formation under RANKL/OPG, PTH, calcitriol and mechanical loading (Wolff's law). Red marrow produces haematopoietic lineages; yellow marrow stores fat."
   },
   "facts": [
@@ -304,7 +304,7 @@
   "layers": {
    "basics": "Your nervous system is a fast communications network. Neurons send electrical pulses and chemical messages to sense, decide, and move.",
    "deeper": "It has a central part (brain and spinal cord) and a peripheral part (nerves, ganglia). The somatic branch handles voluntary movement and sensation; the autonomic branch (sympathetic, parasympathetic, enteric) runs organs automatically.",
-   "expert": "The human brain contains roughly 86 billion neurons and about as many non-neuronal cells (glia and others), according to direct counts in four adult male brains (Azevedo et al., 2009). Signaling uses action potentials along axons and chemical or electrical synapses; plasticity (LTP/LTD, structural remodeling) underlies learning. Autonomic output integrates through hypothalamic and brainstem nuclei."
+   "expert": "The human brain contains roughly 86 billion neurons and about as many non-neuronal cells (glia and others), according to direct counts in four adult male brains (Azevedo et al., 2009). Signaling uses action potentials along axons and chemical or electrical synapses; plasticity (LTP/LTD, structural remodelling) underlies learning. Autonomic output integrates through hypothalamic and brainstem nuclei."
   },
   "facts": [
    [

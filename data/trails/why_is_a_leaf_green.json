@@ -175,6 +175,16 @@
   },
   {
    "title": "Which colours it takes in",
+   "predict": {
+    "q": "Which colours of light does chlorophyll a take in most strongly?",
+    "options": [
+     "Blue and red",
+     "Green and yellow",
+     "Only violet"
+    ],
+    "answer": 0,
+    "why": "It takes in blue most strongly, with a peak near 430 nanometres, and red, near 660. In the green it takes in light much more weakly, which is why green is what you see."
+   },
    "scale": "the park",
    "where": {
     "view": {
@@ -207,6 +217,16 @@
   },
   {
    "title": "What happens to the green",
+   "predict": {
+    "q": "In one study, about how much of the green light reaching a lettuce leaf did the leaf take in?",
+    "options": [
+     "Almost none: it reflects green",
+     "About 20 percent",
+     "About 81 percent"
+    ],
+    "answer": 2,
+    "why": "The leaf took in about 81 percent of green light, against 93 percent of blue and 92 percent of red. A leaf looks green because it takes in green least, not because it ignores green."
+   },
    "scale": "about 0.25 mm",
    "where": {
     "deep": {
@@ -240,6 +260,38 @@
  ],
  "answer": "A leaf looks green because chlorophyll takes in red and blue light much more strongly than green, so the light that bounces back to your eyes is richest in green. A leaf still takes in most of the green light that reaches it, and uses it.",
  "unknown": "The colour itself is well understood. Why plants use a pigment that takes in green weakly, rather than one that takes in all colours, is still debated.",
+ "check": [
+  {
+   "q": "Which atom sits at the centre of the ring of a chlorophyll a molecule?",
+   "options": [
+    "A single iron atom",
+    "A single magnesium atom",
+    "A single carbon atom"
+   ],
+   "answer": 1,
+   "why": "A flat ring of carbon and nitrogen atoms holds a single magnesium atom at its centre, and a long tail anchors it in the chloroplast's membrane."
+  },
+  {
+   "q": "In strong white light, why did green light drive photosynthesis well in sunflower leaves?",
+   "options": [
+    "It is taken in most strongly at the surface",
+    "It carries more energy than blue light",
+    "It reaches chloroplasts deeper in the leaf"
+   ],
+   "answer": 2,
+   "why": "In strong white light, green drove photosynthesis in sunflower leaves more efficiently than red, because it reaches deeper chloroplasts."
+  },
+  {
+   "q": "What does a leaf make from light, water and carbon dioxide?",
+   "options": [
+    "Sugar for the whole tree",
+    "Chlorophyll for its colour",
+    "Nectar for visiting insects"
+   ],
+   "answer": 0,
+   "why": "Each leaf is a small chemical factory. It takes in light, water and carbon dioxide and makes sugar for the whole tree."
+  }
+ ],
  "next": [
   "how_does_a_tree_lift_water",
   "where_does_the_suns_energy_come_from",

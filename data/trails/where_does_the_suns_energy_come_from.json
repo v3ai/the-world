@@ -82,6 +82,16 @@
   },
   {
    "title": "Layers of the Sun",
+   "predict": {
+    "q": "How long does energy made in the middle of the Sun take to get out of it?",
+    "options": [
+     "About 8 minutes",
+     "A few days",
+     "Tens of thousands of years or more"
+    ],
+    "answer": 2,
+    "why": "Light creeps outward by being absorbed and re-emitted again and again, so it takes tens of thousands of years or more; one estimate is about 170,000 years. The 8 minutes is only the trip from the Sun to Earth."
+   },
    "scale": "view about 1.2 million km",
    "where": {
     "landmark": "Inside the Sun (cut-away)"
@@ -107,6 +117,16 @@
   },
   {
    "title": "The core",
+   "predict": {
+    "q": "When four hydrogen nuclei fuse into helium, how much of their mass becomes energy?",
+    "options": [
+     "About 0.7 percent",
+     "About half",
+     "All of it"
+    ],
+    "answer": 0,
+    "why": "The helium nucleus has about 0.7 percent less mass than the four nuclei it came from. That lost mass comes out as energy, with E = mc² as the exchange rate."
+   },
    "scale": "view about 260,000 km",
    "where": {
     "landmark": "The Sun's core"
@@ -216,6 +236,38 @@
  ],
  "answer": "The Sun's energy comes from nuclear fusion in its core, where four hydrogen nuclei join to make helium and about 0.7 percent of their mass becomes energy. The weak force makes the first step possible.",
  "unknown": "The standard model of the Sun is tested by neutrinos and by vibrations of its surface, but the details of its inner layers and the Sun's magnetic field are still being worked out.",
+ "check": [
+  {
+   "q": "About how much matter does the Sun turn into energy every second?",
+   "options": [
+    "About 4.3 tonnes",
+    "About 4.3 million tonnes",
+    "About 4.3 billion tonnes"
+   ],
+   "answer": 1,
+   "why": "At the Sun's power of 3.83 × 10²⁶ watts, about 4.3 million tonnes of matter are turned into energy every second."
+  },
+  {
+   "q": "Two protons repel each other. How does any pair in the Sun's core get close enough to fuse?",
+   "options": [
+    "The core is so hot that most pairs collide",
+    "Gravity pulls each pair together",
+    "A quantum effect called tunnelling"
+   ],
+   "answer": 2,
+   "why": "Even at 15.7 million kelvin almost every pair is too slow to touch. A rare pair gets through by tunnelling, which is why fusion happens at all, but slowly."
+  },
+  {
+   "q": "Light and neutrinos are made together in the Sun's core. Which reaches Earth first?",
+   "options": [
+    "The neutrinos, by tens of thousands of years or more",
+    "The light, because nothing is faster",
+    "Both arrive at the same time"
+   ],
+   "answer": 0,
+   "why": "Neutrinos almost never interact with matter, so those reaching you were made only about 8 minutes ago. Light made at the same time takes tens of thousands of years or more to wander out."
+  }
+ ],
  "next": [
   "where_did_my_atoms_come_from",
   "what_is_light",

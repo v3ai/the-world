@@ -1114,7 +1114,7 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "A light, stiff, brittle gray metal whose compounds are toxic. Its transparency to X-rays and its stiffness make it useful in precision instruments and windows.",
+  "summary": "A light, stiff, brittle grey metal whose compounds are toxic. Its transparency to X-rays and its stiffness make it useful in precision instruments and windows.",
   "layers": {
    "basics": "<p>Beryllium is element 4: its atoms have 4 protons and, when neutral, 4 electrons. In the periodic table it is in period 2, group 2, s block; its family is alkaline earth metals.</p><p>In its lowest-energy state the electrons are arranged [He] 2s².</p>",
    "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (2s) comes out at about 142 pm; the electrons in the inner shells screen part of the nuclear charge (4) from it.</p><p>Natural beryllium is a single isotope, Be-9, so the atom view has no isotope to choose; the nucleus you can zoom into is that one.</p>",
@@ -3994,7 +3994,7 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "A metalloid known for its toxic compounds, which exist in gray, yellow and black forms. In semiconductors it is combined with gallium as gallium arsenide.",
+  "summary": "A metalloid known for its toxic compounds, which exist in grey, yellow and black forms. In semiconductors it is combined with gallium as gallium arsenide.",
   "layers": {
    "basics": "<p>Arsenic is element 33: its atoms have 33 protons and, when neutral, 33 electrons. In the periodic table it is in period 4, group 15, p block; its family is metalloids.</p><p>In its lowest-energy state the electrons are arranged [Ar] 3d¹⁰ 4s² 4p³.</p>",
    "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (4p) comes out at about 138 pm; the electrons in the inner shells screen part of the nuclear charge (33) from it.</p><p>Natural arsenic is a single isotope, As-75, so the atom view has no isotope to choose; the nucleus you can zoom into is that one.</p>",
@@ -4294,7 +4294,7 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "A colourless, dense noble gas that is nearly inert. It emits bright lines of light in discharge lamps and was once used to define the meter.",
+  "summary": "A colourless, dense noble gas that is nearly inert. It emits bright lines of light in discharge lamps and was once used to define the metre.",
   "layers": {
    "basics": "<p>Krypton is element 36: its atoms have 36 protons and, when neutral, 36 electrons. In the periodic table it is in period 4, group 18, p block; its family is noble gases.</p><p>In its lowest-energy state the electrons are arranged [Ar] 3d¹⁰ 4s² 4p⁶.</p>",
    "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (4p) comes out at about 104 pm; the electrons in the inner shells screen part of the nuclear charge (36) from it.</p><p>Natural krypton is a mixture of 6 isotopes. Pick an isotope in the atom view to set the neutron number of the nucleus you can zoom into.</p>",
@@ -4790,7 +4790,7 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "A soft, gray, ductile metal that resists corrosion. Mostly alloyed in steel and used in superconducting magnets.",
+  "summary": "A soft, grey, ductile metal that resists corrosion. Mostly alloyed in steel and used in superconducting magnets.",
   "layers": {
    "basics": "<p>Niobium is element 41: its atoms have 41 protons and, when neutral, 41 electrons. In the periodic table it is in period 5, group 5, d block; its family is transition metals.</p><p>In its lowest-energy state the electrons are arranged [Kr] 4d⁴ 5s¹.</p><p>This breaks the usual filling order: Niobium is one of the elements whose ground-state configuration differs from the simple rule, which the configuration strip in the atom view shows.</p>",
    "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (5s) comes out at about 207 pm; the electrons in the inner shells screen part of the nuclear charge (41) from it.</p><p>Natural niobium is a single isotope, Nb-93, so the atom view has no isotope to choose; the nucleus you can zoom into is that one.</p>",
@@ -6486,7 +6486,7 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "The most abundant rare-earth element, a gray metal that oxidizes easily. Ceria polishes glass and helps clean exhaust in catalytic converters.",
+  "summary": "The most abundant rare-earth element, a grey metal that oxidises easily. Ceria polishes glass and helps clean exhaust in catalytic converters.",
   "layers": {
    "basics": "<p>Cerium is element 58: its atoms have 58 protons and, when neutral, 58 electrons. In the periodic table it is in period 6, in the f block, which is the row of lanthanides drawn below the main table (it has no group number); its family is lanthanides.</p><p>In its lowest-energy state the electrons are arranged [Xe] 4f¹ 5d¹ 6s².</p><p>This breaks the usual filling order: Cerium is one of the elements whose ground-state configuration differs from the simple rule, which the configuration strip in the atom view shows.</p>",
    "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (6s) comes out at about 245 pm; the electrons in the inner shells screen part of the nuclear charge (58) from it.</p><p>Natural cerium is a mixture of 4 isotopes. Pick an isotope in the atom view to set the neutron number of the nucleus you can zoom into.</p><p>Placement note: Cerium sits in the f block of the table by the usual layout, but the subshell that fills last in its ground-state configuration [Xe] 4f¹ 5d¹ 6s² is a d subshell.</p><p>For heavy atoms the computed sizes leave out relativity, which shrinks s and p shells and expands d and f shells, so those clouds are approximate.</p>",
@@ -7766,7 +7766,7 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "The densest and hardest lanthanide, the last in its series. Used in specialized catalysts and PET detectors.",
+  "summary": "The densest and hardest lanthanide, the last in its series. Used in specialised catalysts and PET detectors.",
   "layers": {
    "basics": "<p>Lutetium is element 71: its atoms have 71 protons and, when neutral, 71 electrons. In the periodic table it is in period 6, group 3, d block; its family is transition metals.</p><p>In its lowest-energy state the electrons are arranged [Xe] 4f¹⁴ 5d¹ 6s².</p>",
    "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (6s) comes out at about 213 pm; the electrons in the inner shells screen part of the nuclear charge (71) from it.</p><p>Natural lutetium is a mixture of 2 isotopes. Pick an isotope in the atom view to set the neutron number of the nucleus you can zoom into.</p><p>For heavy atoms the computed sizes leave out relativity, which shrinks s and p shells and expands d and f shells, so those clouds are approximate.</p>",
@@ -7966,7 +7966,7 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "A dense, gray, very corrosion-resistant metal. Its main use is in tiny capacitors for phones and computers, and in surgical implants.",
+  "summary": "A dense, grey, very corrosion-resistant metal. Its main use is in tiny capacitors for phones and computers, and in surgical implants.",
   "layers": {
    "basics": "<p>Tantalum is element 73: its atoms have 73 protons and, when neutral, 73 electrons. In the periodic table it is in period 6, group 5, d block; its family is transition metals.</p><p>In its lowest-energy state the electrons are arranged [Xe] 4f¹⁴ 5d³ 6s².</p>",
    "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (6s) comes out at about 196 pm; the electrons in the inner shells screen part of the nuclear charge (73) from it.</p><p>Natural tantalum is a single isotope, Ta-181, so the atom view has no isotope to choose; the nucleus you can zoom into is that one.</p><p>For heavy atoms the computed sizes leave out relativity, which shrinks s and p shells and expands d and f shells, so those clouds are approximate.</p>",
@@ -8866,7 +8866,7 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "A heavy, soft, bluish metal with a low melting point. Once common in pipes, paint and gasoline, but toxic; used in batteries and radiation shielding.",
+  "summary": "A heavy, soft, bluish metal with a low melting point. Once common in pipes, paint and petrol, but toxic; used in batteries and radiation shielding.",
   "layers": {
    "basics": "<p>Lead is element 82: its atoms have 82 protons and, when neutral, 82 electrons. In the periodic table it is in period 6, group 14, p block; its family is poor metals.</p><p>In its lowest-energy state the electrons are arranged [Xe] 4f¹⁴ 5d¹⁰ 6s² 6p².</p>",
    "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (6p) comes out at about 185 pm; the electrons in the inner shells screen part of the nuclear charge (82) from it.</p><p>Natural lead is a mixture of 4 isotopes. Pick an isotope in the atom view to set the neutron number of the nucleus you can zoom into.</p><p>For heavy atoms the computed sizes leave out relativity, which shrinks s and p shells and expands d and f shells, so those clouds are approximate.</p>",
@@ -11363,7 +11363,7 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "A synthetic superheavy element made in accelerators, a few atoms at a time. Its longest-lived known isotope has a half-life of only minutes, and most last far less.",
+  "summary": "A synthetic superheavy element made in accelerators, a few atoms at a time. Its longest-lived known isotope, darmstadtium-281, has a half-life of about 13 seconds, and most last far less.",
   "layers": {
    "basics": "<p>Darmstadtium is element 110: its atoms have 110 protons and, when neutral, 110 electrons. In the periodic table it is in period 7, group 10, d block; its family is transition metals.</p><p>In its lowest-energy state the electrons are arranged [Rn] 5f¹⁴ 6d⁸ 7s², which is a prediction: no spectrum of the neutral atom has been measured.</p>",
    "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (7s) comes out at about 189 pm; the electrons in the inner shells screen part of the nuclear charge (110) from it.</p><p>Darmstadtium has no stable or primordial isotope. The nucleus you can zoom into in the atom view is that of the longest-lived isotope measured, Ds-282, with a half-life of 4.2 min.</p><p>Because the configuration is predicted, relativistic calculations are used; they do not always agree.</p><p>For heavy atoms the computed sizes leave out relativity, which shrinks s and p shells and expands d and f shells, so those clouds are approximate.</p>",
@@ -11576,7 +11576,7 @@
   "processes": [],
   "related": [],
   "mesh": null,
-  "summary": "A synthetic superheavy element first synthesized in Japan and Russia. Only a handful of atoms with very short half-lives have been seen.",
+  "summary": "A synthetic superheavy element whose discovery IUPAC credited to RIKEN in Japan in 2015; a team in Russia and the USA also reported it. Only a handful of atoms with very short half-lives have been seen.",
   "layers": {
    "basics": "<p>Nihonium is element 113: its atoms have 113 protons and, when neutral, 113 electrons. In the periodic table it is in period 7, group 13, p block; its family is poor metals.</p><p>In its lowest-energy state the electrons are arranged [Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹, which is a prediction: no spectrum of the neutral atom has been measured.</p>",
    "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (7p) comes out at about 225 pm; the electrons in the inner shells screen part of the nuclear charge (113) from it.</p><p>Nihonium has no stable or primordial isotope. The nucleus you can zoom into in the atom view is that of the longest-lived isotope measured, Nh-286, with a half-life of 12 s.</p><p>Because the configuration is predicted, relativistic calculations are used; they do not always agree.</p><p>For heavy atoms the computed sizes leave out relativity, which shrinks s and p shells and expands d and f shells, so those clouds are approximate.</p>",
@@ -11934,7 +11934,7 @@
   "summary": "The heaviest known element: a synthetic atom in the noble-gas column with extremely short-lived nuclei. Only a handful of atoms have ever been made.",
   "layers": {
    "basics": "<p>Oganesson is element 118: its atoms have 118 protons and, when neutral, 118 electrons. In the periodic table it is in period 7, group 18, p block; its family is noble gases.</p><p>In its lowest-energy state the electrons are arranged [Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁶, which is a prediction: no spectrum of the neutral atom has been measured.</p>",
-   "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (7p) comes out at about 150 pm; the electrons in the inner shells screen part of the nuclear charge (118) from it.</p><p>Oganesson has no stable or primordial isotope. The nucleus you can zoom into in the atom view is that of the longest-lived isotope measured, Og-295, with a half-life of 680 ms.</p><p>Because the configuration is predicted, relativistic calculations are used; they do not always agree.</p><p>For heavy atoms the computed sizes leave out relativity, which shrinks s and p shells and expands d and f shells, so those clouds are approximate.</p>",
+   "deeper": "<p>In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell (7p) comes out at about 150 pm; the electrons in the inner shells screen part of the nuclear charge (118) from it.</p><p>Oganesson has no stable or primordial isotope. The only confirmed isotope, Og-294, lasts about 0.7 milliseconds. The nucleus you can zoom into in the atom view is Og-295, a heavier isotope that may have been seen once but is not confirmed.</p><p>Because the configuration is predicted, relativistic calculations are used; they do not always agree.</p><p>For heavy atoms the computed sizes leave out relativity, which shrinks s and p shells and expands d and f shells, so those clouds are approximate.</p>",
    "expert": "<p>Configuration source: predicted (Z > 108); not in NIST. Values as given in the CRC Handbook. Relativistic effects are large here.</p><p>Cloud sizes: non-relativistic self-consistent-field model; computed mean radii of the occupied subshells: 1s 0.679 pm, 2s 2.81 pm, 3s 6.88 pm, 4s 14.1 pm, 5s 27.1 pm, 6s 53.9 pm, 7s 125 pm, 2p 2.36 pm, 3p 6.47 pm, 4p 13.9 pm, 5p 27.5 pm, 6p 57.2 pm, 7p 150 pm, 3d 5.56 pm, 4d 13.4 pm, 5d 28.7 pm, 6d 67.1 pm, 4f 12.2 pm, 5f 31.2 pm.</p><p>No stable isotopes: mass of the longest-lived isotope, Og-295 (NUBASE2020 mass excess); the mass is extrapolated.</p>"
   },
   "facts": [
@@ -11964,7 +11964,7 @@
    ],
    [
     "Longest-lived isotope known",
-    "Og-295, half-life 680 ms"
+    "Og-294, half-life ≈ 0.7 ms (the only confirmed isotope)"
    ],
    [
     "Discovered",

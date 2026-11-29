@@ -18,7 +18,7 @@
   "dist_mpc": 0.77,
   "diam_kpc": 46,
   "group": "Local Group",
-  "note": "Largest Local Group galaxy; approaching at ~110 km/s. Diameter is the bright disk (approx).",
+  "note": "Largest Local Group galaxy; approaching at about 110 km/s relative to the Milky Way's centre (about 300 km/s relative to the Sun). Diameter is the bright disk (approx).",
   "approx": true
  },
  {
@@ -40,7 +40,7 @@
   "dist_mpc": 0.0496,
   "diam_kpc": 10,
   "group": "Local Group",
-  "note": "Satellite of the Milky Way; ~1.5e10 solar masses total (approx).",
+  "note": "Satellite of the Milky Way. Its stars weigh about 3 billion suns; with its dark matter, the total is about 100–200 billion suns (approx).",
   "approx": true
  },
  {

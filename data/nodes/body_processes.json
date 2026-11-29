@@ -856,7 +856,7 @@
   "mesh": null,
   "summary": "Layered defences: barriers, rapid innate cells, and slower adaptive memory cells.",
   "layers": {
-   "basics": "First your skin blocks germs; if they get in, fast cells attack; and specialized cells learn the invader so next time you respond faster.",
+   "basics": "First your skin blocks germs; if they get in, fast cells attack; and specialised cells learn the invader so next time you respond faster.",
    "deeper": "The innate response (inflammation, phagocytes, complement) is immediate and generic. The adaptive response (T and B cells) takes days but is specific and creates memory, which is the basis of vaccines.",
    "expert": "PRR recognition (TLRs) triggers cytokine release; dendritic cells present antigen on MHC to naive T cells in lymph nodes; clonal expansion; Th1/Th2/Th17 subsets; B cells undergo affinity maturation; primary response peaks ≈ 7-14 d, secondary within days."
   },
@@ -1350,7 +1350,7 @@
  },
  {
   "id": "bone_remodeling",
-  "title": "Bone remodeling",
+  "title": "Bone remodelling",
   "kind": "process",
   "template": "process",
   "scale_m": 0.001,
@@ -1371,7 +1371,7 @@
   "facts": [
    [
     "Cycle",
-    "several months per remodeling site (varies with site and age)"
+    "several months per remodelling site (varies with site and age)"
    ],
    [
     "Turnover",
@@ -1381,7 +1381,7 @@
   "did_you_know": "Astronauts lose bone mass fast in microgravity because bone remodels in response to load.",
   "certainty": "C2",
   "open_questions": [
-   "How do osteocytes convert mechanical load into signals that target remodeling to specific sites?"
+   "How do osteocytes convert mechanical load into signals that target remodelling to specific sites?"
   ],
   "refs": [
    [

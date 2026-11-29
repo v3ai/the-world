@@ -7135,7 +7135,7 @@
   "processes": [],
   "summary": "Mitochondria make most of the muscle's ATP by burning fuel with oxygen.",
   "layers": {
-   "basics": "Mitochondria are the powerhouses of the cell. Flight uses a lot of energy, so flight muscle is packed with them. They make the energy molecule ATP.",
+   "basics": "Mitochondria make most of a muscle cell's ATP, and have other jobs too. Flight uses a lot of energy, so flight muscle is packed with them. They make the energy molecule ATP.",
    "deeper": "Oxidative phosphorylation across their inner membrane makes most of the ATP.",
    "expert": "Their size and number in the scene are illustrative."
   },
