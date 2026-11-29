@@ -1583,17 +1583,18 @@ function skyDome(F, kind, R) {
    by terraces of two- or three-storey houses (5 to 6 m a house, 9 m deep, set 3 m back from an 11-m street), back gardens of about 15 m
    between the rows, a cross street every 150 to 200 m, a block of flats here and there, plane trees along some streets and trees in the
    gardens. Generic, not the buildings at this spot: the note says so. Streets cross where you land. */
-function townscape(F, seed, L) {
+function townscape(F, seed, L, opt = {}) {
   /* L: where this landscape is, in km east and south of Greenwich Park: then the land cover decides what stands where. Houses (and their
      streets) where the ground is built up, or is tree crowns among buildings (a leafy street); open ground (grass, heath, fields, water)
      stays open; woods where it is trees with almost nothing built round. Without L (or beyond the map), houses everywhere. */
-  const cov = L ? (x, z) => londonCover(L[0] + x / 1000, L[1] + z / 1000) : () => 50, bf = {};
-  const built = (x, z) => { if (!L) return 1; const i = Math.round(x / 50), j = Math.round(z / 50), key = i + ',' + j;
-    if (bf[key] === undefined) { let n = 0, t = 0; for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) { const c = cov((i + a) * 50, (j + b) * 50); if (c) { t++; if (c === 50) n++; } } bf[key] = t ? n / t : 1; }
-    return bf[key]; };
-  const houseOK = (x, z) => { const c = cov(x, z); return (c === 50 || c === 10 || !c) && built(x, z) >= .15; };
+  /* opt (the park uses them): hgt(x, z) the ground's height; clear, a radius kept free of houses; trees, a list that takes the trees
+     ([x, z, crown radius, height]) in place of drawing them; garden, the share of back gardens with a tree */
+  const cov = L ? (x, z) => londonCover(L[0] + x / 1000, L[1] + z / 1000) : () => 50;
+  const built = (x, z) => L ? londonBuilt(L[0] + x / 1000, L[1] + z / 1000) : 1;
+  const clr2 = (opt.clear || 0) * (opt.clear || 0);
+  const houseOK = (x, z) => { if (x * x + z * z < clr2) return false; const c = cov(x, z); return (c === 50 || c === 10 || !c) && built(x, z) >= .15; };
   const r = rng(seed * 13 + 5), a0 = r() * Math.PI, ca = Math.cos(a0), sa = Math.sin(a0), RAD = 1500, SP = 66, m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromAxisAngle(new V3(0, 1, 0), -a0), col = new THREE.Color();
-  const W = (u, v) => [u * ca - v * sa, u * sa + v * ca], drop = (x, z) => -(x * x + z * z) / 12742000;   // street coordinates (u along, v across) to the frame's
+  const W = (u, v) => [u * ca - v * sa, u * sa + v * ca], drop = opt.hgt || ((x, z) => -(x * x + z * z) / 12742000);   // street coordinates (u along, v across) to the frame's
   const roofG = (() => { const P = [-.5, 0, .5, .5, 0, .5, .5, .4, 0, -.5, 0, .5, .5, .4, 0, -.5, .4, 0, .5, 0, -.5, -.5, 0, -.5, -.5, .4, 0, .5, 0, -.5, -.5, .4, 0, .5, .4, 0, -.5, 0, -.5, -.5, 0, .5, -.5, .4, 0, .5, 0, .5, .5, 0, -.5, .5, .4, 0];
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.computeVertexNormals(); return g; })();   // a gable roof, ridge along the street, rising 0.4 of its scale
   /* albedos in linear light (about what a spectrometer gives): yellow London stock and red brick, white and cream render, pebbledash;
@@ -1620,7 +1621,7 @@ function townscape(F, seed, L) {
           const c = W(u + len / 2, vf + s * d / 2), wc = WALL[Math.floor(r() * WALL.length)];
           if (!houseOK(c[0], c[1])) { u += len; continue; }
           walls.push([c[0], c[1], len, h, d, wc]); roofs.push([c[0], c[1], len, h, d, ROOF[Math.floor(r() * ROOF.length)]]);
-          for (let t = 0; t < len / 9; t++) if (r() < .75) { const tg = W(u + r() * len, vf + s * (d + 4 + r() * 11)); trees.push([tg[0], tg[1], 2 + r() * 3.5, 4 + r() * 9]); }   // trees in the back gardens (London is about a fifth tree canopy)
+          for (let t = 0; t < len / 9; t++) if (r() < (opt.garden !== undefined ? opt.garden : .75)) { const tg = W(u + r() * len, vf + s * (d + 4 + r() * 11)); trees.push([tg[0], tg[1], 2 + r() * 3.5, 4 + r() * 9]); }   // trees in the back gardens (London is about a fifth tree canopy)
           u += len + (r() < .15 ? 1.5 + r() * 3 : 0);
         }
         if (planes) for (let t = xs[b] + 12; t < xs[b + 1] - 10; t += 11 + r() * 3) { const p = W(t, v0 + s * 4.6); if (houseOK(p[0], p[1])) trees.push([p[0], p[1], 3.2 + r() * 1.6, 8 + r() * 5]); }
@@ -1630,7 +1631,7 @@ function townscape(F, seed, L) {
   for (const u of xs) roads.push([u, -RAD, u, RAD, 10, 1]);
   /* woods and park trees where the map has tree crowns and little is built: one tree every 13 m or so, out to 1.2 km (further off the
      ground's own colour and the haze stand for them); among buildings, a share of the tree pixels are extra street and garden trees */
-  if (L) for (let gx = -1200; gx <= 1200; gx += 13) for (let gz = -1200; gz <= 1200; gz += 13) {
+  if (L && !opt.trees) for (let gx = -1200; gx <= 1200; gx += 13) for (let gz = -1200; gz <= 1200; gz += 13) {
     const x = gx + (r() - .5) * 10, z = gz + (r() - .5) * 10; if (x * x + z * z > 1.44e6 || trees.length > 22000 || cov(x, z) !== 10) continue;
     const b = built(x, z); if (b < .15) trees.push([x, z, 3 + r() * 3.5, 9 + r() * 12]); else if (r() < .3) trees.push([x, z, 2.5 + r() * 3, 6 + r() * 8]);
   }
@@ -1673,16 +1674,19 @@ function townscape(F, seed, L) {
   F.pick(wi, 'building', 2); F.pick(ri, 'building', 2);
   wi.userData.info = ri.userData.info = { title: 'Houses', tag: 'A typical London street (illustrative)', body: '<p>Most of London\'s houses are terraces: rows of two- or three-storey houses sharing side walls, built from the 1840s to the 1930s of brick (yellow London stock or red), many rendered white, with slate or clay-tile roofs and long back gardens. These are a typical pattern, not the real buildings here.</p>', note: 'Illustrative: not the real streets or buildings at this spot.' };
   wi.userData.madeOf = ri.userData.madeOf = 'brick';
-  // the trees: a round crown on a trunk
+  // the trees: a round crown on a trunk (or handed to the caller, which draws its own)
+  if (opt.trees) opt.trees.push(...trees);
+  else {
   const crown = inst(new THREE.IcosahedronGeometry(1, 1), trees, smat(0xffffff, { roughness: .95, flatShading: true }), ([x, z, rr, h]) => m4.compose(new V3(x, drop(x, z) + h - rr * .7, z), q, new V3(rr, rr * .9, rr)));
   trees.forEach((e, i) => crown.setColorAt(i, lin(col.setRGB(.06 + .025 * ((i * 31) % 7) / 7, .11 + .035 * ((i * 17) % 5) / 5, .04))));   // a broadleaf canopy, linear
   const trunk = inst(new THREE.CylinderGeometry(.18, .26, 1, 5).translate(0, .5, 0), trees, smat(0x4a3b2e, { roughness: 1 }), ([x, z, rr, h]) => m4.compose(new V3(x, drop(x, z), z), q, new V3(1, h - rr * 1.2, 1)));
   F.pick(crown, 'tree', 2); crown.userData.madeOf = 'leaf';
+  }
   // the streets: tarmac, following the curve of the ground in 50-m steps
   const pos = [], idx = [];
   for (const [ua, va, ub, vb, wd] of roads) {
-    const Lr = Math.hypot(ub - ua, vb - va), du = (ub - ua) / Lr, dv = (vb - va) / Lr, n = Math.ceil(Lr / 50), o = pos.length / 3;
-    for (let i = 0; i <= n; i++) for (const s of [-1, 1]) { const u = ua + du * Lr * i / n - dv * s * wd / 2, v = va + dv * Lr * i / n + du * s * wd / 2, p = W(u, v); pos.push(p[0], drop(p[0], p[1]) + .06, p[1]); }
+    const Lr = Math.hypot(ub - ua, vb - va), du = (ub - ua) / Lr, dv = (vb - va) / Lr, n = Math.ceil(Lr / (opt.hgt ? 20 : 50)), o = pos.length / 3;
+    for (let i = 0; i <= n; i++) for (const s of [-1, 1]) { const u = ua + du * Lr * i / n - dv * s * wd / 2, v = va + dv * Lr * i / n + du * s * wd / 2, p = W(u, v); pos.push(p[0], drop(p[0], p[1]) + (opt.hgt ? .25 : .06), p[1]); }
     for (let i = 0; i < n; i++) { const m = W(ua + du * Lr * (i + .5) / n, va + dv * Lr * (i + .5) / n); if (!houseOK(m[0], m[1])) continue; const A = o + i * 2; idx.push(A, A + 1, A + 2, A + 1, A + 3, A + 2); }   // a street runs where the houses are
   }
   const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); rg.setIndex(idx); rg.computeVertexNormals();
@@ -1759,15 +1763,41 @@ FT.landscape = {
    beyond them. */
 const LONDON_COVER = (() => { let maps = null; return () => maps || (maps = [['london_cover_classes_12km.png', 12], ['london_cover_classes_60km.png', 60]].map(([f, half]) => {
   const M = { half, d: null, n: 0 }, im = new Image();
-  im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d'); g.drawImage(im, 0, 0); M.d = g.getImageData(0, 0, c.width, c.height).data; M.n = c.width; };
+  M.ready = new Promise(res => { im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d'); g.drawImage(im, 0, 0); M.d = g.getImageData(0, 0, c.width, c.height).data; M.n = c.width; res(); }; im.onerror = () => res(); });
   im.src = 'assets/textures/' + f; return M; })); })();
+/* the real height of the ground 3 km round the park (the Environment Agency's lidar terrain model, bare ground, 10 m: tools/region/
+   london_terrain.py), in metres above sea level; outside it, the height at its edge */
+const LONDON_DTM = (() => { let M = null; return () => M || (M = (() => {
+  const T = { d: null, n: 0, half: 3 }, im = new Image();
+  T.ready = new Promise(res => { im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d'); g.drawImage(im, 0, 0); const px = g.getImageData(0, 0, c.width, c.height).data, h = new Float32Array(c.width * c.height);
+    for (let i = 0; i < h.length; i++) h[i] = (px[i * 4] * 256 + px[i * 4 + 1]) / 100 - 10; T.d = h; T.n = c.width; res(); }; im.onerror = () => res(); });
+  im.src = 'assets/textures/london_dtm_6km.png'; return T; })()); })();
+function londonHeight(x, z) {   // x km east, z km south of the park
+  const T = LONDON_DTM(); if (!T.d) return null; const n = T.n, q = v => Math.min(n - 1.001, Math.max(0, (v / T.half * .5 + .5) * n - .5));
+  const fx = q(x), fz = q(z), i = Math.floor(fx), j = Math.floor(fz), a = fx - i, b = fz - j, d = T.d;
+  return d[j * n + i] * (1 - a) * (1 - b) + d[j * n + i + 1] * a * (1 - b) + d[(j + 1) * n + i] * (1 - a) * b + d[(j + 1) * n + i + 1] * a * b;
+}
+const londonReady = () => Promise.all(LONDON_COVER().map(M => M.ready).concat([LONDON_DTM().ready])).then(() => !!LONDON_COVER()[0].d);
+/* how built up the ground round a point is: the share of built-up pixels over 250 m (km east and south of the park), kept per 50-m cell */
+const LBUILT = {};
+function londonBuilt(x, z) {
+  const i = Math.round(x * 20), j = Math.round(z * 20), key = i + ',' + j; if (LBUILT[key] !== undefined) return LBUILT[key];
+  let n = 0, t = 0; for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) { const c = londonCover((i + a) / 20, (j + b) / 20); if (c) { t++; if (c === 50) n++; } }
+  if (!t) return 1; return (LBUILT[key] = n / t);
+}
 function londonCover(x, z) {   // x km east, z km south of the park
   for (const M of LONDON_COVER()) { if (!M.d || Math.abs(x) >= M.half || Math.abs(z) >= M.half) continue; const i = Math.floor((x / M.half * .5 + .5) * M.n), j = Math.floor((z / M.half * .5 + .5) * M.n); return M.d[(j * M.n + i) * 4]; }
   return 0;
 }
 /* the ground of a London landscape coloured by what covers it (the 12-km class map, 23 m a pixel, blended): gardens and paving among
    the houses, grass and heath, the floor of a wood, fields, water. sRGB. */
-const COVER_GROUND = { 0: [85, 101, 69], 10: [59, 74, 44], 20: [85, 96, 58], 30: [100, 116, 67], 40: [125, 122, 82], 50: [84, 91, 68], 60: [133, 125, 108], 80: [46, 60, 64], 90: [78, 93, 62], 100: [100, 102, 84] };
+const COVER_GROUND = { 0: [85, 101, 69], 10: [59, 74, 44], 20: [85, 96, 58], 30: [92, 116, 62], 40: [125, 122, 82], 50: [84, 91, 68], 60: [133, 125, 108], 80: [46, 60, 64], 90: [78, 93, 62], 100: [100, 102, 84] };
+function londonGroundTex() {
+  const M = LONDON_COVER()[0]; if (!M.d) return null;
+  const t = canvasTex('london_ground', M.n, M.n, (g, w, h) => { const im = g.createImageData(w, h); for (let i = 0; i < w * h; i++) { const c = COVER_GROUND[M.d[i * 4]] || COVER_GROUND[0]; im.data[i * 4] = c[0]; im.data[i * 4 + 1] = c[1]; im.data[i * 4 + 2] = c[2]; im.data[i * 4 + 3] = 255; } g.putImageData(im, 0, 0); });
+  if (t.encoding !== renderer.outputEncoding) { t.encoding = renderer.outputEncoding; t.needsUpdate = true; }
+  return t;
+}
 function londonGround(F, meshes, L) {
   /* beyond the landscape's 4 km: the region's picture of London and 60 km round it, a little lower, so the city runs on into the haze (it
      used to end at a blue band of sky below the horizon) */
@@ -1775,9 +1805,7 @@ function londonGround(F, meshes, L) {
   for (let i = 0; i < fp.count; i++) { const x = fp.getX(i) - L[0] * 1000, z = fp.getZ(i) - L[1] * 1000; fp.setXYZ(i, x, -(x * x + z * z) / 12742000 - 1.5, z); }
   fg.computeVertexNormals();
   const far = new THREE.Mesh(fg, smat(0xffffff, { roughness: .95, map: tex('london_landcover_2048.jpg') })); F.add(far); far.receiveShadow = false;
-  const M = LONDON_COVER()[0]; if (!M.d) return;
-  const t = canvasTex('london_ground', M.n, M.n, (g, w, h) => { const im = g.createImageData(w, h); for (let i = 0; i < w * h; i++) { const c = COVER_GROUND[M.d[i * 4]] || COVER_GROUND[0]; im.data[i * 4] = c[0]; im.data[i * 4 + 1] = c[1]; im.data[i * 4 + 2] = c[2]; im.data[i * 4 + 3] = 255; } g.putImageData(im, 0, 0); });
-  t.encoding = renderer.outputEncoding; t.needsUpdate = true;
+  const M = LONDON_COVER()[0], t = londonGroundTex(); if (!t) return;
   for (const m of meshes) {
     if (!m) continue; const g = m.geometry, p = g.attributes.position, uv = [], cl = g.attributes.color;
     for (let i = 0; i < p.count; i++) { uv.push((L[0] + p.getX(i) / 1000 + M.half) / (2 * M.half), 1 - (L[1] + p.getZ(i) / 1000 + M.half) / (2 * M.half)); if (cl) cl.setXYZ(i, 1, 1, 1); }   // the map gives the colour

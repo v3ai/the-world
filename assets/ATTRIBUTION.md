@@ -27,6 +27,12 @@
   processed by ESA WorldCover consortium." Each class is drawn in a typical summer colour of our choosing (fields and roofs a colour per
   patch at random); the classes' places are the data's.
 
+### The ground's height round Greenwich Park (made by tools/region/london_terrain.py)
+- assets/textures/london_dtm_6km.png: the Environment Agency's LIDAR Composite Digital Terrain Model (1 m, read at 10 m from its web
+  coverage service, https://environment.data.gov.uk/), resampled to the park's grid. "Contains public sector information licensed under the
+  Open Government Licence v3.0" (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). © Environment Agency copyright
+  and/or database right.
+
 ### Textures (assets/textures/)
 Solar System Scope textures, credit: "Solar System Scope / INOVE" (https://www.solarsystemscope.com/textures/), license CC BY 4.0
 (site states "Distributed under Attribution 4.0 International license ... use, adapt, and share for any purpose, even commercially"; based on NASA/USGS/SDO imagery).

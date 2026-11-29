@@ -883,7 +883,7 @@ const PKL = (() => {
   }
   K.tx = tx;
   /* uniforms shared by every material below (one object each, so a change reaches all) */
-  const U = { uParkC: { value: new V3() }, uT: { value: 0 }, uNz: { value: null }, uMask: { value: null }, uEarth: { value: null }, uEarthCol: { value: new THREE.Color(0x6a5a48) }, uSunUp: { value: 1 }, uSunVis: { value: 1 }, uUnder: { value: 0 } };
+  const U = { uCover: { value: null }, uParkC: { value: new V3() }, uT: { value: 0 }, uNz: { value: null }, uMask: { value: null }, uEarth: { value: null }, uEarthCol: { value: new THREE.Color(0x6a5a48) }, uSunUp: { value: 1 }, uSunVis: { value: 1 }, uUnder: { value: 0 } };
   const nz = () => U.uNz.value || (U.uNz.value = TEX ? tx('cloud_noise_256.png') : flat([128, 128, 128]));
   const PARKC = `uniform vec3 uParkC;\nvarying vec3 lkPk;\nvarying vec3 lkPn;\n`;
   const PARKV = `\n\tlkPk = ( modelMatrix * vec4( transformed, 1.0 ) ).xyz + uParkC;\n\tlkPn = normalize( mat3( modelMatrix ) * objectNormal );`;
@@ -910,8 +910,18 @@ vec3 pkMacro( vec2 p, float dist, float slope, out float lkW ) {
    a faint line where two meet (a hedge or ditch, within about 2 km), and darker ground in the woods, where the far trees stand (the same slow noise as the trees'
    woods: pkWood is farTrees' wood()). Invented, not the real land: the park's note says so. */
 float pkWood( vec2 p ) { return sin( p.x * 0.0061 + 1.7 ) * sin( p.y * 0.0053 + 0.3 ) + 0.7 * sin( p.x * 0.0143 - p.y * 0.011 + 2.4 ) + 0.45 * sin( p.x * 0.031 + p.y * 0.027 ); }
+#ifdef PK_COVER
+uniform sampler2D uCover;
+#endif
 vec3 pkCover( vec2 p ) {
 	float r = length( p ), far = smoothstep( 110.0, 220.0, r );
+	#ifdef PK_COVER
+	/* round London: what really covers the ground (ESA WorldCover: the land-cover map's colours, js/world_matter.js COVER_GROUND), over the
+	   lawn's own colour; a little lighter or darker every 60 m */
+	{ vec3 cv = pow( texture2D( uCover, vec2( p.x / 24000.0 + 0.5, 0.5 - p.y / 24000.0 ) ).rgb, vec3( 2.2 ) ) / vec3( 0.098, 0.184, 0.047 );   // (a sampler of our own is not decoded from sRGB as a material's map is)
+	  float hv = sin( p.x * 0.013 + 1.3 ) * sin( p.y * 0.011 + 0.4 ) + 0.5 * sin( p.x * 0.031 - p.y * 0.027 );
+	  return mix( vec3( 1.0 ), cv * ( 1.0 + 0.04 * hv ), smoothstep( 200.0, 320.0, r ) ); }
+	#endif
 	vec2 q = mat2( 0.9, 0.44, -0.44, 0.9 ) * p / vec2( 170.0, 120.0 ), id = floor( q ), f = fract( q );
 	float h = fract( sin( dot( id, vec2( 127.1, 311.7 ) ) ) * 43758.5453 ), h2 = fract( h * 7.13 + 0.31 );
 	vec3 c = h < 0.4 ? vec3( 1.0 ) : h < 0.65 ? vec3( 1.38, 1.2, 0.68 ) : h < 0.85 ? vec3( 0.74, 0.92, 0.66 ) : vec3( 1.18, 0.88, 0.64 );
@@ -978,7 +988,7 @@ vec3 pkHaze( vec3 c, vec3 pp, vec3 eye ) {
     else { U.uTurf = U.uTurfN = { value: flat([128, 128, 255]) }; U.uEarth.value = flat([128, 128, 128]); }
     nz(); if (!U.uMask.value) U.uMask.value = flat([0, 0, 0]);
     LK.patch(m, 'pkturf', sh => {
-      for (const k of ['uParkC', 'uNz', 'uMask', 'uEarth', 'uEarthCol', 'uTurf', 'uTurfN', 'uSunUp', 'uSunVis']) sh.uniforms[k] = U[k]; Object.assign(sh.uniforms, CS);
+      for (const k of ['uParkC', 'uNz', 'uMask', 'uEarth', 'uEarthCol', 'uTurf', 'uTurfN', 'uSunUp', 'uSunVis', 'uCover']) sh.uniforms[k] = U[k]; Object.assign(sh.uniforms, CS);
       sh.vertexShader = PARKC + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>' + PARKV);
       sh.fragmentShader = PARKC + CS_DECL + 'uniform sampler2D uNz; uniform sampler2D uMask; uniform sampler2D uEarth; uniform vec3 uEarthCol; uniform sampler2D uTurf; uniform sampler2D uTurfN; uniform float uSunUp; uniform float uSunVis;\n' + MACRO + sh.fragmentShader
         .replace('#include <map_fragment>', `
@@ -1019,9 +1029,14 @@ vec3 pkHaze( vec3 c, vec3 pp, vec3 eye ) {
   /* the hills as heights of the ground itself: each of the old sphere caps (radius R, centre 18 m down, flattened to 0.6) becomes a bump of
      the same height with a soft foot; nothing rises within 48 m of the middle, where the things stand on level ground; beyond the park a
      gentle roll. Heights in metres, park coordinates. */
-  let HILLS = [];
+  let HILLS = [], DTM = null;   // DTM: the real ground round London (londonPark), metres relative to the park's middle
   function hgt(x, z) {
-    const r = Math.hypot(x, z); if (r < 48) return 0; let h = 0;
+    const r = Math.hypot(x, z); if (r < 48) return 0;
+    if (DTM && r > 330) return DTM(x, z);
+    const h = hgt0(x, z, r); return DTM && r > 170 ? h + (DTM(x, z) - h) * smooth(170, 330, r) : h;
+  }
+  function hgt0(x, z, r) {
+    let h = 0;
     for (const q of HILLS) { const t = Math.hypot(x - q[0], z - q[1]) / q[3]; if (t < 1.8) h += q[2] * Math.exp(-3 * t * t); }
     // the hills are not one smooth arc: shoulders and hollows of 30 to 80 m across, up to about a metre and a half, where a hill stands
     h += h / (h + 3) * (1.2 * Math.sin(x * .071 + z * .043 + .7) * Math.sin(z * .083 - x * .031 + 2.1) + .55 * Math.sin(x * .19 - z * .13 + 1.3) * Math.sin(z * .17 + x * .07));
@@ -1524,25 +1539,31 @@ void main() {
     // ----- where the trees stand -----
     const wood = (x, z) => Math.sin(x * .0061 + 1.7) * Math.sin(z * .0053 + .3) + .7 * Math.sin(x * .0143 - z * .011 + 2.4) + .45 * Math.sin(x * .031 + z * .027);   // where the woods are (slow noise)
     const avenues = [[-.31, .95, 180], [.88, .47, -140], [.2, -.98, 260]];   // lines of trees: direction and offset from the middle (m)
-    const rr = rng(41), mesh = [], board = [], NEAR = 130, MAXB = 3400;
+    /* round London (once its land-cover map is in: K.london), beyond the park's own 300 m the trees stand where the map has trees with
+       little built round them (woods, parks, the heath's edges), thinning with distance; the streets' and gardens' trees come from the
+       townscape (K.extraTrees); no hedgerows. Before, and in the park, the slow noise and the avenues. */
+    const LC = K.london, CLR = 300, cvr = (x, z) => londonCover(x / 1000, z / 1000), bl = (x, z) => londonBuilt(x / 1000, z / 1000);
+    const wild = (x, z) => cvr(x, z) === 10 && bl(x, z) < .15, outside = (x, z) => LC && x * x + z * z > CLR * CLR;
+    const rr = rng(41), mesh = [], board = [], NEAR = 130, MAXB = LC ? 15000 : 3400;
     const add = (x, z, H, wr) => { const d = Math.hypot(x, z), t = [x, z, H, wr, rr() * TAU, .78 + rr() * .4, rr(), rr(), rr()]; if (d < NEAR) { if (mesh.length < 30) mesh.push(t); } else if (board.length < MAXB) board.push(t); };
     // open-grown trees in the parkland, singly and in loose groups (the oaks of a park are 12 to 22 m: the real one is 20)
     for (let k = 0; k < 60000 && board.length + mesh.length < 1100; k++) { const a = rr() * TAU, d = 130 + Math.pow(rr(), 1.5) * 1500, x = Math.cos(a) * d, z = Math.sin(a) * d;
-      if (wood(x, z) < .15 + rr() * .5) continue; const H = 10 + rr() * 9 + Math.pow(rr(), 3) * 5; add(x, z, H, H * (.95 + rr() * .3)); }
+      if (outside(x, z) ? !(wild(x, z) || (cvr(x, z) === 30 && bl(x, z) < .15 && rr() < .15)) : wood(x, z) < .15 + rr() * .5) continue; const H = 10 + rr() * 9 + Math.pow(rr(), 3) * 5; add(x, z, H, H * (.95 + rr() * .3)); }
     // lines of trees along three avenues
-    for (let i = 0; i < 170; i++) { const av = avenues[i % 3], t = (rr() - .5) * 1500, x = av[0] * t - av[1] * av[2] + (rr() - .5) * 3, z = av[1] * t + av[0] * av[2] + (rr() - .5) * 3; if (Math.hypot(x, z) > 110) { const H = 12 + rr() * 8; add(x, z, H, H * (1 + rr() * .2)); } }
+    for (let i = 0; i < 170; i++) { const av = avenues[i % 3], t = (rr() - .5) * 1500, x = av[0] * t - av[1] * av[2] + (rr() - .5) * 3, z = av[1] * t + av[0] * av[2] + (rr() - .5) * 3; if (Math.hypot(x, z) > 110 && !outside(x, z)) { const H = 12 + rr() * 8; add(x, z, H, H * (1 + rr() * .2)); } }
     // woods: a canopy of trees about 12 m apart where the slow noise is high, from 200 m to 1.7 km, then sparser to 5 km (the trees there are a few pixels wide: a dark band on the ridge)
     for (let x = -1700; x <= 1700; x += 13) for (let z = -1700; z <= 1700; z += 13) { const xx = x + (rr() - .5) * 11, zz = z + (rr() - .5) * 11, d = Math.hypot(xx, zz); if (d < 190 || d > 1700) continue;
-      if (wood(xx, zz) < 1.02 + (rr() - .5) * .22) continue; const H = 11 + rr() * 10; add(xx, zz, H, H * (.8 + rr() * .3)); }
+      if (outside(xx, zz) ? !wild(xx, zz) || rr() > Math.min(1, Math.pow(800 / d, 1.5)) : wood(xx, zz) < 1.02 + (rr() - .5) * .22) continue; const H = 11 + rr() * 10; add(xx, zz, H, H * (.8 + rr() * .3)); }
     for (let x = -5000; x <= 5000; x += 60) for (let z = -5000; z <= 5000; z += 60) { const xx = x + (rr() - .5) * 50, zz = z + (rr() - .5) * 50, d = Math.hypot(xx, zz); if (d < 1700 || d > 5000) continue;
-      if (wood(xx * .6, zz * .6) < 1.0 + (rr() - .5) * .3) continue; const H = 13 + rr() * 11; add(xx, zz, H, H * (.7 + rr() * .3)); }
+      if (LC ? !wild(xx, zz) || rr() > .7 : wood(xx * .6, zz * .6) < 1.0 + (rr() - .5) * .3) continue; const H = 13 + rr() * 11; add(xx, zz, H, H * (.7 + rr() * .3)); }
     // hedgerows: a solid dark band 2 to 3.5 m tall (the hedge itself, below), with a tall field tree in it every 30 to 70 m
     const hedges = [], hedge = (cx, cz, th, ln, minD, tall) => {
       const pts = []; for (let t = -ln / 2; t <= ln / 2; t += Math.hypot(cx, cz) < 600 ? 5 : 12) { const x = cx + Math.cos(th) * t + Math.sin(t * .031) * 4, z = cz + Math.sin(th) * t + Math.cos(t * .027) * 4; if (Math.hypot(x, z) >= minD) pts.push([x, z]); else if (pts.length > 1) { hedges.push(pts.slice()); pts.length = 0; } else pts.length = 0; }
       if (pts.length > 1) hedges.push(pts);
       for (let t = -ln / 2; t < ln / 2; t += 30 + rr() * 40) { const x = cx + Math.cos(th) * t + Math.sin(t * .031) * 4, z = cz + Math.sin(th) * t + Math.cos(t * .027) * 4; if (Math.hypot(x, z) < minD) continue; const H = tall[0] + rr() * (tall[1] - tall[0]); add(x, z, H, H * (.9 + rr() * .3)); } };
-    for (let h = 0; h < 44; h++) { const a = rr() * TAU, d = 190 + Math.pow(rr(), 1.3) * 1100; hedge(Math.cos(a) * d, Math.sin(a) * d, rr() * Math.PI, 100 + rr() * 260, 150, [10, 16]); }
-    for (let h = 0; h < 20; h++) { const a = rr() * TAU, d = 1200 + Math.pow(rr(), .8) * 3300; hedge(Math.cos(a) * d, Math.sin(a) * d, rr() * Math.PI, 250 + rr() * 800, 650, [12, 18]); }
+    if (LC) for (const t of K.extraTrees || []) add(t[0], t[1], t[3], t[2] * 1.8);   // the streets' plane trees and the gardens' trees
+    if (!LC) for (let h = 0; h < 44; h++) { const a = rr() * TAU, d = 190 + Math.pow(rr(), 1.3) * 1100; hedge(Math.cos(a) * d, Math.sin(a) * d, rr() * Math.PI, 100 + rr() * 260, 150, [10, 16]); }
+    if (!LC) for (let h = 0; h < 20; h++) { const a = rr() * TAU, d = 1200 + Math.pow(rr(), .8) * 3300; hedge(Math.cos(a) * d, Math.sin(a) * d, rr() * Math.PI, 250 + rr() * 800, 650, [12, 18]); }
     const mk = (geo, material, list, turn) => {   // turn: the crown is turned about the vertical at random (the billboards and the soft shadows face their own way)
       const im = new THREE.InstancedMesh(geo, material, Math.max(1, list.length)), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), cc = new THREE.Color(), up = new V3(0, 1, 0);
       list.forEach((t, i) => { q.setFromAxisAngle(up, turn ? t[4] : 0); m4.compose(new V3(t[0], hgt(t[0], t[1]) - (turn ? .3 : .05), t[1]), q, new V3(t[3], t[2], t[3] * (turn ? .9 + t[8] * .2 : 1))); im.setMatrixAt(i, m4);
@@ -1572,6 +1593,22 @@ void main() {
     }
   }
 
+  /* Greenwich Park in London, not in the country: once the land-cover map is in (it loads in a moment), the streets of houses that stand
+     round the real park (Greenwich to the north and west, the houses round Blackheath to the south and east) are built where the map has
+     built-up ground, from 300 m out; the far trees are placed again by the map, with the streets' trees; the ground beyond takes the map's
+     colours. Within 300 m the park is as it was: its own lawn, oaks, pond and hills. */
+  function londonPark(F, c, g) {
+    K.london = true;
+    /* the real ground: the park's middle stands on its own level lawn (the Observatory's hill is 45 m above the sea); from 170 m out the
+       ground goes over to the lidar's, relative to that, down the escarpment to Greenwich and the river, level on Blackheath */
+    const h0 = londonHeight(0, 0); if (h0 !== null) { DTM = (x, z) => londonHeight(Math.max(-2.97, Math.min(2.97, x / 1000)), Math.max(-2.97, Math.min(2.97, z / 1000))) - h0; if (K.rim) K.rim(); }
+    const extra = []; townscape(F, 11, [0, 0], { hgt: (x, z) => hgt(x, z) - .1, clear: 300, trees: extra, garden: .3 }); K.extraTrees = extra;
+    for (const m of [...(K.farTrees || []), K.farTreesFar, K.blobs, K.hedges]) if (m) { g.remove(m); const i = c.pickables.indexOf(m); if (i >= 0) c.pickables.splice(i, 1); }
+    K.hedges = null; farTrees(g, c);
+    const t = londonGroundTex(); if (t && K.turf) { U.uCover.value = t; K.turf.defines.PK_COVER = ''; K.turf.needsUpdate = true; }
+    F.note = F.note.replace(/Beyond the park the ground[^.]*\./, 'Beyond the park (from 300 m out) the houses, woods and open ground are where the land-cover map puts them (ESA WorldCover 2021, CC BY 4.0), on the real ground (the Environment Agency\'s lidar, 10 m: contains public sector information licensed under the Open Government Licence v3.0), down the hill to the river and level on Blackheath; the houses and trees themselves are typical, not the real ones, and the hills inside the park are invented.');
+  }
+  K.londonPark = londonPark;
   /* ---------- 5. the park frame: hooks set up once, and its step ---------- */
   K.park = (F, c, g) => {
     const P = c.parts; U.uParkC.value = F.C || (F.C = new V3());
@@ -1579,8 +1616,10 @@ void main() {
     HILLS = []; for (const h of g.children) if (h.isMesh && h.geometry.type === 'SphereGeometry' && h.position.y === -18) { const R = h.geometry.parameters.radius; HILLS.push([h.position.x, h.position.z, (R - 18) * .45, Math.sqrt(Math.max(1, R * R - 900)) * 1.7]); h.visible = false; }
     const tm = turfMat(); tm.userData.noHL = true;
     P.ground.geometry.dispose(); P.ground.geometry = polar(.01, 170, 60, 180, false); P.ground.rotation.set(0, 0, 0); P.ground.updateMatrix(); P.ground.material.dispose(); P.ground.material = tm;
+    K.rim = () => { if (P.rim) { P.rim.geometry.dispose(); P.rim.geometry = polar(170, 24000, DTM ? 170 : 64, DTM ? 360 : 180, true); } };   // (finer round London: the real slopes)
     if (P.rim) { P.rim.geometry.dispose(); P.rim.geometry = polar(170, 24000, 64, 180, true); P.rim.rotation.set(0, 0, 0); P.rim.updateMatrix(); P.rim.material.dispose(); P.rim.material = tm; P.rim.receiveShadow = true; }
-    farTrees(g, c);
+    farTrees(g, c); K.turf = tm;
+    if (typeof londonReady === 'function') londonReady().then(ok => { if (ok && !K.london) try { londonPark(F, c, g); } catch (e) { console.error('london park', e); } });
     // haze: see HAZE (the ground and the far trees); the foundation sets the fog's colour each frame, its distances are set here just before drawing
     const fog = c.scene.fog, b0 = F.scene.onBeforeRender;
     // (three.js's fog, for everything but the ground, which takes the haze above: linear from the eye, as the haze is for its first few hundred metres)
