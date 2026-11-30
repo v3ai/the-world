@@ -141,7 +141,20 @@
     "flagellum_um": [0, 30, 6, "um", "length of a flagellum"],
     "pili": [0, 400, 0, "count", "pili (drawn near only)"],
     "wall": ["none", "gram_positive", "gram_negative", "chitin", "cellulose", "none", "", "the wall and its kind"],
-    "septa": [0, 20, 0, "count", "cross-walls (a hypha); 0 none"]
+    "septa": [0, 20, 0, "count", "cross-walls (a hypha); 0 none"],
+    "om_nm": [0, 20, 0, "nm", "thickness of the outer membrane (Gram-negative); 0 none"],
+    "periplasm_nm": [0, 100, 0, "nm", "the space between the inner and outer membranes"],
+    "pg_nm": [0, 100, 0, "nm", "thickness of the peptidoglycan wall"],
+    "pg_gap_nm": [0, 50, 0, "nm", "the gap from the peptidoglycan to the outer membrane"],
+    "im_nm": [0, 20, 6, "nm", "thickness of the inner (cell) membrane"],
+    "flagella_from": ["pole", "all_over", "pole", "", "where the flagella leave the cell: the poles, or all over (peritrichous)"],
+    "flagellum_nm": [5, 60, 20, "nm", "thickness of a flagellar filament"],
+    "flagellum_pitch_um": [0.5, 5, 2.5, "um", "pitch of the filament's helix"],
+    "flagellum_helix_um": [0, 2, 0.5, "um", "diameter of the filament's helix"],
+    "hook_nm": [0, 200, 0, "nm", "length of the hook between motor and filament"],
+    "motor_nm": [0, 100, 0, "nm", "diameter of the flagellar motor in the envelope"],
+    "pilus_um": [0.1, 5, 1, "um", "length of a pilus"],
+    "pilus_nm": [2, 20, 7, "nm", "thickness of a pilus"]
    }
   },
   "wrapped_sheet": {
@@ -165,6 +178,7 @@
   "orientation": "the nucleus's longest axis lies along the cell's longest extent"
  },
  "drawn_from_special": {
+  "nucleoid": "params {fibre_nm, drawn_um, length_frac, width_frac}: a prokaryote's genome, a tangle of supercoiled loops in the middle of the cell with no envelope round it (part of its length drawn); ribosomes (a crowd) are kept out of it",
   "microvilli or brush_border": "params {count, diameter_um}: the apical fringe of a polyhedron with apical microvilli (cilia, stereocilia likewise)",
   "unilocular_droplet": "an ellipsoid filled by one fat droplet, a thin rim of cytoplasm, its nucleus a lens pressed against the edge",
   "keratin_bundles": "params {bundles, drawn_um}",

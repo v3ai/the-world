@@ -713,14 +713,14 @@
   },
   {
    "id": "bacterium_rod",
-   "name": "Bacterium (rod)",
+   "name": "Bacterium (E. coli)",
    "organism": "bacterium",
    "reached_from": [
     "skin, soil and other micro scenes, bacteria (cellOpts bacterium)",
     "pond_drop tissue scene, structure bacteria",
     "material bacteria"
    ],
-   "spec": false,
+   "spec": true,
    "shape_hint": "rod (wall gram_positive or gram_negative, flagella, pili)"
   },
   {

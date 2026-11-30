@@ -1,0 +1,119 @@
+{
+ "id": "bacterium_rod",
+ "name": "Bacterium (E. coli)",
+ "organism": "bacterium",
+ "species": "Escherichia coli",
+ "card": "bio_bacterial_structure",
+ "blurb": "A swimming Escherichia coli cell: a rod about 2.5 µm long with a three-layered envelope, its DNA loose in the middle, packed with ribosomes, and a few long helical flagella turning together in a bundle behind it.",
+ "note": "Model: a swimming Escherichia coli cell (strain K-12 and its relatives), cut along its length. Measured: its length and width (swimming cells), the thickness of each layer of the envelope (cryo-electron microscopy of frozen-hydrated sections), the number and size of its ribosomes, the volume its nucleoid fills, and the number, length, thickness, helix and motor of its flagella and the number, length and thickness of its pili. Illustrative: the colours, the path of the DNA (a tangle at its true thickness, only a tenth of its length drawn), where each flagellum and pilus sits, and how the flagella curve into the bundle.",
+ "shape": {
+  "type": "rod",
+  "length_um": 2.5,
+  "width_um": 0.88,
+  "wall": "gram_negative",
+  "om_nm": 6.87,
+  "periplasm_nm": 20.99,
+  "pg_nm": 6.35,
+  "pg_gap_nm": 5.34,
+  "im_nm": 5.84,
+  "flagella": 4,
+  "flagella_from": "all_over",
+  "flagellum_um": 8.3,
+  "flagellum_nm": 20,
+  "flagellum_pitch_um": 2.5,
+  "flagellum_helix_um": 0.5,
+  "hook_nm": 55,
+  "motor_nm": 45,
+  "pili": 200,
+  "pilus_um": 1.0,
+  "pilus_nm": 7
+ },
+ "dimensions": {
+  "length": { "value": 2.5, "range": [1.6, 3.9], "unit": "um", "measured": true, "source": "darnton2007", "note": "2.5 ± 0.6 µm, 32 swimming cells of strain AW405; the range is that over growth media from stationary phase to rich broth (volkmer2011)" },
+  "width": { "value": 0.88, "range": [0.7, 1.3], "unit": "um", "measured": true, "source": "darnton2007", "note": "0.88 ± 0.09 µm; other measurements give up to 1.26 ± 0.16 µm (volkmer2011)" },
+  "volume": { "value": 1.3, "range": [0.4, 4.4], "unit": "um3", "measured": false, "calc": "a cylinder with rounded ends at the length and width above", "compare": "1.5-4.4 fL across growth media (volkmer2011); about 1 µm³ as a rule of thumb (bionumbers_size)" }
+ },
+ "envelope": {
+  "outer_membrane": { "value": 6.87, "unit": "nm", "measured": true, "source": "matias2003" },
+  "periplasm": { "value": 20.99, "unit": "nm", "measured": true, "source": "matias2003", "note": "from the outer to the inner membrane; the peptidoglycan lies in it, 5.34 nm under the outer membrane" },
+  "peptidoglycan": { "value": 6.35, "unit": "nm", "measured": true, "source": "matias2003", "compare": "at most 4 nm, one layer of glycan strands running round the cell, in purified walls (gan2008)" },
+  "inner_membrane": { "value": 5.84, "unit": "nm", "measured": true, "source": "matias2003" }
+ },
+ "nucleus": { "count": 0, "note": "A bacterium has no nucleus: its DNA lies in the cytoplasm as the nucleoid, with no membrane round it.", "source": "wingreen2015" },
+ "organelles": {
+  "absent": ["nucleus", "mitochondria", "endoplasmic reticulum", "Golgi apparatus"],
+  "absent_source": "wingreen2015"
+ },
+ "special": [
+  { "kind": "nucleoid", "part": "nucleoid",
+    "params": { "fibre_nm": 10, "drawn_um": 150, "length_frac": 0.7, "width_frac": 0.7 },
+    "source": "wingreen2015", "size_source": "joyeux2020",
+    "volume": { "value": 0.2, "unit": "um3", "measured": true, "source": "bionumbers_nucleoid" },
+    "genome": { "value": 4641652, "unit": "bp", "measured": true, "source": "blattner1997", "note": "MG1655 (GenBank NC_000913.3); 1.58 mm long at 0.34 nm per base pair (calculated)" },
+    "note": "The chromosome, a single circle 1.6 mm long, is folded into a region of about 0.2 µm³ in the middle of the cell, the nucleoid, with no membrane round it; the DNA itself fills only a few per cent of that space (wingreen2015). It is drawn as a fibre 10 nm thick, the thinnest supercoiled loops measured in living cells (joyeux2020), wandering through an ellipsoid of about that volume. Only 150 µm of it is drawn, about a tenth of the length the loops would take; the path is illustrative." },
+  { "kind": "crowd", "part": "ribosome", "role": "ribosome",
+    "params": { "count": 26300, "size_nm": [21, 21, 21], "show_below_um": 0.5, "max_drawn": 6000 },
+    "source": "bionumbers_ribosomes", "size_source": "schuwirth2005",
+    "note": "About 26,000 ribosomes in a cell dividing every 40 minutes (bionumbers_ribosomes); from about 7,000 in slow growth to 72,000 in the fastest. Each is drawn as a ball 21 nm across, the size of the 70S ribosome in its crystal structure (schuwirth2005). They are kept out of the nucleoid, as in life. Drawn only where the view is under 0.5 µm across, in a thin layer behind the cut face." }
+ ],
+ "flagella": {
+  "count": { "value": 4, "range": [0, 15], "unit": "count", "measured": true, "source": "berg2003", "note": "about 4 on average (berg2003); usually 8, from 0 to 15, in another count (bionumbers_flagella)" },
+  "length": { "value": 8.3, "range": [5, 10], "unit": "um", "measured": true, "source": "darnton2007", "note": "the length of the bundle, 8.3 ± 2.0 µm; single filaments are 5-10 µm (bionumbers_flagella)" },
+  "thickness": { "value": 20, "unit": "nm", "measured": true, "source": "turner2000" },
+  "helix": { "value": 2.5, "unit": "um", "measured": true, "source": "turner2000", "note": "the normal form: a left-handed helix of pitch 2.5 µm and 0.5 µm across" },
+  "hook": { "value": 55, "unit": "nm", "measured": true, "source": "hirano1994", "note": "measured in Salmonella, a close relative" },
+  "motor": { "value": 45, "unit": "nm", "measured": true, "source": "thomas1999", "note": "the C ring at the base of the motor" },
+  "speed": { "value": 29, "unit": "um/s", "measured": true, "source": "darnton2007", "note": "swimming speed; the bundle turns at 131 ± 31 turns a second and the body counter-rotates at 23" }
+ },
+ "pili": {
+  "count": { "value": 200, "range": [100, 300], "unit": "count", "measured": true, "source": "bionumbers_pili" },
+  "length": { "value": 1.0, "range": [1.0, 2.0], "unit": "um", "measured": true, "source": "bionumbers_pili" },
+  "thickness": { "value": 6.9, "unit": "nm", "measured": true, "source": "hahn2002" }
+ },
+ "cut": "A cut along the length of the rod: the three layers of the envelope (outer membrane, the thin peptidoglycan wall, inner membrane) run round the edge at their true spacing; the DNA of the nucleoid wanders through the middle; close up, ribosomes fill the rest. The flagella and pili stand out from the uncut half.",
+ "colours": {
+  "convention": "Colours are a code: a living bacterium is nearly colourless. Membranes green-blue, the wall pale, DNA violet, ribosomes blue, flagella and pili straw.",
+  "true_colour": []
+ },
+ "parts": {
+  "membrane": { "name": "Inner (cell) membrane", "card": "cell_membrane", "material": "membrane" },
+  "outer_membrane": { "name": "Outer membrane", "card": null, "material": "outer_membrane", "about": "Gram-negative bacteria such as E. coli have a second membrane outside the wall. Its inner layer is ordinary phospholipid; its outer layer is mostly lipopolysaccharide, whose long sugar chains make a barrier that keeps out many antibiotics and detergents. Pores of protein let small molecules through." },
+  "peptidoglycan": { "name": "Peptidoglycan wall", "card": "bio_bacterial_structure", "material": "peptidoglycan", "about": "A single layer of sugar chains wrapped round the cell and tied together by short peptides: a net that holds the cell's shape against the pressure of its own contents." },
+  "nucleoid": { "name": "Nucleoid (the chromosome)", "card": null, "material": "nucleoid", "about": "The cell's one chromosome, a circle of 4.6 million base pairs and 1.6 mm long, a thousand times the cell's length. Twisted into supercoiled loops and held by proteins, it fills the middle of the cell, with no membrane round it." },
+  "periplasm": { "name": "Periplasm", "card": null, "material": "water", "about": "The space between the two membranes, about 21 nm across: a watery gel of proteins that fold, check and carry what crosses the envelope, with the peptidoglycan wall lying in it close under the outer membrane." },
+  "ribosome": { "name": "Ribosomes", "card": "ribosome", "material": "ribosome" },
+  "flagellum": { "name": "Flagella", "card": null, "material": "flagellum", "about": "Each flagellum is a hollow helical filament of the protein flagellin, about 20 nm thick and several µm long, turned at its base by a rotary motor in the envelope. When all turn anticlockwise (seen from behind) they wind together into one bundle that pushes the cell along at about 30 body lengths a second; when one or more reverse, the bundle flies apart and the cell tumbles to a new direction." },
+  "hook": { "name": "Hook", "card": null, "material": "flagellum", "about": "A short curved joint, about 55 nm long, between the motor and the filament: a universal joint that lets the turning filaments bend into the bundle." },
+  "flagellar_motor": { "name": "Flagellar motor", "card": null, "material": "flagellar_motor", "about": "A rotary motor about 45 nm across set in the envelope, driven by protons flowing into the cell. It turns at over a hundred revolutions a second and can switch direction in a few milliseconds." },
+  "pilus": { "name": "Pili (fimbriae)", "card": null, "material": "pilus", "about": "Hundreds of thin straight rods, about 7 nm thick and 1-2 µm long, each a helix of one protein. Their tips stick to sugars on surfaces, such as the cells lining the gut or bladder." }
+ },
+ "reached": {
+  "materials": ["bacteria"]
+ },
+ "view": { "radius_um": 16, "r1_m": 2.5e-4, "arrive_m": 6e-6 },
+ "about": [
+  "A swimming E. coli is a rod 2.5 µm long and 0.88 µm wide, about {drawn.cellVolume} µm³ (cells grown in rich broth are longer, up to 4 µm). Its envelope has three layers: an outer membrane, a single layer of peptidoglycan, and the inner membrane, together about 34 nm thick, drawn here at their measured spacing.",
+  "There is no nucleus. The chromosome, 1.6 mm of DNA, is folded into the nucleoid in the middle of the cell; ribosomes, about 26,000 of them in a cell dividing every 40 minutes, fill the rest. Come close to the cut face (under 0.5 µm across) to see them at their true size and spacing.",
+  "Four flagella, each 20 nm thick and about 8 µm long, leave the cell at random points, curve back and wind into one bundle that drives it at about 30 µm a second. Around 200 pili stand out all over."
+ ],
+ "sources": {
+  "darnton2007": { "cite": "Darnton NC, Turner L, Rojevsky S, Berg HC (2007) On torque and tumbling in swimming Escherichia coli, J Bacteriol 189:1756", "url": "https://doi.org/10.1128/JB.01501-06", "opened": "2026-11-30", "used_for": "Table 2: body length 2.5 ± 0.6 µm, width 0.88 ± 0.09 µm, bundle length 8.3 ± 2.0 µm, swimming speed 29 ± 6 µm/s, bundle 131 ± 31 Hz, body 23 ± 8 Hz (32 cells of AW405)" },
+  "volkmer2011": { "cite": "Volkmer B, Heinemann M (2011) Condition-dependent cell volume and concentration of Escherichia coli to facilitate data conversion for systems biology modeling, PLoS ONE 6:e23126", "url": "https://doi.org/10.1371/journal.pone.0023126", "opened": "2026-11-30", "used_for": "volume 1.5-4.4 fL, length 1.6-3.9 µm across conditions, width 1.26 ± 0.16 µm" },
+  "bionumbers_size": { "cite": "Milo R, Phillips R, Cell Biology by the Numbers: How big is an E. coli cell and what is its mass? (BNID 101788)", "url": "https://book.bionumbers.org/how-big-is-an-e-coli-cell-and-what-is-its-mass/", "opened": "2026-11-30", "used_for": "about 1 µm across, 2 µm long, 1 µm³" },
+  "matias2003": { "cite": "Matias VRF, Al-Amoudi A, Dubochet J, Beveridge TJ (2003) Cryo-transmission electron microscopy of frozen-hydrated sections of Escherichia coli and Pseudomonas aeruginosa, J Bacteriol 185:6112", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC225031/", "opened": "2026-11-30", "used_for": "Table 1 (E. coli K-12): outer membrane 6.87 ± 1.01 nm, periplasm 20.99 ± 2.69 nm, peptidoglycan 6.35 ± 0.53 nm, peptidoglycan to outer membrane 5.34 ± 0.89 nm, inner membrane 5.84 ± 0.38 nm" },
+  "gan2008": { "cite": "Gan L, Chen S, Jensen GJ (2008) Molecular organization of Gram-negative peptidoglycan, PNAS 105:18953", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2596242/", "opened": "2026-11-30", "used_for": "the wall at most 4 nm thick, a single layer of glycan strands running round the cell" },
+  "wingreen2015": { "cite": "Wingreen NS, Huang KC (2015) Physics of intracellular organization in bacteria, Annu Rev Microbiol 69:361 (BNID 112088)", "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=112088", "opened": "2026-11-30", "used_for": "the nucleoid spans about half to three quarters of the cytoplasm while the DNA fills only 2-3% of it; no membrane round it" },
+  "bionumbers_nucleoid": { "cite": "BioNumbers BNID 107009 (Skoko et al., J Mol Biol 2006): volume of the E. coli nucleoid", "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=107009", "opened": "2026-11-30", "used_for": "nucleoid about 0.2 µm³; genome about 1.5 mm long" },
+  "blattner1997": { "cite": "Blattner FR et al. (1997) The complete genome sequence of Escherichia coli K-12, Science 277:1453 (current MG1655 sequence NC_000913.3)", "url": "https://doi.org/10.1126/science.277.5331.1453", "opened": "2026-11-30", "used_for": "genome 4,641,652 bp (NC_000913.3; 4,639,221 bp in 1997)" },
+  "joyeux2020": { "cite": "Joyeux M (2020) Bacterial nucleoid: interplay of DNA demixing and supercoiling, Biophys J 118:2141", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7202931/", "opened": "2026-11-30", "used_for": "plectonemes (supercoiled loops) about 10-32 nm across in living cells" },
+  "bionumbers_ribosomes": { "cite": "BioNumbers BNID 102015 and 101441 (Bremer H, Dennis PP 1996, Modulation of chemical composition and other parameters of the cell by growth rate, EcoSal)", "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=101441", "opened": "2026-11-30", "used_for": "26,300 ribosomes per cell at 40-minute doubling; 6,800 to 72,000 from 100- to 24-minute doubling" },
+  "schuwirth2005": { "cite": "Schuwirth BS et al. (2005) Structures of the bacterial ribosome at 3.5 Å resolution, Science 310:827 (BNID 102320)", "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=102320", "opened": "2026-11-30", "used_for": "the 70S ribosome, a particle about 21 nm (210 Å) across" },
+  "berg2003": { "cite": "Berg HC (2003) The rotary motor of bacterial flagella, Annu Rev Biochem 72:19 (BNID 109340)", "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=109340", "opened": "2026-11-30", "used_for": "about 4 flagella per cell on average" },
+  "bionumbers_flagella": { "cite": "BioNumbers BNID 101472 and 100095 (Macnab 1987 and Namba et al. 1989, via Neidhardt, Escherichia coli and Salmonella typhimurium, 1987 and 1990)", "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=101472", "opened": "2026-11-30", "used_for": "usually 8 flagella, 0-15; filaments 5-10 µm long" },
+  "turner2000": { "cite": "Turner L, Ryu WS, Berg HC (2000) Real-time imaging of fluorescent flagellar filaments, J Bacteriol 182:2793 (BNID 109341)", "url": "https://doi.org/10.1128/jb.182.10.2793-2801.2000", "opened": "2026-11-30", "used_for": "filaments about 20 nm thick; the normal form a left-handed helix of pitch about 2.5 µm and diameter about 0.5 µm; turning at about 100 Hz" },
+  "hirano1994": { "cite": "Hirano T, Yamaguchi S, Oosawa K, Aizawa S (1994) Roles of FliK and FlhB in determination of flagellar hook length in Salmonella typhimurium, J Bacteriol 176:5439 (BNID 104824)", "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=104824", "opened": "2026-11-30", "used_for": "hook 55 ± 6 nm long (Salmonella)" },
+  "thomas1999": { "cite": "Thomas DR, Morgan DG, DeRosier DJ (1999) Rotational symmetry of the C ring and a mechanism for the flagellar rotary motor, PNAS 96:10134 (BNID 109766)", "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=109766", "opened": "2026-11-30", "used_for": "C ring about 45 nm (450 Å) across" },
+  "bionumbers_pili": { "cite": "BioNumbers BNID 101473 and 100104 (Neidhardt et al. 1990; Russell and Orndorff 1992; Hanson et al. 1988)", "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=101473", "opened": "2026-11-30", "used_for": "100-300 type 1 pili per cell, 1-2 µm long" },
+  "hahn2002": { "cite": "Hahn E et al. (2002) Exploring the 3D molecular architecture of Escherichia coli type 1 pili, J Mol Biol 323:845", "url": "https://doi.org/10.1016/s0022-2836(02)01005-7", "opened": "2026-11-30", "used_for": "type 1 pilus a helical rod 6.9 nm across" }
+ }
+}

@@ -49,6 +49,7 @@ const CELLS = (() => {
     if (P.type === 'ellipsoid') h = Math.max(P.a_um, P.b_um, P.c_um) / 2 + (P.pseudopods ? P.pseudopod_um * .7 : 0);
     else if (P.type === 'polyhedron') h = Math.hypot(P.width_um * .55, P.height_um / 2 + (P.apical !== 'none' ? P.apical_um : 0)) * 1.08;
     else if (P.type === 'disc_biconcave') h = P.diameter_um / 2;
+    else if (P.type === 'rod' && !P.septa) h = P.length_um * .75 + (P.flagella_from === 'all_over' ? P.flagellum_um * .25 : 0);   // the rod and the start of its bundle
     if (!h) return v.arrive_m || 4e-5;
     return h * 3.1e-6;
   }
@@ -80,10 +81,10 @@ const CELLS = (() => {
   const PAL = {
     illo: { membrane: 0xf0b9c9, cytosol: 0x3a1a30, nucleus: 0x9a7ee0, chromatin: 0x6c4fb0, nucleolus: 0x4c3290, mito: 0xf08a5e, er: 0x7fb5dc, nissl: 0x6e93e6, golgi: 0xf0c85a,
       lysosome: 0xb7c06e, vesicle: 0xe7d39a, haemoglobin: 0xd8463c, rbc: 0xe0584a, spectrin: 0xf3c9a6, myofibril: 0xe07a7a, sarcoplasm: 0xc86a72, myelin: 0xf4efe2, axon: 0xf2d36b,
-      dendrite: 0xf2c46a, soma: 0xf2c46a, spine: 0xf7d98a, bouton: 0xffe08a, keratin: 0xf0d68e, desmosome: 0x9c6b46, melanin: 0x5a3a22, lamellar: 0xcfe7f0, cell: 0xf2c7a8, neighbour: 0xe8c2a8, lipid: 0xf4d97a, disc: 0x5a2f3a, bile: 0x8fae3e, glycogen: 0xc0587e, dense: 0x3a1f2c, collagen: 0xe9e1cf, dust: 0x2a2624, debris: 0x8a6a4a, wall: 0xd6e3b0, chloroplast: 0x4f9a3a, grana: 0x2f6a28, vacuole: 0xbfe0d8 },
+      dendrite: 0xf2c46a, soma: 0xf2c46a, spine: 0xf7d98a, bouton: 0xffe08a, keratin: 0xf0d68e, desmosome: 0x9c6b46, melanin: 0x5a3a22, lamellar: 0xcfe7f0, cell: 0xf2c7a8, neighbour: 0xe8c2a8, lipid: 0xf4d97a, disc: 0x5a2f3a, bile: 0x8fae3e, glycogen: 0xc0587e, dense: 0x3a1f2c, collagen: 0xe9e1cf, dust: 0x2a2624, debris: 0x8a6a4a, wall: 0xd6e3b0, chloroplast: 0x4f9a3a, grana: 0x2f6a28, vacuole: 0xbfe0d8, om: 0xa9d8a0, dna: 0xb38ae8, ribosome: 0x7fb0ea, flagellum: 0xf0d27a, pilus: 0xe8c79a, motor: 0x5d6b8a },
     real: { membrane: 0xd8c9c6, cytosol: 0x8d807b, nucleus: 0x8e86b5, chromatin: 0x6f6496, nucleolus: 0x5d4d86, mito: 0xcf8a5f, er: 0x8aa2ad, nissl: 0x7d93b8, golgi: 0xc6a55c,
       lysosome: 0xa3a77f, vesicle: 0xd2c7a2, haemoglobin: 0x9c2f2a, rbc: 0xb8433a, spectrin: 0xd9b89a, myofibril: 0xb76b66, sarcoplasm: 0xa45f62, myelin: 0xe9e4d6, axon: 0xcdb48c,
-      dendrite: 0xcdb48c, soma: 0xcdb48c, spine: 0xd8c29a, bouton: 0xdcc58e, keratin: 0xd5bd84, desmosome: 0x7d5a40, melanin: 0x4a3222, lamellar: 0xb9cdd3, cell: 0xcdb7a4, neighbour: 0xbfae9e, lipid: 0xe2c46a, disc: 0x4c2a30, bile: 0x7f9a44, glycogen: 0xa45a74, dense: 0x2e2328, collagen: 0xd8d0bf, dust: 0x2b2826, debris: 0x7d644a, wall: 0xb9c49a, chloroplast: 0x3f7a2e, grana: 0x2a5524, vacuole: 0xa9c4bf },
+      dendrite: 0xcdb48c, soma: 0xcdb48c, spine: 0xd8c29a, bouton: 0xdcc58e, keratin: 0xd5bd84, desmosome: 0x7d5a40, melanin: 0x4a3222, lamellar: 0xb9cdd3, cell: 0xcdb7a4, neighbour: 0xbfae9e, lipid: 0xe2c46a, disc: 0x4c2a30, bile: 0x7f9a44, glycogen: 0xa45a74, dense: 0x2e2328, collagen: 0xd8d0bf, dust: 0x2b2826, debris: 0x7d644a, wall: 0xb9c49a, chloroplast: 0x3f7a2e, grana: 0x2a5524, vacuole: 0xa9c4bf, om: 0x9fb89a, dna: 0x8f7ab0, ribosome: 0x8396b0, flagellum: 0xc9b480, pilus: 0xc2ad8e, motor: 0x55607a },
   };
   const look = () => (typeof MD !== 'undefined' && MD.on) ? 'real' : 'illo';
   function colourOf(S, role) { let o = S.colours && S.colours.override && S.colours.override[role]; if (o && typeof o === 'object') o = o[look()];   // an override may differ by look: {illo, real}
@@ -890,14 +891,89 @@ const CELLS = (() => {
     ctx.inside = () => false; ctx.focus = { pos: new V3(), r: total / 2 }; ctx.noCut = true;
   };
   SHAPE.rod = ctx => {
-    const P = ctx.P, r = ctx.r, L = P.length_um, Wd = P.width_um / 2, pts = [], n = 60;
-    for (let i = 0; i <= n; i++) { const t = i / n, x = (t - .5) * L; let yy = P.curve * L * .25 * (1 - 4 * (t - .5) ** 2), zz = 0; if (P.helix_turns) { const a = t * P.helix_turns * TAU; yy = Math.sin(a) * Wd * 2.2; zz = Math.cos(a) * Wd * 2.2; } pts.push(new V3(x, yy, zz)); }
-    const gb = new GB(); tube(gb, pts, pts.map(() => Wd), 20, true, true); const g = gb.geo(), k = cutZ(g, false); ctx.mesh(k.body, 'cell', 'membrane', .6, { kind: 'wet', side: THREE.DoubleSide }); cytosolBack(ctx, k.body);
-    if (P.wall !== 'none') { const gw = new GB(); tube(gw, pts, pts.map(() => Wd * 1.08 + .02), 20, true, true); const kw = cutZ(gw.geo(), false); ctx.mesh(kw.body, 'neighbour', 'wall', .3, { film: [.08, .5] }); }
-    if (P.flagella) { const gf = new GB(); for (let f = 0; f < P.flagella; f++) { const s = pts[f % 2 ? 0 : n].clone(), dir = new V3(f % 2 ? -1 : 1, (r() - .5), (r() - .5)).normalize(), fp = []; for (let t = 0; t <= P.flagellum_um; t += .1) fp.push(s.clone().addScaledVector(dir, t).add(new V3(0, Math.sin(t * 2.5) * .25, Math.cos(t * 2.5) * .25))); tube(gf, fp, fp.map(() => .012), 4); } ctx.mesh(gf.geo(), 'membrane', 'flagellum', 1.8); }
+    const P = ctx.P, r = ctx.r, L = P.length_um, W0 = P.width_um / 2, pts = [], n = 60, S = ctx.S;
+    /* the envelope from outside in (Gram-negative, when its layers are given): the outer membrane's outer face is the cell's measured width;
+       inside it a gap, the peptidoglycan, the rest of the periplasm, and the inner (cell) membrane, at their measured thicknesses */
+    const gneg = P.wall === 'gram_negative' && P.om_nm > 0, nm = x => x / 1000;
+    const rOM = W0 - nm(P.om_nm) / 2, rPG = W0 - nm(P.om_nm) - nm(P.pg_gap_nm) - nm(P.pg_nm) / 2, Wd = gneg ? W0 - nm(P.om_nm) - nm(P.periplasm_nm) - nm(P.im_nm || 6) / 2 : W0;
+    const half = L / 2 - W0;   // the cylinder's axis; its round ends (half spheres) make up the measured length
+    for (let i = 0; i <= n; i++) { const t = i / n, x = (t - .5) * 2 * half; let yy = P.curve * L * .25 * (1 - 4 * (t - .5) ** 2), zz = 0; if (P.helix_turns) { const a = t * P.helix_turns * TAU; yy = Math.sin(a) * W0 * 2.2; zz = Math.cos(a) * W0 * 2.2; } pts.push(new V3(x, yy, zz)); }
+    /* a tube of radius rad along the axis, closed by half spheres of the same radius (so the envelope's layers stay evenly spaced round the ends) */
+    const rounded = (g, rad, sides) => { const m = 10, t0 = pts[1].clone().sub(pts[0]).normalize(), t1 = pts[n].clone().sub(pts[n - 1]).normalize(), P0 = [], R0 = [], P1 = [], R1 = [];
+      for (let k = m; k >= 1; k--) { const th = k / m * Math.PI / 2 * .97; P0.push(pts[0].clone().addScaledVector(t0, -rad * Math.sin(th))); R0.push(rad * Math.cos(th)); }
+      for (let k = 1; k <= m; k++) { const th = k / m * Math.PI / 2 * .97; P1.push(pts[n].clone().addScaledVector(t1, rad * Math.sin(th))); R1.push(rad * Math.cos(th)); }
+      const PP = [...P0, ...pts, ...P1], RR = [...R0, ...pts.map(() => rad), ...R1]; tube(g, PP, RR, sides, true, true); };
+    const shell = (rad, role, part, pri, mo) => { const g = new GB(); rounded(g, rad, 28); const k = cutZ(g.geo(), false); return ctx.mesh(k.body, role, part, pri, mo); };
+    const gb = new GB(); rounded(gb, Wd, 28); const k = cutZ(gb.geo(), false); ctx.mesh(k.body, 'cell', 'membrane', .6, { kind: 'wet', side: THREE.DoubleSide }); cytosolBack(ctx, k.body);
+    /* on the cut face, each layer of the envelope as a band of its true thickness round the outline (the cell is straight) */
+    const band = (r0, r1, role, part, pri, mo) => { const g = new GB(), m = 24, outl = rr => { const o = []; for (let i = 0; i <= 40; i++) o.push(new V3(-half + 2 * half * i / 40, rr, 0)); for (let i = 1; i <= m; i++) { const a = Math.PI / 2 - Math.PI * i / m; o.push(new V3(half + rr * Math.cos(a), rr * Math.sin(a), 0)); }
+        for (let i = 1; i <= 40; i++) o.push(new V3(half - 2 * half * i / 40, -rr, 0)); for (let i = 1; i < m; i++) { const a = -Math.PI / 2 - Math.PI * i / m; o.push(new V3(-half + rr * Math.cos(a), rr * Math.sin(a), 0)); } return o; };
+      const A = outl(r0), B = outl(r1), N = new V3(0, 0, 1), c = g.vc; A.forEach((p, i) => { g.v(p.setZ(.0005), N); g.v(B[i].setZ(.0005), N); });
+      for (let i = 0; i < A.length; i++) { const j = (i + 1) % A.length, a = c + 2 * i, b = a + 1, d = c + 2 * j, e = d + 1; g.i.push(a, b, d, b, e, d); }
+      return ctx.mesh(g.geo(), role, part, pri, Object.assign({ side: THREE.DoubleSide }, mo || {})); };
+    if (gneg && !P.curve && !P.helix_turns) {
+      const im = nm(P.im_nm || 6), om = nm(P.om_nm), pg = nm(P.pg_nm);
+      band(Wd - im / 2, Wd + im / 2, 'cell', 'membrane', .7); band(Wd + im / 2, rOM - om / 2, 'om', 'periplasm', .2, { film: [.12, .3] });
+      band(rPG - pg / 2, rPG + pg / 2, 'wall', 'peptidoglycan', .9); band(rOM - om / 2, rOM + om / 2, 'om', 'outer_membrane', .5);
+    }
+    if (gneg) {
+      shell(rPG, 'wall', 'peptidoglycan', .9, { film: [.25, .7], side: THREE.DoubleSide });
+      shell(rOM, 'om', 'outer_membrane', .4, { film: [.12, .55], kind: 'wet', side: THREE.DoubleSide });
+      ctx.anchor('outer_membrane', new V3(-half * .55, W0 + .02, -W0 * .2), ctx.pname('outer_membrane', 'Outer membrane'), 2.6, W0 * 2);
+      ctx.anchor('peptidoglycan', new V3(half * .9, -rPG, -.05), ctx.pname('peptidoglycan', 'Peptidoglycan wall'), 1.8, nm(P.pg_nm) * 20);
+    } else if (P.wall !== 'none') { const wr = P.pg_nm ? W0 + nm(P.pg_nm) : W0 * 1.08 + .02; shell(wr, 'neighbour', 'wall', .3, { film: [.08, .5] }); }
+    /* a point on the kept (back) half of the surface, and the outward normal there */
+    const onSurface = (rad, margin) => { for (let t = 0; t < 50; t++) { const u = r(), a = Math.PI + r() * Math.PI, capW = rad * 2, span = 2 * half + capW; let x = (u - .5) * span, nrm, p;
+      if (Math.abs(x) <= half) { nrm = new V3(0, Math.cos(a), Math.sin(a)); p = new V3(x, 0, 0).addScaledVector(nrm, rad); }
+      else { const s = Math.sign(x), e = Math.min(1, (Math.abs(x) - half) / rad), th = Math.asin(e); nrm = new V3(s * Math.sin(th), Math.cos(th) * Math.cos(a), Math.cos(th) * Math.sin(a)); p = new V3(s * half, 0, 0).addScaledVector(nrm, rad); }
+      if (p.z < -(margin || 0)) return { p, nrm }; } return { p: new V3(0, 0, -W0), nrm: new V3(0, 0, -1) }; };
+    /* flagella: from one pole, or all over the cell (peritrichous); each a motor in the envelope, a short hook, and a left-handed helical filament.
+       Swimming, the filaments turn together into one bundle trailing behind the cell. */
+    if (P.flagella && P.flagella_from === 'all_over') {
+      const gf = new GB(), gh = new GB(), mm = [], fr = nm(P.flagellum_nm) / 2, R = P.flagellum_helix_um / 2, pitch = P.flagellum_pitch_um, axLen = P.flagellum_um / Math.sqrt(1 + (TAU * R / pitch) ** 2);
+      for (let f = 0; f < P.flagella; f++) {
+        let b, nrm; for (let t = 0; t < 40; t++) { ({ p: b, nrm } = onSurface(W0, .05)); if (Math.abs(nrm.y) > .93) break; }   // on the rim as seen, not on the far wall (it would show through the cell)
+        const q = new THREE.Quaternion().setFromUnitVectors(new V3(0, 1, 0), nrm);
+        if (P.motor_nm) mm.push(place(b.clone().addScaledVector(nrm, -nm(P.om_nm + P.periplasm_nm) / 2), q, new V3(1, 1, 1)));
+        const hk = [], hl = nm(P.hook_nm || 55), back = new V3(-1, 0, 0); for (let i = 0; i <= 8; i++) { const t = i / 8; hk.push(b.clone().addScaledVector(nrm, hl * t * (1 - .4 * t)).addScaledVector(back, hl * .6 * t * t)); }
+        tube(gh, hk, hk.map(() => fr * 1.1), 6, false, false);
+        /* the filament's axis: out from the hook, curving round to run back behind the cell into the bundle */
+        const h0 = hk[hk.length - 1], rd = new V3(0, h0.y, h0.z).normalize(), tgt = new V3(-L / 2 - 1.6, (r() - .5) * .25, -.15 + (r() - .5) * .2), ax = [], NA = 160;
+        for (let i = 0; i <= NA; i++) { const s = i / NA; let c; if (s < .3) { const u = s / .3, c1 = h0.clone().addScaledVector(nrm, .5), c2 = new V3(-L / 2 - .2, 0, 0).addScaledVector(rd, W0 + .5);   /* out from the cell, back along its side, then in behind it: never through it */ c = h0.clone().multiplyScalar((1 - u) ** 3).addScaledVector(c1, 3 * (1 - u) ** 2 * u).addScaledVector(c2, 3 * (1 - u) * u * u).addScaledVector(tgt, u ** 3); } else c = tgt.clone().add(new V3(-(s - .3) / .7 * Math.max(.5, axLen - 2.5), 0, 0)); ax.push(c); }
+        { let s = 0; for (let i = 1; i <= NA; i++) { s += ax[i].distanceTo(ax[i - 1]); ax[i].z = Math.min(ax[i].z, -.33 * Math.min(1, s / .5) - .02); } }   // the filament and its helix stay behind the cut (the front half and what grows from it are taken away)
+        const fp = [], up = new V3(0, 0, 1); for (let i = 0; i <= NA; i++) { const c = ax[i], tng = ax[Math.min(NA, i + 1)].clone().sub(ax[Math.max(0, i - 1)]).normalize(), u1 = new V3().crossVectors(tng, Math.abs(tng.z) > .9 ? new V3(0, 1, 0) : up).normalize(), u2 = new V3().crossVectors(tng, u1);
+          let s = 0; for (let j = 1; j <= i; j++) s += ax[j].distanceTo(ax[j - 1]); const ph = -TAU * s / pitch + f * 1.3, rr = R * Math.min(1, s / .5); fp.push(c.clone().addScaledVector(u1, Math.cos(ph) * rr).addScaledVector(u2, Math.sin(ph) * rr)); }
+        tube(gf, fp, fp.map(() => fr), 6, false, true);
+      }
+      const mf = ctx.mesh(gf.geo(), 'flagellum', 'flagellum', 1.8); void mf; ctx.mesh(gh.geo(), 'flagellum', 'hook', 1.9);
+      if (mm.length) { const mg = new THREE.CylinderGeometry(nm(P.motor_nm) / 2, nm(P.motor_nm) / 2, nm(P.om_nm + P.periplasm_nm + 6), 16, 1); ctx.inst(mg, 'motor', 'flagellar_motor', 2.2, mm);
+        ctx.anchor('flagellar_motor', new V3().setFromMatrixPosition(mm[0]), ctx.pname('flagellar_motor', 'Flagellar motor'), 2, nm(P.motor_nm)); }
+      ctx.anchor('flagellum', new V3(-L / 2 - 2.2, .45, -.2), ctx.pname('flagellum', 'Flagella'), 2.7, nm(P.flagellum_nm) * 30);
+      ctx.counts.flagella = P.flagella;
+    } else if (P.flagella) { const gf = new GB(); for (let f = 0; f < P.flagella; f++) { const s = pts[f % 2 ? 0 : n].clone(), dir = new V3(f % 2 ? -1 : 1, (r() - .5), (r() - .5)).normalize(), fp = []; for (let t = 0; t <= P.flagellum_um; t += .1) fp.push(s.clone().addScaledVector(dir, t).add(new V3(0, Math.sin(t * 2.5) * .25, Math.cos(t * 2.5) * .25))); tube(gf, fp, fp.map(() => .012), 4); } ctx.mesh(gf.geo(), 'membrane', 'flagellum', 1.8); }
+    /* pili (fimbriae): thin straight rods standing out all over */
+    if (P.pili) { const pm = [], pl = P.pilus_um; for (let i = 0; i < P.pili; i++) { const { p, nrm } = onSurface(W0, .03), len = pl * (.6 + r() * .8), d = nrm.clone().add(new V3(gauss(r), gauss(r), gauss(r)).multiplyScalar(.25)).normalize(); if (p.z + d.z * len > .02 && d.z > 0) d.z *= -1;
+        pm.push(place(p.clone().addScaledVector(d, len / 2), new THREE.Quaternion().setFromUnitVectors(new V3(0, 1, 0), d.normalize()), new V3(1, len, 1))); }
+      ctx.inst(new THREE.CylinderGeometry(nm(P.pilus_nm) / 2, nm(P.pilus_nm) / 2, 1, 5, 1), 'pilus', 'pilus', 1.2, pm); ctx.counts.pili = pm.length;
+      if (pm[3]) ctx.anchor('pilus', new V3().setFromMatrixPosition(pm[3]), ctx.pname('pilus', 'Pili'), 1.6, nm(P.pilus_nm) * 40); }
     if (P.septa) { const sm = []; for (let i = 1; i <= P.septa; i++) { const p = pts[Math.round(i / (P.septa + 1) * n)]; sm.push(place(p, new THREE.Quaternion().setFromAxisAngle(new V3(0, 0, 1), Math.PI / 2))); } ctx.inst(new THREE.CylinderGeometry(Wd * .98, Wd * .98, .08, 20, 1), 'neighbour', 'septum', 1.5, sm); }
-    ctx.inside = (p, m) => Math.abs(p.x) < L / 2 && Math.hypot(p.y, p.z) < Wd - (m || 0); ctx.box = new THREE.Box3(new V3(-L / 2, -Wd, -Wd), new V3(L / 2, Wd, 0)); ctx.focus = { pos: new V3(), r: L / 2 }; ctx.ext = new V3(L, Wd, Wd);
-    ctx.anchor('membrane', new V3(0, Wd * 1.2, 0), ctx.parts.membrane ? ctx.pname('membrane', 'Membrane') : 'Cell membrane', 2.4, Wd * 2);
+    const inCell = (p, m) => { const q = Math.max(0, Math.abs(p.x) - half); return Math.hypot(q, p.y, p.z) < Wd - (m || 0); };
+    ctx.inside = inCell; ctx.box = new THREE.Box3(new V3(-L / 2, -W0, -W0), new V3(L / 2, W0, 0)); ctx.focus = { pos: new V3(), r: L / 2 }; ctx.ext = new V3(L, W0, W0);
+    ctx.vol = volumes(ctx, ctx.box); ctx.counts.cellVolume = ctx.vol.cell;
+    ctx.anchor('membrane', gneg ? new V3(half * .35, -Wd, -.06) : new V3(0, Wd * 1.2, 0), ctx.parts.membrane ? ctx.pname('membrane', 'Membrane') : 'Cell membrane', 2.4, Wd * 2);
+    /* the nucleoid: no envelope round it; the genome folded into a tangle of supercoiled loops filling the middle of the cell (part of its length drawn) */
+    const nuc = (S.special || []).find(x => x.kind === 'nucleoid'); let inNuc = () => false;
+    if (nuc) { const q = nuc.params, ea = new V3(half * q.length_frac + Wd * .3, Wd * q.width_frac, Wd * q.width_frac), fr = nm(q.fibre_nm) / 2, step = Math.max(.012, fr * 2.5), N = Math.round(q.drawn_um / step);
+      inNuc = p => (p.x / ea.x) ** 2 + (p.y / ea.y) ** 2 + (p.z / ea.z) ** 2 < 1;
+      const gd = new GB(); let p = new V3(0, 0, -ea.z * .4), d = new V3(1, 0, 0), seg = [p.clone()];
+      for (let i = 0; i < N; i++) { d.add(new V3(gauss(r), gauss(r), gauss(r)).multiplyScalar(.55)).normalize(); let np = p.clone().addScaledVector(d, step);
+        if (!inNuc(np) || np.z > -fr * 2) { d.copy(p).multiplyScalar(-1).add(new V3(0, 0, -ea.z * .5)).normalize(); np = p.clone().addScaledVector(d, step); }
+        p = np; seg.push(p.clone()); if (seg.length > 400) { tube(gd, seg, seg.map(() => fr), 4, false, false); seg = [p.clone()]; } }
+      if (seg.length > 1) tube(gd, seg, seg.map(() => fr), 4, false, false);
+      ctx.mesh(gd.geo(), 'dna', 'nucleoid', 1.6, { rough: .6 }); ctx.counts.dnaDrawn = q.drawn_um;
+      ctx.anchor('nucleoid', new V3(half * .2, ea.y * .5, -ea.z * .5), ctx.pname('nucleoid', 'Nucleoid'), 3, ea.x * 2); }
+    /* ribosomes: a crowd at their true size and number, kept out of the nucleoid (as they are), drawn close up */
+    const rib = (S.special || []).find(x => x.kind === 'crowd'); if (rib) nearCrowd(ctx, rib, (p, m) => inCell(p, m) && !inNuc(p));
     nucleiFromSpec(ctx, new V3()); organelles(ctx);
   };
 
@@ -1150,7 +1226,7 @@ const CELLS = (() => {
 
   /* ---------- the frame ---------- */
   /* what each cell lives in (MD.MEDIA): solid tissue unless listed. Blood cells float in plasma; the palisade cell lies in a leaf. */
-  Z.MEDIUM = { red_blood_cell: 'plasma', red_blood_cell_dog: 'plasma', platelet: 'plasma', lymphocyte_b: 'plasma', lymphocyte_t: 'plasma', neutrophil: 'plasma', palisade_cell: 'leaf' };
+  Z.MEDIUM = { bacterium_rod: 'water', red_blood_cell: 'plasma', red_blood_cell_dog: 'plasma', platelet: 'plasma', lymphocyte_b: 'plasma', lymphocyte_t: 'plasma', neutrophil: 'plasma', palisade_cell: 'leaf' };
   Z.build = (F, o) => {
     const S = Z.S[o.spec]; if (!S) return false;
     const L = look();
@@ -1321,7 +1397,10 @@ const CELLS = (() => {
 
   /* ---------- the frame type: a spec, else the generic cell as before ---------- */
   const base = FT.cell && FT.cell.build;
-  FT.cell = Object.assign({}, FT.cell, { build(F, o) { if (o && o.spec && Z.S[o.spec] && Z.build(F, o)) return; return base.call(this, F, o); } });
+  FT.cell = Object.assign({}, FT.cell, { build(F, o) {
+    /* a frame that asks for "a bacterium" with no spec (the micro scenes, the cell explorer) gets the spec'd one, unless it stands in for something named */
+    if (o && o.type === 'bacterium' && !o.spec && !o.stands && Z.S.bacterium_rod) { o = Object.assign({}, o, { spec: 'bacterium_rod', cname: Z.S.bacterium_rod.name }); F.opts = o; }
+    if (o && o.spec && Z.S[o.spec] && Z.build(F, o)) return; return base.call(this, F, o); } });
   return Z;
 })();
 /* the specs are loaded with the world; the ruler's "Skin cell" is a keratinocyte of the spinous layer, 47 µm under the surface (under 18 µm

@@ -389,11 +389,9 @@
    "card": "bio_bacterial_structure",
    "inside": [
     {
-     "name": "a bacterium",
-     "scene": {
-      "type": "cell",
-      "cell": "bacterium"
-     }
+     "name": "an E. coli cell",
+     "scene": "cell:bacterium_rod",
+     "title": "Bacterium (E. coli)"
     }
    ],
    "src": "the bacterium scene"
@@ -3327,6 +3325,88 @@
     }
    ],
    "src": "data/cells/palisade_cell.json"
+  },
+  "nucleoid": {
+   "title": "Nucleoid",
+   "desc": "A bacterium's chromosome: a loop of DNA folded into the middle of the cell, with no membrane round it.",
+   "card": "bio_bacterial_structure",
+   "inside": [
+    {
+     "name": "DNA",
+     "scene": "dna",
+     "note": "The nucleoid is the bacterium's DNA, twisted into supercoiled loops and held by proteins. Shown: a stretch of the DNA."
+    }
+   ],
+   "src": "data/cells/bacterium_rod.json"
+  },
+  "outer_membrane": {
+   "title": "Outer membrane",
+   "desc": "The second membrane of a Gram-negative bacterium, outside its wall.",
+   "card": "bio_bacterial_structure",
+   "inside": [
+    {
+     "name": "a membrane lipid",
+     "material": "membrane",
+     "note": "Its inner layer is phospholipid, like any membrane; its outer layer is mostly lipopolysaccharide, which is not shown."
+    }
+   ],
+   "src": "data/cells/bacterium_rod.json"
+  },
+  "ribosome": {
+   "title": "Ribosome",
+   "desc": "The machine that reads messenger RNA and joins amino acids into a protein.",
+   "card": "ribosome",
+   "inside": [
+    {
+     "name": "RNA",
+     "material": "rna",
+     "note": "About two thirds of a bacterial ribosome is RNA, the rest some fifty proteins."
+    },
+    {
+     "name": "protein",
+     "material": "protein"
+    }
+   ],
+   "src": "card ribosome"
+  },
+  "flagellum": {
+   "title": "Flagellum",
+   "desc": "A long helical filament that a bacterium spins like a propeller.",
+   "card": "bio_bacterial_structure",
+   "inside": [
+    {
+     "name": "flagellin, a protein",
+     "material": "protein",
+     "note": "The filament is a hollow tube of about 20,000 copies of one protein, flagellin."
+    }
+   ],
+   "src": "data/cells/bacterium_rod.json"
+  },
+  "flagellar_motor": {
+   "title": "Flagellar motor",
+   "desc": "A rotary motor in a bacterium's envelope, driven by protons flowing into the cell.",
+   "card": "bio_bacterial_structure",
+   "inside": [
+    {
+     "name": "protein",
+     "material": "protein",
+     "note": "The motor is built of about two dozen kinds of protein, in rings."
+    }
+   ],
+   "src": "data/cells/bacterium_rod.json"
+  },
+  "pilus": {
+   "title": "Pilus",
+   "desc": "A thin straight rod of protein standing out from a bacterium; its tip sticks to surfaces.",
+   "card": "bio_bacterial_structure",
+   "inside": [
+    {
+     "name": "protein",
+     "material": "protein",
+     "note": "A type 1 pilus is a helix of about a thousand copies of one protein, FimA, with a sticky protein at its tip."
+    }
+   ],
+   "src": "data/cells/bacterium_rod.json"
   }
  }
 }
