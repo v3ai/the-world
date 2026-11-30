@@ -115,6 +115,14 @@ The frontier list (`data/knowledge/frontier.json`) has 33 entries, re-dated wher
 - **Relativity, computed, stated, not drawn.** `tools/atom/relativity.py` solves every atom with and without the scalar-relativistic X2C Hamiltonian (PySCF, uncontracted Dyall basis) and writes the ratio of each subshell's mean radius to `data/atomic/relativity.json`; the shell panel and the heavy elements' cards give it.
 - **A pyramidal neuron that fires.** "Fire" in the neuron's panel starts one action potential, slowed down 1,000 times. The voltage comes from a Hodgkin–Huxley-type model of a cortical pyramidal cell (Pospischil and others 2008, the authors' parameters); the glow on the membrane is that voltage, starting in the axon initial segment, jumping node to node down the myelinated axon, and fading back through the dendrites, with a trace of the voltage at the cell body, the last node and a dendrite. The propagation speeds and the fading are illustrative values in the measured ranges, marked so in the cell's data.
 
+### Eighth round: three more cells at their measured sizes, and orbitals explained (30 Nov 2026)
+
+- **E. coli** (`data/cells/bacterium_rod.json`). A swimming cell, 2.5 × 0.88 µm, with rounded ends. Its envelope's four layers are drawn on the cut face at their cryo-EM thicknesses (Matias 2003). The nucleoid is a tangle of 10 nm DNA filling about 0.2 µm³, and its 26,300 ribosomes (21 nm) are kept out of it. Four left-handed helical flagella (20 nm thick, 2.5 µm pitch) leave the rim through hooks and motors and wind into one trailing bundle, and there are 200 type 1 pili. Every scene that asks for a bacterium opens it.
+- **Guard cells** (`data/cells/guard_cell_dicot.json`, new shape `guard_pair`). An open stoma of thale cress, cut at half its depth. The pair is 25.4 × 16.9 µm round a 13.6 × 3.9 µm pore. The walls are drawn at their measured thickness on each face, and the depth is set so each cell holds its measured 533 µm³. Opened from both leaf scenes.
+- **Paramecium caudatum** (`data/cells/paramecium.json`, new shape `ciliate`). 188 × 48.8 µm, with the oral groove, mouth and buccal cavity where Fokin & Chivilev measured them. It has 5,000 cilia in beat waves, 7,000 trichocysts and two contractile vacuoles with seven canals each. Opened from the pond drop.
+- **Orbitals.** "Any n, l, m" hid its own pickers; fixed. The panel now explains that chemist's lobes and states of definite m are equally true states, and why textbook pictures look sharper (angular plots, boundary surfaces).
+- Left: a closed stoma (1.2 µm pore, a fragmented vacuole) as a second state; a boundary-surface view of orbitals; the pre-existing dead-end structures in the robin's retina and the Volvox gonidium.
+
 ## 2. Why these features, and what the evidence says
 
 Ordered by learning gained per hour of work. Effect sizes are from meta-analyses unless marked.
