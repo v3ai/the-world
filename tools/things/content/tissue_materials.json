@@ -116,15 +116,15 @@
   "spore": "fungal_cells"
  },
  "pond_drop": {
-  "paramecium": "paramecium",
+  "paramecium": "single_cell",
   "scale": "model_edge",
   "volvox": "algal_cells",
-  "paramecium": "single_cell",
   "paramecium_nucleus": "cell_nucleus",
   "rotifer": "animal_cells",
   "rotifer_corona": "animal_cells",
   "bacteria": "bacteria",
-  "detritus": "debris"
+  "detritus": "debris",
+  "volvox_gonidium": "algal_cells"
  },
  "pond_film": {
   "leg": "arthropod_shell"
@@ -147,7 +147,19 @@
   "fibre": "muscle_fibre"
  },
  "robin_retina": {
-  "fibre": "animal_cells"
+  "fibre": "animal_cells",
+  "rod": "bird_photoreceptor",
+  "dcone": "bird_photoreceptor",
+  "dcone_acc": "bird_photoreceptor",
+  "coneL": "bird_photoreceptor",
+  "coneM": "bird_photoreceptor",
+  "coneS": "bird_photoreceptor",
+  "coneU": "bird_photoreceptor",
+  "dropR": "bird_oil_droplet",
+  "dropY": "bird_oil_droplet",
+  "dropC": "bird_oil_droplet",
+  "dropT": "bird_oil_droplet",
+  "dropP": "bird_oil_droplet"
  },
  "root_tip": {
   "cortex": "plant_cells",

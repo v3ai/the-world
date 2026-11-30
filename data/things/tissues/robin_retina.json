@@ -675,7 +675,8 @@
       ]
      }
     ]
-   }
+   },
+   "material": "bird_photoreceptor"
   },
   {
    "id": "dcone",
@@ -1268,7 +1269,8 @@
       ]
      }
     ]
-   }
+   },
+   "material": "bird_photoreceptor"
   },
   {
    "id": "dcone_acc",
@@ -1861,7 +1863,8 @@
       ]
      }
     ]
-   }
+   },
+   "material": "bird_photoreceptor"
   },
   {
    "id": "coneL",
@@ -2174,7 +2177,8 @@
       ]
      }
     ]
-   }
+   },
+   "material": "bird_photoreceptor"
   },
   {
    "id": "coneM",
@@ -2480,7 +2484,8 @@
       ]
      }
     ]
-   }
+   },
+   "material": "bird_photoreceptor"
   },
   {
    "id": "coneS",
@@ -2646,7 +2651,8 @@
       ]
      }
     ]
-   }
+   },
+   "material": "bird_photoreceptor"
   },
   {
    "id": "coneU",
@@ -2805,7 +2811,8 @@
       ]
      }
     ]
-   }
+   },
+   "material": "bird_photoreceptor"
   },
   {
    "id": "dropR",
@@ -3118,7 +3125,8 @@
       ]
      }
     ]
-   }
+   },
+   "material": "bird_oil_droplet"
   },
   {
    "id": "dropY",
@@ -3424,7 +3432,8 @@
       ]
      }
     ]
-   }
+   },
+   "material": "bird_oil_droplet"
   },
   {
    "id": "dropC",
@@ -3590,7 +3599,8 @@
       ]
      }
     ]
-   }
+   },
+   "material": "bird_oil_droplet"
   },
   {
    "id": "dropT",
@@ -3749,7 +3759,8 @@
       ]
      }
     ]
-   }
+   },
+   "material": "bird_oil_droplet"
   },
   {
    "id": "dropP",
@@ -4342,7 +4353,8 @@
       ]
      }
     ]
-   }
+   },
+   "material": "bird_oil_droplet"
   },
   {
    "id": "cry",

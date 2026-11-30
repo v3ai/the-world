@@ -3433,6 +3433,43 @@
     }
    ],
    "src": "data/cells/paramecium.json"
+  },
+  "bird_photoreceptor": {
+   "title": "Photoreceptor (bird)",
+   "desc": "A rod or cone of a bird's retina: a cell whose outer segment is a stack of membrane packed with light-catching pigment.",
+   "card": "robin_photoreceptor",
+   "inside": [
+    {
+     "name": "11-cis-retinal, the light-catching part of the visual pigment",
+     "scene": "mol:retinal_11cis",
+     "note": "The outer segment of a rod or cone is a stack of membrane packed with visual pigment: an opsin protein holding one molecule of 11-cis-retinal. Absorbing a photon straightens the retinal, and that change starts the signal. Rods and the four kinds of single cone differ in their opsin, which tunes the colour they catch; the retinal is the same. Shown: 11-cis-retinal.",
+     "title": "11-cis-retinal"
+    },
+    {
+     "name": "membrane",
+     "material": "membrane"
+    }
+   ],
+   "src": "cards robin_photoreceptor, robin_double_cone; data/molecules_all.json retinal_11cis"
+  },
+  "bird_oil_droplet": {
+   "title": "Oil droplet (bird cone)",
+   "desc": "A coloured drop of oil at the tip of a bird's cone, which filters the light before it reaches the pigment.",
+   "card": "robin_oil_droplet",
+   "inside": [
+    {
+     "name": "a carotenoid pigment",
+     "scene": "mol:beta_carotene",
+     "standIn": true,
+     "note": "The droplets are oil coloured by carotenoids, the pigments that colour carrots, a different mix in each kind: red in the cones that catch red light, yellow in the green-catching ones, nearly colourless in the blue-catching ones and clear in the ultraviolet-catching ones. The bird gets them from its food. β-carotene, shown, is one of the commonest carotenoids; it stands in for those of the droplets.",
+     "title": "β-carotene (stands in for the droplets' carotenoids)"
+    },
+    {
+     "name": "oil",
+     "material": "fat"
+    }
+   ],
+   "src": "card robin_oil_droplet (Hart 2001); data/molecules_all.json beta_carotene"
   }
  }
 }

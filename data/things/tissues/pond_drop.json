@@ -186,7 +186,8 @@
    },
    "deeper": {
     "type": "none"
-   }
+   },
+   "material": "algal_cells"
   },
   {
    "id": "chlamy",
