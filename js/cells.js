@@ -878,7 +878,7 @@ const CELLS = (() => {
       return new V3(x, yc + s * cy * kk, cz * kk); };
     const surf = (s, fn, role, part, pri, mo) => { const g = new GB(), c = g.vc, N = new V3();
       for (let i = 0; i <= NT; i++) for (let j = 0; j <= NF; j++) g.v(fn(s, Math.PI * i / NT, Math.PI * j / NF), N);
-      for (let i = 0; i < NT; i++) for (let j = 0; j < NF; j++) { const a = c + i * (NF + 1) + j, b = a + 1, d = a + NF + 1, e = d + 1; if (s > 0) g.i.push(a, d, b, b, d, e); else g.i.push(a, b, d, b, e, d); }
+      for (let i = 0; i < NT; i++) for (let j = 0; j < NF; j++) { const a = c + i * (NF + 1) + j, b = a + 1, d = a + NF + 1, e = d + 1; if (s > 0) g.i.push(a, b, d, b, e, d); else g.i.push(a, d, b, b, d, e); }   // (faces outward, so the cytosol's back faces show through the cut)
       const geo = g.geo(); geo.computeVertexNormals(); return { geo, mesh: ctx.mesh(geo, role, part, pri, Object.assign({ side: THREE.DoubleSide }, mo || {})) }; };
     /* the cut face of the wall: the band between the cell's outline and its protoplast's at z = 0 */
     const cutBand = s => { const g = new GB(), N = new V3(0, 0, 1), c = g.vc, loop = [];
@@ -898,11 +898,11 @@ const CELLS = (() => {
       else if (P.vacuole_frac) { /* broken into many small sacs of the same total volume, spread along the cell (the half in the cut half not drawn) */
         const n = P.vacuole_pieces, rv = Math.cbrt(P.vacuole_frac * vol / n * 3 / (4 * Math.PI)), vm = [];
         for (let k = 0; k < n; k++) { const t = Math.PI * (.15 + .7 * (k + r()) / n), f = Math.PI * (.2 + .6 * r()), c = sec(s, t, Math.PI / 2, 0, 0), p = c.clone().lerp(sec(s, t, f, wt(f)), .45 * r());
-          if (p.z > -rv * .3) p.z = -rv * .3; vm.push(place(p, null, new V3(1, 1, 1).multiplyScalar(.7 + .6 * r()))); }
+          const sc = .7 + .6 * r(); p.z = Math.min(p.z, -rv * sc - .05); vm.push(place(p, null, new V3(1, 1, 1).multiplyScalar(sc))); }   // (each sac wholly in the kept half)
         ctx.inst(new THREE.SphereGeometry(rv, 16, 12), 'vacuole', 'vacuole', .4, vm, { film: [.22, .6] }); }
       cutBand(s);
       /* chloroplasts in the thin layer of cytoplasm between membrane and vacuole, spread along the cell; those in the half cut away are not drawn */
-      for (let k = 0; k < P.chloroplasts; k++) { const t = Math.PI * (.22 + .56 * (k + r() * .6) / P.chloroplasts), f = r() * TAU; if (Math.sin(f) < .15) continue;
+      for (let k = 0; k < P.chloroplasts; k++) { const t = Math.PI * (.22 + .56 * (k + r() * .6) / P.chloroplasts), f = r() * TAU; if (Math.sin(f) < .15) continue; if (sec(s, t, f, wt(f)).z > -P.chloroplast_um * .45) continue;
         const pIn = sec(s, t, f, wt(f)), c = sec(s, t, Math.PI / 2, 0, 0), p = c.clone().lerp(pIn, (1 + kv) / 2), along = sec(s, t + .02, f, wt(f)).sub(pIn).normalize(), out = pIn.clone().sub(c).normalize();
         const m = new THREE.Matrix4().makeBasis(along, new V3().crossVectors(out, along).normalize(), out); chl.push(place(p, new THREE.Quaternion().setFromRotationMatrix(m))); }
       /* the nucleus, at the middle of the cell against the vacuole's pore side */
@@ -948,7 +948,7 @@ const CELLS = (() => {
     if (P.cilia) { const rows = Math.round(P.kineties / 2), perRow = Math.round(P.cilia / P.kineties), poses = [[-.25, .35], [.85, .25], [1.35, -1.5], [.25, -2.3]], mats = [], cil = [];
       const cg = poses.map(([a0, k]) => { const gb = new GB(), pts = []; let p = new V3(); for (let s = 0; s <= 12; s++) { pts.push(p.clone()); const a = a0 + k * s / 12; p = p.clone().add(new V3(Math.sin(a), Math.cos(a), 0).multiplyScalar(P.cilium_um / 12)); } tube(gb, pts, pts.map(() => P.cilium_nm / 2000), 4, false, true); return gb.geo(); });
       for (let k = 0; k < rows; k++) { const th0 = Math.PI + Math.PI * (k + .5) / rows;
-        for (let i = 0; i < perRow; i++) { const x = -L + 2 * L * (i + .5 + (r() - .5) * .3) / perRow, th = th0 + .15 * (x / L); if (rb(x) < 1 || th > 2 * Math.PI) continue;
+        for (let i = 0; i < perRow; i++) { const x = -L + 2 * L * (i + .5 + (r() - .5) * .3) / perRow, th = th0 + .15 * (x / L); if (rb(x) < 1 || th > 2 * Math.PI || th < Math.PI) continue;
           const f = frameAt(x, th), ph = (((x / P.wave_um + k * .13) % 1) + 1) % 1; cil.push([place(f.p, f.q), ph]); } }
       /* four meshes, one per pose, each able to hold every cilium; pose(tt) deals the cilia out among them by where each is in its beat at time tt (in beats) */
       const all = cil.map(c => c[0]), ims = cg.map(geo => ctx.inst(geo, 'cilium', 'cilium', 1.4, all));
@@ -967,12 +967,12 @@ const CELLS = (() => {
       ctx.anchor('oral_groove', at(xa * .5, Math.PI), ctx.pname('oral_groove', 'Oral groove'), 2.2, 20);
       /* food vacuoles: the newest by the cytostome, the older ones carried round the cell */
       const fv = [], cyto = pts[16]; for (let i = 0; i < P.food_vacuoles; i++) { let p; for (let t = 0; t < 40; t++) { p = i === 0 ? cyto.clone().add(new V3(4, 3, -4)) : new V3((r() - .5) * 1.4 * L, (r() - .5) * R, -R * (.25 + .5 * r())); if (i === 0 || p.y ** 2 + p.z ** 2 < (rb(p.x) - P.food_vacuole_um) ** 2) break; }
-        fv.push(place(p, null, new V3(1, 1, 1).multiplyScalar(.75 + .5 * r()))); }
+        const sc = .75 + .5 * r(); p.z = Math.min(p.z, -P.food_vacuole_um / 2 * sc - .2); fv.push(place(p, null, new V3(1, 1, 1).multiplyScalar(sc))); }
       ctx.inst(new THREE.SphereGeometry(P.food_vacuole_um / 2, 18, 12), 'foodvac', 'food_vacuole', 1.5, fv, { film: [.35, .75] }); if (fv[1]) ctx.anchor('food_vacuole', new V3().setFromMatrixPosition(fv[1]), ctx.pname('food_vacuole', 'Food vacuole'), 2, P.food_vacuole_um); }
     /* the two contractile vacuoles under the dorsal surface, each with its ring of radial canals */
     { const cvx = [-L + P.cv_front_um, L - P.cv_back_um], cm = []; const cg = new GB();
-      cvx.forEach((x, i) => { const c = new V3(x, rb(x) - P.cv_um / 2 - 2.5, -3); cm.push(place(c)); for (let k = 0; k < P.cv_canals; k++) { const a = k / P.cv_canals * TAU + i, pts = [], rs = [];
-          for (let s = 0; s <= 10; s++) { const t = s / 10, d = P.cv_um / 2 + t * P.cv_canal_um; const px = x + Math.cos(a) * d, pz = -3 + Math.sin(a) * d * .8; pts.push(new V3(px, rb(px) - 3 - t * 1.5, Math.min(-.3, pz))); rs.push(1.3 * (1 - .5 * t)); } tube(cg, pts, rs, 6, false, true); } });
+      cvx.forEach((x, i) => { const zc = -P.cv_um / 2 - .3, c = new V3(x, rb(x) - P.cv_um / 2 - 2.5, zc); cm.push(place(c)); for (let k = 0; k < P.cv_canals; k++) { const a = k / P.cv_canals * TAU + i, pts = [], rs = [];
+          for (let s = 0; s <= 10; s++) { const t = s / 10, d = P.cv_um / 2 + t * P.cv_canal_um; const px = x + Math.cos(a) * d, pz = zc + Math.sin(a) * d * .8; pts.push(new V3(px, rb(px) - 3 - t * 1.5, Math.min(-.3, pz))); rs.push(1.3 * (1 - .5 * t)); } tube(cg, pts, rs, 6, false, true); } });
       ctx.inst(new THREE.SphereGeometry(P.cv_um / 2, 24, 16), 'cvac', 'contractile_vacuole', 2, cm, { film: [.55, .9] }); ctx.mesh(cg.geo(), 'cvac', 'radial_canal', 1.6, { film: [.6, .9] });
       ctx.anchor('contractile_vacuole', new V3().setFromMatrixPosition(cm[0]), ctx.pname('contractile_vacuole', 'Contractile vacuole'), 2.6, P.cv_um); }
     /* the macronucleus near the equator, the micronucleus in a hollow beside it */
@@ -1027,7 +1027,7 @@ const CELLS = (() => {
        inside it a gap, the peptidoglycan, the rest of the periplasm, and the inner (cell) membrane, at their measured thicknesses */
     const gneg = P.wall === 'gram_negative' && P.om_nm > 0, nm = x => x / 1000;
     const rOM = W0 - nm(P.om_nm) / 2, rPG = W0 - nm(P.om_nm) - nm(P.pg_gap_nm) - nm(P.pg_nm) / 2, Wd = gneg ? W0 - nm(P.om_nm) - nm(P.periplasm_nm) - nm(P.im_nm || 6) / 2 : W0;
-    const half = L / 2 - W0;   // the cylinder's axis; its round ends (half spheres) make up the measured length
+    const half = Math.max(.02 * W0, L / 2 - W0);   // the cylinder's axis; its round ends (half spheres) make up the measured length
     for (let i = 0; i <= n; i++) { const t = i / n, x = (t - .5) * 2 * half; let yy = P.curve * L * .25 * (1 - 4 * (t - .5) ** 2), zz = 0; if (P.helix_turns) { const a = t * P.helix_turns * TAU; yy = Math.sin(a) * W0 * 2.2; zz = Math.cos(a) * W0 * 2.2; } pts.push(new V3(x, yy, zz)); }
     /* a tube of radius rad along the axis, closed by half spheres of the same radius (so the envelope's layers stay evenly spaced round the ends) */
     const rounded = (g, rad, sides) => { const m = 10, t0 = pts[1].clone().sub(pts[0]).normalize(), t1 = pts[n].clone().sub(pts[n - 1]).normalize(), P0 = [], R0 = [], P1 = [], R1 = [];
@@ -1044,7 +1044,7 @@ const CELLS = (() => {
       return ctx.mesh(g.geo(), role, part, pri, Object.assign({ side: THREE.DoubleSide }, mo || {})); };
     if (gneg && !P.curve && !P.helix_turns) {
       const im = nm(P.im_nm || 6), om = nm(P.om_nm), pg = nm(P.pg_nm);
-      band(Wd - im / 2, Wd + im / 2, 'cell', 'membrane', .7); band(Wd + im / 2, rOM - om / 2, 'om', 'periplasm', .2, { film: [.12, .3] });
+      band(Wd - im / 2, Wd + im / 2, 'cell', 'membrane', .7); band(Wd + im / 2, rPG - pg / 2, 'om', 'periplasm', .2, { film: [.12, .3] }); band(rPG + pg / 2, rOM - om / 2, 'om', 'periplasm', .2, { film: [.12, .3] });
       band(rPG - pg / 2, rPG + pg / 2, 'wall', 'peptidoglycan', .9); band(rOM - om / 2, rOM + om / 2, 'om', 'outer_membrane', .5);
     }
     if (gneg) {
@@ -1394,7 +1394,7 @@ const CELLS = (() => {
     const nearestPart = T => {
       const w = F.root.localToWorld(T.clone()), m4 = new THREE.Matrix4(), p = new V3(), b = new THREE.Box3(); let best = null, bd = Infinity;
       for (const o of F.pickables) {
-        const u = o.userData || {}; if (!u.material || (u.priority ?? 1) < 0 || !o.visible) continue; let d;
+        const u = o.userData || {}; if (!u.material || (u.priority ?? 1) < 0 || !visibleChain(o)) continue; let d;
         if (o.isInstancedMesh) { d = Infinity; if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); const r = o.geometry.boundingSphere.radius;
           for (let i = 0; i < o.count; i += Math.max(1, Math.floor(o.count / 400))) { o.getMatrixAt(i, m4); p.setFromMatrixPosition(m4).applyMatrix4(o.matrixWorld); d = Math.min(d, p.distanceTo(w) - r); } }
         else d = b.setFromObject(o).distanceToPoint(w);
@@ -1566,8 +1566,17 @@ const CELLS = (() => {
   const base = FT.cell && FT.cell.build;
   FT.cell = Object.assign({}, FT.cell, { build(F, o) {
     /* a frame that asks for "a bacterium" with no spec (the micro scenes, the cell explorer) gets the spec'd one, unless it stands in for something named */
-    if (o && o.type === 'bacterium' && !o.spec && !o.stands && Z.S.bacterium_rod) { o = Object.assign({}, o, { spec: 'bacterium_rod', cname: Z.S.bacterium_rod.name }); F.opts = o; }
-    if (o && o.spec && Z.S[o.spec] && Z.build(F, o)) return; return base.call(this, F, o); } });
+    if (o && o.autoSpec && o.type !== 'bacterium') { o = Object.assign({}, o); delete o.spec; delete o.cname; delete o.autoSpec; F.opts = o; }   // (swapTo keeps the old opts: switching away drops the spec it brought)
+    if (o && o.type === 'bacterium' && !o.spec && !o.stands && Z.S.bacterium_rod) { o = Object.assign({}, o, { spec: 'bacterium_rod', cname: Z.S.bacterium_rod.name, autoSpec: true }); F.opts = o; }
+    if (o && o.spec && Z.S[o.spec] && Z.build(F, o)) { if (o.autoSpec) kindUI(F); return; } return base.call(this, F, o); } });
+  /* the cell explorer's switch between the kinds of cell, kept when its bacterium is the spec'd one */
+  function kindUI(F) {
+    const el = document.createElement('div'); el.dataset.sec = 'Kind of cell'; el.dataset.secKey = 'cellsKind';
+    el.innerHTML = '<p style="margin:0"><span class="seg"><button data-k="animal">Animal cell</button><button data-k="plant">Plant cell</button><button data-k="bacterium" class="on">Bacterium</button></span></p>';
+    el.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; if (k === 'bacterium') return; F.opts = Object.assign({}, F.opts, { type: k }); F.dispose(); F.ensure(); if (typeof uiFrame !== 'undefined') { uiFrame = null; capFrame = null; }   // (as swapTo does; this frame was built from a spec, so swapTo, which looks for the generic cell's frame, cannot find it)
+      if (typeof flyTo === 'function') flyTo(F, new V3(), 4e-5); });
+    F.uiEls.push(el);
+  }
   return Z;
 })();
 /* the specs are loaded with the world; the ruler's "Skin cell" is a keratinocyte of the spinous layer, 47 µm under the surface (under 18 µm

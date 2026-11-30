@@ -385,7 +385,7 @@ var AtomCloud = (typeof THREE === 'undefined') ? null : (function () {
   const VOL_FRAG = lf(`
     precision highp float;
     uniform sampler2D uTab; uniform float uRows; uniform float uRT; uniform int uMode; uniform float uU; uniform float uB; uniform vec3 uCam;
-    uniform float uK; uniform float uRho; uniform float uGam; uniform vec3 uCol; uniform float uM; uniform float uReal;
+    uniform float uK; uniform float uRho; uniform float uGam; uniform vec3 uCol; uniform float uM; uniform float uReal; uniform float uMs;
     uniform int uNC; uniform vec4 uC[4]; uniform float uT; uniform float uCut; uniform float uSlab; uniform float uSlabOn; uniform vec3 uFwd;
     uniform float uOpacity; uniform float uGlow; uniform int uSteps; uniform vec2 uFade;
     uniform float uSel; uniform vec3 uSelCol; uniform float uBd[8]; uniform int uNB;
@@ -452,7 +452,7 @@ var AtomCloud = (typeof THREE === 'undefined') ? null : (function () {
         vec3 p = (ro + rd * t) / uU, c3; float e = 0.004 * uRT;
         vec3 g = vec3(dens(p + vec3(e, 0.0, 0.0), c3) - dens(p - vec3(e, 0.0, 0.0), c3), dens(p + vec3(0.0, e, 0.0), c3) - dens(p - vec3(0.0, e, 0.0), c3), dens(p + vec3(0.0, 0.0, e), c3) - dens(p - vec3(0.0, 0.0, e), c3));
         vec3 N = -normalize(g + 1e-30); bool inner = dot(N, rd) > 0.0; if (inner) N = -N;
-        vec3 base = uM > 0.5 && uReal < 0.5 ? mix(vec3(0.85), hue3(fract(uM * atan(p.y, p.x) / 6.2831853)), 0.75) : (psiSign(p) > 0.0 ? vec3(0.93, 0.55, 0.25) : vec3(0.28, 0.52, 0.92));
+        vec3 base = uM > 0.5 && uReal < 0.5 ? mix(vec3(0.85), hue3(fract(uMs * atan(p.y, p.x) / 6.2831853 + (psiSign(p) < 0.0 ? 0.5 : 0.0))), 0.75) : (psiSign(p) > 0.0 ? vec3(0.93, 0.55, 0.25) : vec3(0.28, 0.52, 0.92));
         float L = max(dot(N, normalize(uLight)), 0.0), rim = pow(1.0 - abs(dot(N, -rd)), 3.0);
         vec3 c = base * (0.32 + 0.68 * L) + 0.25 * rim + 0.18 * pow(max(dot(reflect(rd, N), normalize(uLight)), 0.0), 24.0);
         if (inner) c *= 0.6;   // the inside of a lobe, seen where the quarter is cut away
@@ -511,7 +511,7 @@ var AtomCloud = (typeof THREE === 'undefined') ? null : (function () {
       const C4 = () => [0, 1, 2, 3].map(() => new THREE.Vector4());
       this.vmat = new THREE.ShaderMaterial({
         uniforms: { uTab: { value: null }, uRows: { value: 2 }, uRT: { value: 1 }, uMode: { value: 0 }, uU: { value: this.unit }, uB: { value: 1 }, uCam: { value: new THREE.Vector3() },
-          uK: { value: 1 }, uRho: { value: 1 }, uGam: { value: .6 }, uCol: { value: new THREE.Vector3(1, 1, 1) }, uM: { value: 0 }, uReal: { value: 0 }, uNC: { value: 0 }, uC: { value: C4() },
+          uK: { value: 1 }, uRho: { value: 1 }, uGam: { value: .6 }, uCol: { value: new THREE.Vector3(1, 1, 1) }, uM: { value: 0 }, uMs: { value: 0 }, uReal: { value: 0 }, uNC: { value: 0 }, uC: { value: C4() },
           uIso: { value: 0 }, uSurf: { value: 0 }, uLight: { value: new THREE.Vector3(.5, .8, .6) },
           uT: { value: 0 }, uCut: { value: this.cut ? 1 : 0 }, uSlab: { value: 1 }, uSlabOn: { value: 0 }, uFwd: { value: new THREE.Vector3(0, 0, 1) }, uOpacity: { value: 1 }, uGlow: { value: AQ_LOOK ? 1 : .3 },
           uFade: { value: new THREE.Vector2(1, 2) }, uSel: { value: 0 }, uSelCol: { value: new THREE.Vector3(1, 1, 1) }, uBd: { value: new Array(8).fill(0) }, uNB: { value: 0 }, uSteps: { value: (typeof innerWidth !== 'undefined' && innerWidth <= 860) ? 64 : 110 } },
@@ -631,7 +631,7 @@ var AtomCloud = (typeof THREE === 'undefined') ? null : (function () {
         this.setSel(this.selN || 0);
       } else {
         if (spec.kind === 'orbital') { comps = [{ n: spec.n, l: spec.l, m: spec.m || 0, Z: spec.zeff || spec.Z || 1, Rf: spec.Rf }]; U.uMode.value = 0; U.uGam.value = .6;
-          U.uReal.value = spec.real === 'cos' ? 1 : spec.real === 'sin' ? 2 : 0; U.uM.value = Math.abs(spec.m || 0); }
+          U.uReal.value = spec.real === 'cos' ? 1 : spec.real === 'sin' ? 2 : 0; U.uM.value = Math.abs(spec.m || 0); U.uMs.value = spec.m || 0; }
         else { const Z = spec.Z || 1; comps = spec.comps.slice(0, 4).map(c => ({ n: c.n, l: c.l, m: c.m || 0, Z, re: c.re, im: c.im || 0 })); U.uMode.value = 2; U.uGam.value = .6; U.uNC.value = comps.length;
           comps.forEach((c, k) => U.uC.value[k].set(c.re, c.im, AQ.energy(c.n, Z), c.m)); }
         rows = 2 * comps.length; D = new Float32Array(W * 4 * rows);
@@ -887,7 +887,7 @@ ATM.tipOrbital = function (spec, cloud) {
   else if (spec.real) t += '<p>This is the state with m = 0, which has no circulation to cancel: it is the same in both kinds of picture.</p>';
   if (spec.l > 0) t += `<p><b>Chemist’s shapes or definite rotation: which is real?</b> Both. The states with a definite m (doughnuts round the vertical axis, with a flow) and the chemist’s mixtures (lobes along x, y and z, no flow) have exactly the same energy, and any mixture of states of the same n and l is just as true a state of the atom. Which one an atom is in depends on what acts on it: a magnetic field along the axis picks out the states of definite m; the neighbours in a molecule pick out lobes that point at them, which is why chemists draw those.</p>
     <p><b>Why textbook pictures look sharper.</b> Most drawings show one of two simplifications. Some plot only the angular part of the wave, its strength in each direction drawn as a distance from the centre, which gives lobes that meet in a point at the nucleus. Others draw one surface of constant density (say the one holding 90% of the probability), which gives hard-edged balloons. Here the whole density is drawn as a cloud: it has no edge and fades out gradually, and the lobes meet softly along the nodes. All three are pictures of the same function. “Textbook surface” draws the second kind: the surface that holds 90% of the probability, orange where the wave is positive and blue where it is negative (the sign matters when orbitals overlap to make bonds); for a state of definite m the colour runs round the axis instead, showing how the wave’s phase turns.</p>`;
-  else if (spec.m === 0) t += '<p>This state has no flow: no circulation about the vertical axis. In standard quantum mechanics that does not mean the electron is at rest: its kinetic energy is not zero. (In the pilot-wave reading the electron would be at rest in such a state and the energy sits in the wave’s “quantum potential”; the readings differ in words, not in predictions.)</p>';
+  if (spec.real) { /* (said above) */ } else if (spec.m === 0) t += '<p>This state has no flow: no circulation about the vertical axis. In standard quantum mechanics that does not mean the electron is at rest: its kinetic energy is not zero. (In the pilot-wave reading the electron would be at rest in such a state and the energy sits in the wave’s “quantum potential”; the readings differ in words, not in predictions.)</p>';
   else t += `<p>The probability in this state flows: “Show the flow” adds dots that drift along it, circling the vertical axis ${spec.m > 0 ? 'anticlockwise' : 'clockwise'} as seen from above, faster near the axis. In standard quantum mechanics only the probabilities are defined; in the pilot-wave (de Broglie–Bohm) reading these would be the electron’s actual paths. Both readings predict exactly the same measurements. The motion is slowed about ${ATM.slowHTML(cloud)} times. For display, dots closer to the axis than 0.12 of the mean radius turn at the rate they would have at that distance (the true rate grows without limit at the axis); fewer than 1.5% of the dots are affected.</p>`;
   return t + ATM.CERT;
 };

@@ -1546,17 +1546,17 @@ void main() {
     const GP = LC && K.gp, ring = GP ? GP.park[0] : null, inPark = (x, z) => { if (!ring) return false; let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [x1, z1] = ring[i], [x2, z2] = ring[j]; if ((z1 > z) !== (z2 > z) && x < (x2 - x1) * (z - z1) / (z2 - z1) + x1) c = !c; } return c; };
     const inPoly = (P, x, z) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [x1, z1] = P[i], [x2, z2] = P[j]; if ((z1 > z) !== (z2 > z) && x < (x2 - x1) * (z - z1) / (z2 - z1) + x1) c = !c; } return c; };
     const rr = rng(41), mesh = [], board = [], NEAR = 130, MAXB = LC ? 15000 : 3400;
-    const add = (x, z, H, wr) => { const d = Math.hypot(x, z), t = [x, z, H, wr, rr() * TAU, .78 + rr() * .4, rr(), rr(), rr()]; if (d < NEAR) { if (mesh.length < 30) mesh.push(t); } else if (board.length < MAXB) board.push(t); };
+    const NM = GP ? 260 : 30, add = (x, z, H, wr) => { const d = Math.hypot(x, z), t = [x, z, H, wr, rr() * TAU, .78 + rr() * .4, rr(), rr(), rr()]; if (d < NEAR && mesh.length < NM) mesh.push(t); else if (d >= NEAR || GP) { if (board.length < MAXB) board.push(t); } };   // (with the mapped trees, the near ones past the meshes' budget become pictures, not nothing)
     // open-grown trees in the parkland, singly and in loose groups (the oaks of a park are 12 to 22 m: the real one is 20)
     for (let k = 0; k < 60000 && board.length + mesh.length < 1100; k++) { const a = rr() * TAU, d = 130 + Math.pow(rr(), 1.5) * 1500, x = Math.cos(a) * d, z = Math.sin(a) * d;
       if (GP && inPark(x, z)) continue;
       if (outside(x, z) ? !(wild(x, z) || (cvr(x, z) === 30 && bl(x, z) < .15 && rr() < .15)) : wood(x, z) < .15 + rr() * .5) continue; const H = 10 + rr() * 9 + Math.pow(rr(), 3) * 5; add(x, z, H, H * (.95 + rr() * .3)); }
-    if (GP) { const CLEAR = 18;   // (the middle, where you stand with the dog, stays open)
-      for (const t of GP.trees) if (inPark(t[0], t[1]) && Math.hypot(t[0], t[1]) > CLEAR) { const H = 12 + rr() * 10; add(t[0], t[1], H, H * (.85 + rr() * .3)); }
-      for (const row of GP.rows) { if (!row.some(p => inPark(p[0], p[1]))) continue; let carry = rr() * 9;
-        for (let i = 1; i < row.length; i++) { const [x1, z1] = row[i - 1], [x2, z2] = row[i], L = Math.hypot(x2 - x1, z2 - z1); for (let s = carry; s < L; s += 8 + rr() * 2.5) { const x = x1 + (x2 - x1) * s / L, z = z1 + (z2 - z1) * s / L; if (inPark(x, z) && Math.hypot(x, z) > CLEAR) { const H = 14 + rr() * 8; add(x, z, H, H * (.75 + rr() * .2)); } carry = s; } carry = Math.max(0, carry - L); } }
+    if (GP) { const CLEAR = 18, oaks = K.gpOaks || [], free = (x, z) => Math.hypot(x, z) > CLEAR && !oaks.some(o => Math.hypot(x - o[0], z - o[1]) < 9);   // (the middle, where you stand with the dog, stays open; the park's own modelled oaks keep their room)
+      for (const t of GP.trees) if (inPark(t[0], t[1]) && free(t[0], t[1])) { const H = 12 + rr() * 10; add(t[0], t[1], H, H * (.85 + rr() * .3)); }
+      for (const row of GP.rows) { if (!row.some(p => inPark(p[0], p[1]))) continue; let s = rr() * 9;   // (s: where the next tree stands along this segment; the spacing runs on round the bends)
+        for (let i = 1; i < row.length; i++) { const [x1, z1] = row[i - 1], [x2, z2] = row[i], L = Math.hypot(x2 - x1, z2 - z1); for (; s < L; s += 8 + rr() * 2.5) { const x = x1 + (x2 - x1) * s / L, z = z1 + (z2 - z1) * s / L; if (inPark(x, z) && free(x, z)) { const H = 14 + rr() * 8; add(x, z, H, H * (.75 + rr() * .2)); } } s -= L; } }
       for (const w of GP.woods) { if (!w.some(p => inPark(p[0], p[1]))) continue; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const [x, z] of w) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
-        for (let x = x0; x <= x1; x += 11) for (let z = z0; z <= z1; z += 11) { const xx = x + (rr() - .5) * 9, zz = z + (rr() - .5) * 9; if (inPoly(w, xx, zz) && inPark(xx, zz) && Math.hypot(xx, zz) > CLEAR) { const H = 11 + rr() * 10; add(xx, zz, H, H * (.8 + rr() * .3)); } } }
+        for (let x = x0; x <= x1; x += 11) for (let z = z0; z <= z1; z += 11) { const xx = x + (rr() - .5) * 9, zz = z + (rr() - .5) * 9; if (inPoly(w, xx, zz) && inPark(xx, zz) && free(xx, zz)) { const H = 11 + rr() * 10; add(xx, zz, H, H * (.8 + rr() * .3)); } } }
     }
     // lines of trees along three avenues
     for (let i = 0; i < 170; i++) { const av = avenues[i % 3], t = (rr() - .5) * 1500, x = av[0] * t - av[1] * av[2] + (rr() - .5) * 3, z = av[1] * t + av[0] * av[2] + (rr() - .5) * 3; if (Math.hypot(x, z) > 110 && !outside(x, z) && !(GP && inPark(x, z))) { const H = 12 + rr() * 8; add(x, z, H, H * (1 + rr() * .2)); } }
@@ -1646,7 +1646,8 @@ void main() {
     K.rim = () => { if (P.rim) { P.rim.geometry.dispose(); P.rim.geometry = polar(170, 24000, DTM ? 170 : 64, DTM ? 360 : 180, true); } };   // (finer round London: the real slopes)
     if (P.rim) { P.rim.geometry.dispose(); P.rim.geometry = polar(170, 24000, 64, 180, true); P.rim.rotation.set(0, 0, 0); P.rim.updateMatrix(); P.rim.material.dispose(); P.rim.material = tm; P.rim.receiveShadow = true; }
     farTrees(g, c); K.turf = tm;
-    if (typeof londonReady === 'function') londonReady().then(ok => ok ? fetch('data/things/greenwich_trees.json').then(r => r.ok ? r.json() : null).catch(() => null).then(d => { K.gp = d && d.park && d.park.length ? d : null; return ok; }) : ok)
+    if (typeof londonReady === 'function') londonReady().then(ok => ok ? Promise.all(['data/things/greenwich_trees.json', 'data/things/index.json'].map(u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null))).then(([d, ix]) => {
+        try { K.gpOaks = ix.things.filter(t => t.id === 'oak').flatMap(t => t.placements.filter(p => !p.in || p.in === 'park').map(p => p.at)); } catch (e) { K.gpOaks = []; } K.gp = d && d.park && d.park.length && d.trees && d.rows && d.woods ? d : null; return ok; }) : ok)
       .then(ok => { if (ok && !K.london) try { londonPark(F, c, g); } catch (e) { console.error('london park', e); } });
     // haze: see HAZE (the ground and the far trees); the foundation sets the fog's colour each frame, its distances are set here just before drawing
     const fog = c.scene.fog, b0 = F.scene.onBeforeRender;
