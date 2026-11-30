@@ -88,7 +88,8 @@
   "pilus": { "name": "Pili (fimbriae)", "card": null, "material": "pilus", "about": "Hundreds of thin straight rods, about 7 nm thick and 1-2 µm long, each a helix of one protein. Their tips stick to sugars on surfaces, such as the cells lining the gut or bladder." }
  },
  "reached": {
-  "materials": ["bacteria"]
+  "materials": ["bacteria"],
+  "tissue2": [{ "scene": "pond_drop", "structure": "bacteria" }]
  },
  "view": { "radius_um": 16, "r1_m": 2.5e-4, "arrive_m": 6e-6 },
  "about": [
