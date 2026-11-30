@@ -121,7 +121,12 @@ The frontier list (`data/knowledge/frontier.json`) has 33 entries, re-dated wher
 - **Guard cells** (`data/cells/guard_cell_dicot.json`, new shape `guard_pair`). An open stoma of thale cress, cut at half its depth. The pair is 25.4 × 16.9 µm round a 13.6 × 3.9 µm pore. The walls are drawn at their measured thickness on each face, and the depth is set so each cell holds its measured 533 µm³. Opened from both leaf scenes.
 - **Paramecium caudatum** (`data/cells/paramecium.json`, new shape `ciliate`). 188 × 48.8 µm, with the oral groove, mouth and buccal cavity where Fokin & Chivilev measured them. It has 5,000 cilia in beat waves, 7,000 trichocysts and two contractile vacuoles with seven canals each. Opened from the pond drop.
 - **Orbitals.** "Any n, l, m" hid its own pickers; fixed. The panel now explains that chemist's lobes and states of definite m are equally true states, and why textbook pictures look sharper (angular plots, boundary surfaces).
-- Left: a closed stoma (1.2 µm pore, a fragmented vacuole) as a second state; a boundary-surface view of orbitals; the pre-existing dead-end structures in the robin's retina and the Volvox gonidium.
+- **Then:** the guard cells switch between open and shut. Shut, the pore is 1.2 µm wide and the vacuole is broken into small sacs, each state at its measured volume.
+- **Textbook surface for orbitals.** A toggle draws the surface holding 90% of the probability, lobes coloured by the wave's sign, or for states of definite m by phase.
+- **Motion.** E. coli's flagella turn (131 Hz measured, slowed 200 times) and the Paramecium's cilia beat in waves (15 Hz, slowed 30 times).
+- **Greenwich Park's trees where they stand.** 161 mapped trees, the avenues and the woods come from OpenStreetMap inside the park's boundary. The park is now open lawn crossed by avenues instead of invented woodland.
+- **No dead ends.** A bird's rods and cones now lead to 11-cis-retinal, and its oil droplets to carotenoid and oil.
+- Left: the hypha, pollen grain and diatom (measurements being sourced); the dog's coat colour at the default quality.
 
 ## 2. Why these features, and what the evidence says
 
