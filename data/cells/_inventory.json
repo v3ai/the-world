@@ -877,7 +877,7 @@
   },
   {
    "id": "pollen_grain",
-   "name": "Pollen grain",
+   "name": "Pollen grain (meadow buttercup)",
    "organism": "plant",
    "reached_from": [
     "flower_anther structures sac, grain",
@@ -886,7 +886,7 @@
     "air micro scenes, pollen (cellOpts POLLEN)",
     "material pollen"
    ],
-   "spec": false,
+   "spec": true,
    "shape_hint": "ellipsoid (coat_um for the sporopollenin wall; pores and sculpture lacking)"
   },
   {

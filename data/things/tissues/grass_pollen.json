@@ -90,7 +90,7 @@
    "deeper": {
     "type": "none"
    },
-   "material": "pollen"
+   "material": "grass_pollen"
   },
   {
    "id": "pore",
@@ -128,7 +128,7 @@
    "deeper": {
     "type": "none"
    },
-   "material": "pollen"
+   "material": "grass_pollen"
   },
   {
    "id": "stig",

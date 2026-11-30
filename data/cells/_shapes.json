@@ -130,6 +130,32 @@
     "bend": [0, 1, 0.1, "", "how far the tail curves"]
    }
   },
+  "pollen": {
+   "fits": "a pollen grain: round or oval, in an outer wall (exine: a roof on pillars over an inner layer, with spinules) broken by furrows (colpi), an inner wall (intine), the vegetative cell with its nucleus and stores, and the generative cell (or two sperm cells)",
+   "params": {
+    "equatorial_um": [5, 250, 30, "um", "width across the equator"],
+    "polar_um": [5, 250, 30, "um", "length from pole to pole"],
+    "apertures": [0, 12, 3, "count", "furrows (colpi) on meridians (layout meridional); 0 none"],
+    "aperture_layout": ["meridional", "cube", "meridional", "", "the furrows on meridians round the equator, or six on the faces of a cube, each across its neighbours (four round the middle, one at each pole)"],
+    "colpus_len_um": [0.5, 200, 20, "um", "length of a furrow"],
+    "colpus_w_um": [0.2, 20, 3, "um", "width of a furrow at the equator"],
+    "tectum_um": [0.05, 5, 0.4, "um", "thickness of the exine's roof (tectum)"],
+    "columella_um": [0, 10, 1, "um", "height of the pillars (columellae) under the roof"],
+    "columella_step_um": [0.1, 5, 0.6, "um", "spacing of the pillars, as drawn on the cut face"],
+    "endexine_um": [0, 5, 0.4, "um", "thickness of the exine's inner layer (endexine, with the foot layer)"],
+    "intine_um": [0.05, 5, 0.5, "um", "thickness of the inner wall (intine)"],
+    "spinules": [0, 20000, 0, "count", "spinules on the whole surface (those in the kept half drawn)"],
+    "spinule_um": [0.05, 10, 0.7, "um", "height of a spinule"],
+    "spinule_base_um": [0.05, 5, 0.4, "um", "width of a spinule at its base"],
+    "cells": ["bicellular", "tricellular", "bicellular", "", "shed with a generative cell (two cells) or two sperm cells (three)"],
+    "veg_nucleus_um": ["list", "list", [8, 6, 6], "um", "the vegetative nucleus: length, height, depth"],
+    "generative_um": ["list", "list", [12, 4], "um", "the generative cell (or each sperm cell): length, width"],
+    "starch_n": [0, 2000, 0, "count", "starch grains (in the kept half)"],
+    "starch_um": [0.1, 5, 1, "um", "size of a starch grain"],
+    "oil_n": [0, 2000, 0, "count", "oil droplets (in the kept half)"],
+    "oil_um": [0.1, 5, 0.6, "um", "size of an oil droplet"]
+   }
+  },
   "ciliate": {
    "fits": "a ciliate such as Paramecium: a slipper-shaped cell with an oral groove leading to a mouth, rows of cilia, trichocysts under the surface, contractile vacuoles, a macronucleus and micronucleus",
    "params": {

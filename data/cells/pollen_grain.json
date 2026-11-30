@@ -1,0 +1,78 @@
+{
+ "id": "pollen_grain",
+ "name": "Pollen grain (meadow buttercup)",
+ "organism": "plant",
+ "species": "Ranunculus acris",
+ "card": "rn_pollen_grain",
+ "blurb": "A grain 27 micrometres across: two living cells in a wall so tough it survives for millions of years. The outer wall is a roof on tiny pillars, set with spinules and broken by six furrows where the pollen tube can grow out.",
+ "note": "Model: a meadow buttercup (Ranunculus acris) pollen grain as it is shed, cut through its middle. Measured: its size (R. acris), its six furrows, that it is shed with two cells, and its wall: the roof's thickness, the height of the pillars with their spinules and the inner layer's thickness (measured in the related creeping buttercup, R. repens). Illustrative: the furrows' length and width and how they are laid out (following the description of six-furrowed grains of R. repens), the number and spacing of the spinules, the thickness of the inner wall (intine), the sizes and places of the nucleus, the generative cell and the stores of starch and oil.",
+ "shape": {
+  "type": "pollen",
+  "equatorial_um": 27.4,
+  "polar_um": 25.7,
+  "apertures": 6,
+  "aperture_layout": "cube",
+  "colpus_len_um": 13,
+  "colpus_w_um": 2.2,
+  "tectum_um": 0.4,
+  "columella_um": 1.0,
+  "columella_step_um": 0.6,
+  "endexine_um": 0.4,
+  "intine_um": 0.5,
+  "spinules": 1100,
+  "spinule_um": 0.7,
+  "spinule_base_um": 0.4,
+  "cells": "bicellular",
+  "veg_nucleus_um": [8, 6, 6],
+  "generative_um": [11, 3.6],
+  "starch_n": 40,
+  "starch_um": 1.1,
+  "oil_n": 70,
+  "oil_um": 0.6
+ },
+ "dimensions": {
+  "length": { "value": 27.4, "range": [26.7, 28.0], "unit": "um", "measured": true, "source": "cornell_pollen", "note": "27.38 ± 0.66 by 25.73 ± 0.66 µm in one reference collection; size depends on how the grains are prepared: hydrated grains measure 36-40 µm (paldat_acris)" },
+  "width": { "value": 25.7, "range": [25.1, 26.4], "unit": "um", "measured": true, "source": "cornell_pollen" },
+  "volume": { "value": 10100, "unit": "um3", "measured": false, "calc": "the drawn spheroid, 27.4 by 25.7 µm" },
+  "furrows": { "value": 6, "range": [6, 12], "unit": "count", "measured": true, "source": "paldat_acris", "note": "pantocolpate: six, varying up to twelve" },
+  "tectum": { "value": 0.4, "range": [0.3, 0.5], "unit": "um", "measured": true, "source": "bot1968", "note": "measured in R. repens" },
+  "pillars_and_spinules": { "value": 1.7, "range": [1.5, 2.0], "unit": "um", "measured": true, "source": "bot1968", "note": "a larger pillar (columella) with the spinule it carries, R. repens; drawn 1.0 µm of pillar under 0.4 µm of roof and a 0.7 µm spinule (how the height divides is illustrative)" },
+  "endexine": { "value": 0.4, "range": [0, 0.5], "unit": "um", "measured": true, "source": "bot1968", "note": "at most 0.5 µm, R. repens" }
+ },
+ "nucleus": { "count": 2, "note": "Two nuclei in two cells: the large, lobed nucleus of the vegetative (tube) cell, which will grow the pollen tube, and the nucleus of the generative cell, which lies inside the vegetative cell and later divides to make the two sperm cells. Their sizes and places are illustrative.", "source": "paldat_acris" },
+ "organelles": {
+  "cells_when_shed": { "value": 2, "unit": "count", "measured": true, "source": "paldat_acris", "note": "two-celled when shed; the sperm cells form later, in the pollen tube" }
+ },
+ "cut": "A cut through the middle of the grain. The section shows the wall's layers: the roof (tectum) on its row of pillars over the inner layer (endexine), the intine inside them, the furrow on the right where the exine is missing, and, inside, the vegetative cell's nucleus, the generative cell lying in its cytoplasm, and grains of starch and droplets of oil.",
+ "colours": {
+  "convention": "Colours are a code, though pollen is truly yellow: the exine golden, the intine cream, the generative cell mauve, the vegetative nucleus violet, starch white and oil yellow.",
+  "true_colour": ["exine"]
+ },
+ "parts": {
+  "exine": { "name": "Exine (outer wall)", "card": null, "material": "sporopollenin", "about": "The outer wall, made of sporopollenin, one of the toughest materials living things make: it resists acids, heat and decay, which is why pollen survives in lake mud and rock for millions of years. Here it is a roof (tectum) about 0.4 µm thick held up on tiny pillars over a thin inner layer." },
+  "columella": { "name": "Pillars (columellae)", "card": null, "material": "sporopollenin", "about": "The tiny pillars that hold up the exine's roof. In buttercups they come in two sizes: the larger each carries a spinule on the roof above it, with rings of smaller ones round them; pillar and spinule together are 1.5 to 2 µm tall." },
+  "spinule": { "name": "Spinules", "card": null, "material": "sporopollenin", "about": "Tiny spines standing on the roof, each over one of the larger pillars, with small holes in the roof round their bases. A sticky, oily coat (pollenkitt), not drawn, helps the grains cling to visiting insects." },
+  "aperture": { "name": "Furrow (colpus)", "card": null, "material": "cellulose", "about": "One of six long furrows where the exine is missing and only the thin inner wall covers the cell. On the stigma the grain takes up water and swells, and the pollen tube grows out through a furrow." },
+  "intine": { "name": "Intine (inner wall)", "card": null, "material": "cellulose", "about": "The inner wall, of cellulose and pectin, like an ordinary plant cell wall. It is the wall of the pollen tube when it grows out." },
+  "membrane": { "name": "Vegetative cell", "card": null, "material": "membrane", "about": "Most of the grain is one cell, the vegetative (tube) cell. On the stigma it grows the pollen tube, down through the carpel to an ovule, carrying the generative cell or the sperm cells inside it." },
+  "nucleus": { "name": "Vegetative nucleus", "card": "nucleus", "material": "cell_nucleus" },
+  "generative_cell": { "name": "Generative cell", "card": "sperm", "material": "plant_cells", "about": "A small cell lying free inside the vegetative cell, with its own membrane and nucleus. In the growing pollen tube it divides into the two sperm cells: one fertilises the egg, the other joins the central cell to make the seed's food store (double fertilisation)." },
+  "starch": { "name": "Starch grains", "card": null, "material": "starch", "about": "Stored food: the grain carries starch and oil to fuel the fast growth of its tube. Number and size drawn are illustrative." },
+  "oil": { "name": "Oil droplets", "card": null, "material": "fat", "about": "Droplets of oil, more stored food for the pollen tube. Number and size drawn are illustrative." }
+ },
+ "reached": {
+  "materials": ["pollen"],
+  "tissue2": [{ "scene": "flower_anther", "structure": "grain" }, { "scene": "flower_carpel", "structure": "pollen" }]
+ },
+ "view": { "radius_um": 40, "r1_m": 2e-4, "arrive_m": 6.5e-5 },
+ "about": [
+  "A meadow buttercup's pollen grain, about 27 by 26 µm, some {drawn.cellVolume} µm³: a speck of the yellow dust that rubs off a buttercup on your nose. It is a whole small plant body of two cells, the male gametophyte, in a wall built to survive the journey.",
+  "The exine is sporopollenin: a roof on pillars, set with {drawn.spinules} spinules in the half drawn here. Six furrows break it; there only the soft intine covers the cell, and the pollen tube will grow out through one of them.",
+  "Inside, the vegetative cell holds the generative cell, which divides in the pollen tube to make two sperm cells, and stores of starch and oil to feed the tube on its way to the ovule."
+ ],
+ "sources": {
+  "cornell_pollen": { "cite": "Cornell University pollen grains blog: Meadow buttercup, Ranunculus acris (2015)", "url": "https://blogs.cornell.edu/pollengrains/tag/ranunculus", "opened": "2026-11-30", "used_for": "27.38 ± 0.66 by 25.73 ± 0.66 µm; spherical, tectate" },
+  "paldat_acris": { "cite": "PalDat, Ranunculus acris (Auer W, Heigl H, 2021)", "url": "https://www.paldat.org/pub/Ranunculus_acris/305961", "opened": "2026-11-30", "used_for": "pantocolpate, 6 colpi varying to 12; two-celled when shed; hydrated 36-40 µm; microechinate, perforations mainly at the base of the echini" },
+  "bot1968": { "cite": "Bot J, van der Spoel-Walvius MR (1968) Pollen morphology of Ranunculus repens, Acta Bot Neerl 17(3):173", "url": "https://natuurtijdschriften.nl/pub/539502/ABN1968017003002.pdf", "opened": "2026-11-30", "used_for": "R. repens: tectum 0.3-0.5 µm; two sizes of columellae, the larger each with a microspine, column and spine 1.5-2 µm; endexine at most 0.5 µm; six-colpate grains with four colpi round the middle and one at each pole" }
+ }
+}

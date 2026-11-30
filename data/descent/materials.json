@@ -901,17 +901,12 @@
    "inside": [
     {
      "name": "a pollen grain",
-     "scene": {
-      "type": "cell",
-      "cell": "plant",
-      "cname": "Pollen grain (drawn as a generic plant-type cell)",
-      "blurb": "A pollen grain is a tiny plant body inside a tough wall of sporopollenin; it carries the male cells. The scene shows a generic plant cell, not its real structure."
-     },
-     "standIn": true,
-     "note": "A pollen grain is not like a leaf cell: the generic plant cell stands in for it, and unlike that cell a pollen grain has no chloroplasts. Its tough outer wall, made of sporopollenin, is not drawn."
+     "scene": "cell:pollen_grain",
+     "title": "Pollen grain (meadow buttercup)",
+     "note": "Shown: a meadow buttercup's grain, cut open. Pollen of other plants differs in size, furrows or pores, and sculpture."
     }
    ],
-   "src": "card rn_pollen_grain; the air micro scene (POLLEN)"
+   "src": "data/cells/pollen_grain.json; card rn_pollen_grain"
   },
   "fungal_flesh": {
    "title": "Mushroom flesh",
@@ -3470,6 +3465,47 @@
     }
    ],
    "src": "card robin_oil_droplet (Hart 2001); data/molecules_all.json beta_carotene"
+  },
+  "grass_pollen": {
+   "title": "Grass pollen",
+   "desc": "A grass's pollen grain: round, smooth, with a single pore under a lid.",
+   "card": "grass_pollen",
+   "inside": [
+    {
+     "name": "a pollen grain",
+     "scene": {
+      "type": "cell",
+      "cell": "plant",
+      "cname": "Pollen grain (drawn as a generic plant-type cell)",
+      "blurb": "A pollen grain is a tiny plant body inside a tough wall of sporopollenin; it carries the male cells. The scene shows a generic plant cell, not its real structure."
+     },
+     "standIn": true,
+     "note": "A pollen grain is not like a leaf cell: the generic plant cell stands in for it, and unlike that cell a pollen grain has no chloroplasts. Its tough outer wall, made of sporopollenin, is not drawn."
+    }
+   ],
+   "src": "tissue scene grass_pollen; the generic stand-in kept: the buttercup grain's model has furrows, not a grass's single pore"
+  },
+  "sporopollenin": {
+   "title": "Sporopollenin",
+   "desc": "The material of a pollen grain's or spore's outer wall: one of the toughest substances living things make.",
+   "card": null,
+   "stop": "Sporopollenin is a tightly cross-linked polymer of fatty-acid-derived chains and aromatic rings (such as p-coumaric acid). It resists acids, heat and decay so well that its exact structure is still being worked out: no molecule of it can honestly be drawn, so the zoom stops here.",
+   "src": "data/cells/pollen_grain.json"
+  },
+  "starch": {
+   "title": "Starch",
+   "desc": "A plant's stored food: long chains of glucose packed into grains.",
+   "card": null,
+   "inside": [
+    {
+     "name": "maltose, two glucose units of a starch chain",
+     "scene": "mol:maltose",
+     "standIn": true,
+     "note": "{What}: starch, chains of hundreds to many thousands of glucose units joined as in maltose (amylose straight, amylopectin branched), packed into grains. Shown: maltose, two such units.",
+     "title": "Maltose (two units of starch)"
+    }
+   ],
+   "src": "data/cells/pollen_grain.json"
   }
  }
 }

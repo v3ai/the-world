@@ -90,8 +90,8 @@
   "scl": "plant_cells"
  },
  "grass_pollen": {
-  "grain": "pollen",
-  "pore": "pollen"
+  "grain": "grass_pollen",
+  "pore": "grass_pollen"
  },
  "leaf_section": {
   "cuticle_top": "plant_wax",
