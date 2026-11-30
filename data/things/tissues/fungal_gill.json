@@ -72,7 +72,7 @@
   },
   {
    "id": "hypha",
-   "material": "fungal_cells",
+   "material": "hypha",
    "name": "Hypha (fungal thread)",
    "node": "oak_mycorrhiza",
    "shape": "tube_z",

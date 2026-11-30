@@ -171,7 +171,7 @@
      }
     ]
    },
-   "material": "fungal_cells"
+   "material": "hypha"
   },
   {
    "id": "subcuticle",
@@ -303,7 +303,7 @@
      }
     ]
    },
-   "material": "fungal_cells"
+   "material": "hypha"
   },
   {
    "id": "flesh",

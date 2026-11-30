@@ -1389,7 +1389,7 @@
      }
     ]
    },
-   "material": "fungal_cells"
+   "material": "hypha"
   },
   {
    "id": "hartig_h",
@@ -1841,7 +1841,7 @@
      }
     ]
    },
-   "material": "fungal_cells"
+   "material": "hypha"
   },
   {
    "id": "mantle",
@@ -2437,7 +2437,7 @@
      }
     ]
    },
-   "material": "fungal_cells"
+   "material": "hypha"
   },
   {
    "id": "soil_hypha",

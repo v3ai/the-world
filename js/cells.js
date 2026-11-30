@@ -53,6 +53,7 @@ const CELLS = (() => {
     else if (P.type === 'ciliate') h = P.length_um * .4;
     else if (P.type === 'pollen') h = Math.max(P.equatorial_um, P.polar_um) * .62;
     else if (P.type === 'frustule') h = P.length_um * .45;
+    else if (P.type === 'hypha') h = Math.min(P.compartment_um * .55, 14 * P.width_um);   // (the tip and some of the thread behind it: the septum lies far back)
     else if (P.type === 'rod' && !P.septa) h = P.length_um * .75 + (P.flagella_from === 'all_over' ? P.flagellum_um * .25 : 0);   // the rod and the start of its bundle
     if (!h) return v.arrive_m || 4e-5;
     return h * 3.1e-6;
@@ -1087,6 +1088,84 @@ const CELLS = (() => {
     ctx.box = new THREE.Box3(new V3(-L / 2, -H / 2, -R), new V3(L / 2, H / 2, 0)); ctx.focus = { pos: new V3(), r: L / 2 }; ctx.ext = new V3(L / 2, H / 2, R);
     ctx.G = G0; ctx.tiltG = tilt;
   };
+  /* ---- a fungal thread (hypha) of a mushroom: its growing tip and the compartment behind it, back to the first cross-wall (septum) and a little
+     of the next compartment beyond; cut lengthways (z > 0 taken away). x runs from the septum (-x) to the tip (+x).
+     The wall is a tube of chitin and glucans in layers, thinnest at the growing tip. At the tip the Spitzenkörper, a cluster of vesicles that
+     brings new wall and membrane; two nuclei (a dikaryon: one from each parent), mitochondria, microtubules running along, vacuoles growing
+     toward the back. The septum has a barrel-shaped pore (dolipore) roofed on each side by a perforated cap (parenthesome). */
+  SHAPE.hypha = ctx => {
+    const P = ctx.P, r = ctx.r, R = P.width_um / 2, L = P.compartment_um, tw = P.wall_um, ext = P.beyond_um, xs = -L / 2, xT = L / 2 - R, NT = 40;
+    const sh = new THREE.Group(); sh.position.x = -(L / 2 - Math.min(L / 2, 20)); ctx.G.add(sh); const G0 = ctx.G; ctx.G = sh;   // (shifted so that one arrives at the tip, the busiest part; the septum lies a compartment's length back)
+    /* the outline as a lathe profile about the x axis: [x, radius], from the far end beyond the septum to the apex */
+    const prof = inset => { const o = [], x0 = xs - ext; for (let i = 0; i <= 120; i++) o.push([x0 + (xT - x0) * i / 120, R - inset]);
+      for (let i = 1; i <= 24; i++) { const a = Math.PI / 2 * i / 24, k = Math.max(.02, R - inset * (1 - .45 * Math.sin(a))); o.push([xT + k * Math.sin(a), k * Math.cos(a)]); } return o; };   // (the wall thins toward the apex)
+    const lathe = (pr, role, part, pri, mo) => { const g = new GB(), N0 = new V3(), c0 = g.vc, M = pr.length;
+      for (const [x, rr] of pr) for (let j = 0; j <= NT; j++) { const th = Math.PI + Math.PI * j / NT; g.v(new V3(x, rr * Math.cos(th), rr * Math.sin(th)), N0); }
+      for (let i = 0; i < M - 1; i++) for (let j = 0; j < NT; j++) { const a = c0 + i * (NT + 1) + j, b = a + 1, d = a + NT + 1, e = d + 1; g.i.push(a, b, d, b, e, d); }   // (faces outward)
+      const geo = g.geo(); geo.computeVertexNormals(); return ctx.mesh(geo, role, part, pri, Object.assign({ side: THREE.DoubleSide }, mo || {})); };
+    lathe(prof(0), 'wall', 'wall', .5, { film: [.3, .75] });
+    const mem = lathe(prof(tw + .03), 'cell', 'membrane', .6, { kind: 'wet' }); cytosolBack(ctx, mem.geometry);
+    /* the cut face of the wall: its layers, outside in (fractions of its thickness, illustrative): a coat of slimy glucan, a layer of alpha-glucan,
+       and the inner layer of chitin fibrils in beta-glucan; a strip along the top, round the tip and back along the bottom */
+    const strip = (d0, d1, role, part, mo) => { const A = prof(d0), B = prof(d1), g = new GB(), N = new V3(0, 0, 1), c0 = g.vc, loop = [];
+      for (let i = 0; i < A.length; i++) loop.push([A[i][0], A[i][1], B[i][0], B[i][1]]); for (let i = A.length - 2; i >= 0; i--) loop.push([A[i][0], -A[i][1], B[i][0], -B[i][1]]);
+      for (const [xa, ya, xb, yb] of loop) { g.v(new V3(xa, ya, .003), N); g.v(new V3(xb, yb, .003), N); }
+      for (let i = 0; i < loop.length - 1; i++) { const a = c0 + 2 * i; g.i.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+      return ctx.mesh(g.geo(), role, part, 1, Object.assign({ side: THREE.DoubleSide }, mo || {})); };
+    const [f1, f2] = P.wall_layers; strip(0, tw * f1, 'wall', 'wall', { color: 0xe9e3c8 }); strip(tw * f1, tw * (f1 + f2), 'wall', 'wall', { color: 0xd8cf9a }); strip(tw * (f1 + f2), tw, 'septum', 'wall');
+    /* the septum: a plate across the thread with its dolipore, a swollen barrel round a narrow channel, and a perforated cap over each mouth */
+    { const t = P.septum_um, pr = P.pore_nm / 2000, bR = P.dolipore_um / 2, g = new GB(), N0 = new V3();
+      const ann = (x, nx) => { const c0 = g.vc; for (let j = 0; j <= NT; j++) { const th = Math.PI + Math.PI * j / NT, c = Math.cos(th), s = Math.sin(th); g.v(new V3(x, bR * c, bR * s), N0); g.v(new V3(x, (R - tw) * c, (R - tw) * s), N0); }
+        for (let j = 0; j < NT; j++) { const a = c0 + 2 * j; if (nx > 0) g.i.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); else g.i.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); } };
+      ann(xs - t / 2, -1); ann(xs + t / 2, 1); const sg = g.geo(); sg.computeVertexNormals(); ctx.mesh(sg, 'septum', 'septum', 1.4, { side: THREE.DoubleSide });
+      /* the cut face of the septum (two strips, above and below the pore) */
+      const cg = new GB(), Nz = new V3(0, 0, 1); for (const sy of [1, -1]) { const c0 = cg.vc; cg.v(new V3(xs - t / 2, sy * bR, .004), Nz); cg.v(new V3(xs + t / 2, sy * bR, .004), Nz); cg.v(new V3(xs - t / 2, sy * (R - tw), .004), Nz); cg.v(new V3(xs + t / 2, sy * (R - tw), .004), Nz); cg.i.push(c0, c0 + 1, c0 + 2, c0 + 1, c0 + 3, c0 + 2); }
+      ctx.mesh(cg.geo(), 'septum', 'septum', 1.4, { side: THREE.DoubleSide });
+      /* the barrel (dolipore swelling) round the channel, as a lathe about x */
+      const bp = [], hl = P.dolipore_len_um / 2; for (let i = 0; i <= 24; i++) { const u = i / 24; bp.push(new THREE.Vector2(pr + (bR - pr) * Math.pow(Math.sin(Math.PI * u), .6), -hl + 2 * hl * u)); }
+      for (let i = 1; i <= 8; i++) bp.push(new THREE.Vector2(pr, hl - 2 * hl * i / 8));   // (the channel's wall, back down inside)
+      const bl = new THREE.LatheGeometry(bp, 40); bl.rotateZ(-Math.PI / 2); bl.translate(xs, 0, 0); const kb = cutZ(bl, true); ctx.mesh(kb.body, 'septum', 'dolipore', 1.8, { side: THREE.DoubleSide }); if (kb.cap) ctx.mesh(kb.cap, 'septum', 'dolipore', 1.8, { side: THREE.DoubleSide });
+      /* the caps: a dome of membrane over each mouth of the pore, perforated with holes about 0.1 µm across */
+      const cR = P.cap_um / 2, cH = cR * .7, sR = (cR * cR + cH * cH) / (2 * cH), ta = Math.asin(Math.min(1, cR / sR)), holes = [];
+      for (const sx of [1, -1]) { const cap = new THREE.SphereGeometry(sR, 40, 16, 0, TAU, 0, ta); cap.rotateZ(-sx * Math.PI / 2); cap.translate(xs + sx * (P.dolipore_len_um / 2 + .04 + cH - sR), 0, 0);
+        const kc = cutZ(cap, false); ctx.mesh(kc.body, 'er', 'parenthesome', 2, { side: THREE.DoubleSide, film: [.55, .9] });
+        const cc = new V3(xs + sx * (P.dolipore_len_um / 2 + .04 + cH - sR), 0, 0);
+        for (let k = 0; k < P.cap_holes; k++) { const v = (k + .5) / P.cap_holes, ph = Math.PI + Math.PI * ((k * .618034) % 1), th = ta * Math.sqrt(v) * .92, d = new V3(sx * Math.cos(th), Math.sin(th) * Math.cos(ph), Math.sin(th) * Math.sin(ph));
+          holes.push(place(cc.clone().addScaledVector(d, sR + .004), new THREE.Quaternion().setFromUnitVectors(new V3(0, 1, 0), d))); } }
+      ctx.inst(new THREE.CylinderGeometry(P.cap_hole_nm / 2000, P.cap_hole_nm / 2000, .012, 10), 'dense', 'parenthesome', 2.1, holes);
+      ctx.anchor('septum', new V3(xs, -(R - tw) * .6, 0), ctx.pname('septum', 'Septum (cross-wall)'), 2.6, R * 2);
+      ctx.anchor('dolipore', new V3(xs, bR * .5, 0), ctx.pname('dolipore', 'Dolipore'), 2.4, P.dolipore_um);
+      ctx.anchor('parenthesome', new V3(xs + P.dolipore_len_um / 2 + cH, 0, -cR * .3), ctx.pname('parenthesome', 'Pore cap (parenthesome)'), 2.4, P.cap_um); }
+    /* the Spitzenkörper: a cloud of vesicles just behind the apex (shown as a soft body, its vesicles drawn close in) */
+    { const sc = new V3(L / 2 - P.spk_behind_um, 0, -P.spk_um * .25), sr = P.spk_um / 2, vm = [];
+      const sb = new THREE.SphereGeometry(sr, 28, 18); sb.translate(sc.x, sc.y, sc.z); const ks = cutZ(sb, false); ctx.mesh(ks.body, 'spk', 'spitzenkorper', 2, { film: [.35, .7], side: THREE.DoubleSide });
+      for (let k = 0, t = 0; k < P.spk_vesicles && t < P.spk_vesicles * 20; t++) { const p = new V3(gauss(r), gauss(r), gauss(r)).multiplyScalar(sr * .45).add(sc); if (p.z > -.04) continue; vm.push(place(p)); k++; }
+      ctx.inst(new THREE.SphereGeometry(P.vesicle_nm / 2000, 8, 6), 'vesicle', 'spitzenkorper', 2.2, vm);
+      ctx.anchor('spitzenkorper', sc.clone().setZ(0), ctx.pname('spitzenkorper', 'Spitzenkörper'), 2.8, P.spk_um); }
+    /* the two nuclei of the dikaryon, side by side some way behind the tip, cut through */
+    { const nd = P.nucleus_um; for (let k = 0; k < 2; k++) { const c = new V3(L / 2 - P.nuclei_behind_um - k * nd[0] * 1.3, (k ? -1 : 1) * R * .18, -nd[2] * .15), g = new THREE.SphereGeometry(1, 36, 22); g.scale(nd[0] / 2, nd[1] / 2, nd[2] / 2); g.translate(c.x, c.y, c.z);
+        const kk = cutZ(g, true); ctx.mesh(kk.body, 'nucleus', 'nucleus', 1.8, { side: THREE.DoubleSide }); if (kk.cap) ctx.mesh(kk.cap, 'chromatin', 'nucleus', 1.8, { side: THREE.DoubleSide, rough: .8, kind: 'matte' });
+        if (!k) ctx.anchor('nucleus', c.clone().setZ(0), ctx.pname('nucleus', 'Nuclei (two: a dikaryon)'), 2.8, nd[0]); } }
+    ctx.inside = (p, m) => p.x > xs - ext && p.x < L / 2 - (m || 0) && Math.hypot(p.y, p.z) < R - tw - .05 - (m || 0) && (p.x < xT || Math.hypot(p.x - xT, p.y, p.z) < R - tw - (m || 0));
+    /* mitochondria: long, lying along the thread, thickest toward the tip (count and sizes illustrative) */
+    { const mm = [], ax = new V3(1, 0, 0); for (let k = 0, t = 0; k < P.mitochondria && t < P.mitochondria * 40; t++) { const x = xs + 2 + (L - 6) * Math.sqrt(r()), rr = (R - tw - .45) * Math.sqrt(r()), a = Math.PI + Math.PI * r(), p = new V3(x, rr * Math.cos(a), rr * Math.sin(a));
+        if (p.z > -.3 || !ctx.inside(p, .4)) continue; const q = new THREE.Quaternion().setFromUnitVectors(new V3(0, 1, 0), ax.clone().add(new V3(0, gauss(r) * .15, gauss(r) * .1)).normalize()); mm.push(place(p, q, new V3(1, .7 + .8 * r(), 1))); k++; }
+      const cr = P.mito_um / 2, ch = Math.max(0, P.mito_len_um / 2 - cr), cp = []; for (let i = 0; i <= 8; i++) { const a = -Math.PI / 2 + Math.PI / 2 * i / 8; cp.push(new THREE.Vector2(cr * Math.cos(a) + 1e-4, -ch + cr * Math.sin(a))); } for (let i = 0; i <= 8; i++) { const a = Math.PI / 2 * i / 8; cp.push(new THREE.Vector2(cr * Math.cos(a) + 1e-4, ch + cr * Math.sin(a))); }   // (a capsule)
+      ctx.inst(new THREE.LatheGeometry(cp, 12), 'mito', 'mitochondrion', 1.5, mm); if (mm[3]) ctx.anchor('mitochondrion', new V3().setFromMatrixPosition(mm[3]), ctx.pname('mitochondrion', 'Mitochondria'), 1.8, 2); }
+    /* vacuoles: few and small near the tip, bigger and more toward the septum */
+    { const vm = []; for (let k = 0, t = 0; k < P.vacuoles && t < P.vacuoles * 40; t++) { const u = Math.pow(r(), .6), x = xs + 1.5 + (L * .7) * (1 - u), s = .5 + 1.1 * (1 - (x - xs) / L) * r(), rr = Math.max(0, (R - tw - s - .1)) * Math.sqrt(r()), a = Math.PI + Math.PI * r();
+        const p = new V3(x, rr * Math.cos(a), Math.min(-s - .05, rr * Math.sin(a))); if (!ctx.inside(p, s * .8)) continue; vm.push(place(p, null, new V3(s, s, s))); k++; }
+      ctx.inst(new THREE.SphereGeometry(1, 16, 12), 'vacuole', 'vacuole', 1.2, vm, { film: [.2, .55] }); if (vm[0]) ctx.anchor('vacuole', new V3().setFromMatrixPosition(vm[0]), ctx.pname('vacuole', 'Vacuoles'), 1.6, 2); }
+    /* microtubules: tracks running the length of the thread, along which nuclei, mitochondria and vesicles are carried toward the tip */
+    { const g = new GB(); for (let k = 0; k < P.microtubules; k++) { const rr = (R - tw - .3) * Math.sqrt(r()), a = Math.PI + Math.PI * (.08 + .84 * r()), pts = [];
+        for (let i = 0; i <= 30; i++) { const x = xs + .4 + (xT - xs - .4) * i / 30; pts.push(new V3(x, rr * Math.cos(a) + Math.sin(x * .07 + k) * .15, Math.min(-.03, rr * Math.sin(a) + Math.cos(x * .05 + k) * .1))); }
+        tube(g, pts, pts.map(() => .0125), 4, false, false); }
+      ctx.mesh(g.geo(), 'er', 'microtubule', 1.3, { color: 0x8fd0c0 }); ctx.anchor('microtubule', new V3(L * .1, R * .3, -.5), ctx.pname('microtubule', 'Microtubules'), 1.4, 1); }
+    ctx.anchor('wall', new V3(-L * .25, R - tw / 2, 0), ctx.pname('wall', 'Cell wall'), 2.4, R);
+    ctx.counts.cellVolume = Math.round(Math.PI * R * R * L);
+    ctx.box = new THREE.Box3(new V3(xs - ext, -R, -R), new V3(L / 2, R, 0)); ctx.focus = { pos: new V3(L / 2 - 25, 0, 0), r: 30 }; ctx.ext = new V3(L / 2 + ext / 2, R, R);
+    ctx.G = G0; ctx.tiltG = sh;
+  };
   /* ---- a ciliate (Paramecium): a slipper-shaped cell, cut lengthways through the oral groove, x from the front end (-x) to the back; the ventral side
      (with the groove and mouth) is -y, the dorsal side (with the contractile vacuoles) +y; the half toward the viewer (z > 0) is taken away.
      Covered in rows of cilia beating in waves, with trichocysts packed under the surface. */
@@ -1524,7 +1603,7 @@ const CELLS = (() => {
 
   /* ---------- the frame ---------- */
   /* what each cell lives in (MD.MEDIA): solid tissue unless listed. Blood cells float in plasma; the palisade cell lies in a leaf. */
-  Z.MEDIUM = { diatom: 'water', pollen_grain: 'air', paramecium: 'water', bacterium_rod: 'water', guard_cell_dicot: 'leaf', red_blood_cell: 'plasma', red_blood_cell_dog: 'plasma', platelet: 'plasma', lymphocyte_b: 'plasma', lymphocyte_t: 'plasma', neutrophil: 'plasma', palisade_cell: 'leaf' };
+  Z.MEDIUM = { hypha: 'soil', diatom: 'water', pollen_grain: 'air', paramecium: 'water', bacterium_rod: 'water', guard_cell_dicot: 'leaf', red_blood_cell: 'plasma', red_blood_cell_dog: 'plasma', platelet: 'plasma', lymphocyte_b: 'plasma', lymphocyte_t: 'plasma', neutrophil: 'plasma', palisade_cell: 'leaf' };
   Z.build = (F, o) => {
     const S = Z.S[o.spec]; if (!S) return false;
     const L = look();

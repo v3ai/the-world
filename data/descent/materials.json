@@ -3523,6 +3523,23 @@
     }
    ],
    "src": "data/cells/diatom.json"
+  },
+  "hypha": {
+   "title": "Fungal threads (hyphae)",
+   "desc": "The thread-like cells, about 4 µm wide, that a fungus is woven from.",
+   "card": "fa_hypha",
+   "inside": [
+    {
+     "name": "a hypha",
+     "scene": "cell:hypha",
+     "title": "Fungal thread (hypha) of a mushroom"
+    },
+    {
+     "name": "its wall",
+     "material": "chitin"
+    }
+   ],
+   "src": "data/cells/hypha.json"
   }
  }
 }

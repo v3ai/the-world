@@ -798,10 +798,7 @@
      }
     ]
    },
-   "deeper": {
-    "type": "cell",
-    "cell": "fungal"
-   }
+   "material": "hypha"
   },
   {
    "id": "rhair",

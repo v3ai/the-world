@@ -1,0 +1,84 @@
+{
+ "id": "hypha",
+ "name": "Fungal thread (hypha) of a mushroom",
+ "organism": "fungus",
+ "species": "Schizophyllum commune",
+ "card": "fa_hypha",
+ "blurb": "A mushroom is woven from threads 4 micrometres wide that grow only at their tips. This is one thread's growing tip and the compartment behind it, back to a cross-wall pierced by a guarded pore.",
+ "note": "Model: the growing tip of a mushroom's thread and its first compartment, cut lengthways, measured in the split gill (Schizophyllum commune), a mushroom whose threads are built like those of the park's fly agaric. Measured: the thread's width, the length from tip to first septum and the wall's thickness (in a monokaryon, a thread with one kind of nucleus), the size of the pore caps and of their holes, and the wall's layers (their order, not their shares). Illustrative: the two nuclei of a dikaryon (as in a mushroom's mycelium: the pairing is described in Coprinopsis cinerea), the width of the pore channel (a textbook figure for these fungi), the size and shape of the swelling round it, the Spitzenkörper's size, and the numbers and sizes of mitochondria, vacuoles, vesicles and microtubules. Clamp connections, which many mushrooms form at their septa, are not drawn.",
+ "shape": {
+  "type": "hypha",
+  "width_um": 4.1,
+  "compartment_um": 295,
+  "beyond_um": 15,
+  "wall_um": 0.228,
+  "wall_layers": [0.25, 0.2],
+  "septum_um": 0.1,
+  "pore_nm": 150,
+  "dolipore_um": 0.55,
+  "dolipore_len_um": 0.35,
+  "cap_um": 0.6,
+  "cap_holes": 14,
+  "cap_hole_nm": 100,
+  "spk_um": 1.2,
+  "spk_behind_um": 1.3,
+  "spk_vesicles": 600,
+  "vesicle_nm": 70,
+  "nucleus_um": [3.5, 2, 2],
+  "nuclei_behind_um": 40,
+  "mitochondria": 130,
+  "mito_um": 0.4,
+  "mito_len_um": 2,
+  "vacuoles": 45,
+  "microtubules": 14
+ },
+ "dimensions": {
+  "width": { "value": 4.1, "range": [3.9, 4.3], "unit": "um", "measured": true, "source": "tegelaar2020", "note": "4.1 ± 0.16 µm, leading threads of a monokaryon at 25 °C; Coprinopsis cinerea's are 3-5 µm (fukuda2021)" },
+  "compartment": { "value": 295, "range": [278, 312], "unit": "um", "measured": true, "source": "tegelaar2020", "note": "from the tip to the first septum, 295 ± 17 µm" },
+  "wall": { "value": 0.228, "range": [0.144, 0.396], "unit": "um", "measured": true, "source": "umroong2020", "note": "228 ± 46 nm (electron microscopy); drawn thinner toward the growing apex (illustrative)" },
+  "growth": { "value": 173, "range": [157, 189], "unit": "um per hour", "measured": true, "source": "tegelaar2020", "note": "the tip grows about 3 µm a minute" },
+  "volume": { "value": 3900, "unit": "um3", "measured": false, "calc": "a cylinder 4.1 µm wide and 295 µm long" }
+ },
+ "nucleus": { "count": 2, "note": "Two nuclei, one from each parent strain, kept side by side in each compartment of a mushroom's mycelium (a dikaryon) and dividing together as the tip grows (described in Coprinopsis cinerea, kakizaki2023); size and place illustrative.", "source": "kakizaki2023" },
+ "organelles": {
+  "wall_layers": { "value": 3, "unit": "layers", "measured": true, "source": "ehren2020", "note": "outer water-soluble glucan, alpha-1,3-glucan, inner chitin in beta-glucan; their shares of the thickness drawn are illustrative" },
+  "pore_cap": { "size": { "value": 0.6, "range": [0.45, 0.6], "unit": "um", "measured": true, "source": "muller1998", "note": "about 600 nm across, 450-600 nm at its base" },
+                "holes": { "value": 100, "range": [80, 120], "unit": "nm", "measured": true, "source": "muller1998" } },
+  "septal_pore": { "value": 150, "range": [100, 200], "unit": "nm", "measured": false, "note": "a textbook figure for the channel of a dolipore in these fungi, not measured in S. commune" }
+ },
+ "cut": "A cut lengthways through the thread. On the right the growing tip, its Spitzenkörper a little behind the apex; behind it the two nuclei, mitochondria lying along the thread and microtubules running its length; vacuoles grow larger and more crowded toward the back, where the septum crosses the thread, 295 µm from the tip, its pore roofed on each side by a perforated cap.",
+ "colours": {
+  "convention": "Colours are a code: a living hypha is colourless and nearly transparent. Wall cream, septum pale green, Spitzenkörper pale yellow, pore caps blue, nuclei violet, mitochondria orange.",
+  "true_colour": []
+ },
+ "parts": {
+  "wall": { "name": "Cell wall", "card": "fa_chitin", "material": "chitin", "about": "A tube about 0.23 µm thick, in layers: outside, a coat of slimy glucan; under it alpha-glucan; inside, fibrils of chitin bound into a mesh of beta-glucan. It is soft and new at the tip, where it is laid down, and hardens behind it, so the thread can grow only at its tip." },
+  "membrane": { "name": "Cell membrane", "card": null, "material": "membrane", "about": "The thread's living contents, pressed against the wall by their own water pressure, which drives the tip forward." },
+  "septum": { "name": "Septum (cross-wall)", "card": null, "material": "chitin", "about": "A cross-wall that divides the thread into compartments, the first about 295 µm behind the tip. It is not a solid wall: a pore in its middle lets cytoplasm, and even nuclei and mitochondria, pass. The first septum behind the tip is open; further back most are plugged shut." },
+  "dolipore": { "name": "Dolipore", "card": null, "material": "chitin", "about": "The septum swells into a barrel round its pore, the dolipore, typical of mushrooms and their relatives. The channel through it is narrow, about 0.1 to 0.2 µm." },
+  "parenthesome": { "name": "Pore cap (parenthesome)", "card": null, "material": "membrane", "about": "A dome of membrane, about 0.6 µm across, over each mouth of the pore, made from the cell's endoplasmic reticulum and pierced by holes about 0.1 µm wide (bigger at its top). It lets cytoplasm through but can hold back large bodies, and helps seal the pore when the thread is damaged or stressed." },
+  "spitzenkorper": { "name": "Spitzenkörper", "card": null, "material": "membrane", "about": "A cluster of tiny vesicles just behind the apex, the 'tip body'. The vesicles bring new wall material and membrane to the tip and fuse with it there; where the Spitzenkörper moves, the tip turns. Its size here is illustrative." },
+  "nucleus": { "name": "Nuclei", "card": "nucleus", "material": "cell_nucleus" },
+  "mitochondrion": { "name": "Mitochondria", "card": null, "material": "mitochondrion", "about": "Long mitochondria lying along the thread, carried forward to the growing tip, which needs the most energy. Number and size drawn are illustrative." },
+  "vacuole": { "name": "Vacuoles", "card": null, "material": "water", "about": "Sacs of watery sap, small near the tip and bigger toward the back, where they take up much of the thread as the cytoplasm moves on to the tip." },
+  "microtubule": { "name": "Microtubules", "card": null, "material": "protein", "about": "Long, thin tubes of protein (25 nm wide) running the length of the thread: tracks along which motor proteins carry vesicles, mitochondria and nuclei toward the tip." }
+ },
+ "reached": {
+  "materials": ["hypha"],
+  "tissue2": [{ "scene": "fungal_gill", "structure": "hypha" }, { "scene": "soil_crumb", "structure": "hypha" }, { "scene": "mushroom_flesh", "structure": "cuticle" }, { "scene": "mushroom_flesh", "structure": "subcuticle" }, { "scene": "mushroom_ecm", "structure": "hartig" }, { "scene": "mushroom_ecm", "structure": "hartig_h" }, { "scene": "mushroom_ecm", "structure": "mantle" }, { "scene": "oak_ecm_tip", "structure": "mantle" }]
+ },
+ "view": { "radius_um": 420, "r1_m": 2.5e-3, "arrive_m": 1.8e-4 },
+ "about": [
+  "A mushroom is a tight weave of threads like this one, about 4 µm wide; underground the same threads spread through the soil for metres. Each grows only at its tip, about 3 µm a minute, some 4 mm a day, pushed by its own water pressure.",
+  "At the tip the Spitzenkörper, a cloud of vesicles, delivers new wall and membrane. Behind it come the two nuclei, one from each parent, mitochondria and microtubules running the length of the thread.",
+  "The first cross-wall lies 295 µm back. Its pore, swollen into a barrel and roofed on each side by a perforated cap of membrane, keeps the compartments connected: cytoplasm streams through toward the growing tip."
+ ],
+ "sources": {
+  "tegelaar2020": { "cite": "Tegelaar M, van der Lans GPA, Wösten HAB (2020) Apical compartment size as a tool to estimate breaking strength of fungal hyphae, Antonie van Leeuwenhoek (Table 1)", "url": "https://doi.org/10.1007/s10482-020-01383-9", "opened": "2026-11-30", "used_for": "S. commune H4-8 (a monokaryon), leading hyphae at 25 °C: 4.1 ± 0.16 µm wide; apical compartment 295 ± 17 µm; tip growth 173 ± 16 µm/h" },
+  "fukuda2021": { "cite": "Fukuda S et al. (2021) mBio 12:e03196-20", "url": "https://doi.org/10.1128/mbio.03196-20", "opened": "2026-11-30", "used_for": "Coprinopsis cinerea hyphae 3-5 µm wide, 100-250 µm/h (with Rhizopus oryzae)" },
+  "umroong2020": { "cite": "Umroong P et al. (2020) Microsc Microanal Res 33(1):22", "url": "https://ph02.tci-thaijo.org/index.php/mmres/article/download/239911/164115/832083", "opened": "2026-11-30", "used_for": "S. commune wall 228 ± 46 nm, range 144-396 nm (TEM)" },
+  "ehren2020": { "cite": "Ehren HL et al. (2020) Characterization of the cell wall of a mushroom forming fungus at atomic resolution using solid-state NMR spectroscopy, The Cell Surface 6:100046", "url": "https://doi.org/10.1016/j.tcsw.2020.100046", "opened": "2026-11-30", "used_for": "S. commune wall layers: outer water-soluble glucan, alpha-1,3-glucan, inner chitin fibrils in beta-glucan" },
+  "muller1998": { "cite": "Müller WH et al. (1998) Microbiology 144:1721; with van Peer AF et al. (2009) PLoS ONE 4:e5977", "url": "https://doi.org/10.1099/00221287-144-7-1721", "opened": "2026-11-30", "used_for": "S. commune pore caps about 600 nm across (base 450-600 nm), perforations 80-120 nm; a cap on each side of the septum, connected to tubular ER; the first septum open, later ones mostly closed (van Peer 2009)" },
+  "kakizaki2023": { "cite": "Kakizaki R et al. (2023) Sci Rep 13:10132", "url": "https://doi.org/10.1038/s41598-023-37115-y", "opened": "2026-11-30", "used_for": "Coprinopsis cinerea dikaryon: two nuclei per compartment, dividing together at the tip" }
+ }
+}

@@ -726,7 +726,7 @@
   },
   {
    "id": "hypha",
-   "name": "Hypha compartment (fungal thread)",
+   "name": "Fungal thread (hypha) of a mushroom",
    "organism": "fungus",
    "reached_from": [
     "soil and micro scenes, hyphae (cellOpts FUNGAL)",
@@ -737,8 +737,9 @@
     "oak_ecm_tip structure mantle",
     "material fungal_cells"
    ],
-   "spec": false,
-   "shape_hint": "rod (septa, wall chitin)"
+   "spec": true,
+   "shape_hint": "rod (septa, wall chitin)",
+   "species": "Schizophyllum commune"
   },
   {
    "id": "basidium",

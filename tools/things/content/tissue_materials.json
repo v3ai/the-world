@@ -81,7 +81,7 @@
  },
  "fungal_gill": {
   "gill": "fungal_cells",
-  "hypha": "fungal_cells",
+  "hypha": "hypha",
   "basidium": "fungal_cells",
   "spore": "fungal_cells"
  },
@@ -100,14 +100,14 @@
   "guard": "guard_cells"
  },
  "mushroom_ecm": {
-  "hartig": "fungal_cells",
-  "hartig_h": "fungal_cells",
-  "mantle": "fungal_cells",
+  "hartig": "hypha",
+  "hartig_h": "hypha",
+  "mantle": "hypha",
   "soil_grain": "rock_grain"
  },
  "mushroom_flesh": {
-  "cuticle": "fungal_cells",
-  "subcuticle": "fungal_cells"
+  "cuticle": "hypha",
+  "subcuticle": "hypha"
  },
  "mushroom_gill": {
   "subhymenium": "fungal_cells",
@@ -176,6 +176,7 @@
  },
  "soil_crumb": {
   "scale": "model_edge",
+  "hypha": "hypha",
   "humus": "humus",
   "humus2": "humus",
   "humus3": "humus",
@@ -190,7 +191,7 @@
   "ray": "plant_cells"
  },
  "oak_ecm_tip": {
-  "mantle": "fungal_cells",
+  "mantle": "hypha",
   "grain": "rock_grain"
  },
  "loose_connective_fat": {

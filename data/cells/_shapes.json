@@ -175,6 +175,34 @@
     "oil_um": [0.1, 10, 1.5, "um", "size of an oil droplet"]
    }
   },
+  "hypha": {
+   "fits": "a fungal thread (hypha) of a mushroom: its growing tip with the Spitzenkörper and the compartment behind it back to a septum with a dolipore and its perforated caps (parenthesomes), and a little of the next compartment; layered wall, two nuclei, mitochondria, vacuoles, microtubules",
+   "params": {
+    "width_um": [0.5, 50, 4, "um", "width of the thread"],
+    "compartment_um": [5, 2000, 200, "um", "length from the tip to the first septum"],
+    "beyond_um": [0, 100, 15, "um", "how much of the next compartment, beyond the septum, is drawn"],
+    "wall_um": [0.02, 3, 0.2, "um", "thickness of the wall"],
+    "wall_layers": ["list", "list", [0.25, 0.2], "", "the outer two layers' shares of the wall's thickness (the rest is the inner layer)"],
+    "septum_um": [0.02, 2, 0.1, "um", "thickness of the septum"],
+    "pore_nm": [10, 1000, 150, "nm", "width of the channel through the septum"],
+    "dolipore_um": [0.05, 3, 0.5, "um", "width of the barrel-shaped swelling round the pore"],
+    "dolipore_len_um": [0.05, 3, 0.35, "um", "length of the swelling along the thread"],
+    "cap_um": [0, 3, 0.6, "um", "width of each pore cap (parenthesome); 0 none"],
+    "cap_holes": [0, 400, 40, "count", "holes in each cap (in the kept half)"],
+    "cap_hole_nm": [10, 500, 100, "nm", "width of a hole in a cap"],
+    "spk_um": [0, 5, 1, "um", "size of the Spitzenkörper at the tip"],
+    "spk_behind_um": [0, 10, 1, "um", "how far behind the apex its middle lies"],
+    "spk_vesicles": [0, 5000, 500, "count", "vesicles drawn in it"],
+    "vesicle_nm": [10, 300, 70, "nm", "size of a vesicle"],
+    "nucleus_um": ["list", "list", [3.5, 2, 2], "um", "each of the two nuclei: length, height, depth"],
+    "nuclei_behind_um": [0, 1000, 40, "um", "how far behind the tip the nuclei lie"],
+    "mitochondria": [0, 2000, 100, "count", "mitochondria (in the kept half)"],
+    "mito_um": [0.05, 2, 0.4, "um", "thickness of a mitochondrion"],
+    "mito_len_um": [0.1, 10, 2, "um", "length of a mitochondrion"],
+    "vacuoles": [0, 500, 40, "count", "vacuoles (in the kept half)"],
+    "microtubules": [0, 200, 12, "count", "microtubules running along the thread (in the kept half)"]
+   }
+  },
   "ciliate": {
    "fits": "a ciliate such as Paramecium: a slipper-shaped cell with an oral groove leading to a mouth, rows of cilia, trichocysts under the surface, contractile vacuoles, a macronucleus and micronucleus",
    "params": {
