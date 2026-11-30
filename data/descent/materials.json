@@ -3407,6 +3407,19 @@
     }
    ],
    "src": "data/cells/bacterium_rod.json"
+  },
+  "guard_cells": {
+   "title": "Guard cells",
+   "desc": "The pair of cells that open and close a stoma, a pore in a leaf's skin.",
+   "card": "oak_leaf_stoma",
+   "inside": [
+    {
+     "name": "a pair of guard cells",
+     "scene": "cell:guard_cell_dicot",
+     "title": "Guard cells (thale cress)"
+    }
+   ],
+   "src": "data/cells/guard_cell_dicot.json"
   }
  }
 }

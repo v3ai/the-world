@@ -1,0 +1,75 @@
+{
+ "id": "guard_cell_dicot",
+ "name": "Guard cells (thale cress)",
+ "organism": "plant (measured in thale cress, drawn for a broadleaf leaf such as the oak's)",
+ "species": "Arabidopsis thaliana",
+ "card": "oak_leaf_stoma",
+ "blurb": "The pair of kidney-shaped cells that open and close a pore in the leaf's skin: here open, the pore 3.9 µm wide, each cell swollen with water, its thick inner wall and five small chloroplasts.",
+ "note": "Model: a pair of guard cells of thale cress (Arabidopsis thaliana), open, seen from outside the leaf and cut through at half their depth. Measured: the size of the pair, the length and width of the pore, each cell's width, the thickness of the wall on each face (3D confocal imaging), each cell's volume and its vacuole's, and the number and length of the chloroplasts. Illustrative: the colours, the exact curve of the outline, the size of the nucleus, the chloroplasts' places, and the depth of a cell, which is set so that the drawn cell holds its measured volume.",
+ "shape": {
+  "type": "guard_pair",
+  "complex_length_um": 25.4,
+  "complex_width_um": 16.9,
+  "pore_length_um": 13.6,
+  "aperture_um": 3.9,
+  "depth": 0.75,
+  "wall_dorsal_um": 0.4,
+  "wall_ventral_um": 0.8,
+  "wall_lower_um": 2.2,
+  "vacuole_frac": 0.47,
+  "chloroplasts": 5,
+  "chloroplast_um": 4.3
+ },
+ "dimensions": {
+  "complex": { "value": [25.4, 16.9], "unit": "um", "measured": true, "source": "yi2018", "note": "length and width of the open pair; 24.5 x 14.8 µm when shut" },
+  "pore_length": { "value": 13.6, "unit": "um", "measured": true, "source": "yi2018", "note": "13.6 ± 0.5 µm open, 11.9 ± 0.4 µm shut" },
+  "aperture": { "value": 3.9, "range": [2, 6], "unit": "um", "measured": true, "source": "yi2018", "note": "3.9 ± 0.2 µm open, 1.2 ± 0.1 µm shut; the range is the open range collected by jezek2017" },
+  "cell_width": { "value": 6.5, "unit": "um", "measured": true, "source": "yi2018", "note": "6.5 µm open and shut; in the drawing it follows from the pair's width and the aperture: (16.9 - 3.9) / 2 = 6.5 µm" },
+  "cell_length": { "value": 24.0, "unit": "um", "measured": true, "source": "yi2018", "note": "length along the arc, 24.0 ± 0.3 µm open, 20.7 ± 0.4 µm shut" },
+  "cell_volume": { "value": 533, "range": [469, 598], "unit": "um3", "measured": true, "source": "mirasole2023", "note": "533.4 ± 64 µm³ open, 379.5 ± 50.6 µm³ shut: an open guard cell holds 1.4 times the water" },
+  "cell_depth": { "value": 0.75, "unit": "ratio", "measured": false, "calc": "a cell's depth over its width in section, set so that the drawn cell holds the measured 533 µm³ (no measured depth was found)" },
+  "vacuole_volume": { "value": 249.5, "unit": "um3", "measured": true, "source": "mirasole2023", "note": "249.5 ± 24.8 µm³ open (47% of the cell), one compartment; 92.9 ± 11.6 µm³ shut (24%), broken into many small ones" }
+ },
+ "walls": {
+  "lower": { "value": 2.2, "unit": "um", "measured": true, "source": "yi2018", "note": "the inner (lower) periclinal wall, the thickest" },
+  "ventral": { "value": 0.8, "unit": "um", "measured": true, "source": "yi2018", "note": "the wall on the pore side" },
+  "dorsal": { "value": 0.4, "unit": "um", "measured": true, "source": "yi2018", "note": "the back wall, against the neighbouring cells" },
+  "upper": { "value": 0.6, "unit": "um", "measured": true, "source": "yi2018", "note": "the outer wall (1.4 µm at the ledges over the pore); in the half cut away, not drawn" }
+ },
+ "nucleus": { "count": 1, "size_um": { "value": [4.5, 2.6, 2.2], "unit": "um", "measured": false, "note": "illustrative; one nucleus in each guard cell" } },
+ "organelles": {
+  "chloroplasts": { "count": { "value": 4.6, "range": [3, 7], "unit": "per cell", "measured": true, "source": "ishikawa2020", "note": "4.6 ± 1.0 per guard cell in 100 pairs; drawn 5; those in the half cut away are not drawn" },
+                    "length": { "value": 4.3, "unit": "um", "measured": true, "source": "mirasole2023" } }
+ },
+ "cut": "A cut parallel to the leaf's surface, through the middle of the cells' depth, keeping the inner half: the two cells' sections curve round the pore, each ringed by its wall (thicker on the pore side than at the back), with its vacuole, chloroplasts and nucleus; the thick inner wall is the floor. The pore opens onto the dark air space under it.",
+ "colours": {
+  "convention": "Chloroplasts green, their true colour. Everything else is a code: the wall pale green, the vacuole a faint clear blue, the cytoplasm dark, the nucleus violet, the epidermis round the pair grey-green.",
+  "true_colour": ["chloroplast"]
+ },
+ "parts": {
+  "wall": { "name": "Cell wall", "card": null, "material": "plant_wall", "about": "Cellulose fibres wound round each cell in hoops, like the hoops of a barrel. The hoops let a cell grow longer but not fatter, so when water swells it, it lengthens and bows apart from its partner, opening the pore; the pair's shared ends stay stiff. The wall is thickest on the inner face (2.2 µm) and on the pore side (0.8 µm), and thinnest at the back (0.4 µm)." },
+  "membrane": { "name": "Cell membrane", "card": "cell_membrane", "material": "membrane" },
+  "vacuole": { "name": "Vacuole", "card": null, "material": "water", "about": "When the cell takes up potassium and chloride ions, water follows them in by osmosis and the vacuole swells: in an open guard cell it holds about 250 µm³, nearly half the cell, as one sac; in a shut cell under 100 µm³, broken into many small ones." },
+  "chloroplast": { "name": "Chloroplast", "card": "bio_chloroplasts_plastids", "material": "chloroplast", "about": "Guard cells are the only cells of the leaf's skin with chloroplasts, about five each in thale cress, each about 4 µm long; part of the energy for pumping ions comes from them." },
+  "nucleus": { "name": "Nucleus", "card": "nucleus", "material": "cell_nucleus" },
+  "pore": { "name": "Stomatal pore", "card": "oak_leaf_stoma", "material": "air", "about": "The gap through which carbon dioxide enters the leaf and water vapour leaves it. Open, it is 3.9 µm wide in thale cress; shut, 1.2 µm." },
+  "epidermis": { "name": "Epidermis", "card": null, "material": "plant_cells", "about": "The leaf's skin, one layer of flat cells; its outer wall is covered by a waxy cuticle that water cannot pass, so almost all the leaf's gas exchange goes through the stomata." },
+  "cavity": { "name": "Air space under the stoma", "card": null, "material": "air", "about": "The substomatal cavity, an air space inside the leaf through which gas reaches the mesophyll cells." }
+ },
+ "reached": {
+  "materials": ["guard_cells"],
+  "tissue2": [{ "scene": "leaf_section", "structure": "guard" }, { "scene": "flower_leaf", "structure": "guard" }]
+ },
+ "view": { "radius_um": 40, "r1_m": 3e-4, "arrive_m": 4.7e-5 },
+ "about": [
+  "A stoma of thale cress, open: two guard cells, each about 24 µm long and 6.5 µm wide, curve round a pore 13.6 µm long and 3.9 µm wide. Each holds about {drawn.cellVolume} µm³ here (533 µm³ measured), its vacuole about {drawn.vacuoleVolume} µm³.",
+  "How it opens: in light, the guard cells pump potassium and chloride ions in; water follows by osmosis and each cell swells by about 40%. Its wall is wound with hoops of cellulose and is thicker on the pore side, so the swelling cell lengthens and bows outward, and the gap between the pair widens from about 1.2 µm to 3.9 µm. In drought the hormone abscisic acid makes them lose the ions and water, and the pore closes.",
+  "The wall is drawn at its measured thickness on each face: 2.2 µm on the inner face, 0.8 µm on the pore side and 0.4 µm at the back. {drawn.chloroplasts} of the cells' chloroplasts lie in the half that is kept."
+ ],
+ "sources": {
+  "yi2018": { "cite": "Yi H, Rui Y, Kandemir B, Wang JZ, Anderson CT, Puri VM (2018) Mechanical effects of cellulose, xyloglucan, and pectins on stomatal guard cells of Arabidopsis thaliana, Front Plant Sci 9:1566", "url": "https://doi.org/10.3389/fpls.2018.01566", "opened": "2026-11-30", "used_for": "Col-0, 3D confocal imaging, open (light) and shut (dark): complex 25.4 x 16.9 µm (24.5 x 14.8 shut), pore 13.6 µm long (11.9), aperture 3.9 µm (1.2), cell width 6.5 µm, arc length 24.0 µm (20.7); walls (Supplementary Table 1): lower periclinal 2.2 µm, upper 0.6 (1.4 at the ledges), ventral 0.8, dorsal 0.4; cellulose in hoops round the cell" },
+  "mirasole2023": { "cite": "Mirasole FM, Nastasi SP, Cubero-Font P, De Angeli A (2023) Vacuolar control of stomatal opening revealed by 3D imaging of the guard cells, Sci Rep 13:7647", "url": "https://doi.org/10.1038/s41598-023-34273-x", "opened": "2026-11-30", "used_for": "Col-0 guard cell volume 533.4 ± 64 µm³ open, 379.5 ± 50.6 shut; vacuole 249.5 ± 24.8 µm³ open (one compartment), 92.9 ± 11.6 shut (fragmented); chloroplasts 4.3 ± 0.7 µm long" },
+  "jezek2017": { "cite": "Jezek M, Blatt MR (2017) The membrane transport system of the guard cell and its integration for stomatal dynamics, Plant Physiol 174:487, Table I", "url": "https://doi.org/10.1104/pp.16.01949", "opened": "2026-11-30", "used_for": "Arabidopsis aperture 1-3 µm shut, 2-6 µm open; volume 0.3-0.4 pL shut, 0.5-0.65 pL open" },
+  "ishikawa2020": { "cite": "Ishikawa K et al. (2020) Arabidopsis guard cell chloroplasts import cytosolic ATP for starch turnover and stomatal opening, Front Plant Sci 10:1665", "url": "https://doi.org/10.3389/fpls.2019.01665", "opened": "2026-11-30", "used_for": "4.6 ± 1.0 chloroplasts per guard cell (3-7, 100 pairs)" }
+ }
+}

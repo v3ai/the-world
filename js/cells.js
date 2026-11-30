@@ -49,6 +49,7 @@ const CELLS = (() => {
     if (P.type === 'ellipsoid') h = Math.max(P.a_um, P.b_um, P.c_um) / 2 + (P.pseudopods ? P.pseudopod_um * .7 : 0);
     else if (P.type === 'polyhedron') h = Math.hypot(P.width_um * .55, P.height_um / 2 + (P.apical !== 'none' ? P.apical_um : 0)) * 1.08;
     else if (P.type === 'disc_biconcave') h = P.diameter_um / 2;
+    else if (P.type === 'guard_pair') h = P.complex_length_um * .6;
     else if (P.type === 'rod' && !P.septa) h = P.length_um * .75 + (P.flagella_from === 'all_over' ? P.flagellum_um * .25 : 0);   // the rod and the start of its bundle
     if (!h) return v.arrive_m || 4e-5;
     return h * 3.1e-6;
@@ -852,6 +853,62 @@ const CELLS = (() => {
         growTree(r, root, dir, P.process_reach_um * (.6 + r() * .8), 1 + Math.floor(r() * 2), { r0: P.process_um / 2, rMin: Math.min(.25, P.process_um / 4), flat: .08, step: Math.max(1, P.process_reach_um / 18), wiggle: .22, bias: q => new V3(0, Math.sign(q.y), 0), biasK: .04 }).forEach(l => tube(gb, l.pts, l.rs, 6, false, true)); }
       ctx.mesh(gb.geo(), 'cell', 'processes', 1, { film: look() === 'real' ? [.3, .7] : [.4, .8], kind: 'wet' }); ctx.anchor('processes', new V3(L * .25, Wd * 1.4, 0), ctx.pname('processes', 'Cell processes'), 2.2, P.process_um); ctx.counts.processes = P.processes; }
   };
+  /* ---- a pair of guard cells round a stomatal pore, seen from outside the leaf and cut through at half their depth ----
+     x along the pore, y across it, z out of the leaf (the outer half is taken away). Each cell is a tube bent round the pore: in face view it fills the
+     band between the pore (a lens, pore_length_um by aperture_um) and the complex's outline (an ellipse); its section is an ellipse as deep as it is wide
+     (times depth). The two meet beyond the pore's ends in a shared end wall. The wall is thickest where it is measured thickest: inner (lower) face, then
+     the pore side (ventral), then the back (dorsal). */
+  SHAPE.guard_pair = ctx => {
+    const P = ctx.P, r = ctx.r, A = P.complex_length_um / 2, B = P.complex_width_um / 2, pl = P.pore_length_um / 2, ap = P.aperture_um / 2, NT = 72, NF = 28;
+    const yi = x => Math.abs(x) < pl ? ap * Math.sqrt(1 - (x / pl) ** 2) : 0, yo = x => B * Math.sqrt(Math.max(0, 1 - (x / A) ** 2));
+    const wt = f => { const s2 = Math.sin(f) ** 2; return f <= Math.PI / 2 ? P.wall_dorsal_um + (P.wall_lower_um - P.wall_dorsal_um) * s2 : P.wall_ventral_um + (P.wall_lower_um - P.wall_ventral_um) * s2; };
+    /* a point of cell s's section at x(t), angle f (0 the back, pi/2 the inner face, pi the pore side), shrunk inward by `inset` µm (or by a factor `k` about its centre) */
+    const sec = (s, t, f, inset, k) => { const x = A * Math.cos(t) * .9995, a = yi(x), b = yo(x), yc = s * (a + b) / 2, h = Math.max(1e-3, (b - a) / 2), d = h * P.depth;
+      const cy = h * Math.cos(f), cz = -d * Math.sin(f), rho = Math.hypot(cy, cz) || 1e-6, w = inset != null ? Math.min(inset, .45 * Math.min(h, d)) : 0, kk = k != null ? k : 1 - w / rho;
+      return new V3(x, yc + s * cy * kk, cz * kk); };
+    const surf = (s, fn, role, part, pri, mo) => { const g = new GB(), c = g.vc, N = new V3();
+      for (let i = 0; i <= NT; i++) for (let j = 0; j <= NF; j++) g.v(fn(s, Math.PI * i / NT, Math.PI * j / NF), N);
+      for (let i = 0; i < NT; i++) for (let j = 0; j < NF; j++) { const a = c + i * (NF + 1) + j, b = a + 1, d = a + NF + 1, e = d + 1; if (s > 0) g.i.push(a, d, b, b, d, e); else g.i.push(a, b, d, b, e, d); }
+      const geo = g.geo(); geo.computeVertexNormals(); return { geo, mesh: ctx.mesh(geo, role, part, pri, Object.assign({ side: THREE.DoubleSide }, mo || {})) }; };
+    /* the cut face of the wall: the band between the cell's outline and its protoplast's at z = 0 */
+    const cutBand = s => { const g = new GB(), N = new V3(0, 0, 1), c = g.vc, loop = [];
+      for (let i = 0; i <= NT; i++) loop.push([Math.PI * i / NT, 0]); for (let i = NT; i >= 0; i--) loop.push([Math.PI * i / NT, Math.PI]);
+      loop.forEach(([t, f]) => { g.v(sec(s, t, f, 0).setZ(.01), N); g.v(sec(s, t, f, wt(f)).setZ(.01), N); });
+      for (let i = 0; i < loop.length - 1; i++) { const a = c + 2 * i; g.i.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+      ctx.mesh(g.geo(), 'wall', 'wall', 1, { side: THREE.DoubleSide }); };
+    let vol = 0, volP = 0;   // the volumes (µm³) of one cell and of its protoplast, summed slice by slice
+    for (let i = 0; i < 400; i++) { const x = -A + 2 * A * (i + .5) / 400, h = (yo(x) - yi(x)) / 2, d = h * P.depth, dx = 2 * A / 400, w = Math.min(h, d) * .45; vol += Math.PI * h * d * dx; volP += Math.PI * Math.max(0, h - Math.min(w, P.wall_dorsal_um / 2 + P.wall_ventral_um / 2)) * Math.max(0, d - Math.min(w, P.wall_lower_um)) * dx; }
+    const kv = Math.sqrt(Math.min(.9, P.vacuole_frac * vol / volP));
+    ctx.counts.cellVolume = Math.round(vol); ctx.counts.vacuoleVolume = Math.round(P.vacuole_frac * vol);
+    const chl = [], nuc = [];
+    for (const s of [1, -1]) {
+      surf(s, (s, t, f) => sec(s, t, f, 0), 'wall', 'wall', .5, { film: [.35, .8] });
+      const pm = surf(s, (s, t, f) => sec(s, t, f, wt(f)), 'cell', 'membrane', .7, { kind: 'wet' }); cytosolBack(ctx, pm.geo);
+      if (P.vacuole_frac) surf(s, (s, t, f) => { const p = sec(s, t, f, wt(f)), c = sec(s, t, Math.PI / 2, 0, 0); return c.lerp(p, kv); }, 'vacuole', 'vacuole', .4, { film: [.22, .6] });
+      cutBand(s);
+      /* chloroplasts in the thin layer of cytoplasm between membrane and vacuole, spread along the cell; those in the half cut away are not drawn */
+      for (let k = 0; k < P.chloroplasts; k++) { const t = Math.PI * (.22 + .56 * (k + r() * .6) / P.chloroplasts), f = r() * TAU; if (Math.sin(f) < .15) continue;
+        const pIn = sec(s, t, f, wt(f)), c = sec(s, t, Math.PI / 2, 0, 0), p = c.clone().lerp(pIn, (1 + kv) / 2), along = sec(s, t + .02, f, wt(f)).sub(pIn).normalize(), out = pIn.clone().sub(c).normalize();
+        const m = new THREE.Matrix4().makeBasis(along, new V3().crossVectors(out, along).normalize(), out); chl.push(place(p, new THREE.Quaternion().setFromRotationMatrix(m))); }
+      /* the nucleus, at the middle of the cell against the vacuole's pore side */
+      const n0 = sec(s, Math.PI / 2, 2.2, wt(2.2)), nc = sec(s, Math.PI / 2, Math.PI / 2, 0, 0); nuc.push(nc.clone().lerp(n0, .55));
+    }
+    const cg = new THREE.SphereGeometry(1, 16, 10); cg.scale(P.chloroplast_um / 2, P.chloroplast_um * .3, P.chloroplast_um * .17); ctx.inst(cg, 'chloroplast', 'chloroplast', 1.6, chl); ctx.counts.chloroplasts = chl.length;
+    const nu = ctx.S.nucleus || {}, nd = (nu.size_um && nu.size_um.value) || [5, 3, 3];
+    const ng = new THREE.SphereGeometry(1, 24, 16); ng.scale(nd[0] / 2, nd[1] / 2, nd[2] / 2); ctx.inst(ng, 'nucleus', 'nucleus', 1.8, nuc.map(p => place(p)));
+    /* the epidermis round the complex: its cut face, with the pore's dark cavity beneath */
+    { const g = new GB(), N = new V3(0, 0, 1), c = g.vc, n = 96, R = Math.max(A, B) * 8; for (let i = 0; i <= n; i++) { const a = i / n * TAU; g.v(new V3(A * Math.cos(a) * 1.002, B * Math.sin(a) * 1.002, .005), N); g.v(new V3(R * Math.cos(a), R * Math.sin(a), .005), N); }
+      for (let i = 0; i < n; i++) { const a = c + 2 * i; g.i.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } ctx.mesh(g.geo(), 'neighbour', 'epidermis', .2, { color: 0x9fae8c, side: THREE.DoubleSide });
+      const cav = new THREE.CircleGeometry(1, 64); cav.scale(pl * 1.3, B * .8, 1); cav.translate(0, 0, -B * P.depth * 1.3); ctx.mesh(cav, 'cytosol', 'cavity', .05, { color: 0x1e2a1c, side: THREE.DoubleSide }); }
+    ctx.inside = (p, m) => { const x = p.x, a = yi(x), b = yo(x), h = (b - a) / 2, yc = Math.sign(p.y) * (a + b) / 2, d = h * P.depth; return h > 0 && ((p.y - yc) / (h - (m || 0))) ** 2 + (p.z / Math.max(.05, d - (m || 0))) ** 2 < 1; };
+    ctx.box = new THREE.Box3(new V3(-A, -B, -B * P.depth), new V3(A, B, 0)); ctx.focus = { pos: new V3(), r: A }; ctx.ext = new V3(A, B, B * P.depth);
+    ctx.anchor('pore', new V3(0, 0, 0), ctx.pname('pore', 'Pore (stoma)'), 3, P.aperture_um);
+    ctx.anchor('wall', sec(1, Math.PI * .5, 0, 0).setZ(0), ctx.pname('wall', 'Cell wall'), 2.4, P.wall_dorsal_um * 4);
+    ctx.anchor('vacuole', sec(-1, Math.PI * .4, Math.PI / 2, 0, 0).lerp(sec(-1, Math.PI * .4, Math.PI / 2, wt(Math.PI / 2)), kv * .6), ctx.pname('vacuole', 'Vacuole'), 2, 3);
+    if (chl[0]) ctx.anchor('chloroplast', new V3().setFromMatrixPosition(chl[0]), ctx.pname('chloroplast', 'Chloroplast'), 2.2, P.chloroplast_um);
+    ctx.anchor('nucleus', nuc[0], ctx.pname('nucleus', 'Nucleus'), 2.6, nd[0]);
+    ctx.anchor('epidermis', new V3(A * 1.6, B * 1.3, 0), ctx.pname('epidermis', 'Epidermis'), 1.6, 10);
+  };
   SHAPE.stellate = ctx => {
     const P = ctx.P, r = ctx.r, s = P.soma_um / 2;
     const g = starGeo(d => new V3(s, s * .9, s * P.flat), 40, 28), k = cutZ(g, false); ctx.mesh(k.body, 'cell', 'membrane', .6, { kind: 'wet' }); cytosolBack(ctx, k.body);
@@ -1226,7 +1283,7 @@ const CELLS = (() => {
 
   /* ---------- the frame ---------- */
   /* what each cell lives in (MD.MEDIA): solid tissue unless listed. Blood cells float in plasma; the palisade cell lies in a leaf. */
-  Z.MEDIUM = { bacterium_rod: 'water', red_blood_cell: 'plasma', red_blood_cell_dog: 'plasma', platelet: 'plasma', lymphocyte_b: 'plasma', lymphocyte_t: 'plasma', neutrophil: 'plasma', palisade_cell: 'leaf' };
+  Z.MEDIUM = { bacterium_rod: 'water', guard_cell_dicot: 'leaf', red_blood_cell: 'plasma', red_blood_cell_dog: 'plasma', platelet: 'plasma', lymphocyte_b: 'plasma', lymphocyte_t: 'plasma', neutrophil: 'plasma', palisade_cell: 'leaf' };
   Z.build = (F, o) => {
     const S = Z.S[o.spec]; if (!S) return false;
     const L = look();

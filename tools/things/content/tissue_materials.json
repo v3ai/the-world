@@ -72,7 +72,8 @@
   "tube": "plant_cells"
  },
  "flower_leaf": {
-  "cell": "plant_cells"
+  "cell": "plant_cells",
+  "guard": "guard_cells"
  },
  "flower_petal": {
   "airgap": "air",
@@ -95,7 +96,8 @@
  "leaf_section": {
   "cuticle_top": "plant_wax",
   "cuticle_bottom": "plant_wax",
-  "palisade": "palisade_cell"
+  "palisade": "palisade_cell",
+  "guard": "guard_cells"
  },
  "mushroom_ecm": {
   "hartig": "fungal_cells",

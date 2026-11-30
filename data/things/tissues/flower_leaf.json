@@ -152,9 +152,7 @@
      }
     ]
    },
-   "deeper": {
-    "type": "cell"
-   }
+   "material": "guard_cells"
   },
   {
    "id": "hair",

@@ -805,14 +805,14 @@
   },
   {
    "id": "guard_cell_dicot",
-   "name": "Guard cell, kidney-shaped (oak, buttercup)",
+   "name": "Guard cells (thale cress)",
    "organism": "plant",
    "reached_from": [
     "leaf_section structure guard",
     "flower_leaf structure guard",
     "leaf micro scenes, stoma (cellOpts guard cell)"
    ],
-   "spec": false,
+   "spec": true,
    "shape_hint": "spindle (pair = 1, bend, wall_um)"
   },
   {

@@ -317,9 +317,6 @@
    "color": "#8fcf6a",
    "opacity": 0.85,
    "ink": 1,
-   "deeper": {
-    "type": "cell"
-   },
    "arrange": {
     "kind": "list",
     "items": [
@@ -340,7 +337,8 @@
       "rotY": 3.14159
      }
     ]
-   }
+   },
+   "material": "guard_cells"
   },
   {
    "id": "xylem",

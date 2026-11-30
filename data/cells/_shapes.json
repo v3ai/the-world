@@ -130,6 +130,22 @@
     "bend": [0, 1, 0.1, "", "how far the tail curves"]
    }
   },
+  "guard_pair": {
+   "fits": "a pair of guard cells round a stomatal pore, kidney-shaped (most flowering plants), seen from outside the leaf and cut at half their depth",
+   "params": {
+    "complex_length_um": [5, 120, 25, "um", "length of the pair, end to end along the pore"],
+    "complex_width_um": [3, 80, 17, "um", "width of the pair across the pore"],
+    "pore_length_um": [1, 80, 13, "um", "length of the pore"],
+    "aperture_um": [0, 30, 3, "um", "width of the pore at its middle (0 shut)"],
+    "depth": [0.4, 1.6, 1, "", "a cell's depth over its width in section"],
+    "wall_dorsal_um": [0, 5, 0.4, "um", "wall on the back of each cell (away from the pore)"],
+    "wall_ventral_um": [0, 5, 0.8, "um", "wall on the pore side"],
+    "wall_lower_um": [0, 5, 1, "um", "wall on the inner face (toward the leaf's interior)"],
+    "vacuole_frac": [0, 0.9, 0.4, "", "the vacuole's share of the cell's volume"],
+    "chloroplasts": [0, 40, 5, "count", "chloroplasts per guard cell"],
+    "chloroplast_um": [0.5, 10, 4, "um", "length of a chloroplast"]
+   }
+  },
   "rod": {
    "fits": "a rod or curved prokaryote (bacillus, vibrio, with helix_turns a spirillum), and a fungal hypha compartment (septa, a wall)",
    "params": {
