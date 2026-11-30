@@ -693,13 +693,14 @@
   },
   {
    "id": "diatom",
-   "name": "Diatom",
+   "name": "Diatom (Pinnularia viridis)",
    "organism": "protist (diatom)",
    "reached_from": [
     "soil and pond micro scenes, diatoms (cellOpts DIATOM)"
    ],
-   "spec": false,
-   "shape_hint": "lacking: a two-part silica shell with pores (frustule)"
+   "spec": true,
+   "shape_hint": "lacking: a two-part silica shell with pores (frustule)",
+   "species": "Pinnularia viridis"
   },
   {
    "id": "green_alga_cell",

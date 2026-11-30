@@ -3506,6 +3506,23 @@
     }
    ],
    "src": "data/cells/pollen_grain.json"
+  },
+  "diatom": {
+   "title": "Diatom",
+   "desc": "A single-celled alga in a box of glass (silica).",
+   "card": "pond_diatom",
+   "inside": [
+    {
+     "name": "a diatom",
+     "scene": "cell:diatom",
+     "title": "Diatom (Pinnularia viridis)"
+    },
+    {
+     "name": "its glass box",
+     "material": "silica"
+    }
+   ],
+   "src": "data/cells/diatom.json"
   }
  }
 }

@@ -156,6 +156,25 @@
     "oil_um": [0.1, 5, 0.6, "um", "size of an oil droplet"]
    }
   },
+  "frustule": {
+   "fits": "a pennate diatom in its glass box: in valve view a stadium (straight sides, rounded ends); an upper valve with its girdle fitting over the lower like a lid; on each valve a raphe slit with its nodules, the axial area and rows of chambered striae; inside, plate chloroplasts against the girdle sides, the nucleus in a bridge of cytoplasm between two vacuoles, oil droplets",
+   "params": {
+    "length_um": [5, 2000, 100, "um", "length along the apical axis"],
+    "width_um": [2, 300, 20, "um", "width of a valve"],
+    "depth_um": [2, 300, 15, "um", "depth from valve face to valve face (the girdle's width)"],
+    "wall_um": [0.05, 5, 0.4, "um", "thickness of the silica wall"],
+    "overlap_frac": [0, 0.5, 0.25, "", "how far the two girdles overlap, over the depth"],
+    "overlap_gap_um": [0, 2, 0.3, "um", "the gap between the overlapping girdles"],
+    "girdle_bands": [0, 20, 3, "count", "girdle bands on each half"],
+    "striae_per_10um": [1, 60, 10, "count", "rows of chambers (striae) in 10 µm along the valve"],
+    "axial_frac": [0, 0.6, 0.2, "", "width of the plain axial area beside the raphe, over the valve's width"],
+    "central_um": [0, 50, 6, "um", "length of the plain central area"],
+    "plastid_len_frac": [0.1, 1, 0.8, "", "length of a plate chloroplast, over the cell's length"],
+    "nucleus_um": ["list", "list", [9, 7, 6], "um", "the nucleus: length, height, depth"],
+    "oil_n": [0, 200, 0, "count", "oil droplets (in the kept half)"],
+    "oil_um": [0.1, 10, 1.5, "um", "size of an oil droplet"]
+   }
+  },
   "ciliate": {
    "fits": "a ciliate such as Paramecium: a slipper-shaped cell with an oral groove leading to a mouth, rows of cilia, trichocysts under the surface, contractile vacuoles, a macronucleus and micronucleus",
    "params": {

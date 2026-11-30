@@ -1,0 +1,71 @@
+{
+ "id": "diatom",
+ "name": "Diatom (Pinnularia viridis)",
+ "organism": "protist (diatom)",
+ "species": "Pinnularia viridis",
+ "card": "pond_diatom",
+ "blurb": "A single cell in a box of glass: two patterned silica valves that fit together like a lid on a dish, with a slit (the raphe) along each that lets it glide, and golden chloroplasts that make food from light.",
+ "note": "Model: a Pinnularia viridis, a common freshwater diatom, cut lengthways through the middle of its valves. Measured: its length and width (inside the species' range), its outline, the spacing and pattern of its striae, the width of the axial area, its raphe and nodules. Illustrative: the depth of the box (girdle), the thickness of the silica wall and how the girdles overlap, the size of the central area, the shape of the two chloroplasts (two plates against the girdle are usual in the genus, not measured for this species), the nucleus, the vacuoles and the oil droplets. The chambers and pores of the striae are drawn as plain grooves, and the slime coat round a living cell is left out.",
+ "shape": {
+  "type": "frustule",
+  "length_um": 120,
+  "width_um": 22,
+  "depth_um": 18,
+  "wall_um": 0.5,
+  "overlap_frac": 0.22,
+  "overlap_gap_um": 0.35,
+  "striae_per_10um": 6.5,
+  "axial_frac": 0.22,
+  "central_um": 8,
+  "plastid_len_frac": 0.78,
+  "nucleus_um": [10, 8, 7],
+  "oil_n": 10,
+  "oil_um": 2.2
+ },
+ "dimensions": {
+  "length": { "value": 120, "range": [100, 182], "unit": "um", "measured": true, "source": "li2025", "note": "the species' range (Krammer, compiled in li2025); drawn at 120 µm" },
+  "width": { "value": 22, "range": [21, 30], "unit": "um", "measured": true, "source": "li2025", "note": "length 5 to 6.5 times the width" },
+  "depth": { "value": 18, "unit": "um", "measured": false, "note": "illustrative: the girdle's width was not found measured for this species" },
+  "volume": { "value": 44000, "unit": "um3", "measured": false, "calc": "the drawn box: the valve's outline times its depth" },
+  "striae": { "value": 6.5, "range": [6, 7], "unit": "per 10 um", "measured": true, "source": "li2025", "note": "moderately radiate in the middle, slightly convergent at the ends; each a row of chambers (alveoli) opening inside (diatoms_na)" },
+  "axial_area": { "value": 0.22, "range": [0.2, 0.25], "unit": "of the width", "measured": true, "source": "li2025", "note": "a fifth to a quarter of the valve's width; the central area a little wider" }
+ },
+ "nucleus": { "count": 1, "note": "One nucleus, held in the middle of the cell in a bridge of cytoplasm between two large vacuoles (a pattern described for the genus); its size and shape are illustrative.", "size_um": { "value": [10, 8, 7], "unit": "um", "measured": false } },
+ "organelles": {
+  "silica_spheres": { "value": 44.8, "range": [44.1, 45.5], "unit": "nm", "measured": true, "source": "crawford2001", "note": "the valve's silica is built of packed spheres about 45 nm across (40 nm in the girdle bands); far too small to draw here" }
+ },
+ "cut": "A cut lengthways through the middle of the valves, along the raphe. The section shows the two valves above and below, each with its girdle, the upper girdle lapping over the lower; behind the cut, the upper valve's face with its rows of striae; inside, the golden plate chloroplast against the far girdle, the nucleus in its bridge of cytoplasm across the middle, a vacuole each side, and oil droplets.",
+ "colours": {
+  "convention": "Colours are a code, though near the truth: the glass is drawn pale blue-grey and clear (it is colourless), the chloroplast golden brown (it is: its fucoxanthin masks the green), the nucleus violet, oil yellow.",
+  "true_colour": ["chloroplast"]
+ },
+ "parts": {
+  "epitheca": { "name": "Upper valve (epitheca)", "card": null, "material": "silica", "about": "The larger half of the glass box, a valve and its girdle bands, fitting over the lower half like the lid of a dish. The valve's silica is built of packed spheres about 45 nm across, laid down inside the cell in a sac of membrane." },
+  "hypotheca": { "name": "Lower valve (hypotheca)", "card": null, "material": "silica", "about": "The smaller half of the box. When the cell divides, each daughter keeps one half of the old box as its lid and builds a new, slightly smaller lower half inside it, so the cells of a line get smaller, generation by generation, until a round of sex restores their size." },
+  "raphe": { "name": "Raphe", "card": null, "material": "silica", "about": "A slit along the middle of each valve in two branches, from the central nodule out toward the ends, where it hooks. Slime pushed out through it, and pulled back along it, lets the cell glide over surfaces." },
+  "nodule": { "name": "Nodules", "card": null, "material": "silica", "about": "Thickenings of the valve: one in the middle, where the two branches of the raphe meet, and one at each end." },
+  "stria": { "name": "Striae", "card": null, "material": "silica", "about": "Rows of chambers (alveoli) in the valve, about six or seven in 10 µm, running from the plain axial area beside the raphe out to the margin; each chamber opens inside the cell, and its outer wall is a sieve of fine pores. Drawn as plain grooves." },
+  "girdle": { "name": "Girdle bands", "card": null, "material": "silica", "about": "Hoops of silica round the cell between the valves, overlapping where the two halves of the box meet. More bands are added as the cell grows before it divides." },
+  "membrane": { "name": "Cell membrane", "card": null, "material": "membrane", "about": "The living cell, wholly inside its glass box, pressed against it." },
+  "chloroplast": { "name": "Chloroplast", "card": null, "material": "chloroplast", "about": "A plate-shaped chloroplast lying against the girdle side of the cell (two in the cell, one each side: the near one is cut away). Golden brown, because a pigment, fucoxanthin, masks its chlorophyll." },
+  "nucleus": { "name": "Nucleus", "card": "nucleus", "material": "cell_nucleus" },
+  "bridge": { "name": "Cytoplasmic bridge", "card": null, "material": "membrane", "about": "A band of cytoplasm across the middle of the cell that holds the nucleus, between the two large vacuoles." },
+  "vacuole": { "name": "Vacuole", "card": null, "material": "water", "about": "Two large sacs of watery sap, one either side of the middle, filling most of the cell." },
+  "oil": { "name": "Oil droplets", "card": null, "material": "fat", "about": "Diatoms store food as oil, not starch: droplets of it in the cytoplasm. Number and size drawn are illustrative." }
+ },
+ "reached": {
+  "materials": ["diatom"],
+  "tissue2": [{ "scene": "pond_drop", "structure": "diatom" }]
+ },
+ "view": { "radius_um": 200, "r1_m": 1e-3, "arrive_m": 2.2e-4 },
+ "about": [
+  "Pinnularia viridis, one cell about 120 µm long, {drawn.cellVolume} µm³ as drawn, in a box of glass. Diatoms like it make a large share of the food and oxygen made by photosynthesis in lakes and seas.",
+  "Its glass box is two valves: the upper fits over the lower like a lid. Each valve has a slit, the raphe, along its middle, and {drawn.striae} rows of striae are drawn across the two valves here, six or seven to every 10 µm.",
+  "Inside, two golden plate chloroplasts lie against the sides; the nucleus hangs in a bridge of cytoplasm across the middle, between two big vacuoles."
+ ],
+ "sources": {
+  "li2025": { "cite": "Li et al. (2025) Plants 14:3206, Table 5 (Pinnularia viridis, from Krammer)", "url": "https://doi.org/10.3390/plants14203206", "opened": "2026-11-30", "used_for": "valve 100-182 by 21-30 µm, length 5-6.5 times the width; striae 6-7 in 10 µm, moderately radiate in the middle, slightly convergent at the ends; axial area 1/5-1/4 of the width, the central area a little wider; linear outline, broadly rounded ends; raphe lateral, proximal ends bent to one side with small pores, terminal fissures hooked" },
+  "diatoms_na": { "cite": "Spaulding S, Edlund M (2009) Pinnularia, in Diatoms of North America", "url": "https://diatoms.org/genera/pinnularia", "opened": "2026-11-30", "used_for": "striae alveolate (chambered), the chambers opening inside" },
+  "crawford2001": { "cite": "Crawford SA, Higgins MJ, Mulvaney P, Wetherbee R (2001) Nanostructure of the diatom frustule as revealed by atomic force and scanning electron microscopy, J Phycol 37:543", "url": "https://doi.org/10.1046/j.1529-8817.2001.037004543.x", "opened": "2026-11-30", "used_for": "P. viridis: valve silica of packed spheres 44.8 ± 0.7 nm, girdle bands 40.3 ± 0.8 nm; a thick slime coat on living cells" }
+ }
+}

@@ -124,7 +124,8 @@
   "rotifer_corona": "animal_cells",
   "bacteria": "bacteria",
   "detritus": "debris",
-  "volvox_gonidium": "algal_cells"
+  "volvox_gonidium": "algal_cells",
+  "diatom": "diatom"
  },
  "pond_film": {
   "leg": "arthropod_shell"

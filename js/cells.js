@@ -52,6 +52,7 @@ const CELLS = (() => {
     else if (P.type === 'guard_pair') h = P.complex_length_um * .6;
     else if (P.type === 'ciliate') h = P.length_um * .4;
     else if (P.type === 'pollen') h = Math.max(P.equatorial_um, P.polar_um) * .62;
+    else if (P.type === 'frustule') h = P.length_um * .45;
     else if (P.type === 'rod' && !P.septa) h = P.length_um * .75 + (P.flagella_from === 'all_over' ? P.flagellum_um * .25 : 0);   // the rod and the start of its bundle
     if (!h) return v.arrive_m || 4e-5;
     return h * 3.1e-6;
@@ -999,6 +1000,93 @@ const CELLS = (() => {
     ctx.counts.cellVolume = Math.round(4 / 3 * Math.PI * a * a * b);
     ctx.box = new THREE.Box3(new V3(-a, -b, -a), new V3(a, b, 0)); ctx.focus = { pos: new V3(), r: Math.max(a, b) }; ctx.ext = new V3(a, b, a);
   };
+  /* ---- a pennate diatom in its glass box (frustule), cut lengthways through the middle of its valves: x along the apical axis (the cell's length),
+     y the pervalvar axis (valve above, valve below), z across the valve (the half toward the viewer, z > 0, taken away). In valve view the outline is
+     a stadium (straight sides, broadly rounded ends). The upper valve with its girdle bands (the epitheca) fits over the lower (the hypotheca) like a
+     lid. On each valve: the raphe, a slit along the midline in two branches from a central nodule to the ends (it lies on the cut), the plain axial
+     area beside it, and the rows of chambered striae running out to the margin. Inside: the protoplast with two plate chloroplasts against the
+     girdle sides (the far one is kept), the nucleus in a bridge of cytoplasm across the middle, a vacuole either side, oil droplets. */
+  SHAPE.frustule = ctx => {
+    const P = ctx.P, r = ctx.r, L = P.length_um, W = P.width_um, H = P.depth_um, R = W / 2, c = L / 2 - R, rc = Math.min(H, W) * .14, tw = P.wall_um, off = P.overlap_gap_um;
+    const tilt = new THREE.Group(); tilt.rotation.set(.6, 0, 0); ctx.G.add(tilt); const G0 = ctx.G; ctx.G = tilt;   // turned so the cut and the upper valve's face, with its striae, are both seen
+    /* the outline's kept half, from the +x apex round the z < 0 side to the -x apex: a point and its outward normal, by s in [0, 1] */
+    const qa = Math.PI / 2 * R, run = 2 * c, tot = 2 * qa + run;
+    const O = (s, inset) => { const d = s * tot, rr = R - (inset || 0); if (d < qa) { const a = -d / R; return [new V3(c + rr * Math.cos(a), 0, rr * Math.sin(a)), new V3(Math.cos(a), 0, Math.sin(a))]; }
+      if (d < qa + run) return [new V3(c - (d - qa), 0, -rr), new V3(0, 0, -1)];
+      const a = -Math.PI / 2 - (d - qa - run) / R; return [new V3(-c + rr * Math.cos(a), 0, rr * Math.sin(a)), new V3(Math.cos(a), 0, Math.sin(a))]; };
+    const halfW = x => Math.abs(x) <= c ? R : Math.sqrt(Math.max(0, R * R - (Math.abs(x) - c) ** 2));
+    /* a theca: its valve face (y = sign * H/2), the rounded rim, and its girdle running to y = yEnd; `out` pushes it outward (the epitheca's girdle
+       lies outside the hypotheca's) */
+    const NS = 160, theca = (sign, yEnd, out, inset, role, part, pri, mo) => { const prof = [], hy = H / 2 - inset, rcc = Math.max(.05, rc - inset);
+      for (let i = 0; i <= 10; i++) prof.push([i / 10, 0, hy]);
+      for (let i = 1; i <= 6; i++) { const f = Math.PI / 2 * i / 6; prof.push([1, rcc * Math.sin(f), hy - rcc + rcc * Math.cos(f)]); }
+      const y0 = hy - rcc; for (let i = 1; i <= 8; i++) prof.push([1, rcc, y0 + (yEnd - y0) * i / 8]);   // (yEnd: where the girdle stops, measured toward the other valve)
+      const g = new GB(), N0 = new V3(), c0 = g.vc, M = prof.length;
+      for (let i = 0; i <= NS; i++) { const s = i / NS, [o, n] = O(s, rc + inset); for (const [k, dn, y] of prof) { const p = o.clone().multiplyScalar(k).addScaledVector(n, dn + out * Math.min(1, k * 4)); p.y = sign * y + sign * out * .5; g.v(p, N0); } }
+      for (let i = 0; i < NS; i++) for (let j = 0; j < M - 1; j++) { const a = c0 + i * M + j, b = a + 1, d = a + M, e = d + 1; if (sign > 0) g.i.push(a, b, d, b, e, d); else g.i.push(a, d, b, b, d, e); }   // (faces outward)
+      const geo = g.geo(); geo.computeVertexNormals(); return ctx.mesh(geo, role, part, pri, Object.assign({ side: THREE.DoubleSide }, mo || {})); };
+    const ov = H * P.overlap_frac;   // how far the two girdles overlap, about the middle
+    theca(1, -ov, off, 0, 'frustule', 'epitheca', .8, { film: [.3, .72] });
+    theca(-1, -ov, 0, 0, 'frustule', 'hypotheca', .8, { film: [.3, .72] });
+    const mem = theca(1, 0, 0, tw + .25, 'cell', 'membrane', .6, { kind: 'wet' }); cytosolBack(ctx, mem.geometry);
+    const memB = theca(-1, 0, 0, tw + .25, 'cell', 'membrane', .6, { kind: 'wet' }); cytosolBack(ctx, memB.geometry);
+    /* the cut face: the walls in section (a rounded rectangle in x-y), the epitheca's girdle outside the hypotheca's where they overlap */
+    const sect = (inset, y0, y1, outward) => { const pts = [], hx = L / 2 + outward - inset, hy = H / 2 + outward * .5 - inset, k = Math.max(.05, rc - inset);
+      const corner = (cx, cy, a0) => { for (let i = 0; i <= 6; i++) { const a = a0 + Math.PI / 2 * i / 6; pts.push(new V3(cx + k * Math.cos(a), cy + k * Math.sin(a), 0)); } };
+      corner(hx - k, hy - k, 0); corner(-hx + k, hy - k, Math.PI / 2); corner(-hx + k, -hy + k, Math.PI); corner(hx - k, -hy + k, 1.5 * Math.PI); pts.push(pts[0].clone());
+      return pts.filter(p => p.y <= y1 + 1e-6 && p.y >= y0 - 1e-6); };
+    const ring = (y0, y1, outward, part) => { const A = sect(0, y0, y1, outward), B = sect(tw, y0, y1, outward), g = new GB(), N = new V3(0, 0, 1), c0 = g.vc, n = Math.min(A.length, B.length);
+      for (let i = 0; i < n; i++) { g.v(A[i].clone().setZ(.01), N); g.v(B[i].clone().setZ(.01), N); }
+      for (let i = 0; i < n - 1; i++) { const a = c0 + 2 * i; if (A[i].distanceTo(A[i + 1]) > rc * 3 + 1) continue; g.i.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+      ctx.mesh(g.geo(), 'frustule', part, 1, { side: THREE.DoubleSide }); };
+    ring(-ov, H, off, 'epitheca'); ring(-H, ov, 0, 'hypotheca');
+    /* the girdle bands' edges: hoops round the cell, each theca's few bands overlapping like roof tiles (their number illustrative) */
+    { const gb = new GB(), nb = P.girdle_bands || 3;
+      for (const [sg, o0] of [[1, off], [-1, 0]]) { const yA = sg * (H / 2 - rc), yB = -sg * ov; for (let k = 1; k <= nb; k++) { const y = yA + (yB - yA) * k / nb + sg * o0 * .5, pts = [];
+          for (let i = 0; i <= 120; i++) { const [o, n] = O(i / 120, 0); pts.push(o.addScaledVector(n, o0 + .03).setY(y)); } tube(gb, pts, pts.map(() => .1), 4, false, false); } }
+      ctx.mesh(gb.geo(), 'frustule', 'girdle', 1.1, { color: 0x9fbcc2 }); }
+    /* the striae: rows of chambers across each valve, striae_per_10um, radiate about the middle and slightly convergent at the ends; none in the
+       axial area beside the raphe, nor in the wider central area */
+    const sp = 10 / P.striae_per_10um, ax = W * P.axial_frac / 2, sm = [], sgeo = new THREE.BoxGeometry(1, .12, 1);
+    for (let x = -(L / 2 - R * .45); x <= L / 2 - R * .45; x += sp) { const u = x / (L / 2), tilt = .32 * Math.sign(x) * (1 - 1.5 * Math.abs(u)), a0 = Math.abs(x) < P.central_um / 2 ? ax * 1.5 : ax;
+      const w = halfW(x) - rc - .5; if (w - a0 < .8) continue; const len = (w - a0) / Math.cos(tilt), q = new THREE.Quaternion().setFromAxisAngle(new V3(0, 1, 0), -tilt);
+      const cx = x + Math.sin(tilt) * len / 2, cz = -a0 - Math.cos(tilt) * len / 2;   // (from the axial area's edge, out along the tilted row)
+      for (const sg of [1, -1]) sm.push(place(new V3(cx, sg * (H / 2 + (sg > 0 ? off * .5 : 0) + .02), cz), q, new V3(sp * .42, 1, len))); }
+    ctx.inst(sgeo, 'frustule', 'stria', 1.3, sm, { color: 0x5f7f86 }); ctx.counts.striae = Math.round(sm.length);
+    /* the raphe: in each valve two branches from the central nodule toward the ends, slightly wavy, the inner ends bent to one side with a small pore,
+       the outer ends hooked; drawn just inside the kept half */
+    { const rg = new GB(), nod = [], gap = P.central_um * .28, end = L / 2 - R * .35;
+      for (const sg of [1, -1]) { const y = sg * (H / 2 + (sg > 0 ? off * .5 : 0) + .05);
+        for (const dir of [1, -1]) { const pts = []; for (let i = 0; i <= 40; i++) { const t = i / 40, x = dir * (gap + (end - gap) * t); let z = -.25 - .12 * Math.sin(t * 18);
+            if (t < .06) z -= .5 * (1 - t / .06); if (t > .93) z -= 1.6 * ((t - .93) / .07) ** 2; pts.push(new V3(x, y, z)); }
+          tube(rg, pts, pts.map(() => .14), 5, true, true); nod.push(place(pts[0].clone(), null, new V3(.35, .35, .35))); }
+        nod.push(place(new V3(0, y - sg * .1, -.3), null, new V3(P.central_um * .2, .5, 1.2)));
+        for (const dir of [1, -1]) nod.push(place(new V3(dir * (L / 2 - R * .22), y - sg * .1, -.3), null, new V3(1.1, .5, 1))); }
+      ctx.mesh(rg.geo(), 'frustule', 'raphe', 1.6, { color: 0x3d5a60 }); ctx.inst(new THREE.SphereGeometry(1, 12, 8), 'frustule', 'nodule', 1.4, nod, { color: 0xb9d4d8 }); }
+    /* inside: the far plate chloroplast against its girdle side, the nucleus in its bridge across the middle, vacuoles either side, oil droplets */
+    const hi = H / 2 - tw - .6, zi = -(R - tw - .6);
+    { const pg = new THREE.SphereGeometry(1, 40, 20); pg.scale(L * P.plastid_len_frac / 2, hi * .82, .55); const pa = pg.attributes.position;
+      for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), y = pa.getY(i); pa.setY(i, y * (1 + .06 * Math.sin(x * .35))); pa.setZ(i, pa.getZ(i) - .08 * Math.cos(y * .5)); }
+      pg.computeVertexNormals(); pg.translate(0, 0, zi + 1.1); ctx.mesh(pg, 'plastid', 'chloroplast', 1.6, {}); ctx.anchor('chloroplast', new V3(L * .2, hi * .3, zi + 1.6), ctx.pname('chloroplast', 'Chloroplast'), 2.4, L * .5); }
+    const nd = P.nucleus_um, ng = new THREE.SphereGeometry(1, 40, 24); ng.scale(nd[0] / 2, nd[1] / 2, nd[2] / 2); ng.translate(0, 0, -nd[2] * .25);
+    { const k = cutZ(ng, true); ctx.mesh(k.body, 'nucleus', 'nucleus', 1.8, { side: THREE.DoubleSide }); if (k.cap) ctx.mesh(k.cap, 'chromatin', 'nucleus', 1.8, { side: THREE.DoubleSide, rough: .8, kind: 'matte' }); }
+    ctx.anchor('nucleus', new V3(0, 0, -.1), ctx.pname('nucleus', 'Nucleus'), 2.6, nd[0]);
+    { const bw = nd[0] * 1.5, bg = new THREE.BoxGeometry(bw, hi * 1.9, Math.abs(zi) * .95, 1, 1, 1); bg.translate(0, 0, zi * .5); const k = cutZ(bg, false); ctx.mesh(k.body, 'cytosol', 'bridge', .5, { film: [.25, .5], side: THREE.DoubleSide });
+      for (const dir of [1, -1]) { const vg = new THREE.SphereGeometry(1, 40, 20), lx = (L / 2 - R * .5 - bw / 2) / 2; vg.scale(lx * .92, hi * .8, Math.abs(zi) * .8); vg.translate(dir * (bw / 2 + lx), 0, zi * .1);
+        const kv = cutZ(vg, false); ctx.mesh(kv.body, 'vacuole', 'vacuole', .4, { film: [.12, .4], side: THREE.DoubleSide }); }
+      ctx.anchor('vacuole', new V3(L * .28, -hi * .4, -1), ctx.pname('vacuole', 'Vacuole'), 1.8, L * .3); ctx.anchor('bridge', new V3(0, hi * .65, -1), ctx.pname('bridge', 'Cytoplasmic bridge'), 1.6, bw); }
+    { const om = [], ro = P.oil_um / 2; for (let k = 0, t = 0; k < P.oil_n && t < 400; t++) { const p = new V3((r() - .5) * (L - W), (r() - .5) * hi * 1.4, zi * (.3 + .5 * r())); if (Math.abs(p.x) < nd[0]) continue; om.push(place(p, null, new V3(1, 1, 1).multiplyScalar(.7 + .6 * r()))); k++; }
+      if (om.length) { ctx.inst(new THREE.SphereGeometry(ro, 14, 10), 'lipid', 'oil', 1.5, om); ctx.anchor('oil', new V3().setFromMatrixPosition(om[0]), ctx.pname('oil', 'Oil droplets'), 1.6, P.oil_um); } }
+    ctx.anchor('epitheca', new V3(-L * .3, H / 2 + off, 0), ctx.pname('epitheca', 'Upper valve (epitheca)'), 2.6, L * .3);
+    ctx.anchor('hypotheca', new V3(L * .3, -H / 2, 0), ctx.pname('hypotheca', 'Lower valve (hypotheca)'), 2.2, L * .3);
+    ctx.anchor('raphe', new V3(L * .25, H / 2 + off + .1, -.3), ctx.pname('raphe', 'Raphe'), 2.4, 8);
+    if (sm.length) ctx.anchor('stria', new V3(-L * .15, H / 2 + off, -R * .6), ctx.pname('stria', 'Striae'), 2, 6);
+    ctx.anchor('girdle', new V3(L * .42, 0, -R * .7), ctx.pname('girdle', 'Girdle bands'), 1.8, H);
+    ctx.counts.cellVolume = Math.round((Math.PI * R * R + 2 * c * W) * H);
+    ctx.inside = (p, m) => Math.abs(p.y) < hi - (m || 0) && Math.abs(p.z) < halfW(p.x) - tw - .6 - (m || 0);
+    ctx.box = new THREE.Box3(new V3(-L / 2, -H / 2, -R), new V3(L / 2, H / 2, 0)); ctx.focus = { pos: new V3(), r: L / 2 }; ctx.ext = new V3(L / 2, H / 2, R);
+    ctx.G = G0; ctx.tiltG = tilt;
+  };
   /* ---- a ciliate (Paramecium): a slipper-shaped cell, cut lengthways through the oral groove, x from the front end (-x) to the back; the ventral side
      (with the groove and mouth) is -y, the dorsal side (with the contractile vacuoles) +y; the half toward the viewer (z > 0) is taken away.
      Covered in rows of cilia beating in waves, with trichocysts packed under the surface. */
@@ -1436,7 +1524,7 @@ const CELLS = (() => {
 
   /* ---------- the frame ---------- */
   /* what each cell lives in (MD.MEDIA): solid tissue unless listed. Blood cells float in plasma; the palisade cell lies in a leaf. */
-  Z.MEDIUM = { pollen_grain: 'air', paramecium: 'water', bacterium_rod: 'water', guard_cell_dicot: 'leaf', red_blood_cell: 'plasma', red_blood_cell_dog: 'plasma', platelet: 'plasma', lymphocyte_b: 'plasma', lymphocyte_t: 'plasma', neutrophil: 'plasma', palisade_cell: 'leaf' };
+  Z.MEDIUM = { diatom: 'water', pollen_grain: 'air', paramecium: 'water', bacterium_rod: 'water', guard_cell_dicot: 'leaf', red_blood_cell: 'plasma', red_blood_cell_dog: 'plasma', platelet: 'plasma', lymphocyte_b: 'plasma', lymphocyte_t: 'plasma', neutrophil: 'plasma', palisade_cell: 'leaf' };
   Z.build = (F, o) => {
     const S = Z.S[o.spec]; if (!S) return false;
     const L = look();
