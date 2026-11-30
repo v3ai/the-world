@@ -115,5 +115,32 @@
   "berg2021": { "cite": "Berg J, Sorensen SA, Ting JT et al. (2021) Human neocortical expansion involves glutamatergic neuron diversification, Nature 598:151-158", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8494638/", "opened": "2026-11-23", "used_for": "human L2/3 cell bodies double in section from L2 to deep L3, the largest over 850 µm²" },
   "micheva2016": { "cite": "Micheva KD, Wolman D, Mensh BD et al. (2016) A large fraction of neocortical myelin ensheathes axons of local inhibitory neurons, eLife 5:e15784", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4972537/", "opened": "2026-11-23", "used_for": "mouse cortex: myelinated non-GABAergic axons 0.45 µm across" },
   "eichler2025": { "cite": "Eichler A, Kruse P, Schob C, Lenz M (2025) Synaptic transmission in supragranular layers of the human cortex: comparative review of structure, function, and plasticity, Front Synaptic Neurosci 17:1724377", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12728076/", "opened": "2026-11-23", "used_for": "pyramidal neurons of human layers 2/3 release glutamate from vesicles at their boutons" }
- }
+ },
+  "fire": {
+    "slow": 1000,
+    "trace_ms": 8,
+    "trace_dendrite_um": 200,
+    "stim": {
+      "at": 1,
+      "dur": 1,
+      "uA_cm2": 35
+    },
+    "initiation_um": 35,
+    "ais_m_s": 0.7,
+    "myelinated_m_s": 2,
+    "unmyelinated_m_s": 0.3,
+    "backprop_m_s": 0.3,
+    "backprop_apical_lambda_um": 300,
+    "backprop_basal_lambda_um": 150,
+    "notes": {
+      "model": "The voltage: the regular-spiking pyramidal cell of Pospischil and others (Biol. Cybern. 99, 427, 2008), with the parameters of the authors' NEURON code (ModelDB 123623): g_Na 50, g_Kd 5, g_M 0.07, g_leak 0.1 mS/cm², E_Na +50, E_K −100, E_leak −70 mV, V_T −55 mV, τ_max 1000 ms, 36 °C. One compartment; the same waveform is used everywhere in the cell, delayed and scaled.",
+      "stim": "A 1 ms pulse of 35 µA/cm², a little above the model's threshold (between 20 and 30 µA/cm²), as in an experiment; in the brain the push comes from synapses.",
+      "initiation_um": "Measured: the spike starts in the axon initial segment, about 35 µm from the cell body (Palmer and Stuart, J. Neurosci. 26, 1854, 2006, rat layer 5).",
+      "ais_m_s": "Illustrative: sets the cell body's spike a few tens of microseconds after the initial segment's, as measured.",
+      "myelinated_m_s": "Illustrative: thin myelinated cortical axons conduct at about one to a few metres per second.",
+      "unmyelinated_m_s": "Illustrative: thin unmyelinated cortical axons conduct at a few tenths of a metre per second.",
+      "backprop_m_s": "Illustrative: spikes running back into dendrites travel at a few tenths of a metre per second (Stuart and Sakmann, Nature 367, 69, 1994, rat layer 5).",
+      "backprop_lambda_um": "Illustrative: the backward spike fades with distance, faster in human than in rat dendrites (Beaulieu-Laroche and others, Cell 175, 643, 2018); drawn as an exponential fall with these length constants."
+    }
+  }
 }

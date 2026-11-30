@@ -69,7 +69,7 @@ def _solve(Z, occ, N=2400, rmax=80.0, alpha=2/3, latter=False, iters=500, mix=0.
         # parabolic refinement in x
         a, b, c = np.log(P2[i - 1] + 1e-300), np.log(P2[i] + 1e-300), np.log(P2[i + 1] + 1e-300)
         dx = 0.5 * (a - c) / (a - 2 * b + c) if (a - 2 * b + c) != 0 else 0
-        out[(n, l)] = dict(r_mean=v['r_mean'], r_max=float(np.exp(x[i] + dx * h)), e=v['e'])
+        out[(n, l)] = dict(r_mean=v['r_mean'], r_max=float(np.exp(x[i] + dx * h)), e=v['e'], P2=P2, r=r)   # P2: the radial density P^2 per unit r on the grid r
     return out, dict(iterations=it + 1, residual=err, grid_points=N, r_min=float(r[0]), r_max=float(r[-1]),
                      n_electrons=nel)
 

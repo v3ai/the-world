@@ -8,6 +8,9 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 J = lambda p: json.load(open(os.path.join(ROOT, p), encoding='utf-8'))
 EL = J('data/elements.json'); ISO = J('data/atomic/isotopes.json'); ZEFF = J('data/atomic/zeff.json')['elements']; SCF = J('data/atomic/scf.json'); SRC = J('data/atomic/sources.json')['fields']
 BOOKS = {b['c']: b for b in J('data/library/books.json')}
+ORB = {e['symbol']: J(f"data/atomic/orbitals/{e['symbol']}.json") for e in EL}   # the orbitals drawn (tools/atom/koga_orbitals.py)
+ORBX = J('data/atomic/orbitals/index.json')
+REL = J('data/atomic/relativity.json')['ratio'] if os.path.exists(os.path.join(ROOT, 'data/atomic/relativity.json')) else {}
 
 def ref(code, sec):
     b = BOOKS[code]; ch = b['ch'][int(sec.split('.')[0]) - 1]
@@ -21,9 +24,10 @@ KE2 = 1.43996454              # MeV fm = e^2 / (4 pi eps0)
 
 V_ = SCF['validation']; pc = lambda x, d=1: f"{100 * x:.{d}f}%"
 EC = {e['symbol']: e for e in EL}
-def rpm(sym, sub): return SCF['elements'][sym][sub]['r_mean'] * A0
+def rmean(sym, sub): return ORB[sym]['subshells'][sub]['r_mean'] if sub in ORB[sym]['subshells'] else SCF['elements'][sym][sub]['r_mean']
+def rpm(sym, sub): return rmean(sym, sub) * A0
 def zeq(sym, sub):                      # hydrogen-like charge that gives the computed mean radius
-    n, l = int(sub[0]), 'spdf'.index(sub[1]); return (3 * n * n - l * (l + 1)) / (2 * SCF['elements'][sym][sub]['r_mean'])
+    n, l = int(sub[0]), 'spdf'.index(sub[1]); return (3 * n * n - l * (l + 1)) / (2 * rmean(sym, sub))
 
 def node(id, title, kind, summary, basics, deeper, expert, facts, cert, refs, oq=None, dyk=None, scale=None, parents=None, ext=None):
     n = {"id": id, "title": title, "kind": kind, "template": "concept", "scale_m": scale, "parents": parents or [], "parts": [], "made_of": [],
@@ -164,18 +168,20 @@ add(node('at_zeff', 'Effective nuclear charge', 'concept',
   {"type": "bars", "ylabel": "Z_eff of the outermost subshell", "caption": "Clementi and Raimondi’s effective nuclear charge for the outermost subshell across period 2 (single Slater-type orbitals; these values are not used to draw the clouds). The actual nuclear charge grows from 3 to 10; the electrons feel a smaller, slower-growing pull.",
    "bars": [{"label": e['symbol'], "value": round(val(e['symbol']), 2)} for e in p2]})
 
+_c = ORBX['checks']; _W = ORBX['worst']; _mn = sorted((v['mann_r_mean_max_err'], k) for k, v in _c.items() if v.get('mann_r_mean_max_err') is not None and v['mann_r_mean_max_err'] < .05)
+_au = REL.get('Au', {}); _rel_txt = (f" Computed for this site with scalar-relativistic Hartree–Fock, gold’s 6s cloud shrinks by {100 * (1 - _au['6s']):.0f}% and its 5d cloud grows by {100 * (_au['5d'] - 1):.0f}% when relativity is included." if '6s' in _au and '5d' in _au else '')
 add(node('at_cloud_sizes', 'Electron cloud sizes', 'concept',
-  'The size of each shell in a many-electron atom is computed by letting every electron move in the average field of the nucleus and all the others; the atom view draws the shells at those sizes.',
-  P('In an atom with many electrons, each electron is pushed by the others as well as pulled by the nucleus, so its cloud is not the simple hydrogen shape. A computer can still find a good answer by repeating one step. Guess where all the electrons are. Work out the average electric field that they and the nucleus make. Find the best cloud for each electron in that field. Then repeat with the new clouds until nothing changes. This is called a self-consistent-field calculation.',
-    'The result is a mean distance from the nucleus for every occupied subshell (1s, 2s, 2p and so on). The whole-atom view draws each subshell at its computed size, with a hydrogen-like pattern of dots stretched to that size. The shape inside each shell is therefore a stand-in; the sizes are the calculated part.',
-    f"For iron the calculation gives a mean radius of about {rpm('Fe', '3d'):.0f} pm for 3d and {rpm('Fe', '4s'):.0f} pm for 4s, so the 4s cloud lies far outside the 3d cloud, while its 1s cloud is only about {rpm('Fe', '1s'):.1f} pm."),
-  P(f"The calculation is non-relativistic, treats the exchange between electrons with a local approximation (every electron feels the Hartree field of the total density plus a local exchange term −(3ρ/π)<sup>1/3</sup>), leaves out electron correlation, and averages each subshell over directions. One-electron hydrogen is solved exactly. It was checked against numerical Hartree–Fock mean radii from J. B. Mann’s 1968 Los Alamos tables for {V_['reference']['n_atoms']} atoms ({V_['all_subshells']['n']} subshells): a typical subshell is within {pc(V_['all_subshells']['median_abs'])}, the average difference is {pc(V_['all_subshells']['mean_abs'])}, nine in ten are within {pc(V_['all_subshells']['p90_abs'], 0)}, and the worst are about {pc(V_['all_subshells']['max_abs'], 0)} (the {V_['worst'][0]['sub']} shell of {EC[V_['worst'][0]['el']]['name'].lower()} and the {V_['worst'][1]['sub']} shell of {EC[V_['worst'][1]['el']]['name'].lower()}, where the local exchange approximation is poor). For the outermost subshell the typical difference is {pc(V_['outermost_subshell']['median_abs'])} and the worst {pc(V_['outermost_subshell']['max_abs'])}.",
-    'What it leaves out matters most for heavy atoms. Relativity contracts s and p shells and expands d and f shells. The contraction of the outermost 6s shell is strongest at gold in its row of the table, and it is part of why gold is yellow rather than silvery (P. Pyykkö and J.-P. Desclaux, Acc. Chem. Res. 12, 276, 1979). The clouds drawn for the heaviest atoms are therefore probably too large for s and p shells and too small for d and f shells.'),
-  P('Each subshell satisfies [−½ d²/dr² + l(l+1)/(2r²) + V(r)] P<sub>nl</sub> = ε<sub>nl</sub> P<sub>nl</sub> with V = −Z/r + V<sub>Hartree</sub>[ρ] + V<sub>x</sub>[ρ] and V<sub>x</sub> = −(3ρ/π)<sup>1/3</sup> (hartree, bohr), where ρ is the spherical sum of all occupied subshells at their ground-state occupations (the NIST configuration, fractional occupation, no spin polarisation). The equations are solved on a logarithmic grid until the density stops changing (1 part in 10⁹). A hydrogen-like function of charge Z′ has ⟨r⟩ = [3n² − l(l+1)]/(2Z′), so the app uses Z′ = [3n² − l(l+1)]/(2⟨r⟩) with the computed ⟨r⟩ for each subshell, keeping the n − l − 1 radial nodes. The results also list the radius of maximum density and the check against Hartree–Fock.'),
-  [['Method', 'non-relativistic self-consistent field, local exchange, no correlation'], ['Typical error of a subshell’s mean radius (median)', pc(V_['all_subshells']['median_abs'])], ['Average error', pc(V_['all_subshells']['mean_abs'])],
-   ['Worst case in the check', pc(V_['all_subshells']['max_abs'], 0)], ['Iron 4s mean radius', f"{rpm('Fe', '4s'):.0f} pm"], ['Iron 3d mean radius', f"{rpm('Fe', '3d'):.0f} pm"], ['Reference', 'J. B. Mann, Los Alamos report LA-3691 (1968), Hartree–Fock']], 'C2', [CHE_6_5, UP3_8_4],
-  oq=['How much relativity and electron correlation change the sizes of the d and f shells of heavy atoms is a research-level calculation that this app does not include.']),
-  {"type": "bars", "ylabel": "mean radius, pm (logarithmic)", "logy": True, "caption": "Computed mean radius of each occupied subshell of iron (non-relativistic self-consistent field). The 4s cloud lies far outside the 3d cloud even though 3d is the subshell being filled across the row.",
+  'The shells of a many-electron atom come from solving for all its electrons together, each moving in the average field of the nucleus and the others; the atom view draws those solutions.',
+  P('In an atom with many electrons, each electron is pushed by the others as well as pulled by the nucleus, so its cloud is not the simple hydrogen shape. A computer can still find a very good answer by repeating one step. Guess the clouds of all the electrons. Work out the average electric field that they and the nucleus make. Find the best cloud for each electron in that field. Then repeat with the new clouds until nothing changes. Done carefully, with each electron’s exchange with the others treated exactly, this is the Hartree–Fock method.',
+    'It gives every occupied subshell (1s, 2s, 2p and so on) its own radial wave: how far out its electrons are, and where its nodes, the spheres where it is zero, fall. The whole-atom view draws exactly these, for every element from hydrogen to lawrencium, and colours each shell by n. Where the electrons of one shell give way to the next is marked with a thin line, and a click on a shell picks it out.',
+    f"For iron the solution puts the 3d cloud at a mean radius of about {rpm('Fe', '3d'):.0f} pm and the 4s cloud at {rpm('Fe', '4s'):.0f} pm, so the 4s cloud lies far outside the 3d cloud, while the 1s cloud’s mean radius is only about {rpm('Fe', '1s'):.1f} pm."),
+  P(f"The orbitals are the analytical Roothaan–Hartree–Fock solutions of T. Koga, A. J. Thakkar and co-workers (Int. J. Quantum Chem. 71, 491, 1999, helium to xenon; Theor. Chem. Acc. 104, 411, 2000, caesium to lawrencium) for each atom’s ground state, close to the exact Hartree–Fock limit. Checked here: every orbital is normalised to within {_W['norm']:.1g}, and for every atom the kinetic energy equals minus the total energy (the virial theorem, which an exact solution obeys) to within {_W['energy']:.1g}. Against J. B. Mann’s independent numerical Hartree–Fock tables (Los Alamos, 1968), the mean radii agree to a few parts per million where the two computed the same state, and within {100 * _mn[-1][0]:.0f}% for open-shell atoms where they did not.",
+    'The shell boundaries are the minima of the electron localisation function (A. D. Becke and K. E. Edgecombe, 1990), which measures how strongly an electron keeps others of the same spin away. In atoms it has one peak per shell, and its minima fall where one shell’s electrons give way to the next’s (M. Kohout and A. Savin, 1996). The density itself does not dip there.',
+    'What Hartree–Fock leaves out is correlation, the way electrons dodge one another moment by moment rather than only on average; it changes sizes by about a percent. The picture also leaves out relativity. In heavy atoms the inner electrons move at a large fraction of the speed of light: s and p shells shrink and d and f shells swell. The pull on the outermost 6s shell is strongest at gold in its row, and is part of why gold is yellow rather than silvery (P. Pyykkö and J.-P. Desclaux, Acc. Chem. Res. 12, 276, 1979).' + _rel_txt + ' For elements 104 to 118 no Hartree–Fock solution has been published, and for berkelium and lawrencium Hartree–Fock without relativity puts the last electron in a different subshell from the accepted one; their clouds come from this site’s simpler model (local exchange) in the accepted configuration, a large approximation for atoms so heavy.'),
+  P('Each orbital is a sum of Slater-type functions, R(r) = Σ c<sub>i</sub> N<sub>i</sub> r<sup>n<sub>i</sub>−1</sup> e<sup>−ζ<sub>i</sub>r</sup>, with the coefficients and exponents of the published tables, and the atom’s density is ρ(r) = Σ f<sub>nl</sub> R<sub>nl</sub>²/4π summed over subshells with occupation f. The electron localisation function is ELF = 1/(1 + (D/D<sub>h</sub>)²) with D = τ − |∇ρ|²/8ρ, D<sub>h</sub> = (3/10)(3π²)<sup>2/3</sup>ρ<sup>5/3</sup> and τ = ½ Σ f |∇φ|². For an open shell the tables give one radial function per subshell for the ground term, and the cloud drawn is spherically averaged. Relativistic changes are computed by solving the same configuration with and without the exact-two-component scalar Hamiltonian (PySCF, uncontracted Dyall quadruple-zeta basis) and comparing mean radii.'),
+  [['Method', 'Hartree–Fock (Koga, Thakkar and others), non-relativistic'], ['Elements', 'hydrogen to lawrencium (berkelium and lawrencium, and 104–118, from a simpler model)'], ['Virial check, worst atom', f"{_W['energy']:.1g}"], ['Iron 4s mean radius', f"{rpm('Fe', '4s'):.0f} pm"], ['Iron 3d mean radius', f"{rpm('Fe', '3d'):.0f} pm"]] + ([['Gold 6s, change from relativity', f"−{100 * (1 - _au['6s']):.0f}%"]] if '6s' in _au else []), 'C2', [CHE_6_5, UP3_8_4],
+  oq=['How much correlation and relativity together change the d and f shells of the heaviest atoms is a research-level calculation; the ground states of the superheavy elements are themselves predictions.']),
+  {"type": "bars", "ylabel": "mean radius, pm (logarithmic)", "logy": True, "caption": "Mean radius of each occupied subshell of iron, from its Hartree–Fock orbitals. The 4s cloud lies far outside the 3d cloud even though 3d is the subshell being filled across the row.",
    "bars": [{"label": k, "value": round(rpm('Fe', k), 2)} for k in EC['Fe']['subshells']]})
 
 sn = ISO['Sn']['natural']
@@ -296,7 +302,7 @@ def note_clean(t):
     # the source line already says the configuration is not in NIST
     return _re.sub(r'^Not in NIST: a prediction from calculations \(as given in the CRC Handbook\)\. ', 'Values as given in the CRC Handbook. ', t)
 def outermost(sym):
-    d = SCF['elements'][sym]; k = max(d, key=lambda q: d[q]['r_mean']); return k, d[k]['r_mean'] * A0
+    d = ORB[sym]['subshells']; k = max(d, key=lambda q: d[q]['r_mean']); return k, d[k]['r_mean'] * A0
 for e in EL:
     s = e['symbol']; nm = e['name']; low = nm.lower(); iso = ISO[s]; z = ZEFF[s]; Z = e['Z']
     row = e['period']; grp = e['group']
@@ -315,7 +321,7 @@ for e in EL:
     if e['ionization_eV']: facts.append(['First ionisation energy', f"{e['ionization_eV']:.4g} eV"])
     if e['electronegativity']: facts.append(['Electronegativity (Pauling)', str(e['electronegativity'])])
     ok, orm = outermost(s)
-    facts.append(['Outermost subshell: computed mean radius', f"{ok}, {orm:.0f} pm (self-consistent field, no relativity)"])
+    facts.append(['Outermost subshell: computed mean radius', f"{ok}, {orm:.0f} pm ({'Hartree–Fock' if ORB[s]['source'] == 'hf' else 'simpler model'}, no relativity)"])
     if e['radius_atomic_pm']: facts.append(['Atomic radius (empirical)', f"{e['radius_atomic_pm']:g} pm"])
     if e['radius_covalent_pm']:
         extra = e.get('radius_covalent_note') or ('' if e['radius_covalent_source'].startswith('Cordero') else 'calculated (Pyykkö), not measured')
@@ -328,14 +334,14 @@ for e in EL:
     if iso['natural']:
         facts.append(['Natural isotopes', ', '.join(f"{s}-{x['A']}" + (f" ({100 * x['abundance']:.4g}%)" if x.get('abundance') is not None else '') + ('' if x['stable'] else f" radioactive, {x['half_life_text']}") for x in iso['natural'])])
     elif iso['longest_lived']:
-        L = iso['longest_lived']; facts.append(['Longest-lived isotope known', f"{s}-{L['A']}, half-life {L['half_life_text']}"])
+        L = iso['longest_lived']; facts.append(['Longest-lived isotope known', f"{s}-{L['A']}, half-life {L['half_life_text']}" if s != 'Og' else 'Og-294, half-life ≈ 0.7 ms (the only confirmed isotope)'])   # NUBASE's Og-295 rests on one unconfirmed event
     facts.append(['Discovered', 'known since antiquity' if e['discovered'] == 'antiquity' else str(e['discovered'])])
     if Z == 1:
         d0 = f"Hydrogen has a single electron, so nothing screens the nucleus from it: it feels the full nuclear charge, +1. In this app its 1s cloud is drawn at the exact hydrogen size (mean radius {orm:.1f} pm, 1.5 Bohr radii)."
     elif Z == 2:
-        d0 = f"Helium’s two electrons each partly screen the nucleus from the other (there are no inner electrons). The 1s cloud is drawn at a mean radius of {orm:.1f} pm from a self-consistent-field calculation."
+        d0 = f"Helium’s two electrons each partly screen the nucleus from the other (there are no inner electrons). The 1s cloud is drawn from its Hartree–Fock orbital, at a mean radius of {orm:.1f} pm."
     else:
-        d0 = f"In this app each occupied subshell is drawn as a hydrogen-like cloud scaled to a mean radius computed by a self-consistent-field calculation (see “Electron cloud sizes”). The outermost subshell ({sup(ok)[:2]}) comes out at about {orm:.0f} pm; the electrons in the inner shells screen part of the nuclear charge ({Z}) from it."
+        d0 = (f"In this app each occupied subshell is drawn from its Hartree–Fock orbital (see “Electron cloud sizes”)." if ORB[s]['source'] == 'hf' else f"Hartree–Fock without relativity gives {low} a different ground configuration from the accepted one (relativity decides which subshell its last electron takes), so in this app its subshells come from a simpler self-consistent-field model, in the accepted configuration (see “Electron cloud sizes”)." if ORB[s].get('why') == 'config' else f"No Hartree–Fock solution has been published for {low}; in this app its subshells come from a simpler self-consistent-field model (see “Electron cloud sizes”).") + f" The outermost subshell ({sup(ok)[:2]}) comes out at about {orm:.0f} pm; the electrons in the inner shells screen part of the nuclear charge ({Z}) from it."
     deeper = [d0]
     n_nat = len(iso['natural'])
     if n_nat == 1:
@@ -347,10 +353,12 @@ for e in EL:
     if e['block'] != e['block_by_config']:
         deeper.append(f"Placement note: {nm} sits in the {e['block']} block of the table by the usual layout, but the subshell that fills last in its ground-state configuration {cfg} is a {e['block_by_config']} subshell.")
     if e['config_predicted']: deeper.append("Because the configuration is predicted, relativistic calculations are used; they do not always agree.")
-    if Z >= 55: deeper.append("For heavy atoms the computed sizes leave out relativity, which shrinks s and p shells and expands d and f shells, so those clouds are approximate.")
-    radii = ', '.join(f"{k} {SCF['elements'][s][k]['r_mean'] * A0:.3g} pm" for k in SCF['elements'][s])
+    if Z >= 55:
+        rr = {k: v for k, v in REL.get(s, {}).items() if k in e['subshells']}; big = max(rr, key=lambda k: abs(rr[k] - 1)) if rr else None
+        deeper.append("The clouds drawn leave out relativity, which for heavy atoms shrinks s and p shells and expands d and f shells" + (f": computed for this site, it would make {big} {100 * abs(rr[big] - 1):.0f}% {'smaller' if rr[big] < 1 else 'larger'}." if big and abs(rr[big] - 1) >= .01 else "."))
+    radii = ', '.join(f"{k} {v['r_mean'] * A0:.3g} pm" for k, v in ORB[s]['subshells'].items())
     ex = [f"Ground level {term(e['ground_level'])} (NIST term symbol)." if e['ground_level'] else '', f"Configuration source: {e['config_source']}." + (f" {note_clean(e['config_note'])}" if e['config_note'] else ''),
-          f"Cloud sizes: non-relativistic self-consistent-field model; computed mean radii of the occupied subshells: {radii}.", sentence(e.get('mass_note'))]
+          f"Clouds: {'Hartree–Fock orbitals (Koga, Thakkar and others), ground term ' + ORB[s]['term'] + ', total energy ' + format(ORB[s]['E_total'], '.10g') + ' hartree' if ORB[s]['source'] == 'hf' else 'simpler self-consistent-field model, local exchange'}, non-relativistic; mean radii of the occupied subshells: {radii}.", sentence(e.get('mass_note'))]
     if e.get('ionization_unc_eV') and e['ionization_eV']: ex.append(f"First ionisation energy {e['ionization_eV']:.8g} eV (uncertainty {e['ionization_unc_eV']:.2g} eV); status: {e['ionization_status']}.")
     if e['discovered_note']: ex.append(e['discovered_note'])
     cert = 'C2' if e['config_predicted'] else 'C1'

@@ -364,35 +364,35 @@
   "type": "bars",
   "ylabel": "mean radius, pm (logarithmic)",
   "logy": true,
-  "caption": "Computed mean radius of each occupied subshell of iron (non-relativistic self-consistent field). The 4s cloud lies far outside the 3d cloud even though 3d is the subshell being filled across the row.",
+  "caption": "Mean radius of each occupied subshell of iron, from its Hartree–Fock orbitals. The 4s cloud lies far outside the 3d cloud even though 3d is the subshell being filled across the row.",
   "bars": [
    {
     "label": "1s",
-    "value": 3.14
+    "value": 3.13
    },
    {
     "label": "2s",
-    "value": 14.35
+    "value": 14.21
    },
    {
     "label": "2p",
-    "value": 12.54
+    "value": 12.5
    },
    {
     "label": "3s",
-    "value": 43.53
+    "value": 43.35
    },
    {
     "label": "3p",
-    "value": 45.66
+    "value": 45.82
    },
    {
     "label": "3d",
-    "value": 60.38
+    "value": 56.77
    },
    {
     "label": "4s",
-    "value": 162.51
+    "value": 172.43
    }
   ]
  },

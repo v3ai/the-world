@@ -720,7 +720,7 @@ const CELLS = (() => {
     const _sd = new V3(), somaGeo = starGeo(somaR, 48, 36), insideSoma = (p, m) => { m = m || 0; _sd.set(p.x / w, p.y / h, p.z / (w * .92)); if (_sd.lengthSq() < 1e-9) return true; const rr = somaR(_sd.normalize());
       return (p.x / Math.max(.01, rr.x - m)) ** 2 + (p.y / Math.max(.01, rr.y - m)) ** 2 + (p.z / Math.max(.01, rr.z - m)) ** 2 < 1; };   // the surface along the scaled direction: the same mapping as the mesh
     ctx.inside = insideSoma; ctx.box = new THREE.Box3(new V3(-w, -h, -w), new V3(w, h * 1.2, 0));
-    const k = cutZ(somaGeo, false); ctx.mesh(k.body, 'soma', 'soma', .7, { kind: 'wet' }); cytosolBack(ctx, k.body);
+    const k = cutZ(somaGeo, false); ctx.mesh(k.body, 'soma', 'soma', .7, { kind: 'wet' }); cytosolBack(ctx, k.body); const somaBody = k.body;
     ctx.anchor('soma', new V3(-w * .75, -h * .2, -w * .3), ctx.pname('soma', 'Soma'), 2.8, P.soma_w_um);
     /* nucleus and organelles of the cell body */
     nucleiFromSpec(ctx, new V3(0, -h * .1, 0));
@@ -780,10 +780,10 @@ const CELLS = (() => {
       ctx.anchor('myelin', at(P.ais_um + P.internode_um * .5).clone().add(new V3(Ro, 0, 0)), ctx.pname('myelin', 'Myelin'), 2.5, Ro * 2);
       if (nodes[0]) ctx.anchor('node', at(nodes[0]).clone().add(new V3(Ro, 0, 0)), ctx.parts.node ? ctx.pname('node', 'Node') : 'Node of Ranvier', 2.3, 1); }
     /* collaterals leave at nodes, run sideways and carry boutons */
-    const gbC = new GB(), bm = [];
+    const gbC = new GB(), bm = [], collats = [];
     for (let c = 0; c < P.collaterals && nodes.length; c++) { const s0 = nodes[Math.min(nodes.length - 1, 1 + c * 2)], p0 = at(s0).clone(), side = c % 2 ? 1 : -1; let q = p0.clone(), dd = new V3(side, -.2, (r() - .5) * .3).normalize(); const pts = [q.clone()];
       for (let s = 0; s < P.collateral_um; s += 3) { dd.addScaledVector(new V3(gauss(r), gauss(r), gauss(r) * .3), .12).normalize(); q = q.clone().addScaledVector(dd, 3); pts.push(q); if (s > 10 && (s % P.bouton_spacing_um) < 3) bm.push(place(q.clone(), null, new V3(1, 1, 1))); }
-      tube(gbC, pts, pts.map(() => axR * .6), 5, false, true); }
+      tube(gbC, pts, pts.map(() => axR * .6), 5, false, true); collats.push({ s0, pts }); }
     if (gbC.vc) ctx.mesh(gbC.geo(), 'axon', 'axon', 1.4, { kind: 'wet' });
     const bg = new THREE.IcosahedronGeometry(P.bouton_um / 2, 1); ctx.inst(bg, 'bouton', 'bouton', 2.1, bm); ctx.counts.boutons = bm.length;
     if (bm[2]) ctx.anchor('bouton', new V3().setFromMatrixPosition(bm[2]), ctx.pname('bouton', 'Bouton'), 2.1, P.bouton_um);
@@ -791,6 +791,7 @@ const CELLS = (() => {
     if (ctx.S.view && ctx.S.view.break) { const end = ax[ax.length - 1]; const gbB = new GB(); [-1, 1].forEach(sg => { const c = end.clone().add(new V3(0, sg * 2.2, 0)); tube(gbB, [c.clone().add(new V3(-3, -1.2, 0)), c.clone().add(new V3(3, 1.2, 0))], [.25, .25], 5, true, true); });
       ctx.mesh(gbB.geo(), 'membrane', 'axon_break', 2, { kind: 'matte' }); ctx.breaks = [{ p: end.clone().add(new V3(4, -4, 0)), text: ctx.S.view.break.text, partId: 'axon_break' }]; }
     ctx.focus = { pos: new V3(), r: Math.max(w, h) * 1.4 }; ctx.counts.axonDrawn = AXL;
+    ctx.neuro = { lines, ax, axR, nodes, collats, somaBody, AXL, ais: P.ais_um, Ro: P.myelin ? axR / P.g_ratio : 0, nodeUm: P.node_um, internode: P.internode_um };   // for the firing (fire, below)
   };
 
   /* ---- the simpler shapes (no spec of the four exemplars uses them yet; each draws a recognisable body with its nucleus and organelles) ---- */
@@ -1169,6 +1170,7 @@ const CELLS = (() => {
     F.note = S.note;
     if (L === 'real') { MD.kind(F, 'Model'); MD.stage(F, { near: .75, far: 2.6, medium: Z.MEDIUM[S.id] || 'tissue' }); }
     about(F, ctx);
+    if (S.fire && ctx.neuro) try { fire(F, ctx, S.fire); } catch (e) { console.error('cells: firing failed', S.id, e); }
     /* the DNA anchor (the ruler's DNA stop hangs from the nucleus of the skin cell) */
     const n0 = ctx.nuclei[0]; const nucP = n0 ? n0.c.clone().applyQuaternion(ctx.G.quaternion) : new V3();
     F.v2 = { nucPos: nucP, k: 1, key: 'cell', opts: F.opts }; F.cellNuc = n0 || null;
@@ -1203,6 +1205,100 @@ const CELLS = (() => {
       F.root.updateMatrixWorld(true); ctx.near.forEach(fn => { try { fn(st); } catch (e) { } }); };
     return true;
   };
+  /* ---- a neuron firing: one action potential, from the equations of a cortical pyramidal cell, spreading through the drawn cell ----
+     The voltage is computed, not drawn by hand: a Hodgkin-Huxley-type model of a regular-spiking cortical pyramidal neuron (Pospischil and others,
+     Biol. Cybern. 99, 427, 2008; the parameters of the authors' own code, ModelDB 123623, at 36 degrees C): sodium and potassium currents in the
+     Traub-Miles form, a slow M-type potassium current and a leak, C dV/dt = I - I_Na - I_K - I_M - I_L. It is started by a 1 ms pulse of current, as
+     in an experiment. How the spike spreads (where it starts, how fast it travels in the axon and back into the dendrites, how much it fades there)
+     is from the spec (data/cells/<id>.json, fire), each value with its source or marked as illustrative. Shown slowed down `slow` times. */
+  function hhRS(stim, T, dt) {
+    const gNa = 50, gK = 5, gM = .07, gL = .1, ENa = 50, EK = -100, EL = -70, VT = -55, tmax = 1000;   // mS/cm², mV, ms; C = 1 µF/cm²
+    const tr = (x, y) => Math.abs(x / y) < 1e-6 ? y * (1 - x / y / 2) : x / (Math.exp(x / y) - 1);
+    let V = -70, m, h, n, p, am, bm, ah, bh, an, bn;
+    const rates = () => { const v = V - VT; am = .32 * tr(13 - v, 4); bm = .28 * tr(v - 40, 5); ah = .128 * Math.exp((17 - v) / 18); bh = 4 / (1 + Math.exp((40 - v) / 5)); an = .032 * tr(15 - v, 5); bn = .5 * Math.exp((10 - v) / 40); };
+    const pinf = () => 1 / (1 + Math.exp(-(V + 35) / 10)), taup = () => tmax / (3.3 * Math.exp((V + 35) / 20) + Math.exp(-(V + 35) / 20));
+    rates(); m = am / (am + bm); h = ah / (ah + bh); n = an / (an + bn); p = pinf();
+    const step = (I, d) => { rates(); const i = gNa * m * m * m * h * (V - ENa) + gK * n * n * n * n * (V - EK) + gM * p * (V - EK) + gL * (V - EL);
+      V += d * (I - i); m += d * (am * (1 - m) - bm * m); h += d * (ah * (1 - h) - bh * h); n += d * (an * (1 - n) - bn * n); p += d * (pinf() - p) / taup(); };
+    for (let i = 0; i < 20000; i++) step(0, .05);   // settle at rest (1 s)
+    const N = Math.round(T / dt), out = new Float32Array(N);
+    for (let i = 0; i < N; i++) { out[i] = V; for (let k = 0; k < 10; k++) step(stim(i * dt + k * dt / 10), dt / 10); }
+    return out;
+  }
+  function fire(F, ctx, FS) {
+    const NE = ctx.neuro, W = 2048, DT = .005, T = W * DT, stim = FS.stim || { at: 1, dur: 1, uA_cm2: 35 };
+    const Vt = hhRS(t => t >= stim.at && t < stim.at + stim.dur ? stim.uA_cm2 : 0, T, DT), rest = Vt[0];
+    const data = new Float32Array(W * 4); for (let i = 0; i < W; i++) data[4 * i] = Vt[i];
+    const tex = new THREE.DataTexture(data, W, 1, THREE.RGBAFormat, THREE.FloatType); tex.minFilter = tex.magFilter = THREE.NearestFilter; tex.needsUpdate = true;
+    const V_at = t => { if (t <= 0) return rest; const i = Math.min(W - 1, Math.floor(t / DT)); return Vt[i]; };
+    /* the timing (ms after the spike starts in the axon initial segment) and the size of each point's swing */
+    const vAis = FS.ais_m_s * 1e3 / 1e3, vMy = FS.myelinated_m_s, vUn = FS.unmyelinated_m_s, vB = FS.backprop_m_s;   // m/s = µm/µs = 1000 µm/ms
+    const um = v => v * 1000, s0 = Math.min(FS.initiation_um, NE.ais), tSoma = s0 / um(vAis);
+    const tAx = s => { if (s <= NE.ais) return Math.abs(s - s0) / um(vAis); const tA = (NE.ais - s0) / um(vAis); if (!NE.Ro) return tA + (s - NE.ais) / um(vUn); const ti = NE.internode / um(vMy); const k = (s - NE.ais) / (NE.internode + NE.nodeUm); return tA + k * ti; };
+    const gb = new GB(), aT = [], aA = [];
+    const add = (pts, rs, ts, as, sides) => { if (pts.length < 2) return; const v0 = gb.vc; tube(gb, pts, rs, sides, false, false); for (let i = 0; i < pts.length; i++) for (let k = 0; k < sides; k++) { aT.push(ts[i]); aA.push(as[i]); } void v0; };
+    /* the dendrites: path distance from the cell body along the tree */
+    const dist = new Map(), key = p => `${p.x.toFixed(3)},${p.y.toFixed(3)},${p.z.toFixed(3)}`; let sample = null;
+    for (const l of NE.lines) {
+      const d0 = dist.has(key(l.pts[0])) ? dist.get(key(l.pts[0])) : 0, ds = [d0];
+      for (let i = 1; i < l.pts.length; i++) ds.push(ds[i - 1] + l.pts[i].distanceTo(l.pts[i - 1]));
+      l.pts.forEach((p, i) => dist.set(key(p), ds[i]));
+      const lam = l.kind === 'apical' ? FS.backprop_apical_lambda_um : FS.backprop_basal_lambda_um;
+      add(l.pts, l.rs.map(r => r * 1.25 + .12), ds.map(d => tSoma + d / um(vB)), ds.map(d => Math.exp(-d / lam)), l.depth < 2 ? 7 : 5);
+      if (l.kind === 'apical' && !sample) { const i = ds.findIndex(d => d >= FS.trace_dendrite_um); if (i >= 0) sample = { t: tSoma + ds[i] / um(vB), a: Math.exp(-ds[i] / lam) }; }
+    }
+    /* the axon: bare initial segment, then the swing at each node of Ranvier, and only a faint one over the myelin, which carries no current of its own */
+    const ax = NE.ax, sOf = i => i * 3, upto = (a, b) => ax.filter((_, i) => sOf(i) >= a - 1e-6 && sOf(i) <= b + 1e-6);
+    const ais = upto(0, NE.ais); if (ais.length > 1) add(ais, ais.map((_, i) => NE.axR * 2.2 + (i < 3 ? 1.2 * Math.exp(-i) : 0)), ais.map((_, i) => tAx(sOf(i))), ais.map(() => 1), 7);
+    let lastNode = null;
+    if (NE.Ro) {
+      let s = NE.ais; for (const e of NE.nodes) {
+        const seg = upto(s, e); if (seg.length > 1) add(seg, seg.map(() => NE.Ro * 1.08), seg.map((_, i) => tAx(s + i * 3)), seg.map(() => .22), 10);
+        const i0 = Math.min(ax.length - 2, Math.round(e / 3)), c = ax[i0], dir = ax[i0 + 1].clone().sub(c).normalize(), tn = tAx(e + NE.nodeUm / 2);
+        add([c.clone().addScaledVector(dir, -1.4), c.clone(), c.clone().addScaledVector(dir, 1.4)], [NE.axR * 1.6, NE.Ro * 1.15, NE.axR * 1.6], [tn, tn, tn], [1, 1, 1], 10);
+        lastNode = { t: tn, s: e }; s = e + NE.nodeUm; }
+    } else { const rest_ = upto(NE.ais, NE.AXL); if (rest_.length > 1) add(rest_, rest_.map(() => NE.axR * 2.2), rest_.map((_, i) => tAx(NE.ais + i * 3)), rest_.map(() => 1), 6); }
+    for (const c of NE.collats) { const t0 = tAx(c.s0); let d = 0; const ts = c.pts.map((p, i) => (i && (d += p.distanceTo(c.pts[i - 1])), t0 + d / um(vUn))); add(c.pts, c.pts.map(() => NE.axR * 1.5 + .1), ts, c.pts.map(() => 1), 5); }
+    const geo = gb.geo(); geo.setAttribute('aT', new THREE.Float32BufferAttribute(aT, 1)); geo.setAttribute('aA', new THREE.Float32BufferAttribute(aA, 1));
+    /* the cell body: its own (cut) surface, a little larger */
+    const sb = NE.somaBody.clone(); sb.scale(1.03, 1.03, 1.03); const nv = sb.attributes.position.count;
+    sb.setAttribute('aT', new THREE.Float32BufferAttribute(new Float32Array(nv).fill(tSoma), 1)); sb.setAttribute('aA', new THREE.Float32BufferAttribute(new Float32Array(nv).fill(1), 1));
+    const U = { uV: { value: tex }, uNow: { value: -1 }, uT: { value: T }, uRest: { value: rest } };
+    const mat = new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+      vertexShader: `attribute float aT; attribute float aA; uniform sampler2D uV; uniform float uNow, uT, uRest; varying float vD; varying vec3 vN, vE;
+        void main() { float t = uNow - aT, V = uRest; if (uNow >= 0.0 && t > 0.0 && t < uT) V = texture2D(uV, vec2(t / uT, .5)).r; vD = aA * (V - uRest);
+          vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vE = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
+      fragmentShader: `varying float vD; varying vec3 vN, vE;
+        void main() { float x = clamp(vD / 110.0, 0.0, 1.0), y = clamp(-vD / 6.0, 0.0, 1.0), rim = pow(1.0 - abs(dot(normalize(vN), normalize(vE))), 1.4);
+          vec3 c = mix(vec3(1.0, .32, .05), vec3(1.0, .95, .75), smoothstep(.35, 1.0, x)); float a = smoothstep(.03, .45, x) * (.32 + .5 * rim);
+          vec3 col = c * a + vec3(.15, .35, 1.0) * y * .28 * (.3 + rim);   // above rest: orange to white hot; below rest (after the spike): a faint blue
+          if (a + y < .004) discard; gl_FragColor = vec4(col, 1.0); }` });
+    const m1 = new THREE.Mesh(geo, mat), m2 = new THREE.Mesh(sb, mat); [m1, m2].forEach(m => { m.frustumCulled = false; m.renderOrder = 5; m.visible = false; ctx.G.add(m); });
+    /* the panel: a button, and the voltage at three places, with the moment shown */
+    const slow = FS.slow || 1000, el = document.createElement('div'); el.dataset.sec = 'Firing'; el.dataset.secKey = 'cellsFire';
+    const tAxEnd = lastNode ? lastNode.t : tAx(NE.AXL), curves = [['Cell body', tSoma, 1, '#1d1d1f'], ['Axon, last node drawn', tAxEnd, 1, '#2f6fd6'], [`Apical dendrite, ${FS.trace_dendrite_um} µm out`, sample ? sample.t : 0, sample ? sample.a : 0, '#d9731a']].filter(c => c[2] > 0);
+    const PW = 300, PH = 150, X0 = 34, T1 = FS.trace_ms || 8, xs = t => X0 + (PW - X0 - 6) * t / T1, ys = v => 8 + (PH - 30) * (50 - v) / 140;
+    const path = (t0, a) => { let d = ''; for (let t = 0; t <= T1; t += .02) { const v = rest + a * (V_at(t - t0) - rest); d += (d ? 'L' : 'M') + xs(t).toFixed(1) + ' ' + ys(v).toFixed(1); } return d; };
+    const grid = [-70, -30, 0, 40].map(v => `<line x1="${X0}" x2="${PW - 6}" y1="${ys(v)}" y2="${ys(v)}" stroke="#0002"/><text x="${X0 - 4}" y="${ys(v) + 3}" text-anchor="end" font-size="9" fill="#666">${v}</text>`).join('') +
+      [0, 2, 4, 6, 8].filter(t => t <= T1).map(t => `<text x="${xs(t)}" y="${PH - 10}" text-anchor="middle" font-size="9" fill="#666">${t}</text>`).join('') + `<text x="${PW - 6}" y="${PH}" text-anchor="end" font-size="9" fill="#666">ms</text><text x="2" y="10" font-size="9" fill="#666">mV</text>` +
+      `<rect x="${xs(stim.at)}" y="${PH - 24}" width="${xs(stim.at + stim.dur) - xs(stim.at)}" height="4" fill="#999"><title>the current pulse that starts it</title></rect>`;
+    el.innerHTML = `<p style="margin:0 0 6px"><button class="act" data-fire>Fire</button> <span class="mini" data-clock>slowed down ${slow.toLocaleString('en-GB')} times</span></p>
+      <svg viewBox="0 0 ${PW} ${PH}" width="100%" style="max-width:${PW}px;display:block" role="img" aria-label="Membrane voltage against time">${grid}${curves.map(c => `<path d="${path(c[1], c[2])}" fill="none" stroke="${c[3]}" stroke-width="1.4"/>`).join('')}<line data-cur x1="0" x2="0" y1="6" y2="${PH - 22}" stroke="#c00" stroke-width="1" visibility="hidden"/></svg>
+      <p class="mini" style="margin:4px 0">${curves.map(c => `<span style="color:${c[3]}">━</span> ${c[0]}`).join(' &nbsp; ')}</p>
+      <p class="mini">The glow is the membrane’s voltage (not light): orange to white as the inside swings from −${Math.round(-rest)} mV to about +${Math.round(Math.max(...Vt))} mV, faint blue as it dips below rest after the spike. The spike starts in the axon’s initial segment, runs back into the cell body and dendrites, fading as it goes, and down the axon, where it jumps from one node of Ranvier to the next (the myelin between carries almost no current of its own). The voltage comes from the equations of a cortical pyramidal cell (a Hodgkin–Huxley-type model: Pospischil and others, 2008), not from a sketch.</p>`;
+    F.uiEls.push(el);
+    const btn = el.querySelector('[data-fire]'), cur = el.querySelector('[data-cur]'), clock = el.querySelector('[data-clock]');
+    let t0 = null; const TEND = Math.max(T1, tAxEnd + 4);
+    btn.onclick = () => { t0 = performance.now(); m1.visible = m2.visible = true; btn.disabled = true; };
+    const u0 = F.update;
+    F.update = function (dt, t) { if (u0) u0.call(this, dt, t); if (t0 === null) return;
+      const ms = (performance.now() - t0) / slow; U.uNow.value = ms;
+      cur.setAttribute('visibility', ms <= T1 ? 'visible' : 'hidden'); cur.setAttribute('x1', xs(Math.min(ms, T1))); cur.setAttribute('x2', xs(Math.min(ms, T1)));
+      clock.textContent = `t = ${ms.toFixed(2)} ms · slowed down ${slow.toLocaleString('en-GB')} times`;
+      if (ms > TEND) { t0 = null; m1.visible = m2.visible = false; btn.disabled = false; btn.textContent = 'Fire again'; clock.textContent = `slowed down ${slow.toLocaleString('en-GB')} times`; } };
+    F.fireAt = ms => { t0 = null; U.uNow.value = ms; m1.visible = m2.visible = true; cur.setAttribute('visibility', 'visible'); cur.setAttribute('x1', xs(Math.min(ms, T1))); cur.setAttribute('x2', xs(Math.min(ms, T1))); };   // a test hook: hold the picture at one moment
+    ctx.counts.spikePeak = Math.max(...Vt); ctx.counts.rest = rest;
+  }
   /* names on the parts; each shows once its part is a few pixels across, and stands for the part (a click on it is a click on the part) */
   function labels(F, ctx) {
     const G = ctx.G, _w = new V3(), _e = new V3();

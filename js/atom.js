@@ -145,6 +145,15 @@ var AQ = (function () {
     const key = n + '_' + l + '_' + Z; if (radialTables[key]) return radialTables[key];
     return radialTables[key] = tabulate(r => { const R = radial(n, l, Z, r); return r * r * R * R; }, 0, rMaxFor(n, Z), 16384);
   }
+  /* A radial function given as a table (data/atomic/orbitals/<Sym>.json: R_nl on a logarithmic grid, from Hartree-Fock; tools/atom/
+     koga_orbitals.py) in the form the hydrogen-like ones take here: Rf(r) for the clouds, rt for sampling and quantiles. Linear in log r
+     between the points (5% apart); below the first point R goes as r^l, as every radial function does near the nucleus. */
+  function numRadial(sub, l, grid) {
+    const R = sub.R, n = R.length, u0 = Math.log(grid.r0), du = (Math.log(grid.r1) - u0) / (n - 1), r0 = grid.r0;
+    const Rf = r => { if (r <= r0) return l ? R[0] * Math.pow(r / r0, l) : R[0]; const u = (Math.log(r) - u0) / du, i = Math.floor(u); if (i >= n - 1) return 0; const g = u - i; return R[i] * (1 - g) + R[i + 1] * g; };
+    let mx = 0, last = 0; for (let i = 0; i < n; i++) { const r = r0 * Math.exp(i * du), v = r * r * R[i] * R[i]; if (v > mx) mx = v; } for (let i = 0; i < n; i++) { const r = r0 * Math.exp(i * du); if (r * r * R[i] * R[i] > 1e-12 * mx) last = r; }
+    return { Rf, rt: tabulate(r => { const v = Rf(r); return r * r * v * v; }, 0, last * 1.05, 16384) };
+  }
   const cosTables = {};
   function cosTable(l, m) {         // cos(theta) from |Theta_lm|^2
     const key = l * 10 + Math.abs(m); if (cosTables[key]) return cosTables[key];
@@ -161,7 +170,7 @@ var AQ = (function () {
      omega = m / s^2 (atomic units), capped at |m|/sCap^2 near the axis for display (sCap given, 0 = no cap). */
   function sampleOrbital(n, l, m, Z, count, opt) {
     opt = opt || {}; const rnd = opt.rng || rngMake(opt.seed || 1), kind = opt.kind || 'complex';
-    const rt = radialTable(n, l, Z), ct = cosTable(l, m), pt = (kind !== 'complex' && m !== 0) ? phiTable(m) : null;
+    const rt = opt.rt || radialTable(n, l, Z), ct = cosTable(l, m), pt = (kind !== 'complex' && m !== 0) ? phiTable(m) : null;
     const o = { s: new Float32Array(count), z: new Float32Array(count), phi: new Float32Array(count), om: new Float32Array(count), r: new Float32Array(count), th: new Float32Array(count) };
     const sCap = opt.sCap || 0, flows = kind === 'complex' && m !== 0;
     for (let i = 0; i < count; i++) {
@@ -182,7 +191,7 @@ var AQ = (function () {
     const o = { s: new Float32Array(count), z: new Float32Array(count), phi: new Float32Array(count), om: new Float32Array(count), r: new Float32Array(count), th: new Float32Array(count), shell: new Uint8Array(count) };
     let k = 0;
     shells.forEach((sh, j) => {
-      const c = j === shells.length - 1 ? count - k : Math.round(share[j] * count), rt = radialTable(sh.n, sh.l, sh.zeff);
+      const c = j === shells.length - 1 ? count - k : Math.round(share[j] * count), rt = sh.rt || radialTable(sh.n, sh.l, sh.zeff);
       for (let i = 0; i < c && k < count; i++, k++) {
         const r = rt.sample(rnd()), x = 2 * rnd() - 1, sn = Math.sqrt(1 - x * x);
         o.r[k] = r; o.th[k] = Math.acos(x); o.s[k] = r * sn; o.z[k] = r * x; o.phi[k] = rnd() * 2 * Math.PI; o.shell[k] = j;
@@ -280,7 +289,7 @@ var AQ = (function () {
   /* extent that holds 97% of the radial probability, in bohr */
   function rQuantile(n, l, Z, q) { return radialTable(n, l, Z).sample(q); }
   return { A0_PM, AU_TIME_S, HARTREE_HZ, ME_OVER_MP, LTR, laguerreCoef, polyVal, radial, radialDeriv, theta, thetaDeriv, ang2, eigen, energy, superEval, velocitySph, rngMake, gaussRng,
-    tabulate, radialTable, cosTable, rMaxFor, sampleOrbital, sampleShells, sampleSuper, cartVel, advance, meanR, stateLabel, rQuantile };
+    tabulate, radialTable, numRadial, cosTable, rMaxFor, sampleOrbital, sampleShells, sampleSuper, cartVel, advance, meanR, stateLabel, rQuantile };
 })();
 
 /* ===================================================================================================================
@@ -379,6 +388,8 @@ var AtomCloud = (typeof THREE === 'undefined') ? null : (function () {
     uniform float uK; uniform float uRho; uniform float uGam; uniform vec3 uCol; uniform float uM; uniform float uReal;
     uniform int uNC; uniform vec4 uC[4]; uniform float uT; uniform float uCut; uniform float uSlab; uniform float uSlabOn; uniform vec3 uFwd;
     uniform float uOpacity; uniform float uGlow; uniform int uSteps; uniform vec2 uFade;
+    uniform float uSel; uniform vec3 uSelCol; uniform float uBd[8]; uniform int uNB;
+    float gDt;   // the march step in the cloud's own units: a boundary line is never thinner than about one step, or it would break into speckle
     varying vec3 vP;
     const float TW = 1024.0;
     vec4 tab(float row, float u){
@@ -390,7 +401,14 @@ var AtomCloud = (typeof THREE === 'undefined') ? null : (function () {
       float r = length(p), ct = r > 1e-6 ? p.z / r : 1.0, ur = sqrt(r / uRT), ux = ct * 0.5 + 0.5;
       col = uCol;
       if (ur >= 1.0) return 0.0;
-      if (uMode == 1) { vec4 v = tab(0.0, ur); if (v.a <= 0.0) return 0.0; col = v.rgb / v.a; return v.a; }
+      if (uMode == 1) {
+        vec4 v = tab(0.0, ur); if (v.a <= 0.0) return 0.0; col = v.rgb / v.a; float d = v.a;
+        if (uSel > 0.5) { float s = tab(uSel, ur).x, o = max(d - s, 0.0); d = s + 0.08 * o; col = (s * uSelCol + 0.08 * o * vec3(0.62)) / max(d, 1e-30); }   // one shell picked out: the others faint and grey
+        float b = 0.0;   // the boundaries between shells (minima of the electron localisation function), drawn as thin darker lines
+        for (int k = 0; k < 8; k++) { if (k >= uNB) break; float x = (r - uBd[k]) / max(0.035 * uBd[k], 0.9 * gDt); b = max(b, exp(-x * x)); }
+        col *= 1.0 - 0.55 * b;
+        return d;
+      }
       float ph = atan(p.y, p.x);
       if (uMode == 0) {
         float R = tab(0.0, ur).x, Th = tab(1.0, ux).x, f = 0.15915494;
@@ -412,7 +430,7 @@ var AtomCloud = (typeof THREE === 'undefined') ? null : (function () {
       vec3 inv = 1.0 / rd, ta = (vec3(-uB) - ro) * inv, tb = (vec3(uB) - ro) * inv, tn = min(ta, tb), tf = max(ta, tb);
       float t0 = max(max(max(tn.x, tn.y), tn.z), 0.0), t1 = min(min(tf.x, tf.y), tf.z);
       if (t1 <= t0) discard;
-      float n = float(uSteps), dt = (t1 - t0) / n, t = t0 + dt * hash(gl_FragCoord.xy), T = 1.0, slab = uSlab / uU;
+      float n = float(uSteps), dt = (t1 - t0) / n, t = t0 + dt * hash(gl_FragCoord.xy), T = 1.0, slab = uSlab / uU; gDt = dt / uU;
       vec3 C = vec3(0.0), col;
       for (int i = 0; i < 160; i++) {
         if (i >= uSteps || T < 0.01) break;
@@ -469,7 +487,7 @@ var AtomCloud = (typeof THREE === 'undefined') ? null : (function () {
         uniforms: { uTab: { value: null }, uRows: { value: 2 }, uRT: { value: 1 }, uMode: { value: 0 }, uU: { value: this.unit }, uB: { value: 1 }, uCam: { value: new THREE.Vector3() },
           uK: { value: 1 }, uRho: { value: 1 }, uGam: { value: .6 }, uCol: { value: new THREE.Vector3(1, 1, 1) }, uM: { value: 0 }, uReal: { value: 0 }, uNC: { value: 0 }, uC: { value: C4() },
           uT: { value: 0 }, uCut: { value: this.cut ? 1 : 0 }, uSlab: { value: 1 }, uSlabOn: { value: 0 }, uFwd: { value: new THREE.Vector3(0, 0, 1) }, uOpacity: { value: 1 }, uGlow: { value: AQ_LOOK ? 1 : .3 },
-          uFade: { value: new THREE.Vector2(1, 2) }, uSteps: { value: (typeof innerWidth !== 'undefined' && innerWidth <= 860) ? 64 : 110 } },
+          uFade: { value: new THREE.Vector2(1, 2) }, uSel: { value: 0 }, uSelCol: { value: new THREE.Vector3(1, 1, 1) }, uBd: { value: new Array(8).fill(0) }, uNB: { value: 0 }, uSteps: { value: (typeof innerWidth !== 'undefined' && innerWidth <= 860) ? 64 : 110 } },
         vertexShader: VOL_VERT, fragmentShader: VOL_FRAG, transparent: true, depthTest: false, depthWrite: false, side: THREE.BackSide
       });
       this.vol = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), this.vmat); this.vol.frustumCulled = false; this.vol.renderOrder = 1; this.vol.raycast = () => { };
@@ -511,8 +529,8 @@ var AtomCloud = (typeof THREE === 'undefined') ? null : (function () {
       let s, z, ph, om, r, col = new Float32Array(N * 3), isDyn = false, shellIdx = null, pos = new Float32Array(N * 3);
       this.flows = false;
       if (spec.kind === 'orbital') {
-        const Zc = spec.zeff || spec.Z || 1, kind = spec.real || 'complex', mr = AQ.meanR(spec.n, spec.l, Zc);
-        const d = AQ.sampleOrbital(spec.n, spec.l, spec.m || 0, Zc, N, { rng: rnd, kind, sCap: 0.12 * mr }); s = d.s; z = d.z; ph = d.phi; om = d.om; r = d.r;
+        const Zc = spec.zeff || spec.Z || 1, kind = spec.real || 'complex', mr = spec.rMean || AQ.meanR(spec.n, spec.l, Zc);
+        const d = AQ.sampleOrbital(spec.n, spec.l, spec.m || 0, Zc, N, { rng: rnd, kind, sCap: 0.12 * mr, rt: spec.rt }); s = d.s; z = d.z; ph = d.phi; om = d.om; r = d.r;
         this.flows = kind === 'complex' && spec.m !== 0; this.omegaCap = this.flows ? Math.abs(spec.m) / Math.pow(0.12 * mr, 2) : 0;
         this.sTyp = 0.75 * mr; this.hueN = [spec.n];
         this.label = spec.name || `${spec.name0 || 'hydrogen'} ${AQ.stateLabel('', spec.n, spec.l, spec.m || 0).trim()}`;
@@ -536,7 +554,7 @@ var AtomCloud = (typeof THREE === 'undefined') ? null : (function () {
       // colours: one hue per principal quantum number, slight brightness jitter
       const rr = AQ.rngMake(7), rnd2 = new Float32Array(N);
       // in a whole atom the inner shells are far smaller than the outer one, so their dots are drawn smaller (never below 30%)
-      const r90s = spec.kind === 'shells' ? spec.shells.map(q => AQ.radialTable(q.n, q.l, q.zeff).sample(0.9)) : null, rOut = r90s ? Math.max(...r90s) : 1;
+      const r90s = spec.kind === 'shells' ? spec.shells.map(q => (q.rt || AQ.radialTable(q.n, q.l, q.zeff)).sample(0.9)) : null, rOut = r90s ? Math.max(...r90s) : 1;
       const shellSize = r90s ? r90s.map(v => Math.max(0.3, Math.min(1, Math.pow(v / rOut, 0.6)))) : null;
       for (let i = 0; i < N; i++) {
         const n = shellIdx ? spec.shells[shellIdx[i]].n : this.hueN[0], h = AQ_SHELL_HUE[Math.min(7, n)] || AQ_SHELL_HUE[7], b = 0.92 + 0.16 * rr();
@@ -573,18 +591,22 @@ var AtomCloud = (typeof THREE === 'undefined') ? null : (function () {
       const hue = n => AQ_SHELL_HUE[Math.min(7, n)] || AQ_SHELL_HUE[7];
       let rows, D, comps = [];
       if (spec.kind === 'shells') {
-        rows = 1; D = new Float32Array(W * 4);
+        /* row 0: the whole atom (rgb: density times its shell's hue, a: density); row 1 + j: the density of shell ns[j] alone (for picking one out) */
+        const ns = this.shellNs = [...new Set(spec.shells.map(q => q.n))].sort((a, b) => a - b);
+        rows = 1 + ns.length; D = new Float32Array(W * 4 * rows);
         for (let i = 0; i < W; i++) { const r = at(i); let a = 0, cr = 0, cg = 0, cb = 0;
-          for (const q of spec.shells) { const R = AQ.radial(q.n, q.l, q.zeff, r), d = q.e * R * R / (4 * Math.PI), h = hue(q.n); a += d; cr += d * h[0]; cg += d * h[1]; cb += d * h[2]; }
+          for (const q of spec.shells) { const R = q.Rf ? q.Rf(r) : AQ.radial(q.n, q.l, q.zeff, r), d = q.e * R * R / (4 * Math.PI), h = hue(q.n); a += d; cr += d * h[0]; cg += d * h[1]; cb += d * h[2]; D[4 * ((1 + ns.indexOf(q.n)) * W + i)] += d; }
           D.set([cr, cg, cb, a], 4 * i); }
         U.uMode.value = 1; U.uGam.value = .4;
+        const bd = (spec.bounds || []).slice(0, 8); U.uNB.value = this.bndOn === false ? 0 : bd.length; bd.forEach((v, k) => { U.uBd.value[k] = v; });
+        this.setSel(this.selN || 0);
       } else {
-        if (spec.kind === 'orbital') { comps = [{ n: spec.n, l: spec.l, m: spec.m || 0, Z: spec.zeff || spec.Z || 1 }]; U.uMode.value = 0; U.uGam.value = .6;
+        if (spec.kind === 'orbital') { comps = [{ n: spec.n, l: spec.l, m: spec.m || 0, Z: spec.zeff || spec.Z || 1, Rf: spec.Rf }]; U.uMode.value = 0; U.uGam.value = .6;
           U.uReal.value = spec.real === 'cos' ? 1 : spec.real === 'sin' ? 2 : 0; U.uM.value = Math.abs(spec.m || 0); }
         else { const Z = spec.Z || 1; comps = spec.comps.slice(0, 4).map(c => ({ n: c.n, l: c.l, m: c.m || 0, Z, re: c.re, im: c.im || 0 })); U.uMode.value = 2; U.uGam.value = .6; U.uNC.value = comps.length;
           comps.forEach((c, k) => U.uC.value[k].set(c.re, c.im, AQ.energy(c.n, Z), c.m)); }
         rows = 2 * comps.length; D = new Float32Array(W * 4 * rows);
-        comps.forEach((c, k) => { for (let i = 0; i < W; i++) { D[4 * (2 * k * W + i)] = AQ.radial(c.n, c.l, c.Z, at(i)); D[4 * ((2 * k + 1) * W + i)] = AQ.theta(c.l, c.m, Math.acos(ct(i))); } });
+        comps.forEach((c, k) => { for (let i = 0; i < W; i++) { D[4 * (2 * k * W + i)] = c.Rf ? c.Rf(at(i)) : AQ.radial(c.n, c.l, c.Z, at(i)); D[4 * ((2 * k + 1) * W + i)] = AQ.theta(c.l, c.m, Math.acos(ct(i))); } });
         const h = hue(this.hueN[0]); U.uCol.value.set(h[0], h[1], h[2]);
       }
       if (U.uTab.value) U.uTab.value.dispose();
@@ -610,8 +632,37 @@ var AtomCloud = (typeof THREE === 'undefined') ? null : (function () {
       for (let a = 0; a < G; a++) for (let b = 0; b < G; b++) { let s1 = 0, s2 = 0, s3 = 0; for (let c = 0; c < G; c++) { s1 += Math.pow(V[(a * G + b) * G + c] / mx, g); s2 += Math.pow(V[(a * G + c) * G + b] / mx, g); s3 += Math.pow(V[(c * G + a) * G + b] / mx, g); } tau = Math.max(tau, s1, s2, s3); }
       U.uRho.value = 1 / Math.max(mx, 1e-30); U.uK.value = 7 / Math.max(tau * h, 1e-9);
     }
+    /* pick out one shell (its principal quantum number n; 0 for none): the others are drawn faint */
+    setSel(n) {
+      const U = this.vmat.uniforms, j = n && this.shellNs ? this.shellNs.indexOf(n) : -1; this.selN = j >= 0 ? n : 0;
+      U.uSel.value = j >= 0 ? 1 + j : 0; if (j >= 0) { const h = AQ_SHELL_HUE[Math.min(7, n)] || AQ_SHELL_HUE[7]; U.uSelCol.value.set(h[0], h[1], h[2]); }
+    }
+    setBounds(on) { this.bndOn = on; const U = this.vmat.uniforms; U.uNB.value = on && this.spec && this.spec.bounds ? Math.min(8, this.spec.bounds.length) : 0; }
+    /* which shell a click at p (a point on the pick sphere, in the cloud's own space) lands on: along the line of sight from the camera,
+       what each shell adds to the colour seen there, as the shader composites it */
+    pickShell(p) {   // p: a point on the line of sight, in the volume's own frame (as uCam)
+      const U = this.vmat.uniforms; if (U.uMode.value !== 1 || !this.shellNs) return 0;
+      const tex = U.uTab.value, D = tex.image.data, W = tex.image.width, RT = U.uRT.value, u = U.uU.value, ro = U.uCam.value.clone(), rd = p.clone().sub(ro).normalize(), B = U.uB.value;
+      const val = (row, x) => { const f = Math.min(1, Math.max(0, x)) * (W - 1), i = Math.floor(f), g = f - i, o = 4 * row * W; return D[o + 4 * i + 3 * (row === 0)] * (1 - g) + D[o + 4 * Math.min(i + 1, W - 1) + 3 * (row === 0)] * g; };
+      /* the same march as the shader (VOL_FRAG): the box, the cut, the edge fade, the slab, and a picked shell's fading of the others */
+      let t0 = 0, t1 = Infinity; for (const ax of ['x', 'y', 'z']) { const iv = 1 / rd[ax], ta = (-B - ro[ax]) * iv, tb = (B - ro[ax]) * iv; t0 = Math.max(t0, Math.min(ta, tb)); t1 = Math.min(t1, Math.max(ta, tb)); }
+      if (!(t1 > t0)) return 0;
+      const sm = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+      const sel = U.uSel.value > .5 ? Math.round(U.uSel.value) - 1 : -1, slab = U.uSlab.value / u, fwd = U.uFwd.value, fade = U.uFade.value;
+      const N = 400, dt = (t1 - t0) / N, w = this.shellNs.map(() => 0), eff = this.shellNs.map(() => 0); let T = 1;
+      for (let s = 0; s < N && T > .01; s++) {
+        const q = ro.clone().addScaledVector(rd, t0 + (s + .5) * dt).divideScalar(u), r = q.length(); if (U.uCut.value > .5 && q.y < 0 && q.z > 0) continue;
+        const ur = Math.sqrt(r / RT); if (ur >= 1) continue; if (val(0, ur) <= 0) continue;
+        let d = 0; this.shellNs.forEach((n, j) => { eff[j] = val(1 + j, ur) * (sel < 0 || sel === j ? 1 : .08); d += eff[j]; }); if (d <= 0) continue;
+        const v = Math.pow(d * U.uRho.value, U.uGam.value) * (1 - sm(fade.x, fade.y, r));
+        let wt = 1; if (U.uSlabOn.value > 0) { const dz = Math.abs(q.dot(fwd)); wt = 1 + ((1 - sm(slab, slab * 1.8, dz)) * 3.2 - 1) * U.uSlabOn.value; }
+        const a = 1 - Math.exp(-U.uK.value * v * wt * dt / u);
+        eff.forEach((x, j) => { w[j] += T * a * x / d; }); T *= 1 - a;
+      }
+      let best = -1, bw = .02; w.forEach((x, j) => { if (x > bw) { bw = x; best = j; } }); return best >= 0 ? this.shellNs[best] : 0;
+    }
     extentShells(spec) {
-      let e = 0; spec.shells.forEach(q => { e = Math.max(e, AQ.radialTable(q.n, q.l, q.zeff).sample(0.985)); }); return e;
+      let e = 0; spec.shells.forEach(q => { e = Math.max(e, (q.rt || AQ.radialTable(q.n, q.l, q.zeff)).sample(0.985)); }); return e;
     }
     /* Soft self-shadowing: optical depth through the dots, seen from a ring of lights high above the cloud, averaged around the axis
        (so the picture does not change as the dots circle the axis). Dots deep inside, or under thick parts, are darker. */
@@ -686,7 +737,13 @@ var AtomCloud = (typeof THREE === 'undefined') ? null : (function () {
    Frame unit is the picometre: one Bohr radius = AQ.A0_PM scene units.
    =================================================================================================================== */
 function atomShellsFor(sym) {
-  /* Each subshell is a hydrogen-like cloud (its n-l-1 radial nodes kept) whose scale is chosen so that its mean radius equals the
+  /* With the element's orbital file loaded (ATM.loadOrb): each subshell's own radial function, from Hartree-Fock for H to Lr (its
+     shape, nodes and size as solved for the whole atom; tools/atom/koga_orbitals.py), from this project's simpler central-field
+     calculation for the elements beyond. */
+  const O = ATM.orb[sym], e0 = typeof ELJ !== 'undefined' && ELJ[sym];
+  if (O && e0) return { e: e0, orb: O, shells: Object.entries(O.subshells).map(([k, q]) => { const n = +k[0], l = 'spdfgh'.indexOf(k[1]), nr = AQ.numRadial(q, l, O.grid);
+    return { n, l, e: q.occ, key: k, Rf: nr.Rf, rt: nr.rt, rMean: q.r_mean, rMax: q.r_max, eps: q.eps, nodes: q.nodes, zeff: (3 * n * n - l * (l + 1)) / (2 * q.r_mean), src: O.source }; }) };
+  /* Until then (or if it cannot be had): each subshell is a hydrogen-like cloud (its n-l-1 radial nodes kept) whose scale is chosen so that its mean radius equals the
      one computed for this element by the self-consistent-field calculation in data/atomic/scf.json (tools/atom/scf.py):
      <r> = (3 n^2 - l(l+1)) / (2 Z') for a hydrogen-like function of charge Z', so Z' = (3 n^2 - l(l+1)) / (2 <r>). */
   const e = (typeof ELJ !== 'undefined' && ELJ[sym]); if (!e || !e.subshells) return null;
@@ -694,6 +751,8 @@ function atomShellsFor(sym) {
   return { e, shells: Object.entries(e.subshells).map(([k, occ]) => { const n = +k[0], l = 'spdfgh'.indexOf(k[1]), q = sc[k], z = (3 * n * n - l * (l + 1)) / (2 * q.r_mean); return { n, l, e: occ, zeff: z, rMean: q.r_mean, rMax: q.r_max, key: k }; }) };
 }
 var ATOM_SCF = null;
+/* the orbitals of one element (data/atomic/orbitals/<Sym>.json), fetched when it is first shown; false if it could not be had */
+var ATM_ORB = {};
 if (typeof FT !== 'undefined' && AtomCloud) {
   FT.atomq = {
     build(F, o) {
@@ -706,7 +765,7 @@ if (typeof FT !== 'undefined' && AtomCloud) {
         if (o.el) { const sf = atomShellsFor(o.el); if (!sf) return; spec = { kind: 'shells', shells: sf.shells, name: `${sf.e.name}, Z = ${sf.e.Z}` }; }
         cloud.setState(spec); F.extent = cloud.extent * AQ.A0_PM;
       };
-      if (o.el && !ATOM_SCF) getJSON('data/atomic/scf.json').then(z => { ATOM_SCF = z; if (F.built) start(); }); else start();
+      if (o.el && (!ATOM_SCF || ATM.orb[o.el] === undefined)) Promise.all([ATOM_SCF || getJSON('data/atomic/scf.json'), ATM.loadOrb(o.el)]).then(([z]) => { ATOM_SCF = z; if (F.built) start(); }); else start();
       F.update = dt => { const v = new THREE.Vector2(); renderer.getDrawingBufferSize(v); cloud.setView(v.y, 50); cloud.update(dt); };
       F.onDispose = () => cloud.dispose();
     }
@@ -718,12 +777,14 @@ if (typeof FT !== 'undefined' && AtomCloud) {
    strip, the orbital explorer, isotopes, the periodic-table picker (Part 5) and the topic/element cards (Part 6).
    Everything here is data-driven from ELJ (data/elements.json) and data/atomic/*.json.
    =================================================================================================================== */
-var ATM = { data: {}, A: {}, ready: null, frames: new Set(), picker: null };
+var ATM = { data: {}, A: {}, ready: null, frames: new Set(), picker: null, orb: ATM_ORB };
+ATM._orbP = {};
+ATM.loadOrb = sym => ATM.orb[sym] !== undefined ? Promise.resolve(ATM.orb[sym]) : (ATM._orbP[sym] = ATM._orbP[sym] || getJSON(`data/atomic/orbitals/${sym}.json`).then(d => (ATM.orb[sym] = d), () => (ATM.orb[sym] = false)));
 ATM.load = function () {
   if (ATM.ready) return ATM.ready;
   const g = p => getJSON(p).catch(() => null);
-  return ATM.ready = Promise.all([g('data/atomic/scf.json'), g('data/atomic/isotopes.json'), g('data/atomic/lines.json'), g('data/atomic/sources.json')])
-    .then(([z, i, l, s]) => { ATOM_SCF = z; ATM.data = { scf: z, iso: i, lines: l, src: s }; });
+  return ATM.ready = Promise.all([g('data/atomic/scf.json'), g('data/atomic/isotopes.json'), g('data/atomic/lines.json'), g('data/atomic/sources.json'), g('data/atomic/relativity.json')])
+    .then(([z, i, l, s, rl]) => { ATOM_SCF = z; ATM.data = { scf: z, iso: i, lines: l, src: s }; ATM.rel = rl && rl.ratio || null; });
 };
 ATM.name = s => (ELJ[s] || {}).name || s;
 ATM.lc = s => ATM.name(s).toLowerCase();
@@ -774,7 +835,7 @@ ATM.defaultPick = (l, fam) => { const L = ATM.pickList(l, fam); if (fam === 'com
 /* --- wording (shared with tools/atom/orbital_test.html) --- */
 ATM.MEANS = '<p>The cloud shows where this single electron could be found: thick where it is likely to be, thin where it is not, and empty on the nodes, where it is never found. It is one electron, not many, and it has no edge: it thins out for ever, and the drawing stops where almost all of it is inside. So that the thin outer parts still show, the cloud thickens more slowly than the density rises.</p>';
 ATM.CERT = '<p><span class="ctag">C1</span> For a one-electron atom the Schrödinger wavefunction and the probabilities and energies it gives are settled (relativistic corrections aside; they grow with the nuclear charge). <span class="ctag">C4</span> What the wavefunction <em>is</em> (a real wave, knowledge, many worlds, a pilot wave) is an open question.</p>';
-ATM.CERT_ATOM = '<p><span class="ctag">C2</span> The orbital picture of a many-electron atom is well supported but approximate: the sizes are computed to the accuracy stated above and the shapes inside each shell are stand-ins. It is not settled in the way a one-electron wavefunction is. <span class="ctag">C4</span> What the wavefunction <em>is</em> (a real wave, knowledge, many worlds, a pilot wave) is an open question.</p>';
+ATM.CERT_ATOM = '<p><span class="ctag">C2</span> The orbital picture of a many-electron atom is well supported but approximate: Hartree-Fock gives each electron its own orbital in the average field of the others, which is close to the truth (densities within a few percent) but not exact, since electrons also correlate their motions. It is not settled in the way a one-electron wavefunction is. <span class="ctag">C4</span> What the wavefunction <em>is</em> (a real wave, knowledge, many worlds, a pilot wave) is an open question.</p>';
 ATM.slowHTML = cloud => { const k = cloud.slowText().replace('^', ''); return `10<sup>${k.slice(2)}</sup>`; };
 /* accuracy of the computed sizes, measured against Hartree-Fock (numbers come from data/atomic/scf.json) */
 ATM.accText = () => { const v = ATOM_SCF && ATOM_SCF.validation; if (!v) return 'accurate to a few percent'; const p = x => (100 * x).toFixed(x < 0.01 ? 1 : 0) + '%'; return `compared with published Hartree–Fock radii for ${v.reference.n_atoms} atoms, a typical subshell is within ${p(v.all_subshells.median_abs)}, the outermost subshell within ${p(v.outermost_subshell.median_abs)}, and the worst case is ${p(v.all_subshells.max_abs)} off`; };
@@ -793,11 +854,13 @@ ATM.tipOrbital = function (spec, cloud) {
   return t + ATM.CERT;
 };
 ATM.tipShells = function (e) {
-  const heavy = e.Z >= 55;
+  const heavy = e.Z >= 55, O = ATM.orb && ATM.orb[e.symbol], hf = O && O.source === 'hf', rel = ATM.rel && ATM.rel[e.symbol];
   if (e.Z === 1) return ATM.MEANS + '<p>Hydrogen has one electron, so this is exactly its 1s state (the state of lowest energy), a round cloud with a mean radius of 1.5 Bohr radii (79 pm), densest at the centre. Nothing here is approximate in the non-relativistic theory.</p>' + ATM.CERT;
-  return `<p>The cloud is coloured by shell (one hue for each principal quantum number n; where shells overlap, their colours mix in proportion to their density). A free atom has no preferred direction, and filled subshells are exactly spherical, so each subshell is shown averaged over orientation, with no flow.</p>` +
-    `<p><b>What this picture is.</b> <u>Sizes</u> come from a computed model of the whole atom: a non-relativistic self-consistent-field calculation (every electron moves in the average field of the nucleus and all the others, with a local approximation for the exchange between electrons; see “Electron cloud sizes”). It gives each occupied subshell a mean radius; ${ATM.accText()}. <u>Shapes</u>: inside each subshell the radial shape is a hydrogen-like stand-in with the right number of nodes, rescaled to that mean radius; it is not the true many-electron orbital. Electrons also avoid each other in ways this picture leaves out.</p>` +
-    `<p><b>What it leaves out.</b> Relativity. In heavy atoms it shrinks s and p shells and expands d and f shells; the pull on the outermost 6s shell is strongest at gold in its row of the table (P. Pyykkö and J.-P. Desclaux, Acc. Chem. Res. 12, 276, 1979), so for ${heavy ? 'this atom the s and p clouds drawn here are probably too big and the d and f clouds too small' : 'heavy atoms such as gold the s and p clouds drawn here would be too big and the d and f clouds too small'}. The dense inner shells are far denser than the outer ones; the cloud's thickness is a gentle ramp of the density so that both show, so brightness is not to scale between shells.</p>` + ATM.CERT_ATOM;
+  const big = rel ? Object.entries(rel).filter(([k]) => e.subshells[k]).sort((a, b) => Math.abs(b[1] - 1) - Math.abs(a[1] - 1))[0] : null;
+  return `<p>The cloud is coloured by shell (one hue for each principal quantum number n; where shells overlap, their colours mix in proportion to their electrons there). ${O && O.shell_bounds && O.shell_bounds.length ? (hf ? 'Thin darker lines mark the boundaries between shells, where the electron localisation function, which measures how far each electron keeps the others away, is lowest (A. D. Becke and K. E. Edgecombe 1990; M. Kohout and A. Savin 1996): they are drawn on, the density does not dip there.' : 'Thin darker lines mark the boundaries between shells, here where the electrons of the outer shells first outnumber those of the inner ones: they are drawn on, the density does not dip there.') : ''} Click a shell, or choose one above, to pick it out. A free atom has no preferred direction, and its subshells together are spherical, so the cloud is shown averaged over orientation, with no flow.</p>` +
+    (O ? `<p><b>What this picture is.</b> ${hf ? `Every subshell’s cloud is its orbital as solved for the whole atom by Hartree-Fock, each electron moving in the field of the nucleus and the average field of all the others, with the exchange between electrons exact: its shape, its nodes and its size (T. Koga, A. J. Thakkar and others, 1999 and 2000, for the ground state, ${O.term || ''}). The picture is the density those orbitals give, no stand-ins. Electrons also avoid one another moment by moment (correlation), which Hartree-Fock leaves out; it changes sizes by about a percent.` : (O.why === 'config' ? `Hartree-Fock without relativity puts ${e.name.toLowerCase()}’s last electron in a different subshell from the accepted one (relativity decides it here), so its subshells come from this site’s simpler central-field calculation (local exchange, no relativity) in the accepted configuration.` : `No Hartree-Fock solution has been published for element ${e.Z}. Its subshells come from this site’s simpler central-field calculation (local exchange, no relativity).`)}</p>` :
+      `<p><b>What this picture is.</b> ${O === false ? 'The atom’s orbital data could not be loaded, so' : 'While the atom’s orbital data loads,'} each subshell is a hydrogen-like stand-in, rescaled to its computed mean radius.</p>`) +
+    `<p><b>What it leaves out.</b> Relativity. In heavy atoms the inner electrons move at a large fraction of the speed of light: s and p shells shrink and d and f shells swell; the pull on the outermost 6s shell is strongest at gold in its row (P. Pyykkö and J.-P. Desclaux, Acc. Chem. Res. 12, 276, 1979). ${big && Math.abs(big[1] - 1) > .01 ? `Here it would change ${big[0]} most: ${big[1] < 1 ? 'smaller' : 'larger'} by ${Math.abs((big[1] - 1) * 100).toFixed(0)}% (scalar-relativistic Hartree-Fock, computed for this site; click a shell for each subshell).` : heavy ? '' : 'For an atom this light the change is small.'} The dense inner shells are far denser than the outer ones; the cloud’s thickness is a gentle ramp of the density so that both show, so brightness is not to scale between shells.</p>` + ATM.CERT_ATOM;
 };
 ATM.tipSuper = function (spec, cloud, which) {
   const Z = spec.Z, dE = 0.375 * Z * Z, f = dE * AQ.HARTREE_HZ / (Z === 1 ? 1 + AQ.ME_OVER_MP : 1), lam = 299792458 / f * 1e9;
@@ -989,7 +1052,7 @@ if (typeof FT !== 'undefined' && AtomCloud) FT.atom = {
     function currentSpec() {
       const e = ELJ[S.el], sf = atomShellsFor(S.el); if (!sf) return null;
       const Z = e.Z, nm = ATM.lc(S.el), ion = Z === 1 ? 'hydrogen' : `${nm} with one electron (${S.el}<sup>${Z - 1}+</sup>)`;
-      if (S.qmode === 'atom') return { spec: { kind: 'shells', shells: sf.shells, name: `${nm}, Z = ${Z}: all ${Z} electron${Z > 1 ? 's' : ''}` }, html: `${e.name}, Z = ${Z}: ${Z > 1 ? 'every occupied subshell' : 'the single 1s electron'}`, kind: 'shells' };
+      if (S.qmode === 'atom') return { spec: { kind: 'shells', shells: sf.shells, bounds: sf.orb ? sf.orb.shell_bounds : null, name: `${nm}, Z = ${Z}: all ${Z} electron${Z > 1 ? 's' : ''}` }, html: `${e.name}, Z = ${Z}: ${Z > 1 ? 'every occupied subshell' : 'the single 1s electron'}`, kind: 'shells' };
       if (S.qmode === 'super') {
         const c = 1 / Math.SQRT2, P = { '1s2p0': [{ n: 1, l: 0, m: 0, re: c, im: 0 }, { n: 2, l: 1, m: 0, re: c, im: 0 }], '1s2p1': [{ n: 1, l: 0, m: 0, re: c, im: 0 }, { n: 2, l: 1, m: 1, re: c, im: 0 }], '1s2s': [{ n: 1, l: 0, m: 0, re: c, im: 0 }, { n: 2, l: 0, m: 0, re: c, im: 0 }] }[S.sup];
         const t = { '1s2p0': '1s + 2p (m = 0)', '1s2p1': '1s + 2p (m = +1)', '1s2s': '1s + 2s' }[S.sup];
@@ -1002,7 +1065,8 @@ if (typeof FT !== 'undefined' && AtomCloud) FT.atom = {
       }
       const key = S.sub, zf = (sf.shells.find(q => q.key === key) || {}).zeff || Z, occ = e.subshells[key] || 0;
       const lab = S.fam === 'complex' ? `m = ${ATM.sgn(pk.m)}` : `${pk.label} (real orbital)`;
-      return { spec: { kind: 'orbital', Z, zeff: zf, n: S.n, l: S.l, m: pk.m, real: pk.real, name: `${nm} ${key}, ${lab}` }, html: `${e.name}, ${key} subshell (${occ} electron${occ > 1 ? 's' : ''}), ${lab}`, kind: 'orbital', pk, key, zf, occ, rMean: (sf.shells.find(q => q.key === key) || {}).rMean };
+      const sq = sf.shells.find(q => q.key === key) || {};
+      return { spec: { kind: 'orbital', Z, zeff: zf, Rf: sq.Rf, rt: sq.rt, rMean: sq.rMean, n: S.n, l: S.l, m: pk.m, real: pk.real, name: `${nm} ${key}, ${lab}` }, html: `${e.name}, ${key} subshell (${occ} electron${occ > 1 ? 's' : ''}), ${lab}`, kind: 'orbital', pk, key, zf, occ, rMean: (sf.shells.find(q => q.key === key) || {}).rMean };
     }
     function buildStrip(e) {
       strip.innerHTML = '';
@@ -1013,6 +1077,30 @@ if (typeof FT !== 'undefined' && AtomCloud) FT.atom = {
         b.title = `${k}: ${occ} of ${cap} electrons. Show this subshell's orbitals.`; b.onclick = () => { S.sub = k; setMode('sub'); modeSeg.setK('sub'); };
         strip.appendChild(b);
       });
+      if (S.qmode !== 'atom' || !S.cs || !S.cs.spec.shells) return;
+      /* the shells: pick one out (the others fade); again to show them all */
+      const br = document.createElement('div'); br.className = 'strow'; strip.appendChild(br);
+      const l2 = document.createElement('span'); l2.className = 'stl'; l2.textContent = 'Shells:'; br.appendChild(l2);
+      [...new Set(S.cs.spec.shells.map(q => q.n))].forEach(n => {
+        const occ = S.cs.spec.shells.filter(q => q.n === n).reduce((a, q) => a + q.e, 0), b = document.createElement('button');
+        b.className = 'sub' + (S.selN === n ? ' on' : ''); b.style.setProperty('--c', AQ_SHELL_CSS[Math.min(7, n)]);
+        b.innerHTML = `${'KLMNOPQ'[n - 1]} <small>n = ${n}</small> <sup>${occ}</sup>`; b.title = `Shell n = ${n} (${'KLMNOPQ'[n - 1]}): ${occ} electron${occ > 1 ? 's' : ''}. Pick it out.`;
+        b.onclick = () => selShell(S.selN === n ? 0 : n); br.appendChild(b);
+      });
+    }
+    function selShell(n) { cloud.setSel(n); S.selN = cloud.selN; buildStrip(ELJ[S.el]); updateNote(); updateProxies(); }
+    /* one shell's facts, from the element's orbital data (data/atomic/orbitals/<Sym>.json) */
+    function shellInfo(n) {
+      const e = ELJ[S.el], O = ATM.orb[S.el], sh = (S.cs && S.cs.spec.shells || []).filter(q => q.n === n); if (!O || !sh.length) return null;
+      const occ = sh.reduce((a, q) => a + q.e, 0), b = O.shell_bounds || [], ns = [...new Set(S.cs.spec.shells.map(q => q.n))].sort((a, c) => a - c), j = ns.indexOf(n);
+      const pm = v => (v * AQ.A0_PM < 10 ? (v * AQ.A0_PM).toFixed(2) : (v * AQ.A0_PM).toFixed(v * AQ.A0_PM < 100 ? 1 : 0)) + ' pm', ev = x => (x * 27.211386).toFixed(x * 27.211386 > -100 ? 2 : 0) + ' eV';
+      const rel = ATM.rel && ATM.rel[S.el], hf = O.source === 'hf';
+      const span = j === 0 ? `from the nucleus out to ${b[0] ? pm(b[0]) : 'its edge'}` : b[j] ? `from ${pm(b[j - 1])} to ${pm(b[j])}` : b[j - 1] ? `from ${pm(b[j - 1])} outwards` : '';
+      const rows = sh.map(q => { const k = q.key, rr = rel && rel[k]; return `<tr><td>${k}<sup>${q.e}</sup></td><td>${pm(q.rMean)}</td><td>${ev(q.eps)}</td><td>${hf && q.nodes ? q.nodes.length : '–'}</td>${rel ? `<td>${rr ? (rr < 1 ? '−' : '+') + Math.abs((rr - 1) * 100).toFixed(rr > .995 && rr < 1.005 ? 1 : 0) + '%' : ''}</td>` : ''}</tr>`; }).join('');
+      return { title: `${e.name}: shell n = ${n} (${'KLMNOPQ'[n - 1]})`, tag: 'Electron shell',
+        body: `<p>${occ} of ${e.name.toLowerCase()}’s ${e.Z} electron${e.Z > 1 ? 's' : ''}, in ${sh.length > 1 ? 'the subshells ' + sh.map(q => q.key).join(', ') : 'the ' + sh[0].key + ' subshell'}. ${span ? `Its region, where it holds more of the electrons than the shells on either side, runs ${span}: ${hf ? 'the boundaries are where the electron localisation function, which measures how far electrons are kept apart from one another, is lowest' : 'the boundaries are where the outer shells’ electrons first outnumber the inner ones’'} (drawn as thin darker lines).` : ''}</p>` +
+          `<table class="facts"><tr><th>Subshell</th><th>Mean radius</th><th>Energy</th><th>Nodes</th>${rel ? '<th>Relativity</th>' : ''}</tr>${rows}</table>` +
+          `<p class="cnote">${hf ? `From Hartree-Fock: the orbitals of the whole atom solved together, each electron in the average field of the nucleus and of all the others, with exchange treated exactly (Koga, Thakkar and others, 1999 and 2000). The energy is the orbital energy, close to the energy needed to remove that electron (Koopmans).` : `${O.why === 'config' ? 'Hartree-Fock without relativity gives this atom a different ground configuration from the accepted one' : 'No Hartree-Fock solution has been published for element ' + e.Z}; these come from this site’s simpler model (local exchange, no relativity) in the accepted configuration, which for so heavy an atom is a large approximation.`}${rel ? ' Relativity: how much the subshell’s mean radius changes when relativity is included (scalar-relativistic Hartree-Fock, computed for this site; tools/atom/relativity.py). It is left out of the picture.' : ''}</p>` };
     }
 
     function nucleusInfo() {
@@ -1021,6 +1109,11 @@ if (typeof FT !== 'undefined' && AtomCloud) FT.atom = {
         facts: [['Protons (Z)', e.Z], ['Neutrons (N)', N], ['Mass number (A)', A], ['Radius ≈ 1.2 × A^⅓ fm', `≈ ${Rf.toFixed(1)} fm`]], deep: { d: 'The size rule R ≈ r₀ A^⅓ with r₀ ≈ 1.2 fm says nuclear matter has almost constant density, so volume grows in proportion to the number of nucleons. It is an average over nuclei; measured charge radii vary from it by tenths of a femtometre.', x: 'Mass fraction here is 1 − Z mₑ / m(atom), ignoring electron binding energy (about 10⁻⁷ of the mass for light atoms). The radius rule is an empirical average, not a measurement of this isotope.', r: [] } };
     }
     nucHit.userData.infoFn = nucleusInfo;
+    /* a click on the whole atom's cloud picks out the shell seen there (its card), or, off the cloud, shows them all again */
+    hitMain.userData.onPick = h => {
+      if (S.model !== 'quantum' || S.qmode !== 'atom' || !S.cs || !h.hit || !h.hit.point) return;   // (not while another element's orbitals load)
+      cloud.vol.updateMatrixWorld(true); selShell(cloud.pickShell(cloud.vol.worldToLocal(h.hit.point.clone())));
+    };
 
     function fit(tries) { if (cam.A !== F) return; if (fly) { if ((tries || 0) < 30) setTimeout(() => fit((tries || 0) + 1), 300); return; } S.fitExt = S.extentPm; flyTo(F, new V3(), Math.max(S.extentPm * 3.6e-12 * Math.max(1, innerHeight / innerWidth * 0.9), 3e-13)); }
     F.fit = fit;
@@ -1037,7 +1130,8 @@ if (typeof FT !== 'undefined' && AtomCloud) FT.atom = {
         else hitMain.userData.node = 'at_orbital';
       } else hitMain.userData.node = ATM.MODELS[S.model].node;
       if (typeof NODE !== 'undefined' && !NODE[hitMain.userData.node]) { hitMain.userData.node = null; hitMain.userData.infoFn = () => elInfo(S.el); }
-      if (S.model === 'quantum' && S.qmode === 'atom') hitMain.userData.title = `${e.name} atom (click for the element card)`;
+      if (S.model === 'quantum' && S.qmode === 'atom') hitMain.userData.title = `${e.name} atom (click a shell)`;
+      if (S.model === 'quantum' && S.qmode === 'atom' && S.selN) { hitMain.userData.node = null; hitMain.userData.infoFn = () => shellInfo(S.selN) || elInfo(S.el); }
       cloud.marker.visible = true;
       nucAnchor.position.set(0, 0, 0); nucLbl.el.textContent = S.model === 'quantum' || S.model === 'bohr' ? 'Nucleus (true size, far too small to see)' : '';
     }
@@ -1047,11 +1141,11 @@ if (typeof FT !== 'undefined' && AtomCloud) FT.atom = {
       if (S.model === 'quantum') {
         const cs = S.cs || (S.cs = currentSpec()); if (!cs) { note.innerHTML = ''; return; }
         head = cs.html; const sp = cs.spec;
-        if (cs.kind === 'shells') { h = ATM.tipShells(e); links = [['at_orbital', 'Electron cloud and orbitals'], ['at_cloud_sizes', 'Electron cloud sizes'], ['at_configuration', 'Electron configuration'], ['at_zeff', 'Effective nuclear charge']]; }
+        if (cs.kind === 'shells') { h = ATM.tipShells(e); if (S.selN) { const si = shellInfo(S.selN); if (si) { head = si.title; h = si.body + h; } } links = [['at_orbital', 'Electron cloud and orbitals'], ['at_cloud_sizes', 'Electron cloud sizes'], ['at_configuration', 'Electron configuration'], ['at_zeff', 'Effective nuclear charge']]; }
         else if (cs.kind === 'orbital') {
           h = ATM.tipOrbital(sp, cloud); links = [['at_orbital', 'Electron cloud and orbitals'], ['at_quantum_numbers', 'Quantum numbers'], ['at_probability_current', 'The flow of probability']];
           if (!cs.free) { links.splice(1, 0, ['at_cloud_sizes', 'Electron cloud sizes']); h = h.replace(ATM.CERT, ATM.CERT_ATOM); }
-          if (!cs.free) h = `<p>${cs.key} holds ${cs.occ} electron${cs.occ > 1 ? 's' : ''} here (at most ${2 * (2 * sp.l + 1)}: two for each of the ${2 * sp.l + 1} orbitals, with opposite spins). One orbital is shown, as a hydrogen-like cloud (its ${sp.n - sp.l - 1} radial node${sp.n - sp.l - 1 === 1 ? '' : 's'} kept) rescaled so that its mean radius, ${ATM.fmt(cs.rMean * AQ.A0_PM, 3)} pm (${ATM.fmt(cs.rMean, 3)} Bohr radii), is the value computed for this subshell by a self-consistent-field model of the whole atom (non-relativistic; ${ATM.accText()}). The shape inside is a hydrogen-like stand-in. In a many-electron atom the occupied orbitals together make a spherical atom; this is one piece of it.</p>` + h;
+          if (!cs.free) h = `<p>${cs.key} holds ${cs.occ} electron${cs.occ > 1 ? 's' : ''} here (at most ${2 * (2 * sp.l + 1)}: two for each of the ${2 * sp.l + 1} orbitals, with opposite spins). One orbital is shown${sp.Rf ? `, its radial part as solved for the whole atom ${ATM.orb[S.el] && ATM.orb[S.el].source === 'hf' ? 'by Hartree-Fock (Koga, Thakkar and others), its ' + (sp.n - sp.l - 1) + ' radial node' + (sp.n - sp.l - 1 === 1 ? '' : 's') + ' where that solution puts them' : 'by this site’s simpler central-field model (no Hartree-Fock solution has been published for this element)'}; mean radius ${ATM.fmt(cs.rMean * AQ.A0_PM, 3)} pm (${ATM.fmt(cs.rMean, 3)} Bohr radii)` : `, as a hydrogen-like stand-in rescaled to the mean radius computed for this subshell, ${ATM.fmt(cs.rMean * AQ.A0_PM, 3)} pm`}. Its angular shape is the exact one for its l and m: in a central field, as each electron sees here, every orbital has it. In a many-electron atom the occupied orbitals together make a spherical atom; this is one piece of it.</p>` + h;
           else if (e.Z > 1) h = `<p>This is not the ${ATM.lc(S.el)} atom but a hydrogen-like ion: the ${ATM.lc(S.el)} nucleus with a single electron. In the non-relativistic Schrödinger theory the shapes and sizes for one electron are exact, and the cloud is ${e.Z}× tighter than in hydrogen.</p>${ATM.relWarn(e.Z)}` + h;
         } else { h = ATM.tipSuper(sp, cloud, S.sup); links = [['at_spectra', 'Atomic spectra'], ['at_wavefunction', 'Wavefunction and probability']]; if (e.Z > 1) h = `<p>A hydrogen-like ion of ${ATM.lc(S.el)} (one electron).</p>${ATM.relWarn(e.Z)}` + h; }
       } else {
@@ -1084,7 +1178,7 @@ if (typeof FT !== 'undefined' && AtomCloud) FT.atom = {
       // spectrum widget
       if (isB || isQ && S.qmode === 'super') specBox.innerHTML = specHTML();
       F.blurb = `${e.name} atom, drawn with ${isQ ? 'the quantum model' : ATM.MODELS[S.model].title + '’s model'}. The nucleus is at its true size: invisible at this zoom.`;
-      F.note = isQ ? 'Whole-atom cloud: shell sizes are computed without relativity (typically within a few percent of non-relativistic Hartree–Fock, so heavy atoms are off by more) and the shapes are hydrogen-like stand-ins. See “What this picture is”.' : 'A historical model, drawn to show the idea, not the truth.';
+      F.note = isQ ? 'Whole-atom cloud: each subshell is its Hartree–Fock orbital (elements 104 to 118, berkelium and lawrencium: a simpler model), without relativity, which matters for heavy atoms. Brightness is a gentle ramp of the density, not to scale between shells. See “What this picture is”.' : 'A historical model, drawn to show the idea, not the truth.';
       if (typeof capFrame !== 'undefined' && capFrame === F) { const n = document.getElementById('capN'), d = document.getElementById('capD'), t = document.getElementById('capNote'); if (n) n.textContent = F.name; if (d) d.textContent = F.blurb; if (t) t.textContent = F.note; }
     }
     function specHTML() {
@@ -1108,10 +1202,11 @@ if (typeof FT !== 'undefined' && AtomCloud) FT.atom = {
 
     function refresh(fitAfter) {
       const e = ELJ[S.el]; S.cs = null; clearModel();
+      if (S.selEl !== S.el) { S.selN = 0; S.selEl = S.el; cloud.selN = 0; }   // another element: no shell picked
       F.pickables.length = 0; F.pickables.push(hitMain, nucHit);
       if (S.model === 'quantum') {
         gModel.visible = false; cloud.group.visible = true;
-        if (!ATOM_SCF) { ATM.load().then(() => { if (F.built) refresh(); }); return; }
+        if ((!ATOM_SCF && !ATM._scfTried) || ATM.orb[S.el] === undefined) { Promise.all([ATM.load(), ATM.loadOrb(S.el)]).then(() => { ATM._scfTried = true; if (F.built) refresh(); }); return; }   // once tried, go on without whatever failed (no loop)
         const cs = S.cs = currentSpec(); if (!cs) return;
         cloud.setCut(S.cut); cloud.setFlow(S.flow); cloud.setState(cs.spec); S.extentPm = cloud.extent * AQ.A0_PM;
         if (cs.kind === 'orbital' && cloud.flows === false) S.flowNote = 0;
