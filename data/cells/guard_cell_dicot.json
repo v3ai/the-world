@@ -41,6 +41,13 @@
   "chloroplasts": { "count": { "value": 4.6, "range": [3, 7], "unit": "per cell", "measured": true, "source": "ishikawa2020", "note": "4.6 ± 1.0 per guard cell in 100 pairs; drawn 5; those in the half cut away are not drawn" },
                     "length": { "value": 4.3, "unit": "um", "measured": true, "source": "mirasole2023" } }
  },
+ "special": [
+  { "kind": "stoma_states", "part": "pore",
+    "params": { "shut": { "complex_length_um": 24.5, "complex_width_um": 14.8, "pore_length_um": 11.9, "aperture_um": 1.2, "depth": 0.59, "vacuole_frac": 0.245, "vacuole_pieces": 14 } },
+    "volume_open": 533, "volume_shut": 380, "vacuole_open": 250, "vacuole_shut": 93,
+    "source": "yi2018", "size_source": "mirasole2023",
+    "note": "Shut (in the dark): the pair is 24.5 x 14.8 µm and the pore 11.9 x 1.2 µm (yi2018); each cell holds 379.5 µm³ and its vacuole 92.9 µm³, broken into many small sacs (mirasole2023). The depth of a shut cell (0.59 of its width) is set so the drawn cell holds that volume; the number and places of the small vacuoles are illustrative. Each cell takes up about 150 µm³ of water to open." }
+ ],
  "cut": "A cut parallel to the leaf's surface, through the middle of the cells' depth, keeping the inner half: the two cells' sections curve round the pore, each ringed by its wall (thicker on the pore side than at the back), with its vacuole, chloroplasts and nucleus; the thick inner wall is the floor. The pore opens onto the dark air space under it.",
  "colours": {
   "convention": "Chloroplasts green, their true colour. Everything else is a code: the wall pale green, the vacuole a faint clear blue, the cytoplasm dark, the nucleus violet, the epidermis round the pair grey-green.",

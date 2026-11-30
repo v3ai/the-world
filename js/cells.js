@@ -860,7 +860,16 @@ const CELLS = (() => {
      (times depth). The two meet beyond the pore's ends in a shared end wall. The wall is thickest where it is measured thickest: inner (lower) face, then
      the pore side (ventral), then the back (dorsal). */
   SHAPE.guard_pair = ctx => {
-    const P = ctx.P, r = ctx.r, A = P.complex_length_um / 2, B = P.complex_width_um / 2, pl = P.pore_length_um / 2, ap = P.aperture_um / 2, NT = 72, NF = 28;
+    /* two states, open and shut (special stoma_states), each drawn in its own group; the panel switches between them */
+    const st = (ctx.S.special || []).find(x => x.kind === 'stoma_states');
+    if (!st) return guardOne(ctx, ctx.P);
+    const G0 = ctx.G, Gs = new THREE.Group(), Go = new THREE.Group(); G0.add(Gs, Go);
+    ctx.G = Gs; guardOne(ctx, Object.assign({}, ctx.P, st.params.shut)); const cS = Object.assign({}, ctx.counts);
+    ctx.G = Go; guardOne(ctx, ctx.P); ctx.G = G0; Gs.visible = false;
+    ctx.stoma = { open: Go, shut: Gs, counts: { open: Object.assign({}, ctx.counts), shut: cS }, st };
+  };
+  function guardOne(ctx, P) {
+    const r = ctx.r, A = P.complex_length_um / 2, B = P.complex_width_um / 2, pl = P.pore_length_um / 2, ap = P.aperture_um / 2, NT = 72, NF = 28;
     const yi = x => Math.abs(x) < pl ? ap * Math.sqrt(1 - (x / pl) ** 2) : 0, yo = x => B * Math.sqrt(Math.max(0, 1 - (x / A) ** 2));
     const wt = f => { const s2 = Math.sin(f) ** 2; return f <= Math.PI / 2 ? P.wall_dorsal_um + (P.wall_lower_um - P.wall_dorsal_um) * s2 : P.wall_ventral_um + (P.wall_lower_um - P.wall_ventral_um) * s2; };
     /* a point of cell s's section at x(t), angle f (0 the back, pi/2 the inner face, pi the pore side), shrunk inward by `inset` µm (or by a factor `k` about its centre) */
@@ -885,7 +894,12 @@ const CELLS = (() => {
     for (const s of [1, -1]) {
       surf(s, (s, t, f) => sec(s, t, f, 0), 'wall', 'wall', .5, { film: [.35, .8] });
       const pm = surf(s, (s, t, f) => sec(s, t, f, wt(f)), 'cell', 'membrane', .7, { kind: 'wet' }); cytosolBack(ctx, pm.geo);
-      if (P.vacuole_frac) surf(s, (s, t, f) => { const p = sec(s, t, f, wt(f)), c = sec(s, t, Math.PI / 2, 0, 0); return c.lerp(p, kv); }, 'vacuole', 'vacuole', .4, { film: [.22, .6] });
+      if (P.vacuole_frac && !(P.vacuole_pieces > 1)) surf(s, (s, t, f) => { const p = sec(s, t, f, wt(f)), c = sec(s, t, Math.PI / 2, 0, 0); return c.lerp(p, kv); }, 'vacuole', 'vacuole', .4, { film: [.22, .6] });
+      else if (P.vacuole_frac) { /* broken into many small sacs of the same total volume, spread along the cell (the half in the cut half not drawn) */
+        const n = P.vacuole_pieces, rv = Math.cbrt(P.vacuole_frac * vol / n * 3 / (4 * Math.PI)), vm = [];
+        for (let k = 0; k < n; k++) { const t = Math.PI * (.15 + .7 * (k + r()) / n), f = Math.PI * (.2 + .6 * r()), c = sec(s, t, Math.PI / 2, 0, 0), p = c.clone().lerp(sec(s, t, f, wt(f)), .45 * r());
+          if (p.z > -rv * .3) p.z = -rv * .3; vm.push(place(p, null, new V3(1, 1, 1).multiplyScalar(.7 + .6 * r()))); }
+        ctx.inst(new THREE.SphereGeometry(rv, 16, 12), 'vacuole', 'vacuole', .4, vm, { film: [.22, .6] }); }
       cutBand(s);
       /* chloroplasts in the thin layer of cytoplasm between membrane and vacuole, spread along the cell; those in the half cut away are not drawn */
       for (let k = 0; k < P.chloroplasts; k++) { const t = Math.PI * (.22 + .56 * (k + r() * .6) / P.chloroplasts), f = r() * TAU; if (Math.sin(f) < .15) continue;
@@ -909,7 +923,7 @@ const CELLS = (() => {
     if (chl[0]) ctx.anchor('chloroplast', new V3().setFromMatrixPosition(chl[0]), ctx.pname('chloroplast', 'Chloroplast'), 2.2, P.chloroplast_um);
     ctx.anchor('nucleus', nuc[0], ctx.pname('nucleus', 'Nucleus'), 2.6, nd[0]);
     ctx.anchor('epidermis', new V3(A * 1.6, B * 1.3, 0), ctx.pname('epidermis', 'Epidermis'), 1.6, 10);
-  };
+  }
   /* ---- a ciliate (Paramecium): a slipper-shaped cell, cut lengthways through the oral groove, x from the front end (-x) to the back; the ventral side
      (with the groove and mouth) is -y, the dorsal side (with the contractile vacuoles) +y; the half toward the viewer (z > 0) is taken away.
      Covered in rows of cilia beating in waves, with trichocysts packed under the surface. */
@@ -1361,6 +1375,7 @@ const CELLS = (() => {
     if (L === 'real') { MD.kind(F, 'Model'); MD.stage(F, { near: .75, far: 2.6, medium: Z.MEDIUM[S.id] || 'tissue' }); }
     about(F, ctx);
     if (S.fire && ctx.neuro) try { fire(F, ctx, S.fire); } catch (e) { console.error('cells: firing failed', S.id, e); }
+    if (ctx.stoma) try { stomaUI(F, ctx); } catch (e) { console.error('cells: stoma states failed', S.id, e); }
     /* the DNA anchor (the ruler's DNA stop hangs from the nucleus of the skin cell) */
     const n0 = ctx.nuclei[0]; const nucP = n0 ? n0.c.clone().applyQuaternion(ctx.G.quaternion) : new V3();
     F.v2 = { nucPos: nucP, k: 1, key: 'cell', opts: F.opts }; F.cellNuc = n0 || null;
@@ -1414,6 +1429,18 @@ const CELLS = (() => {
     const N = Math.round(T / dt), out = new Float32Array(N);
     for (let i = 0; i < N; i++) { out[i] = V; for (let k = 0; k < 10; k++) step(stim(i * dt + k * dt / 10), dt / 10); }
     return out;
+  }
+  /* a stoma's two states, open and shut, measured: the panel switches the drawing between them and gives the numbers */
+  function stomaUI(F, ctx) {
+    const Z0 = ctx.stoma, sh = Z0.st.params.shut, P = ctx.P, el = document.createElement('div'); el.dataset.sec = 'Open or shut'; el.dataset.secKey = 'cellsStoma';
+    const row = (k, a, b, u) => `<tr><td>${k}</td><td style="text-align:right">${a}</td><td style="text-align:right">${b}</td><td>${u}</td></tr>`;
+    el.innerHTML = `<p style="margin:0 0 6px"><span class="seg"><button data-k="open" class="on">Open (in light)</button><button data-k="shut">Shut (dark, drought)</button></span></p>
+      <table class="mini" style="width:100%;border-collapse:collapse"><tr><th></th><th style="text-align:right">open</th><th style="text-align:right">shut</th><th></th></tr>
+      ${row('Pore width', P.aperture_um, sh.aperture_um, 'µm')}${row('Pore length', P.pore_length_um, sh.pore_length_um, 'µm')}${row('Pair', P.complex_length_um + ' × ' + P.complex_width_um, sh.complex_length_um + ' × ' + sh.complex_width_um, 'µm')}
+      ${row('One cell (measured)', Z0.st.volume_open, Z0.st.volume_shut, 'µm³')}${row('Its vacuole', Z0.st.vacuole_open, Z0.st.vacuole_shut, 'µm³')}</table>
+      <p class="mini">${Z0.st.note || ''}</p>`;
+    F.uiEls.push(el);
+    el.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; Z0.open.visible = k === 'open'; Z0.shut.visible = k === 'shut'; el.querySelectorAll('button[data-k]').forEach(x => x.classList.toggle('on', x === b)); });
   }
   function fire(F, ctx, FS) {
     const NE = ctx.neuro, W = 2048, DT = .005, T = W * DT, stim = FS.stim || { at: 1, dur: 1, uA_cm2: 35 };
