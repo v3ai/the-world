@@ -1541,15 +1541,28 @@ void main() {
        townscape (K.extraTrees); no hedgerows. Before, and in the park, the slow noise and the avenues. */
     const LC = K.london, CLR = 300, cvr = (x, z) => londonCover(x / 1000, z / 1000), bl = (x, z) => londonBuilt(x / 1000, z / 1000);
     const wild = (x, z) => cvr(x, z) === 10 && bl(x, z) < .15, outside = (x, z) => LC && x * x + z * z > CLR * CLR;
+    /* inside the real park's boundary (OpenStreetMap: data/things/greenwich_trees.json, once London is in) the trees stand where they are mapped:
+       every mapped tree, the avenues' lines of trees about 9 m apart, and the woods filled about 11 m apart; nothing is invented there */
+    const GP = LC && K.gp, ring = GP ? GP.park[0] : null, inPark = (x, z) => { if (!ring) return false; let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [x1, z1] = ring[i], [x2, z2] = ring[j]; if ((z1 > z) !== (z2 > z) && x < (x2 - x1) * (z - z1) / (z2 - z1) + x1) c = !c; } return c; };
+    const inPoly = (P, x, z) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [x1, z1] = P[i], [x2, z2] = P[j]; if ((z1 > z) !== (z2 > z) && x < (x2 - x1) * (z - z1) / (z2 - z1) + x1) c = !c; } return c; };
     const rr = rng(41), mesh = [], board = [], NEAR = 130, MAXB = LC ? 15000 : 3400;
     const add = (x, z, H, wr) => { const d = Math.hypot(x, z), t = [x, z, H, wr, rr() * TAU, .78 + rr() * .4, rr(), rr(), rr()]; if (d < NEAR) { if (mesh.length < 30) mesh.push(t); } else if (board.length < MAXB) board.push(t); };
     // open-grown trees in the parkland, singly and in loose groups (the oaks of a park are 12 to 22 m: the real one is 20)
     for (let k = 0; k < 60000 && board.length + mesh.length < 1100; k++) { const a = rr() * TAU, d = 130 + Math.pow(rr(), 1.5) * 1500, x = Math.cos(a) * d, z = Math.sin(a) * d;
+      if (GP && inPark(x, z)) continue;
       if (outside(x, z) ? !(wild(x, z) || (cvr(x, z) === 30 && bl(x, z) < .15 && rr() < .15)) : wood(x, z) < .15 + rr() * .5) continue; const H = 10 + rr() * 9 + Math.pow(rr(), 3) * 5; add(x, z, H, H * (.95 + rr() * .3)); }
+    if (GP) { const CLEAR = 18;   // (the middle, where you stand with the dog, stays open)
+      for (const t of GP.trees) if (inPark(t[0], t[1]) && Math.hypot(t[0], t[1]) > CLEAR) { const H = 12 + rr() * 10; add(t[0], t[1], H, H * (.85 + rr() * .3)); }
+      for (const row of GP.rows) { if (!row.some(p => inPark(p[0], p[1]))) continue; let carry = rr() * 9;
+        for (let i = 1; i < row.length; i++) { const [x1, z1] = row[i - 1], [x2, z2] = row[i], L = Math.hypot(x2 - x1, z2 - z1); for (let s = carry; s < L; s += 8 + rr() * 2.5) { const x = x1 + (x2 - x1) * s / L, z = z1 + (z2 - z1) * s / L; if (inPark(x, z) && Math.hypot(x, z) > CLEAR) { const H = 14 + rr() * 8; add(x, z, H, H * (.75 + rr() * .2)); } carry = s; } carry = Math.max(0, carry - L); } }
+      for (const w of GP.woods) { if (!w.some(p => inPark(p[0], p[1]))) continue; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const [x, z] of w) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
+        for (let x = x0; x <= x1; x += 11) for (let z = z0; z <= z1; z += 11) { const xx = x + (rr() - .5) * 9, zz = z + (rr() - .5) * 9; if (inPoly(w, xx, zz) && inPark(xx, zz) && Math.hypot(xx, zz) > CLEAR) { const H = 11 + rr() * 10; add(xx, zz, H, H * (.8 + rr() * .3)); } } }
+    }
     // lines of trees along three avenues
-    for (let i = 0; i < 170; i++) { const av = avenues[i % 3], t = (rr() - .5) * 1500, x = av[0] * t - av[1] * av[2] + (rr() - .5) * 3, z = av[1] * t + av[0] * av[2] + (rr() - .5) * 3; if (Math.hypot(x, z) > 110 && !outside(x, z)) { const H = 12 + rr() * 8; add(x, z, H, H * (1 + rr() * .2)); } }
+    for (let i = 0; i < 170; i++) { const av = avenues[i % 3], t = (rr() - .5) * 1500, x = av[0] * t - av[1] * av[2] + (rr() - .5) * 3, z = av[1] * t + av[0] * av[2] + (rr() - .5) * 3; if (Math.hypot(x, z) > 110 && !outside(x, z) && !(GP && inPark(x, z))) { const H = 12 + rr() * 8; add(x, z, H, H * (1 + rr() * .2)); } }
     // woods: a canopy of trees about 12 m apart where the slow noise is high, from 200 m to 1.7 km, then sparser to 5 km (the trees there are a few pixels wide: a dark band on the ridge)
     for (let x = -1700; x <= 1700; x += 13) for (let z = -1700; z <= 1700; z += 13) { const xx = x + (rr() - .5) * 11, zz = z + (rr() - .5) * 11, d = Math.hypot(xx, zz); if (d < 190 || d > 1700) continue;
+      if (GP && inPark(xx, zz)) continue;
       if (outside(xx, zz) ? !wild(xx, zz) || rr() > Math.min(1, Math.pow(800 / d, 1.5)) : wood(xx, zz) < 1.02 + (rr() - .5) * .22) continue; const H = 11 + rr() * 10; add(xx, zz, H, H * (.8 + rr() * .3)); }
     for (let x = -5000; x <= 5000; x += 60) for (let z = -5000; z <= 5000; z += 60) { const xx = x + (rr() - .5) * 50, zz = z + (rr() - .5) * 50, d = Math.hypot(xx, zz); if (d < 1700 || d > 5000) continue;
       if (LC ? !wild(xx, zz) || rr() > .7 : wood(xx * .6, zz * .6) < 1.0 + (rr() - .5) * .3) continue; const H = 13 + rr() * 11; add(xx, zz, H, H * (.7 + rr() * .3)); }
@@ -1558,7 +1571,7 @@ void main() {
       const pts = []; for (let t = -ln / 2; t <= ln / 2; t += Math.hypot(cx, cz) < 600 ? 5 : 12) { const x = cx + Math.cos(th) * t + Math.sin(t * .031) * 4, z = cz + Math.sin(th) * t + Math.cos(t * .027) * 4; if (Math.hypot(x, z) >= minD) pts.push([x, z]); else if (pts.length > 1) { hedges.push(pts.slice()); pts.length = 0; } else pts.length = 0; }
       if (pts.length > 1) hedges.push(pts);
       for (let t = -ln / 2; t < ln / 2; t += 30 + rr() * 40) { const x = cx + Math.cos(th) * t + Math.sin(t * .031) * 4, z = cz + Math.sin(th) * t + Math.cos(t * .027) * 4; if (Math.hypot(x, z) < minD) continue; const H = tall[0] + rr() * (tall[1] - tall[0]); add(x, z, H, H * (.9 + rr() * .3)); } };
-    if (LC) for (const t of K.extraTrees || []) add(t[0], t[1], t[3], t[2] * 1.8);   // the streets' plane trees and the gardens' trees
+    if (LC) for (const t of K.extraTrees || []) if (!(GP && inPark(t[0], t[1]))) add(t[0], t[1], t[3], t[2] * 1.8);   // the streets' plane trees and the gardens' trees
     if (!LC) for (let h = 0; h < 44; h++) { const a = rr() * TAU, d = 190 + Math.pow(rr(), 1.3) * 1100; hedge(Math.cos(a) * d, Math.sin(a) * d, rr() * Math.PI, 100 + rr() * 260, 150, [10, 16]); }
     if (!LC) for (let h = 0; h < 20; h++) { const a = rr() * TAU, d = 1200 + Math.pow(rr(), .8) * 3300; hedge(Math.cos(a) * d, Math.sin(a) * d, rr() * Math.PI, 250 + rr() * 800, 650, [12, 18]); }
     const mk = (geo, material, list, turn) => {   // turn: the crown is turned about the vertical at random (the billboards and the soft shadows face their own way)
@@ -1620,7 +1633,7 @@ void main() {
       m.traverse(o => { if (o.isInstancedMesh && o.dispose) o.dispose(); if (o.geometry && !keep.has(o.geometry)) o.geometry.dispose(); }); }
     K.londonMs = Math.round(performance.now() - t0);   // (how long the dressing took on the main thread: the load profile reads it)
     const t = londonGroundTex(); if (t && K.turf) { U.uCover.value = t; U.uCoverOn.value = 1; }
-    F.note = F.note.replace(/Beyond the park the ground[^.]*\./, 'Beyond the park (from 300 m out) the houses, woods and open ground are where the land-cover map puts them (ESA WorldCover 2021, CC BY 4.0), on the real ground (the Environment Agency\'s lidar, 10 m apart within 3 km and 80 m out to 12 km: contains public sector information licensed under the Open Government Licence v3.0), down the hill to the river and level on Blackheath. The houses and trees themselves are typical, not the real ones, laid out in invented streets. Within about 300 m of you the ground is the park\'s own invented lawn and hills on level ground, not its real slope: the real hill falls about 35 m to the river, most of it 100 to 300 m north of the Observatory, and that fall is squeezed into the ring where the two meet.');
+    F.note = F.note.replace(/Beyond the park the ground[^.]*\./, 'Beyond the park (from 300 m out) the houses, woods and open ground are where the land-cover map puts them (ESA WorldCover 2021, CC BY 4.0), on the real ground (the Environment Agency\'s lidar, 10 m apart within 3 km and 80 m out to 12 km: contains public sector information licensed under the Open Government Licence v3.0), down the hill to the river and level on Blackheath. The houses and trees themselves are typical, not the real ones, laid out in invented streets.' + (K.gp ? ' Inside the park the trees stand where they are mapped (OpenStreetMap, © OpenStreetMap contributors, ODbL): each mapped tree, the avenues, and the woods; their kind and height, and their spacing along the avenues and in the woods, are not mapped and are typical.' : '') + ' Within about 300 m of you the ground is the park\'s own invented lawn and hills on level ground, not its real slope: the real hill falls about 35 m to the river, most of it 100 to 300 m north of the Observatory, and that fall is squeezed into the ring where the two meet.');
   }
   K.londonPark = londonPark;
   /* ---------- 5. the park frame: hooks set up once, and its step ---------- */
@@ -1633,7 +1646,8 @@ void main() {
     K.rim = () => { if (P.rim) { P.rim.geometry.dispose(); P.rim.geometry = polar(170, 24000, DTM ? 170 : 64, DTM ? 360 : 180, true); } };   // (finer round London: the real slopes)
     if (P.rim) { P.rim.geometry.dispose(); P.rim.geometry = polar(170, 24000, 64, 180, true); P.rim.rotation.set(0, 0, 0); P.rim.updateMatrix(); P.rim.material.dispose(); P.rim.material = tm; P.rim.receiveShadow = true; }
     farTrees(g, c); K.turf = tm;
-    if (typeof londonReady === 'function') londonReady().then(ok => { if (ok && !K.london) try { londonPark(F, c, g); } catch (e) { console.error('london park', e); } });
+    if (typeof londonReady === 'function') londonReady().then(ok => ok ? fetch('data/things/greenwich_trees.json').then(r => r.ok ? r.json() : null).catch(() => null).then(d => { K.gp = d && d.park && d.park.length ? d : null; return ok; }) : ok)
+      .then(ok => { if (ok && !K.london) try { londonPark(F, c, g); } catch (e) { console.error('london park', e); } });
     // haze: see HAZE (the ground and the far trees); the foundation sets the fog's colour each frame, its distances are set here just before drawing
     const fog = c.scene.fog, b0 = F.scene.onBeforeRender;
     // (three.js's fog, for everything but the ground, which takes the haze above: linear from the eye, as the haze is for its first few hundred metres)
