@@ -65,6 +65,8 @@
   "motor": { "value": 45, "unit": "nm", "measured": true, "source": "thomas1999", "note": "the C ring at the base of the motor" },
   "speed": { "value": 29, "unit": "um/s", "measured": true, "source": "darnton2007", "note": "swimming speed; the bundle turns at 131 ± 31 turns a second and the body counter-rotates at 23" }
  },
+ "swim": { "bundle_hz": 131, "slow": 200, "source": "darnton2007",
+  "note": "The motors turn the filaments together at about 131 turns a second (measured in swimming cells, darnton2007); each left-handed helix then pushes its waves back from the cell, like a corkscrew, and drives it forward at about 29 µm a second, some ten body lengths. The cell body turns the other way at about 23 turns a second (not drawn). Here they turn 200 times slower." },
  "pili": {
   "count": { "value": 200, "range": [100, 300], "unit": "count", "measured": true, "source": "bionumbers_pili" },
   "length": { "value": 1.0, "range": [1.0, 2.0], "unit": "um", "measured": true, "source": "bionumbers_pili" },
@@ -82,7 +84,7 @@
   "nucleoid": { "name": "Nucleoid (the chromosome)", "card": null, "material": "nucleoid", "about": "The cell's one chromosome, a circle of 4.6 million base pairs and 1.6 mm long, a thousand times the cell's length. Twisted into supercoiled loops and held by proteins, it fills the middle of the cell, with no membrane round it." },
   "periplasm": { "name": "Periplasm", "card": null, "material": "water", "about": "The space between the two membranes, about 21 nm across: a watery gel of proteins that fold, check and carry what crosses the envelope, with the peptidoglycan wall lying in it close under the outer membrane." },
   "ribosome": { "name": "Ribosomes", "card": "ribosome", "material": "ribosome" },
-  "flagellum": { "name": "Flagella", "card": null, "material": "flagellum", "about": "Each flagellum is a hollow helical filament of the protein flagellin, about 20 nm thick and several µm long, turned at its base by a rotary motor in the envelope. When all turn anticlockwise (seen from behind) they wind together into one bundle that pushes the cell along at about 30 body lengths a second; when one or more reverse, the bundle flies apart and the cell tumbles to a new direction." },
+  "flagellum": { "name": "Flagella", "card": null, "material": "flagellum", "about": "Each flagellum is a hollow helical filament of the protein flagellin, about 20 nm thick and several µm long, turned at its base by a rotary motor in the envelope. When all turn anticlockwise (seen from behind) they wind together into one bundle that pushes the cell along at about 30 µm, a dozen body lengths, a second; when one or more reverse, the bundle flies apart and the cell tumbles to a new direction." },
   "hook": { "name": "Hook", "card": null, "material": "flagellum", "about": "A short curved joint, about 55 nm long, between the motor and the filament: a universal joint that lets the turning filaments bend into the bundle." },
   "flagellar_motor": { "name": "Flagellar motor", "card": null, "material": "flagellar_motor", "about": "A rotary motor about 45 nm across set in the envelope, driven by protons flowing into the cell. It turns at over a hundred revolutions a second and can switch direction in a few milliseconds." },
   "pilus": { "name": "Pili (fimbriae)", "card": null, "material": "pilus", "about": "Hundreds of thin straight rods, about 7 nm thick and 1-2 µm long, each a helix of one protein. Their tips stick to sugars on surfaces, such as the cells lining the gut or bladder." }

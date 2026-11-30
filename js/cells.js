@@ -1058,7 +1058,7 @@ const CELLS = (() => {
     /* flagella: from one pole, or all over the cell (peritrichous); each a motor in the envelope, a short hook, and a left-handed helical filament.
        Swimming, the filaments turn together into one bundle trailing behind the cell. */
     if (P.flagella && P.flagella_from === 'all_over') {
-      const gf = new GB(), gh = new GB(), mm = [], fr = nm(P.flagellum_nm) / 2, R = P.flagellum_helix_um / 2, pitch = P.flagellum_pitch_um, axLen = P.flagellum_um / Math.sqrt(1 + (TAU * R / pitch) ** 2);
+      const gf = new GB(), gh = new GB(), mm = [], fils = [], fr = nm(P.flagellum_nm) / 2, R = P.flagellum_helix_um / 2, pitch = P.flagellum_pitch_um, axLen = P.flagellum_um / Math.sqrt(1 + (TAU * R / pitch) ** 2);
       for (let f = 0; f < P.flagella; f++) {
         let b, nrm; for (let t = 0; t < 40; t++) { ({ p: b, nrm } = onSurface(W0, .05)); if (Math.abs(nrm.y) > .93) break; }   // on the rim as seen, not on the far wall (it would show through the cell)
         const q = new THREE.Quaternion().setFromUnitVectors(new V3(0, 1, 0), nrm);
@@ -1069,11 +1069,15 @@ const CELLS = (() => {
         const h0 = hk[hk.length - 1], rd = new V3(0, h0.y, h0.z).normalize(), tgt = new V3(-L / 2 - 1.6, (r() - .5) * .25, -.15 + (r() - .5) * .2), ax = [], NA = 160;
         for (let i = 0; i <= NA; i++) { const s = i / NA; let c; if (s < .3) { const u = s / .3, c1 = h0.clone().addScaledVector(nrm, .5), c2 = new V3(-L / 2 - .2, 0, 0).addScaledVector(rd, W0 + .5);   /* out from the cell, back along its side, then in behind it: never through it */ c = h0.clone().multiplyScalar((1 - u) ** 3).addScaledVector(c1, 3 * (1 - u) ** 2 * u).addScaledVector(c2, 3 * (1 - u) * u * u).addScaledVector(tgt, u ** 3); } else c = tgt.clone().add(new V3(-(s - .3) / .7 * Math.max(.5, axLen - 2.5), 0, 0)); ax.push(c); }
         { let s = 0; for (let i = 1; i <= NA; i++) { s += ax[i].distanceTo(ax[i - 1]); ax[i].z = Math.min(ax[i].z, -.33 * Math.min(1, s / .5) - .02); } }   // the filament and its helix stay behind the cut (the front half and what grows from it are taken away)
-        const fp = [], up = new V3(0, 0, 1); for (let i = 0; i <= NA; i++) { const c = ax[i], tng = ax[Math.min(NA, i + 1)].clone().sub(ax[Math.max(0, i - 1)]).normalize(), u1 = new V3().crossVectors(tng, Math.abs(tng.z) > .9 ? new V3(0, 1, 0) : up).normalize(), u2 = new V3().crossVectors(tng, u1);
-          let s = 0; for (let j = 1; j <= i; j++) s += ax[j].distanceTo(ax[j - 1]); const ph = -TAU * s / pitch + f * 1.3, rr = R * Math.min(1, s / .5); fp.push(c.clone().addScaledVector(u1, Math.cos(ph) * rr).addScaledVector(u2, Math.sin(ph) * rr)); }
-        tube(gf, fp, fp.map(() => fr), 6, false, true);
+        /* the filament: a left-handed helix round that axis; its frame and arc length are kept, so that turning it (phase w) is cheap */
+        const fr0 = [], up = new V3(0, 0, 1); let s = 0; for (let i = 0; i <= NA; i++) { const c = ax[i], tng = ax[Math.min(NA, i + 1)].clone().sub(ax[Math.max(0, i - 1)]).normalize(), u1 = new V3().crossVectors(tng, Math.abs(tng.z) > .9 ? new V3(0, 1, 0) : up).normalize(), u2 = new V3().crossVectors(tng, u1);
+          if (i) s += ax[i].distanceTo(ax[i - 1]); fr0.push([c, u1, u2, s]); }
+        const fil = w => fr0.map(([c, u1, u2, s]) => { const ph = -TAU * s / pitch + f * 1.3 + w, rr = R * Math.min(1, s / .5); return c.clone().addScaledVector(u1, Math.cos(ph) * rr).addScaledVector(u2, Math.sin(ph) * rr); });
+        fils.push(fil); const fp = fil(0); tube(gf, fp, fp.map(() => fr), 6, false, true);
       }
-      const mf = ctx.mesh(gf.geo(), 'flagellum', 'flagellum', 1.8); void mf; ctx.mesh(gh.geo(), 'flagellum', 'hook', 1.9);
+      const mf = ctx.mesh(gf.geo(), 'flagellum', 'flagellum', 1.8); ctx.mesh(gh.geo(), 'flagellum', 'hook', 1.9);
+      /* turning: each filament's helix advances by the angle w, so its waves run back from the cell (the bundle turns, the cell swims) */
+      ctx.flagella = { mesh: mf, turn: w => { const g = new GB(); for (const fil of fils) { const fp = fil(w); tube(g, fp, fp.map(() => fr), 6, false, true); } const ng = g.geo(); mf.geometry.dispose(); mf.geometry = ng; } };
       if (mm.length) { const mg = new THREE.CylinderGeometry(nm(P.motor_nm) / 2, nm(P.motor_nm) / 2, nm(P.om_nm + P.periplasm_nm + 6), 16, 1); ctx.inst(mg, 'motor', 'flagellar_motor', 2.2, mm);
         ctx.anchor('flagellar_motor', new V3().setFromMatrixPosition(mm[0]), ctx.pname('flagellar_motor', 'Flagellar motor'), 2, nm(P.motor_nm)); }
       ctx.anchor('flagellum', new V3(-L / 2 - 2.2, .45, -.2), ctx.pname('flagellum', 'Flagella'), 2.7, nm(P.flagellum_nm) * 30);
@@ -1376,6 +1380,7 @@ const CELLS = (() => {
     about(F, ctx);
     if (S.fire && ctx.neuro) try { fire(F, ctx, S.fire); } catch (e) { console.error('cells: firing failed', S.id, e); }
     if (ctx.stoma) try { stomaUI(F, ctx); } catch (e) { console.error('cells: stoma states failed', S.id, e); }
+    if (ctx.flagella && S.swim) try { swimUI(F, ctx, S.swim); } catch (e) { console.error('cells: swimming failed', S.id, e); }
     /* the DNA anchor (the ruler's DNA stop hangs from the nucleus of the skin cell) */
     const n0 = ctx.nuclei[0]; const nucP = n0 ? n0.c.clone().applyQuaternion(ctx.G.quaternion) : new V3();
     F.v2 = { nucPos: nucP, k: 1, key: 'cell', opts: F.opts }; F.cellNuc = n0 || null;
@@ -1429,6 +1434,14 @@ const CELLS = (() => {
     const N = Math.round(T / dt), out = new Float32Array(N);
     for (let i = 0; i < N; i++) { out[i] = V; for (let k = 0; k < 10; k++) step(stim(i * dt + k * dt / 10), dt / 10); }
     return out;
+  }
+  /* a bacterium's flagella turning, slowed down: the bundle's measured rate (spec.swim.bundle_hz), shown slow enough to follow */
+  function swimUI(F, ctx, SW) {
+    const slow = SW.slow || 200, el = document.createElement('div'); el.dataset.sec = 'Swimming'; el.dataset.secKey = 'cellsSwim';
+    el.innerHTML = `<p style="margin:0 0 6px"><button class="act" data-go>Turn the flagella</button> <span class="mini">slowed down ${slow.toLocaleString('en-GB')} times</span></p><p class="mini">${SW.note || ''}</p>`;
+    F.uiEls.push(el); const btn = el.querySelector('[data-go]'); let on = false, w = 0, last = 0;
+    btn.onclick = () => { on = !on; btn.textContent = on ? 'Stop' : 'Turn the flagella'; last = performance.now(); };
+    const u0 = F.update; F.update = function (dt, t) { if (u0) u0.call(this, dt, t); if (!on) return; const now = performance.now(), d = Math.min(.1, (now - last) / 1000); last = now; w += TAU * SW.bundle_hz / slow * d; ctx.flagella.turn(w); };
   }
   /* a stoma's two states, open and shut, measured: the panel switches the drawing between them and gives the numbers */
   function stomaUI(F, ctx) {
