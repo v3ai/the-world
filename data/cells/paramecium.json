@@ -53,6 +53,8 @@
   "food_vacuole": { "size": { "value": 12, "unit": "um", "measured": true, "source": "allen1974", "note": "a newly formed food vacuole" } },
   "radial_canals": { "count": { "value": 7, "range": [5, 8], "unit": "per contractile vacuole", "measured": true, "source": "melekhin2022" } }
  },
+ "beat": { "hz": 15, "slow": 30, "source": "vanhouten2023",
+  "note": "Each cilium beats 10 to 20 times a second (vanhouten2023): a stiff power stroke toward the back, then a slow, curled recovery close to the surface. Neighbours beat a little out of step, so waves run along the rows like wind over a field of grain. Shown in four poses, 30 times slower; the length of the waves along a row is illustrative." },
  "cut": "A cut lengthways through the oral groove: the groove runs back from the front end and deepens to the mouth halfway along, where the buccal cavity leads back and in to the cytostome; the macronucleus lies near the middle with the micronucleus beside it, food vacuoles in the cytoplasm, and the two contractile vacuoles under the back (dorsal) surface, each with its ring of canals. Cilia stand all over the surface, with trichocysts packed under it.",
  "colours": {
   "convention": "Colours are a code: a living Paramecium is nearly colourless. Cilia pale, trichocysts blue-grey, contractile vacuoles light blue, food vacuoles brown (their contents), the macronucleus violet, the mouth red-brown.",

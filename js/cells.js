@@ -945,13 +945,16 @@ const CELLS = (() => {
     const frameAt = (x, th) => { const p = at(x, th), n = at(x + .3, th).sub(at(x - .3, th)).cross(at(x, th + .02).sub(at(x, th - .02))).normalize(); if (n.dot(new V3(0, Math.cos(th), Math.sin(th))) < 0) n.negate();
       const t = new V3(1, 0, 0).addScaledVector(n, -n.x).normalize(); return { p, n, t, q: new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(t, n, new V3().crossVectors(t, n))) }; };
     /* cilia: in rows (kineties) running front to back, about equally spaced; each in one of four poses of its beat, the poses passing along the rows as a wave */
-    if (P.cilia) { const rows = Math.round(P.kineties / 2), perRow = Math.round(P.cilia / P.kineties), poses = [[-.25, .35], [.85, .25], [1.35, -1.5], [.25, -2.3]], mats = poses.map(() => []);
+    if (P.cilia) { const rows = Math.round(P.kineties / 2), perRow = Math.round(P.cilia / P.kineties), poses = [[-.25, .35], [.85, .25], [1.35, -1.5], [.25, -2.3]], mats = [], cil = [];
       const cg = poses.map(([a0, k]) => { const gb = new GB(), pts = []; let p = new V3(); for (let s = 0; s <= 12; s++) { pts.push(p.clone()); const a = a0 + k * s / 12; p = p.clone().add(new V3(Math.sin(a), Math.cos(a), 0).multiplyScalar(P.cilium_um / 12)); } tube(gb, pts, pts.map(() => P.cilium_nm / 2000), 4, false, true); return gb.geo(); });
       for (let k = 0; k < rows; k++) { const th0 = Math.PI + Math.PI * (k + .5) / rows;
         for (let i = 0; i < perRow; i++) { const x = -L + 2 * L * (i + .5 + (r() - .5) * .3) / perRow, th = th0 + .15 * (x / L); if (rb(x) < 1 || th > 2 * Math.PI) continue;
-          const f = frameAt(x, th), ph = (((x / P.wave_um + k * .13) % 1) + 1) % 1; mats[Math.floor(ph * 4) % 4].push(place(f.p, f.q)); } }
-      cg.forEach((geo, i) => ctx.inst(geo, 'cilium', 'cilium', 1.4, mats[i])); ctx.counts.cilia = mats.reduce((a, m) => a + m.length, 0);
-      const m0 = mats[0][Math.floor(mats[0].length * .3)]; if (m0) ctx.anchor('cilium', new V3().setFromMatrixPosition(m0).add(new V3(0, 4, 0)), ctx.pname('cilium', 'Cilia'), 2.4, P.cilium_um); }
+          const f = frameAt(x, th), ph = (((x / P.wave_um + k * .13) % 1) + 1) % 1; cil.push([place(f.p, f.q), ph]); } }
+      /* four meshes, one per pose, each able to hold every cilium; pose(tt) deals the cilia out among them by where each is in its beat at time tt (in beats) */
+      const all = cil.map(c => c[0]), ims = cg.map(geo => ctx.inst(geo, 'cilium', 'cilium', 1.4, all));
+      const pose = tt => { const cnt = [0, 0, 0, 0]; for (const [m, ph] of cil) { const k = Math.floor((((tt - ph) % 1) + 1) % 1 * 4) % 4; ims[k].setMatrixAt(cnt[k]++, m); } ims.forEach((im, k) => { im.count = cnt[k]; im.instanceMatrix.needsUpdate = true; }); };
+      pose(0); ctx.cilia = { pose }; ctx.counts.cilia = cil.length; mats.length = 0; cil.forEach(c => mats.push(c[0]));
+      const m0 = mats[Math.floor(mats.length * .3)]; if (m0) ctx.anchor('cilium', new V3().setFromMatrixPosition(m0).add(new V3(0, 4, 0)), ctx.pname('cilium', 'Cilia'), 2.4, P.cilium_um); }
     /* trichocysts: spindles standing just under the surface, packed between the cilia */
     if (P.trichocysts) { const tm = [], n = Math.round(P.trichocysts / 2), tl = P.trichocyst_um; for (let i = 0; i < n; i++) { const { x, th } = surfPt(), f = frameAt(x, th); if (rad(x, th) < tl * 1.5) continue;
         tm.push(place(f.p.clone().addScaledVector(f.n, -(tl / 2 + .3)), f.q)); }
@@ -1381,6 +1384,7 @@ const CELLS = (() => {
     if (S.fire && ctx.neuro) try { fire(F, ctx, S.fire); } catch (e) { console.error('cells: firing failed', S.id, e); }
     if (ctx.stoma) try { stomaUI(F, ctx); } catch (e) { console.error('cells: stoma states failed', S.id, e); }
     if (ctx.flagella && S.swim) try { swimUI(F, ctx, S.swim); } catch (e) { console.error('cells: swimming failed', S.id, e); }
+    if (ctx.cilia && S.beat) try { beatUI(F, ctx, S.beat); } catch (e) { console.error('cells: beating failed', S.id, e); }
     /* the DNA anchor (the ruler's DNA stop hangs from the nucleus of the skin cell) */
     const n0 = ctx.nuclei[0]; const nucP = n0 ? n0.c.clone().applyQuaternion(ctx.G.quaternion) : new V3();
     F.v2 = { nucPos: nucP, k: 1, key: 'cell', opts: F.opts }; F.cellNuc = n0 || null;
@@ -1442,6 +1446,15 @@ const CELLS = (() => {
     F.uiEls.push(el); const btn = el.querySelector('[data-go]'); let on = false, w = 0, last = 0;
     btn.onclick = () => { on = !on; btn.textContent = on ? 'Stop' : 'Turn the flagella'; last = performance.now(); };
     const u0 = F.update; F.update = function (dt, t) { if (u0) u0.call(this, dt, t); if (!on) return; const now = performance.now(), d = Math.min(.1, (now - last) / 1000); last = now; w += TAU * SW.bundle_hz / slow * d; ctx.flagella.turn(w); };
+  }
+  /* cilia beating, slowed down: each steps through the four poses of its beat at the measured rate, a little behind its neighbour, so waves run along the rows */
+  function beatUI(F, ctx, B) {
+    const slow = B.slow || 30, el = document.createElement('div'); el.dataset.sec = 'Beating'; el.dataset.secKey = 'cellsBeat';
+    el.innerHTML = `<p style="margin:0 0 6px"><button class="act" data-go>Beat the cilia</button> <span class="mini">slowed down ${slow.toLocaleString('en-GB')} times</span></p><p class="mini">${B.note || ''}</p>`;
+    F.uiEls.push(el); const btn = el.querySelector('[data-go]'); let on = false, tt = 0, last = 0, shown = -1;
+    btn.onclick = () => { on = !on; btn.textContent = on ? 'Stop' : 'Beat the cilia'; last = performance.now(); };
+    const u0 = F.update; F.update = function (dt, t) { if (u0) u0.call(this, dt, t); if (!on) return; const now = performance.now(), d = Math.min(.1, (now - last) / 1000); last = now; tt += B.hz / slow * d;
+      const q = Math.floor(tt * 16); if (q !== shown) { shown = q; ctx.cilia.pose(tt); } };   // (dealt out again only when a cilium can have changed pose)
   }
   /* a stoma's two states, open and shut, measured: the panel switches the drawing between them and gives the numbers */
   function stomaUI(F, ctx) {
