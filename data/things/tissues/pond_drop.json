@@ -382,10 +382,7 @@
      }
     ]
    },
-   "deeper": {
-    "type": "none"
-   },
-   "material": "single_cell"
+   "material": "paramecium"
   },
   {
    "id": "paramecium_nucleus",

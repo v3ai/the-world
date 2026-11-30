@@ -3420,6 +3420,19 @@
     }
    ],
    "src": "data/cells/guard_cell_dicot.json"
+  },
+  "paramecium": {
+   "title": "Paramecium",
+   "desc": "A single-celled pond animal a fifth of a millimetre long that swims with thousands of cilia.",
+   "card": "pond_paramecium",
+   "inside": [
+    {
+     "name": "a Paramecium",
+     "scene": "cell:paramecium",
+     "title": "Paramecium (P. caudatum)"
+    }
+   ],
+   "src": "data/cells/paramecium.json"
   }
  }
 }

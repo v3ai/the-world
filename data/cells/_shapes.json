@@ -130,6 +130,33 @@
     "bend": [0, 1, 0.1, "", "how far the tail curves"]
    }
   },
+  "ciliate": {
+   "fits": "a ciliate such as Paramecium: a slipper-shaped cell with an oral groove leading to a mouth, rows of cilia, trichocysts under the surface, contractile vacuoles, a macronucleus and micronucleus",
+   "params": {
+    "length_um": [20, 2000, 180, "um", "length"],
+    "width_um": [5, 500, 50, "um", "greatest width"],
+    "mouth_frac": [0.1, 0.9, 0.5, "", "where the mouth opens, as a fraction of the length from the front"],
+    "groove_depth": [0, 0.6, 0.3, "", "depth of the oral groove at the mouth, over the cell's radius"],
+    "cilia": [0, 20000, 4000, "count", "cilia on the body"],
+    "kineties": [2, 300, 80, "count", "rows of cilia"],
+    "cilium_um": [1, 40, 11, "um", "length of a cilium"],
+    "cilium_nm": [100, 600, 250, "nm", "thickness of a cilium"],
+    "wave_um": [2, 50, 10, "um", "wavelength of the beat's wave along a row"],
+    "trichocysts": [0, 20000, 0, "count", "trichocysts under the surface"],
+    "trichocyst_um": [0.5, 10, 3.5, "um", "length of a trichocyst"],
+    "trichocyst_w_um": [0.1, 2, 0.5, "um", "width of a trichocyst"],
+    "buccal_um": [2, 100, 35, "um", "length of the buccal cavity"],
+    "food_vacuoles": [0, 40, 6, "count", "food vacuoles"],
+    "food_vacuole_um": [1, 40, 10, "um", "diameter of a food vacuole"],
+    "cv_front_um": [0, 1000, 60, "um", "from the front end to the front contractile vacuole"],
+    "cv_back_um": [0, 1000, 45, "um", "from the back end to the back contractile vacuole"],
+    "cv_um": [1, 40, 10, "um", "diameter of a contractile vacuole"],
+    "cv_canals": [0, 12, 7, "count", "radial canals round each contractile vacuole"],
+    "cv_canal_um": [0, 60, 15, "um", "length of a radial canal"],
+    "macronucleus_um": ["list", "list", [50, 20, 20], "um", "size of the macronucleus [length, width, depth]"],
+    "micronucleus_um": ["list", "list", [8, 6], "um", "size of the micronucleus [length, width]"]
+   }
+  },
   "guard_pair": {
    "fits": "a pair of guard cells round a stomatal pore, kidney-shaped (most flowering plants), seen from outside the leaf and cut at half their depth",
    "params": {

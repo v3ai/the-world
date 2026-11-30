@@ -1,0 +1,94 @@
+{
+ "id": "paramecium",
+ "name": "Paramecium (P. caudatum)",
+ "organism": "protist (ciliate)",
+ "species": "Paramecium caudatum",
+ "card": "pond_paramecium",
+ "blurb": "A single cell a fifth of a millimetre long that swims by beating thousands of cilia: a slipper with a groove leading to its mouth, two star-shaped pumps that bail out water, a huge macronucleus and a small micronucleus.",
+ "note": "Model: a Paramecium caudatum, cut lengthways through its oral groove. Measured: its length and width, where its mouth and its two contractile vacuoles lie, the length of its buccal cavity, its number of ciliary rows, the macronucleus's length and the micronucleus's size (fixed and stained cells of five stocks), the number and length of its cilia, the number and size of its trichocysts, the size of a new food vacuole and the number of radial canals. Illustrative: the colours, the exact outline, the depth of the groove, the width of the macronucleus (measured 41.8 µm in flattened stained cells, drawn narrower to fit the living cell), the size of the contractile vacuoles and their canals, the number and places of the food vacuoles, and the pose of each cilium.",
+ "shape": {
+  "type": "ciliate",
+  "length_um": 188,
+  "width_um": 48.8,
+  "mouth_frac": 0.5,
+  "groove_depth": 0.3,
+  "cilia": 5000,
+  "kineties": 80,
+  "cilium_um": 12,
+  "cilium_nm": 250,
+  "wave_um": 10,
+  "trichocysts": 7000,
+  "trichocyst_um": 3.7,
+  "trichocyst_w_um": 0.5,
+  "buccal_um": 37.2,
+  "food_vacuoles": 7,
+  "food_vacuole_um": 12,
+  "cv_front_um": 62.8,
+  "cv_back_um": 46.2,
+  "cv_um": 10,
+  "cv_canals": 7,
+  "cv_canal_um": 15,
+  "macronucleus_um": [58.2, 22, 20],
+  "micronucleus_um": [8.7, 6.4]
+ },
+ "dimensions": {
+  "length": { "value": 188.0, "range": [148, 230], "unit": "um", "measured": true, "source": "fokin2000", "note": "mean of five stocks (Table 5), fixed and silver-stained cells; fixed cells may be a little smaller than living ones" },
+  "width": { "value": 48.8, "range": [36, 60], "unit": "um", "measured": true, "source": "fokin2000" },
+  "volume": { "value": 230000, "unit": "um3", "measured": false, "calc": "the drawn outline turned about its axis (the groove left out)" },
+  "mouth": { "value": 94.0, "unit": "um", "measured": true, "source": "fokin2000", "note": "from the front end to the middle of the buccal overture, 50% of the length" },
+  "buccal_cavity": { "value": 37.2, "range": [28, 42], "unit": "um", "measured": true, "source": "fokin2000" },
+  "front_contractile_vacuole": { "value": 62.8, "unit": "um", "measured": true, "source": "fokin2000", "note": "from the front end to its pore, 33% of the length" },
+  "back_contractile_vacuole": { "value": 46.2, "unit": "um", "measured": true, "source": "fokin2000", "note": "from the back end to its pore, 24% of the length" },
+  "kineties": { "value": 80, "range": [70, 90], "unit": "count", "measured": true, "source": "fokin2000", "note": "rows of cilia; drawn: those in the half that is kept" }
+ },
+ "nucleus": { "count": 2, "note": "Two kinds of nucleus: one large macronucleus, many hundred copies of the genes in use, which runs the cell; and one small micronucleus, which keeps the germline and is passed on in sex (conjugation).", "source": "fokin2000",
+  "macronucleus": { "value": [41.8, 58.2], "unit": "um", "measured": true, "source": "fokin2000", "note": "35 x 47 to 46 x 78 µm in fixed, Feulgen-stained cells; drawn 58.2 µm long but only 22 µm wide, to fit the width of a living cell" },
+  "micronucleus": { "value": [6.4, 8.7], "unit": "um", "measured": true, "source": "fokin2000", "note": "one, compact, often in a shallow hollow of the macronucleus" } },
+ "organelles": {
+  "cilia": { "count": { "value": 5000, "range": [4000, 6000], "unit": "per cell", "measured": true, "source": "bionumbers_cilia", "note": "5,000-6,000 (bionumbers_cilia); about 4,000 in the smaller P. tetraurelia (soares2019); drawn: those in the half that is kept" },
+             "length": { "value": 12, "range": [10, 12], "unit": "um", "measured": true, "source": "velho2021" },
+             "beat": { "value": [10, 20], "unit": "Hz", "measured": true, "source": "vanhouten2023" } },
+  "trichocysts": { "count": { "value": 7000, "range": [6000, 8000], "unit": "per cell", "measured": true, "source": "hausmann1976" },
+                   "length": { "value": 3.7, "range": [3, 4], "unit": "um", "measured": true, "source": "hausmann1976", "note": "resting, 0.5 µm wide; fired, they lengthen to 25-33 µm (morita2024)" } },
+  "food_vacuole": { "size": { "value": 12, "unit": "um", "measured": true, "source": "allen1974", "note": "a newly formed food vacuole" } },
+  "radial_canals": { "count": { "value": 7, "range": [5, 8], "unit": "per contractile vacuole", "measured": true, "source": "melekhin2022" } }
+ },
+ "cut": "A cut lengthways through the oral groove: the groove runs back from the front end and deepens to the mouth halfway along, where the buccal cavity leads back and in to the cytostome; the macronucleus lies near the middle with the micronucleus beside it, food vacuoles in the cytoplasm, and the two contractile vacuoles under the back (dorsal) surface, each with its ring of canals. Cilia stand all over the surface, with trichocysts packed under it.",
+ "colours": {
+  "convention": "Colours are a code: a living Paramecium is nearly colourless. Cilia pale, trichocysts blue-grey, contractile vacuoles light blue, food vacuoles brown (their contents), the macronucleus violet, the mouth red-brown.",
+  "true_colour": []
+ },
+ "parts": {
+  "membrane": { "name": "Pellicle", "card": null, "material": "membrane", "about": "The cell's surface: its membrane over a layer of flat sacs (alveoli) and a fine skeleton, stiff enough to keep its slipper shape, flexible enough to squeeze through gaps." },
+  "cilium": { "name": "Cilia", "card": null, "material": "protein", "about": "Several thousand hair-like cilia, each about 12 µm long, in about 80 rows. Each beats 10 to 20 times a second, a stiff power stroke and a curling recovery, and neighbours beat a little out of step, so waves run along the rows like wind over a field of grain. Together they drive the cell at about 1 mm a second, turning about its long axis as it goes." },
+  "trichocyst": { "name": "Trichocysts", "card": null, "material": "protein", "about": "Thousands of small spindles, about 3.7 µm long, docked just under the surface. Touched or attacked, they fire in milliseconds, each shooting out a thread 25 to 33 µm long, which may help to fend off predators." },
+  "oral_groove": { "name": "Oral groove", "card": null, "material": "membrane", "about": "A shallow groove on the underside running back from the front end to the mouth; cilia along it sweep water, with bacteria and other food, toward the mouth." },
+  "buccal_cavity": { "name": "Mouth (buccal cavity)", "card": null, "material": "membrane", "about": "A funnel 37 µm long running back and in from the mouth, lined with rows of fused cilia that drive food down to the cytostome, the 'cell mouth', where it is wrapped in membrane as a food vacuole." },
+  "food_vacuole": { "name": "Food vacuole", "card": null, "material": "bacteria", "about": "A bubble of membrane holding swallowed food, mostly bacteria, about 12 µm across when new. It is carried round the cell as enzymes digest its contents, and what is left is pushed out at a fixed spot, the cytoproct." },
+  "contractile_vacuole": { "name": "Contractile vacuole", "card": null, "material": "water", "about": "Pond water is far less salty than the cell, so water seeps in all the time. Two contractile vacuoles bail it out: canals radiating from each collect water and fill it, and every few seconds it contracts and empties through a pore in the surface." },
+  "radial_canal": { "name": "Radial canals", "card": null, "material": "water", "about": "The arms of the contractile vacuole's star, usually seven: they gather water from the cytoplasm and pour it into the vacuole." },
+  "nucleus": { "name": "Macronucleus", "card": "nucleus", "material": "cell_nucleus" },
+  "micronucleus": { "name": "Micronucleus", "card": "nucleus", "material": "cell_nucleus" }
+ },
+ "reached": {
+  "materials": ["paramecium"],
+  "tissue2": [{ "scene": "pond_drop", "structure": "paramecium" }]
+ },
+ "view": { "radius_um": 300, "r1_m": 1.5e-3, "arrive_m": 3.5e-4 },
+ "about": [
+  "Paramecium caudatum, one cell about 188 µm long and 49 µm wide, about {drawn.cellVolume} µm³: big enough to see as a moving speck with the naked eye. {drawn.cilia} of its cilia and {drawn.trichocysts} of its trichocysts are drawn here, those of the half that is kept.",
+  "It feeds through the groove on its underside: cilia sweep bacteria to the mouth halfway along and down the buccal cavity, where each mouthful is sealed into a food vacuole and carried round the cell as it is digested.",
+  "It lives in fresh water, which seeps into it all the time. The two star-shaped contractile vacuoles, a third of the way from the front and a quarter of the way from the back, fill from their canals and empty through the surface every few seconds."
+ ],
+ "sources": {
+  "fokin2000": { "cite": "Fokin SI, Chivilev SM (2000) Paramecium - morphometric analysis and taxonomy, Acta Protozool 39:1 (Table 5 and text)", "url": "https://rcin.org.pl/ibd//Content/13537/PDF/WA488_17722_P1825-T39-nr1_AP.pdf", "opened": "2026-11-30", "used_for": "P. caudatum, five stocks: 188.0 x 48.8 µm; 70-90 kineties (80); buccal overture at 50% of the length (94.0 µm from the front); buccal cavity 37.2 µm; front contractile-vacuole pore 62.8 µm from the front (33%), back pore 46.2 µm from the back (24%); macronucleus 41.8 x 58.2 µm (35 x 47 to 46 x 78); one micronucleus 6.4 x 8.7 µm; Bouin-fixed, Feulgen- and silver-stained" },
+  "bionumbers_cilia": { "cite": "BioNumbers BNID 112283: number of cilia on Paramecium", "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=112283", "opened": "2026-11-30", "used_for": "5,000-6,000 cilia per cell" },
+  "soares2019": { "cite": "Soares H, Carmona B, Nolasco S, Viseu Melo L, Gonçalves J (2019) Cilia distal domain: diversity in evolutionarily conserved structures, Front Cell Dev Biol 7:240", "url": "https://doi.org/10.3389/fcell.2019.00240", "opened": "2026-11-30", "used_for": "about 4,000 cilia in about 70 rows in P. tetraurelia" },
+  "velho2021": { "cite": "Velho Rodrigues MF, Lisicki M, Lauga E (2021) The bank of swimming organisms at the micron scale (BOSO-Micro), PLoS ONE 16:e0252291", "url": "https://doi.org/10.1371/journal.pone.0252291", "opened": "2026-11-30", "used_for": "cilia about 10-12 µm long; 12 µm for P. caudatum" },
+  "vanhouten2023": { "cite": "Van Houten JL (2023) Paramecium biology, Microorganisms 11:937", "url": "https://doi.org/10.3390/microorganisms11040937", "opened": "2026-11-30", "used_for": "cilia beat about 10-20 Hz" },
+  "hausmann1976": { "cite": "Hausmann K, Allen RD (1976) Membrane behavior of exocytic vesicles II. Fate of the trichocyst membranes in Paramecium after induced trichocyst discharge, J Cell Biol 69:313", "url": "https://doi.org/10.1083/jcb.69.2.313", "opened": "2026-11-30", "used_for": "about 6,000-8,000 trichocysts per P. caudatum, resting ones about 0.5 x 3-4 µm" },
+  "morita2024": { "cite": "Morita H, Kodama Y (2024), Eur J Protistol (citing Adoutte 1988)", "url": "https://doi.org/10.1016/j.ejop.2024.126054", "opened": "2026-11-30", "used_for": "fired trichocysts 25-33 µm long" },
+  "allen1974": { "cite": "Allen RD (1974) Food vacuole membrane growth with microtubule-associated membrane transport in Paramecium, J Cell Biol 63:904", "url": "https://doi.org/10.1083/jcb.63.3.904", "opened": "2026-11-30", "used_for": "new food vacuoles about 12 µm across in P. caudatum; the cytostome at the back of the buccal cavity" },
+  "melekhin2022": { "cite": "Melekhin M et al. (2022), Microorganisms 10:974", "url": "https://doi.org/10.3390/microorganisms10050974", "opened": "2026-11-30", "used_for": "5-8 radial canals, most often 7, in P. caudatum" }
+ }
+}

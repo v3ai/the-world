@@ -50,6 +50,7 @@ const CELLS = (() => {
     else if (P.type === 'polyhedron') h = Math.hypot(P.width_um * .55, P.height_um / 2 + (P.apical !== 'none' ? P.apical_um : 0)) * 1.08;
     else if (P.type === 'disc_biconcave') h = P.diameter_um / 2;
     else if (P.type === 'guard_pair') h = P.complex_length_um * .6;
+    else if (P.type === 'ciliate') h = P.length_um * .4;
     else if (P.type === 'rod' && !P.septa) h = P.length_um * .75 + (P.flagella_from === 'all_over' ? P.flagellum_um * .25 : 0);   // the rod and the start of its bundle
     if (!h) return v.arrive_m || 4e-5;
     return h * 3.1e-6;
@@ -82,10 +83,10 @@ const CELLS = (() => {
   const PAL = {
     illo: { membrane: 0xf0b9c9, cytosol: 0x3a1a30, nucleus: 0x9a7ee0, chromatin: 0x6c4fb0, nucleolus: 0x4c3290, mito: 0xf08a5e, er: 0x7fb5dc, nissl: 0x6e93e6, golgi: 0xf0c85a,
       lysosome: 0xb7c06e, vesicle: 0xe7d39a, haemoglobin: 0xd8463c, rbc: 0xe0584a, spectrin: 0xf3c9a6, myofibril: 0xe07a7a, sarcoplasm: 0xc86a72, myelin: 0xf4efe2, axon: 0xf2d36b,
-      dendrite: 0xf2c46a, soma: 0xf2c46a, spine: 0xf7d98a, bouton: 0xffe08a, keratin: 0xf0d68e, desmosome: 0x9c6b46, melanin: 0x5a3a22, lamellar: 0xcfe7f0, cell: 0xf2c7a8, neighbour: 0xe8c2a8, lipid: 0xf4d97a, disc: 0x5a2f3a, bile: 0x8fae3e, glycogen: 0xc0587e, dense: 0x3a1f2c, collagen: 0xe9e1cf, dust: 0x2a2624, debris: 0x8a6a4a, wall: 0xd6e3b0, chloroplast: 0x4f9a3a, grana: 0x2f6a28, vacuole: 0xbfe0d8, om: 0xa9d8a0, dna: 0xb38ae8, ribosome: 0x7fb0ea, flagellum: 0xf0d27a, pilus: 0xe8c79a, motor: 0x5d6b8a },
+      dendrite: 0xf2c46a, soma: 0xf2c46a, spine: 0xf7d98a, bouton: 0xffe08a, keratin: 0xf0d68e, desmosome: 0x9c6b46, melanin: 0x5a3a22, lamellar: 0xcfe7f0, cell: 0xf2c7a8, neighbour: 0xe8c2a8, lipid: 0xf4d97a, disc: 0x5a2f3a, bile: 0x8fae3e, glycogen: 0xc0587e, dense: 0x3a1f2c, collagen: 0xe9e1cf, dust: 0x2a2624, debris: 0x8a6a4a, wall: 0xd6e3b0, chloroplast: 0x4f9a3a, grana: 0x2f6a28, vacuole: 0xbfe0d8, om: 0xa9d8a0, dna: 0xb38ae8, ribosome: 0x7fb0ea, flagellum: 0xf0d27a, pilus: 0xe8c79a, motor: 0x5d6b8a, cilium: 0xe9dcc0, trichocyst: 0xb4c2c4, oral: 0xd98f74, foodvac: 0xc9a25a, cvac: 0x8fd3f0 },
     real: { membrane: 0xd8c9c6, cytosol: 0x8d807b, nucleus: 0x8e86b5, chromatin: 0x6f6496, nucleolus: 0x5d4d86, mito: 0xcf8a5f, er: 0x8aa2ad, nissl: 0x7d93b8, golgi: 0xc6a55c,
       lysosome: 0xa3a77f, vesicle: 0xd2c7a2, haemoglobin: 0x9c2f2a, rbc: 0xb8433a, spectrin: 0xd9b89a, myofibril: 0xb76b66, sarcoplasm: 0xa45f62, myelin: 0xe9e4d6, axon: 0xcdb48c,
-      dendrite: 0xcdb48c, soma: 0xcdb48c, spine: 0xd8c29a, bouton: 0xdcc58e, keratin: 0xd5bd84, desmosome: 0x7d5a40, melanin: 0x4a3222, lamellar: 0xb9cdd3, cell: 0xcdb7a4, neighbour: 0xbfae9e, lipid: 0xe2c46a, disc: 0x4c2a30, bile: 0x7f9a44, glycogen: 0xa45a74, dense: 0x2e2328, collagen: 0xd8d0bf, dust: 0x2b2826, debris: 0x7d644a, wall: 0xb9c49a, chloroplast: 0x3f7a2e, grana: 0x2a5524, vacuole: 0xa9c4bf, om: 0x9fb89a, dna: 0x8f7ab0, ribosome: 0x8396b0, flagellum: 0xc9b480, pilus: 0xc2ad8e, motor: 0x55607a },
+      dendrite: 0xcdb48c, soma: 0xcdb48c, spine: 0xd8c29a, bouton: 0xdcc58e, keratin: 0xd5bd84, desmosome: 0x7d5a40, melanin: 0x4a3222, lamellar: 0xb9cdd3, cell: 0xcdb7a4, neighbour: 0xbfae9e, lipid: 0xe2c46a, disc: 0x4c2a30, bile: 0x7f9a44, glycogen: 0xa45a74, dense: 0x2e2328, collagen: 0xd8d0bf, dust: 0x2b2826, debris: 0x7d644a, wall: 0xb9c49a, chloroplast: 0x3f7a2e, grana: 0x2a5524, vacuole: 0xa9c4bf, om: 0x9fb89a, dna: 0x8f7ab0, ribosome: 0x8396b0, flagellum: 0xc9b480, pilus: 0xc2ad8e, motor: 0x55607a, cilium: 0xd8d0bf, trichocyst: 0x9fa6a2, oral: 0xa98272, foodvac: 0xa89068, cvac: 0x9cc4d4 },
   };
   const look = () => (typeof MD !== 'undefined' && MD.on) ? 'real' : 'illo';
   function colourOf(S, role) { let o = S.colours && S.colours.override && S.colours.override[role]; if (o && typeof o === 'object') o = o[look()];   // an override may differ by look: {illo, real}
@@ -909,6 +910,62 @@ const CELLS = (() => {
     ctx.anchor('nucleus', nuc[0], ctx.pname('nucleus', 'Nucleus'), 2.6, nd[0]);
     ctx.anchor('epidermis', new V3(A * 1.6, B * 1.3, 0), ctx.pname('epidermis', 'Epidermis'), 1.6, 10);
   };
+  /* ---- a ciliate (Paramecium): a slipper-shaped cell, cut lengthways through the oral groove, x from the front end (-x) to the back; the ventral side
+     (with the groove and mouth) is -y, the dorsal side (with the contractile vacuoles) +y; the half toward the viewer (z > 0) is taken away.
+     Covered in rows of cilia beating in waves, with trichocysts packed under the surface. */
+  SHAPE.ciliate = ctx => {
+    const P = ctx.P, r = ctx.r, L = P.length_um / 2, NX = 140, NT = 56;
+    const prof = x => { const u = Math.max(-1, Math.min(1, x / L)); return Math.pow(Math.max(0, 1 - u * u), .55) * (1 + .08 * u); };
+    let pm = 0; for (let i = 0; i <= 200; i++) pm = Math.max(pm, prof(-L + 2 * L * i / 200)); const R = P.width_um / 2 / pm, rb = x => R * prof(x);
+    const xbo = -L + P.mouth_frac * 2 * L, xa = -L * .88, G0 = R * P.groove_depth;
+    const groove = x => x < xa ? 0 : x <= xbo ? G0 * Math.pow((x - xa) / (xbo - xa), 1.2) : G0 * Math.exp(-(((x - xbo) / 8) ** 2));
+    const rad = (x, th) => Math.max(.05, rb(x) - groove(x) * Math.exp(-(((th - Math.PI) / .38) ** 2)));
+    const at = (x, th, d) => { const q = rad(x, th) - (d || 0); return new V3(x, q * Math.cos(th), q * Math.sin(th)); };
+    /* the body: the kept half, theta from pi (ventral) to 2 pi (dorsal) */
+    const g = new GB(), N0 = new V3(), c0 = g.vc;
+    for (let i = 0; i <= NX; i++) { const x = -L + 2 * L * (.5 - .5 * Math.cos(Math.PI * i / NX)); for (let j = 0; j <= NT; j++) g.v(at(x * .9999, Math.PI + Math.PI * j / NT), N0); }
+    for (let i = 0; i < NX; i++) for (let j = 0; j < NT; j++) { const a = c0 + i * (NT + 1) + j, b = a + 1, d = a + NT + 1, e = d + 1; g.i.push(a, b, d, b, e, d); }
+    const body = g.geo(); body.computeVertexNormals(); ctx.mesh(body, 'cell', 'membrane', .6, { kind: 'wet', side: THREE.DoubleSide }); cytosolBack(ctx, body);
+    let vol = 0; for (let i = 0; i < 400; i++) { const x = -L + 2 * L * (i + .5) / 400; vol += Math.PI * rb(x) ** 2 * 2 * L / 400; } ctx.counts.cellVolume = Math.round(vol);
+    const surfPt = () => { for (let t = 0; t < 30; t++) { const x = -L + 2 * L * r(), th = Math.PI + Math.PI * r(); if (rb(x) > 1.5) return { x, th }; } return { x: 0, th: 1.5 * Math.PI }; };
+    const frameAt = (x, th) => { const p = at(x, th), n = at(x + .3, th).sub(at(x - .3, th)).cross(at(x, th + .02).sub(at(x, th - .02))).normalize(); if (n.dot(new V3(0, Math.cos(th), Math.sin(th))) < 0) n.negate();
+      const t = new V3(1, 0, 0).addScaledVector(n, -n.x).normalize(); return { p, n, t, q: new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(t, n, new V3().crossVectors(t, n))) }; };
+    /* cilia: in rows (kineties) running front to back, about equally spaced; each in one of four poses of its beat, the poses passing along the rows as a wave */
+    if (P.cilia) { const rows = Math.round(P.kineties / 2), perRow = Math.round(P.cilia / P.kineties), poses = [[-.25, .35], [.85, .25], [1.35, -1.5], [.25, -2.3]], mats = poses.map(() => []);
+      const cg = poses.map(([a0, k]) => { const gb = new GB(), pts = []; let p = new V3(); for (let s = 0; s <= 12; s++) { pts.push(p.clone()); const a = a0 + k * s / 12; p = p.clone().add(new V3(Math.sin(a), Math.cos(a), 0).multiplyScalar(P.cilium_um / 12)); } tube(gb, pts, pts.map(() => P.cilium_nm / 2000), 4, false, true); return gb.geo(); });
+      for (let k = 0; k < rows; k++) { const th0 = Math.PI + Math.PI * (k + .5) / rows;
+        for (let i = 0; i < perRow; i++) { const x = -L + 2 * L * (i + .5 + (r() - .5) * .3) / perRow, th = th0 + .15 * (x / L); if (rb(x) < 1 || th > 2 * Math.PI) continue;
+          const f = frameAt(x, th), ph = (((x / P.wave_um + k * .13) % 1) + 1) % 1; mats[Math.floor(ph * 4) % 4].push(place(f.p, f.q)); } }
+      cg.forEach((geo, i) => ctx.inst(geo, 'cilium', 'cilium', 1.4, mats[i])); ctx.counts.cilia = mats.reduce((a, m) => a + m.length, 0);
+      const m0 = mats[0][Math.floor(mats[0].length * .3)]; if (m0) ctx.anchor('cilium', new V3().setFromMatrixPosition(m0).add(new V3(0, 4, 0)), ctx.pname('cilium', 'Cilia'), 2.4, P.cilium_um); }
+    /* trichocysts: spindles standing just under the surface, packed between the cilia */
+    if (P.trichocysts) { const tm = [], n = Math.round(P.trichocysts / 2), tl = P.trichocyst_um; for (let i = 0; i < n; i++) { const { x, th } = surfPt(), f = frameAt(x, th); if (rad(x, th) < tl * 1.5) continue;
+        tm.push(place(f.p.clone().addScaledVector(f.n, -(tl / 2 + .3)), f.q)); }
+      const tg = new THREE.SphereGeometry(1, 8, 6); tg.scale(P.trichocyst_w_um / 2, tl / 2, P.trichocyst_w_um / 2); ctx.inst(tg, 'trichocyst', 'trichocyst', 1.3, tm); ctx.counts.trichocysts = tm.length;
+      if (tm[5]) ctx.anchor('trichocyst', new V3().setFromMatrixPosition(tm[5]), ctx.pname('trichocyst', 'Trichocysts'), 1.8, tl); }
+    /* the oral groove leads to the mouth (buccal overture) at mid-body, and the buccal cavity runs back and in from it to the cytostome */
+    { const pts = [], rs = [], bl = P.buccal_um; for (let i = 0; i <= 16; i++) { const s = i / 16, x = xbo - 4 + bl * s; pts.push(new V3(x, -(rb(xbo) - groove(xbo)) * (1 - .62 * s) + 2, -2 * Math.sin(s * Math.PI))); rs.push(7 - 4.5 * s); }
+      const bg = new GB(); tube(bg, pts, rs, 18, false, true); const k = cutZ(bg.geo(), false); ctx.mesh(k.body, 'oral', 'buccal_cavity', 1.2, { side: THREE.DoubleSide });
+      ctx.anchor('buccal_cavity', pts[8], ctx.pname('buccal_cavity', 'Mouth (buccal cavity)'), 2.6, bl);
+      ctx.anchor('oral_groove', at(xa * .5, Math.PI), ctx.pname('oral_groove', 'Oral groove'), 2.2, 20);
+      /* food vacuoles: the newest by the cytostome, the older ones carried round the cell */
+      const fv = [], cyto = pts[16]; for (let i = 0; i < P.food_vacuoles; i++) { let p; for (let t = 0; t < 40; t++) { p = i === 0 ? cyto.clone().add(new V3(4, 3, -4)) : new V3((r() - .5) * 1.4 * L, (r() - .5) * R, -R * (.25 + .5 * r())); if (i === 0 || p.y ** 2 + p.z ** 2 < (rb(p.x) - P.food_vacuole_um) ** 2) break; }
+        fv.push(place(p, null, new V3(1, 1, 1).multiplyScalar(.75 + .5 * r()))); }
+      ctx.inst(new THREE.SphereGeometry(P.food_vacuole_um / 2, 18, 12), 'foodvac', 'food_vacuole', 1.5, fv, { film: [.35, .75] }); if (fv[1]) ctx.anchor('food_vacuole', new V3().setFromMatrixPosition(fv[1]), ctx.pname('food_vacuole', 'Food vacuole'), 2, P.food_vacuole_um); }
+    /* the two contractile vacuoles under the dorsal surface, each with its ring of radial canals */
+    { const cvx = [-L + P.cv_front_um, L - P.cv_back_um], cm = []; const cg = new GB();
+      cvx.forEach((x, i) => { const c = new V3(x, rb(x) - P.cv_um / 2 - 2.5, -3); cm.push(place(c)); for (let k = 0; k < P.cv_canals; k++) { const a = k / P.cv_canals * TAU + i, pts = [], rs = [];
+          for (let s = 0; s <= 10; s++) { const t = s / 10, d = P.cv_um / 2 + t * P.cv_canal_um; const px = x + Math.cos(a) * d, pz = -3 + Math.sin(a) * d * .8; pts.push(new V3(px, rb(px) - 3 - t * 1.5, Math.min(-.3, pz))); rs.push(1.3 * (1 - .5 * t)); } tube(cg, pts, rs, 6, false, true); } });
+      ctx.inst(new THREE.SphereGeometry(P.cv_um / 2, 24, 16), 'cvac', 'contractile_vacuole', 2, cm, { film: [.55, .9] }); ctx.mesh(cg.geo(), 'cvac', 'radial_canal', 1.6, { film: [.6, .9] });
+      ctx.anchor('contractile_vacuole', new V3().setFromMatrixPosition(cm[0]), ctx.pname('contractile_vacuole', 'Contractile vacuole'), 2.6, P.cv_um); }
+    /* the macronucleus near the equator, the micronucleus in a hollow beside it */
+    { const md = P.macronucleus_um, mc = new V3(4, R * .1, -R * .38), mg = new THREE.SphereGeometry(1, 36, 24); mg.scale(md[0] / 2, md[1] / 2, md[2] / 2); const k = cutZ(mg.translate(mc.x, mc.y, mc.z), false); ctx.mesh(k.body, 'nucleus', 'nucleus', 1.8, { side: THREE.DoubleSide });
+      const mi = P.micronucleus_um, ig = new THREE.SphereGeometry(1, 20, 14); ig.scale(mi[0] / 2, mi[1] / 2, mi[1] / 2); ig.translate(mc.x + md[0] * .2, mc.y + md[1] / 2 + mi[1] * .2, mc.z - 1); ctx.mesh(ig, 'chromatin', 'micronucleus', 2, {});
+      ctx.anchor('nucleus', mc.clone().setZ(-1), ctx.pname('nucleus', 'Macronucleus'), 3, md[0]); ctx.anchor('micronucleus', new V3(mc.x + md[0] * .2, mc.y + md[1] / 2 + mi[1] * .2, mc.z), ctx.pname('micronucleus', 'Micronucleus'), 2.4, mi[0]); }
+    ctx.inside = (p, m) => Math.abs(p.x) < L && Math.hypot(p.y, p.z) < rb(p.x) - (m || 0);
+    ctx.box = new THREE.Box3(new V3(-L, -R, -R), new V3(L, R, 0)); ctx.focus = { pos: new V3(), r: L }; ctx.ext = new V3(L, R, R);
+    ctx.anchor('membrane', at(-L * .55, Math.PI * 1.9), ctx.parts.membrane ? ctx.pname('membrane', 'Pellicle') : 'Cell surface', 2.2, P.width_um);
+  };
   SHAPE.stellate = ctx => {
     const P = ctx.P, r = ctx.r, s = P.soma_um / 2;
     const g = starGeo(d => new V3(s, s * .9, s * P.flat), 40, 28), k = cutZ(g, false); ctx.mesh(k.body, 'cell', 'membrane', .6, { kind: 'wet' }); cytosolBack(ctx, k.body);
@@ -1283,7 +1340,7 @@ const CELLS = (() => {
 
   /* ---------- the frame ---------- */
   /* what each cell lives in (MD.MEDIA): solid tissue unless listed. Blood cells float in plasma; the palisade cell lies in a leaf. */
-  Z.MEDIUM = { bacterium_rod: 'water', guard_cell_dicot: 'leaf', red_blood_cell: 'plasma', red_blood_cell_dog: 'plasma', platelet: 'plasma', lymphocyte_b: 'plasma', lymphocyte_t: 'plasma', neutrophil: 'plasma', palisade_cell: 'leaf' };
+  Z.MEDIUM = { paramecium: 'water', bacterium_rod: 'water', guard_cell_dicot: 'leaf', red_blood_cell: 'plasma', red_blood_cell_dog: 'plasma', platelet: 'plasma', lymphocyte_b: 'plasma', lymphocyte_t: 'plasma', neutrophil: 'plasma', palisade_cell: 'leaf' };
   Z.build = (F, o) => {
     const S = Z.S[o.spec]; if (!S) return false;
     const L = look();

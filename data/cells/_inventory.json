@@ -673,12 +673,12 @@
   },
   {
    "id": "paramecium",
-   "name": "Paramecium",
+   "name": "Paramecium (P. caudatum)",
    "organism": "protist (ciliate)",
    "reached_from": [
     "pond_drop tissue scene, structure paramecium (material single_cell)"
    ],
-   "spec": false,
+   "spec": true,
    "shape_hint": "ellipsoid (cilia; the vocabulary lacks the oral groove and contractile vacuoles)"
   },
   {

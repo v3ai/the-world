@@ -116,6 +116,7 @@
   "spore": "fungal_cells"
  },
  "pond_drop": {
+  "paramecium": "paramecium",
   "scale": "model_edge",
   "volvox": "algal_cells",
   "paramecium": "single_cell",
