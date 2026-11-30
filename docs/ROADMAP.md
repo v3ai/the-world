@@ -126,7 +126,12 @@ The frontier list (`data/knowledge/frontier.json`) has 33 entries, re-dated wher
 - **Motion.** E. coli's flagella turn (131 Hz measured, slowed 200 times) and the Paramecium's cilia beat in waves (15 Hz, slowed 30 times).
 - **Greenwich Park's trees where they stand.** 161 mapped trees, the avenues and the woods come from OpenStreetMap inside the park's boundary. The park is now open lawn crossed by avenues instead of invented woodland.
 - **No dead ends.** A bird's rods and cones now lead to 11-cis-retinal, and its oil droplets to carotenoid and oil.
-- Left: the hypha, pollen grain and diatom (measurements being sourced); the dog's coat colour at the default quality.
+- **Three more cells at measured sizes.**
+  - A meadow buttercup's pollen grain: 27 µm, a roofed and pillared exine, six furrows, the generative cell.
+  - A Pinnularia diatom: 120 µm, a glass box with raphe and striae at 6–7 per 10 µm.
+  - A mushroom's hypha: a 4.1 µm thread with its tip's Spitzenkörper and, 295 µm back, a dolipore septum with perforated caps.
+  - Each is reached from its scenes: the anther, the stigma, the air, the pond, the gill, the soil and the mycorrhiza.
+- **Review fixes.** The mapped near trees, the orbitals' flow text and phase colours, the guard cells' faces, and parts poking through cut faces.
 
 ## 2. Why these features, and what the evidence says
 
