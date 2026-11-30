@@ -557,6 +557,8 @@ The prototype reaches this without changing `js/viz.js`: it translates each colo
 
 ## 5. Rollout plan
 
+**Paused (30 Nov 2026)** in favour of more detail; see [DETAIL.md](DETAIL.md). Step 14 (labels, ruler, numbers) carries on there, because density depends on it.
+
 Ranked by what a visitor sees per hour of work: light and tone first (they change every pixel for almost no work), then materials and surfaces, then the interface, and last the models that have to be rebuilt. Each step can be merged alone. The scene plans in `notes/realism/*.md` give line numbers for each; this table is their order and their shared foundation. "Check" is in addition to section 6.
 
 | # | step | what changes | files | cost at run time | risk | check |

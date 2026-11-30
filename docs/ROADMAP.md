@@ -133,6 +133,8 @@ The frontier list (`data/knowledge/frontier.json`) has 33 entries, re-dated wher
   - Each is reached from its scenes: the anther, the stigma, the air, the pond, the gill, the soil and the mycorrhiza.
 - **Review fixes.** The mapped near trees, the orbitals' flow text and phase colours, the guard cells' faces, and parts poking through cut faces.
 
+**Next: ten to a hundred times more detail.** The plan is in [DETAIL.md](DETAIL.md): what to count, the foundations (a coverage audit, streaming, a part library, generators, data pipelines), and the content programmes branch by branch. Work on realism is paused for it.
+
 ## 2. Why these features, and what the evidence says
 
 Ordered by learning gained per hour of work. Effect sizes are from meta-analyses unless marked.
