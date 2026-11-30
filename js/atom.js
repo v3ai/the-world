@@ -848,7 +848,10 @@ ATM.relWarn = Z => {
 };
 ATM.tipOrbital = function (spec, cloud) {
   let t = ATM.MEANS;
-  if (spec.real) t += `<p>This is a chemist’s orbital: an equal mixture of m = +${spec.m} and m = −${spec.m}. The two circulations cancel, so it has no net flow.</p>`;
+  if (spec.real && spec.m) t += `<p>This is a chemist’s orbital: an equal mixture of m = +${spec.m} and m = −${spec.m}. The two circulations cancel, so it has no net flow.</p>`;
+  else if (spec.real) t += '<p>This is the state with m = 0, which has no circulation to cancel: it is the same in both kinds of picture.</p>';
+  if (spec.l > 0) t += `<p><b>Chemist’s shapes or definite rotation: which is real?</b> Both. The states with a definite m (doughnuts round the vertical axis, with a flow) and the chemist’s mixtures (lobes along x, y and z, no flow) have exactly the same energy, and any mixture of states of the same n and l is just as true a state of the atom. Which one an atom is in depends on what acts on it: a magnetic field along the axis picks out the states of definite m; the neighbours in a molecule pick out lobes that point at them, which is why chemists draw those.</p>
+    <p><b>Why textbook pictures look sharper.</b> Most drawings show one of two simplifications. Some plot only the angular part of the wave, its strength in each direction drawn as a distance from the centre, which gives lobes that meet in a point at the nucleus. Others draw one surface of constant density (say the one holding 90% of the probability), which gives hard-edged balloons. Here the whole density is drawn as a cloud: it has no edge and fades out gradually, and the lobes meet softly along the nodes. All three are pictures of the same function.</p>`;
   else if (spec.m === 0) t += '<p>This state has no flow: no circulation about the vertical axis. In standard quantum mechanics that does not mean the electron is at rest: its kinetic energy is not zero. (In the pilot-wave reading the electron would be at rest in such a state and the energy sits in the wave’s “quantum potential”; the readings differ in words, not in predictions.)</p>';
   else t += `<p>The probability in this state flows: “Show the flow” adds dots that drift along it, circling the vertical axis ${spec.m > 0 ? 'anticlockwise' : 'clockwise'} as seen from above, faster near the axis. In standard quantum mechanics only the probabilities are defined; in the pilot-wave (de Broglie–Bohm) reading these would be the electron’s actual paths. Both readings predict exactly the same measurements. The motion is slowed about ${ATM.slowHTML(cloud)} times. For display, dots closer to the axis than 0.12 of the mean radius turn at the rate they would have at that distance (the true rate grows without limit at the axis); fewer than 1.5% of the dots are affected.</p>`;
   return t + ATM.CERT;
@@ -954,7 +957,7 @@ if (typeof FT !== 'undefined' && AtomCloud) FT.atom = {
     const nSel = ATM.selEl('', 'n', v => { S.n = +v; S.l = Math.min(S.l, S.n - 1); S.pick = ATM.defaultPick(S.l, S.fam); refresh(); });
     const lSel = ATM.selEl('', 'l', v => { S.l = +v; S.pick = ATM.defaultPick(S.l, S.fam); refresh(); });
     const pSel = ATM.selEl('wide', 'state', v => { S.pick = +v; refresh(); });
-    const famSeg = ATM.segEl([['complex', 'With a definite rotation (m)', 'm = −l ... +l: these states have a flow'], ['real', 'Chemist’s shapes (x, y, z)', 'Real orbitals: sums of +m and −m, no net flow']], S.fam, k => { S.fam = k; S.pick = ATM.defaultPick(S.l, k); refresh(); }, 'famSeg');
+    const famSeg = ATM.segEl([['complex', 'With a definite rotation (m)', 'm = −l ... +l: these states have a flow'], ['real', 'Chemist’s shapes (x, y, z)', 'Mixtures of +m and −m with lobes along the axes, as chemists draw them; no net flow. Both kinds are true states of the atom.']], S.fam, k => { S.fam = k; S.pick = ATM.defaultPick(S.l, k); refresh(); }, 'famSeg');
     const supSel = ATM.selEl('wide', 'mix', v => { S.sup = v; refresh(); });
     supSel.set([['1s2p0', '1s + 2p (m = 0): sloshes, makes light'], ['1s2p1', '1s + 2p (m = +1): circles'], ['1s2s', '1s + 2s: breathes, no single-photon light']], S.sup);
     const cutBtn = document.createElement('button'); cutBtn.className = 'tog'; cutBtn.onclick = () => { S.cut = !S.cut; cloud.setCut(S.cut); syncToggles(); };
@@ -986,7 +989,7 @@ if (typeof FT !== 'undefined' && AtomCloud) FT.atom = {
       S.bf = Math.min(S.bf, S.bi - 1);
     }
     function setMode(k) {
-      S.qmode = k === 'sub' ? 'orbital' : k; S.src = k === 'free' ? 'free' : 'sub';
+      S.qmode = k === 'sub' || k === 'free' ? 'orbital' : k; S.src = k === 'free' ? 'free' : 'sub';   // both show one orbital; S.src says whose (the atom's subshell, or any n, l, m)
       if (k === 'sub' && !S.sub) S.sub = Object.keys(ELJ[S.el].subshells).pop();
       if (k === 'sub') { const [n, l] = [+S.sub[0], 'spdfgh'.indexOf(S.sub[1])]; S.n = n; S.l = l; S.pick = ATM.defaultPick(l, S.fam); }
       if (k === 'free') { S.n = Math.max(S.n, 2); S.l = Math.min(S.l, S.n - 1); S.pick = ATM.defaultPick(S.l, S.fam); }
@@ -1060,11 +1063,11 @@ if (typeof FT !== 'undefined' && AtomCloud) FT.atom = {
       }
       const L = ATM.pickList(S.l, S.fam), pk = L[Math.min(S.pick, L.length - 1)];
       if (S.src === 'free') {
-        const lab = S.fam === 'complex' ? `n = ${S.n}, l = ${S.l}, m = ${ATM.sgn(pk.m)}` : `n = ${S.n}, l = ${S.l}, ${pk.label} (real orbital)`;
+        const lab = S.fam === 'complex' ? `n = ${S.n}, l = ${S.l}, m = ${ATM.sgn(pk.m)}` : `n = ${S.n}, l = ${S.l}, ${pk.label} (chemist’s form)`;
         return { spec: { kind: 'orbital', Z, n: S.n, l: S.l, m: pk.m, real: pk.real, name: `${nm} ${lab}` }, html: `${ion} ${lab}`, kind: 'orbital', free: true, pk };
       }
       const key = S.sub, zf = (sf.shells.find(q => q.key === key) || {}).zeff || Z, occ = e.subshells[key] || 0;
-      const lab = S.fam === 'complex' ? `m = ${ATM.sgn(pk.m)}` : `${pk.label} (real orbital)`;
+      const lab = S.fam === 'complex' ? `m = ${ATM.sgn(pk.m)}` : `${pk.label} (chemist’s form)`;
       const sq = sf.shells.find(q => q.key === key) || {};
       return { spec: { kind: 'orbital', Z, zeff: zf, Rf: sq.Rf, rt: sq.rt, rMean: sq.rMean, n: S.n, l: S.l, m: pk.m, real: pk.real, name: `${nm} ${key}, ${lab}` }, html: `${e.name}, ${key} subshell (${occ} electron${occ > 1 ? 's' : ''}), ${lab}`, kind: 'orbital', pk, key, zf, occ, rMean: (sf.shells.find(q => q.key === key) || {}).rMean };
     }
@@ -1163,7 +1166,7 @@ if (typeof FT !== 'undefined' && AtomCloud) FT.atom = {
       modelSeg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === S.model));
       panel.style.display = isQ ? '' : 'none'; specBox.style.display = isB || isQ && S.qmode === 'super' ? '' : 'none'; bohrBar.style.display = isB && e.Z === 1 ? '' : 'none';
       const mode = S.qmode === 'orbital' ? (S.src === 'free' ? 'free' : 'sub') : S.qmode === 'free' ? 'free' : S.qmode;
-      modeSeg.setK(S.qmode === 'orbital' ? (S.src === 'free' ? 'free' : 'sub') : S.qmode);
+      modeSeg.setK(S.qmode === 'orbital' ? (S.src === 'free' ? 'free' : 'sub') : S.qmode); famSeg.setK(S.fam);
       r2.style.display = S.qmode === 'orbital' && S.src === 'sub' || S.qmode === 'atom' ? '' : 'none'; buildStrip(e);
       const orb = S.qmode === 'orbital';
       famSeg.style.display = orb ? '' : 'none'; nSel.style.display = lSel.style.display = orb && S.src === 'free' ? '' : 'none'; pSel.style.display = orb ? '' : 'none'; supSel.style.display = S.qmode === 'super' ? '' : 'none';
@@ -1178,7 +1181,9 @@ if (typeof FT !== 'undefined' && AtomCloud) FT.atom = {
       // spectrum widget
       if (isB || isQ && S.qmode === 'super') specBox.innerHTML = specHTML();
       F.blurb = `${e.name} atom, drawn with ${isQ ? 'the quantum model' : ATM.MODELS[S.model].title + '’s model'}. The nucleus is at its true size: invisible at this zoom.`;
-      F.note = isQ ? 'Whole-atom cloud: each subshell is its Hartree–Fock orbital (elements 104 to 118, berkelium and lawrencium: a simpler model), without relativity, which matters for heavy atoms. Brightness is a gentle ramp of the density, not to scale between shells. See “What this picture is”.' : 'A historical model, drawn to show the idea, not the truth.';
+      F.note = isQ && S.qmode === 'orbital' ? (S.src === 'free' || e.Z === 1 ? 'Diagram: the probability cloud of one electron state of a one-electron atom, exact in the non-relativistic theory. Brightness follows the density; colour is a code. See “What this picture is”.' : 'Diagram: one orbital of this atom, its radial part from Hartree–Fock (no relativity), its angular shape exact. Brightness follows the density; colour is a code.')
+        : isQ && S.qmode === 'super' ? 'Diagram: a mixture of two states of a one-electron atom, exact in the non-relativistic theory; slowed down to be seen. Colour is a code.'
+        : isQ ? 'Whole-atom cloud: each subshell is its Hartree–Fock orbital (elements 104 to 118, berkelium and lawrencium: a simpler model), without relativity, which matters for heavy atoms. Brightness is a gentle ramp of the density, not to scale between shells. See “What this picture is”.' : 'A historical model, drawn to show the idea, not the truth.';
       if (typeof capFrame !== 'undefined' && capFrame === F) { const n = document.getElementById('capN'), d = document.getElementById('capD'), t = document.getElementById('capNote'); if (n) n.textContent = F.name; if (d) d.textContent = F.blurb; if (t) t.textContent = F.note; }
     }
     function specHTML() {
