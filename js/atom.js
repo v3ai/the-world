@@ -389,6 +389,7 @@ var AtomCloud = (typeof THREE === 'undefined') ? null : (function () {
     uniform int uNC; uniform vec4 uC[4]; uniform float uT; uniform float uCut; uniform float uSlab; uniform float uSlabOn; uniform vec3 uFwd;
     uniform float uOpacity; uniform float uGlow; uniform int uSteps; uniform vec2 uFade;
     uniform float uSel; uniform vec3 uSelCol; uniform float uBd[8]; uniform int uNB;
+    uniform float uIso; uniform float uSurf; uniform vec3 uLight;
     float gDt;   // the march step in the cloud's own units: a boundary line is never thinner than about one step, or it would break into speckle
     varying vec3 vP;
     const float TW = 1024.0;
@@ -424,6 +425,13 @@ var AtomCloud = (typeof THREE === 'undefined') ? null : (function () {
       }
       return (re * re + im * im) * 0.15915494;
     }
+    // the wave's sign for a chemist's orbital (+1 or -1), or its phase angle m phi for a state of definite m (one orbital, mode 0)
+    float psiSign(vec3 p){
+      float r = length(p), ct = r > 1e-6 ? p.z / r : 1.0, s = tab(0.0, sqrt(r / uRT)).x * tab(1.0, ct * 0.5 + 0.5).x;
+      if (uReal > 0.5) { float ph = atan(p.y, p.x); s *= uReal < 1.5 ? cos(uM * ph) : sin(uM * ph); }
+      return s >= 0.0 ? 1.0 : -1.0;
+    }
+    vec3 hue3(float h){ return clamp(abs(mod(h * 6.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0); }
     float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
     void main(){
       vec3 ro = uCam, rd = normalize(vP - uCam);
@@ -432,6 +440,24 @@ var AtomCloud = (typeof THREE === 'undefined') ? null : (function () {
       if (t1 <= t0) discard;
       float n = float(uSteps), dt = (t1 - t0) / n, t = t0 + dt * hash(gl_FragCoord.xy), T = 1.0, slab = uSlab / uU; gDt = dt / uU;
       vec3 C = vec3(0.0), col;
+      /* the textbook picture: the surface of constant density that holds 90% of the probability, lit, each lobe coloured by the wave's sign
+         (or, for a state of definite m, by its phase going round the axis) */
+      if (uSurf > 0.5 && uMode == 0) {
+        float dt2 = (t1 - t0) / 240.0, tp = t0; bool hit = false;
+        for (int i = 0; i < 240; i++) { float tt = t0 + dt2 * float(i); vec3 p = (ro + rd * tt) / uU;
+          if (uCut > 0.5 && p.y < 0.0 && p.z > 0.0) { tp = tt; continue; }
+          if (dens(p, col) > uIso) { float a = tp, b = tt; for (int k = 0; k < 8; k++) { float m = 0.5 * (a + b); vec3 q = (ro + rd * m) / uU; if (dens(q, col) > uIso && !(uCut > 0.5 && q.y < 0.0 && q.z > 0.0)) b = m; else a = m; } t = b; hit = true; break; }
+          tp = tt; }
+        if (!hit) discard;
+        vec3 p = (ro + rd * t) / uU, c3; float e = 0.004 * uRT;
+        vec3 g = vec3(dens(p + vec3(e, 0.0, 0.0), c3) - dens(p - vec3(e, 0.0, 0.0), c3), dens(p + vec3(0.0, e, 0.0), c3) - dens(p - vec3(0.0, e, 0.0), c3), dens(p + vec3(0.0, 0.0, e), c3) - dens(p - vec3(0.0, 0.0, e), c3));
+        vec3 N = -normalize(g + 1e-30); bool inner = dot(N, rd) > 0.0; if (inner) N = -N;
+        vec3 base = uM > 0.5 && uReal < 0.5 ? mix(vec3(0.85), hue3(fract(uM * atan(p.y, p.x) / 6.2831853)), 0.75) : (psiSign(p) > 0.0 ? vec3(0.93, 0.55, 0.25) : vec3(0.28, 0.52, 0.92));
+        float L = max(dot(N, normalize(uLight)), 0.0), rim = pow(1.0 - abs(dot(N, -rd)), 3.0);
+        vec3 c = base * (0.32 + 0.68 * L) + 0.25 * rim + 0.18 * pow(max(dot(reflect(rd, N), normalize(uLight)), 0.0), 24.0);
+        if (inner) c *= 0.6;   // the inside of a lobe, seen where the quarter is cut away
+        gl_FragColor = vec4(c, uOpacity); return;
+      }
       for (int i = 0; i < 160; i++) {
         if (i >= uSteps || T < 0.01) break;
         vec3 p = (ro + rd * t) / uU; t += dt;
@@ -486,6 +512,7 @@ var AtomCloud = (typeof THREE === 'undefined') ? null : (function () {
       this.vmat = new THREE.ShaderMaterial({
         uniforms: { uTab: { value: null }, uRows: { value: 2 }, uRT: { value: 1 }, uMode: { value: 0 }, uU: { value: this.unit }, uB: { value: 1 }, uCam: { value: new THREE.Vector3() },
           uK: { value: 1 }, uRho: { value: 1 }, uGam: { value: .6 }, uCol: { value: new THREE.Vector3(1, 1, 1) }, uM: { value: 0 }, uReal: { value: 0 }, uNC: { value: 0 }, uC: { value: C4() },
+          uIso: { value: 0 }, uSurf: { value: 0 }, uLight: { value: new THREE.Vector3(.5, .8, .6) },
           uT: { value: 0 }, uCut: { value: this.cut ? 1 : 0 }, uSlab: { value: 1 }, uSlabOn: { value: 0 }, uFwd: { value: new THREE.Vector3(0, 0, 1) }, uOpacity: { value: 1 }, uGlow: { value: AQ_LOOK ? 1 : .3 },
           uFade: { value: new THREE.Vector2(1, 2) }, uSel: { value: 0 }, uSelCol: { value: new THREE.Vector3(1, 1, 1) }, uBd: { value: new Array(8).fill(0) }, uNB: { value: 0 }, uSteps: { value: (typeof innerWidth !== 'undefined' && innerWidth <= 860) ? 64 : 110 } },
         vertexShader: VOL_VERT, fragmentShader: VOL_FRAG, transparent: true, depthTest: false, depthWrite: false, side: THREE.BackSide
@@ -499,6 +526,8 @@ var AtomCloud = (typeof THREE === 'undefined') ? null : (function () {
       this.group.add(this.vol); this.dots = false;
     }
     setView(heightPx, fovDeg) { this.view.px = heightPx / (2 * Math.tan(fovDeg * Math.PI / 360)); this.view.hpx = heightPx; }
+    /* the boundary surface (one orbital only): on, the cloud is drawn as the surface holding 90% of the probability */
+    setSurf(b) { this.surf = !!b; this.vmat.uniforms.uSurf.value = this.surf && this.spec && this.spec.kind === 'orbital' ? 1 : 0; }
     setCut(b) { this.cut = !!b; this.mat.uniforms.uCut.value = this.vmat.uniforms.uCut.value = this.cut ? 1 : 0; if (this.spec && this.dots) this._shade(); }
     /* the flow: dots that move along the probability current, over the cloud (only states with a flow have one) */
     setFlow(b) { const was = this.flowOn; this.flowOn = !!b; if (was !== this.flowOn && this.spec) this.setState(this.spec); }   // both start again at t = 0, in step
@@ -631,6 +660,12 @@ var AtomCloud = (typeof THREE === 'undefined') ? null : (function () {
       const g = U.uGam.value; let tau = 0;
       for (let a = 0; a < G; a++) for (let b = 0; b < G; b++) { let s1 = 0, s2 = 0, s3 = 0; for (let c = 0; c < G; c++) { s1 += Math.pow(V[(a * G + b) * G + c] / mx, g); s2 += Math.pow(V[(a * G + c) * G + b] / mx, g); s3 += Math.pow(V[(c * G + a) * G + b] / mx, g); } tau = Math.max(tau, s1, s2, s3); }
       U.uRho.value = 1 / Math.max(mx, 1e-30); U.uK.value = 7 / Math.max(tau * h, 1e-9);
+      /* the density that bounds 90% of the probability: sort the grid's samples (without the fade) and add them from the densest down */
+      if (spec.kind === 'orbital') { const GG = 56, hh = 2 * B / GG, S = new Float32Array(GG * GG * GG); let k = 0, tot = 0;
+        for (let a = 0; a < GG; a++) for (let b = 0; b < GG; b++) for (let c = 0; c < GG; c++) { const v = dens(-B + (a + .5) * hh, -B + (b + .5) * hh, -B + (c + .5) * hh); S[k++] = v; tot += v; }
+        S.sort(); let acc = 0, iso = 0; for (let i = S.length - 1; i >= 0; i--) { acc += S[i]; if (acc >= .9 * tot) { iso = S[i]; break; } }
+        U.uIso.value = iso; this.isoFrac = .9; }
+      U.uSurf.value = this.surf && spec.kind === 'orbital' ? 1 : 0;
     }
     /* pick out one shell (its principal quantum number n; 0 for none): the others are drawn faint */
     setSel(n) {
@@ -851,7 +886,7 @@ ATM.tipOrbital = function (spec, cloud) {
   if (spec.real && spec.m) t += `<p>This is a chemist’s orbital: an equal mixture of m = +${spec.m} and m = −${spec.m}. The two circulations cancel, so it has no net flow.</p>`;
   else if (spec.real) t += '<p>This is the state with m = 0, which has no circulation to cancel: it is the same in both kinds of picture.</p>';
   if (spec.l > 0) t += `<p><b>Chemist’s shapes or definite rotation: which is real?</b> Both. The states with a definite m (doughnuts round the vertical axis, with a flow) and the chemist’s mixtures (lobes along x, y and z, no flow) have exactly the same energy, and any mixture of states of the same n and l is just as true a state of the atom. Which one an atom is in depends on what acts on it: a magnetic field along the axis picks out the states of definite m; the neighbours in a molecule pick out lobes that point at them, which is why chemists draw those.</p>
-    <p><b>Why textbook pictures look sharper.</b> Most drawings show one of two simplifications. Some plot only the angular part of the wave, its strength in each direction drawn as a distance from the centre, which gives lobes that meet in a point at the nucleus. Others draw one surface of constant density (say the one holding 90% of the probability), which gives hard-edged balloons. Here the whole density is drawn as a cloud: it has no edge and fades out gradually, and the lobes meet softly along the nodes. All three are pictures of the same function.</p>`;
+    <p><b>Why textbook pictures look sharper.</b> Most drawings show one of two simplifications. Some plot only the angular part of the wave, its strength in each direction drawn as a distance from the centre, which gives lobes that meet in a point at the nucleus. Others draw one surface of constant density (say the one holding 90% of the probability), which gives hard-edged balloons. Here the whole density is drawn as a cloud: it has no edge and fades out gradually, and the lobes meet softly along the nodes. All three are pictures of the same function. “Textbook surface” draws the second kind: the surface that holds 90% of the probability, orange where the wave is positive and blue where it is negative (the sign matters when orbitals overlap to make bonds); for a state of definite m the colour runs round the axis instead, showing how the wave’s phase turns.</p>`;
   else if (spec.m === 0) t += '<p>This state has no flow: no circulation about the vertical axis. In standard quantum mechanics that does not mean the electron is at rest: its kinetic energy is not zero. (In the pilot-wave reading the electron would be at rest in such a state and the energy sits in the wave’s “quantum potential”; the readings differ in words, not in predictions.)</p>';
   else t += `<p>The probability in this state flows: “Show the flow” adds dots that drift along it, circling the vertical axis ${spec.m > 0 ? 'anticlockwise' : 'clockwise'} as seen from above, faster near the axis. In standard quantum mechanics only the probabilities are defined; in the pilot-wave (de Broglie–Bohm) reading these would be the electron’s actual paths. Both readings predict exactly the same measurements. The motion is slowed about ${ATM.slowHTML(cloud)} times. For display, dots closer to the axis than 0.12 of the mean radius turn at the rate they would have at that distance (the true rate grows without limit at the axis); fewer than 1.5% of the dots are affected.</p>`;
   return t + ATM.CERT;
@@ -961,6 +996,7 @@ if (typeof FT !== 'undefined' && AtomCloud) FT.atom = {
     const supSel = ATM.selEl('wide', 'mix', v => { S.sup = v; refresh(); });
     supSel.set([['1s2p0', '1s + 2p (m = 0): sloshes, makes light'], ['1s2p1', '1s + 2p (m = +1): circles'], ['1s2s', '1s + 2s: breathes, no single-photon light']], S.sup);
     const cutBtn = document.createElement('button'); cutBtn.className = 'tog'; cutBtn.onclick = () => { S.cut = !S.cut; cloud.setCut(S.cut); syncToggles(); };
+    const surfBtn = document.createElement('button'); surfBtn.className = 'tog'; surfBtn.title = 'Draw the surface that holds 90% of the probability, the way textbooks do'; surfBtn.onclick = () => { S.surf = !S.surf; cloud.setSurf(S.surf); syncToggles(); };
     const flowBtn = document.createElement('button'); flowBtn.className = 'tog'; flowBtn.onclick = () => { S.flow = !S.flow; cloud.setFlow(S.flow); syncToggles(); };
     const dotSel = ATM.selEl('', 'dots', v => { S.count = +v; store.set('atomCount', S.count); cloud.setCount(S.count); });
     dotSel.set([[25000, '25,000'], [50000, '50,000'], [100000, '100,000'], [200000, '200,000'], [400000, '400,000']], S.count);
@@ -968,7 +1004,7 @@ if (typeof FT !== 'undefined' && AtomCloud) FT.atom = {
     const isoSel = ATM.selEl('wide', 'isotope', v => { ATM.A[S.el] = +v; ATM.retargetNucleus(F); ATM.relabel(F); updateNote(); });
     const row = cls => { const r = document.createElement('div'); r.className = 'arow ' + cls; panel.appendChild(r); return r; };
     const r1 = row('r1'), r2 = row('r2'), r3 = row('r3'), r4 = row('r4'), r5 = row('r5');
-    r1.append(modeSeg); r2.append(strip); r3.append(famSeg, nSel, lSel, pSel, supSel); r4.append(cutBtn, flowBtn, dotSel); r5.append(isoSel);
+    r1.append(modeSeg); r2.append(strip); r3.append(famSeg, nSel, lSel, pSel, supSel); r4.append(cutBtn, surfBtn, flowBtn, dotSel); r5.append(isoSel);
     const specBox = uiEl(document.createElement('div')); specBox.className = 'atomSpec glass'; specBox.dataset.sec = 'Light from this atom'; specBox.dataset.secKey = 'atomSpec'; specBox.dataset.secOpen = 'always';   // data-sec: a section of the one panel (updateControls, js/engine.js)
     // Bohr controls
     const bohrBar = uiEl(document.createElement('div')); bohrBar.className = 'atomOpts glass bohrBar';
@@ -982,6 +1018,7 @@ if (typeof FT !== 'undefined' && AtomCloud) FT.atom = {
 
     function syncToggles() {
       cutBtn.textContent = S.cut ? 'Put the quarter back' : 'Cut away a quarter'; cutBtn.classList.toggle('on', S.cut);
+      surfBtn.textContent = S.surf ? 'Show the cloud' : 'Textbook surface (90%)'; surfBtn.classList.toggle('on', !!S.surf);
       flowBtn.textContent = S.flow ? 'Hide the flow' : 'Show the flow'; flowBtn.classList.toggle('on', S.flow); dotSel.style.display = S.flow && flowBtn.style.display !== 'none' ? '' : 'none';
     }
     function syncBohr() {
@@ -1176,7 +1213,7 @@ if (typeof FT !== 'undefined' && AtomCloud) FT.atom = {
         const L = ATM.pickList(S.l, S.fam); S.pick = Math.min(S.pick, L.length - 1); pSel.set(L.map((q, i) => [i, q.label]), S.pick);
       }
       const iso = ATM.isoList(S.el); r5.style.display = iso.length > 1 ? '' : 'none'; isoSel.set(iso.map(x => [x.A, ATM.isoLabel(S.el, x)]), ATM.curA(S.el));
-      cutBtn.style.display = isQ ? '' : 'none'; flowBtn.style.display = isQ && (S.qmode === 'super' || S.qmode === 'orbital' && S.src && cloud.flows) ? '' : 'none';
+      cutBtn.style.display = isQ ? '' : 'none'; surfBtn.style.display = isQ && S.qmode === 'orbital' ? '' : 'none'; flowBtn.style.display = isQ && (S.qmode === 'super' || S.qmode === 'orbital' && S.src && cloud.flows) ? '' : 'none';
       syncToggles();
       // spectrum widget
       if (isB || isQ && S.qmode === 'super') specBox.innerHTML = specHTML();
@@ -1213,7 +1250,7 @@ if (typeof FT !== 'undefined' && AtomCloud) FT.atom = {
         gModel.visible = false; cloud.group.visible = true;
         if ((!ATOM_SCF && !ATM._scfTried) || ATM.orb[S.el] === undefined) { Promise.all([ATM.load(), ATM.loadOrb(S.el)]).then(() => { ATM._scfTried = true; if (F.built) refresh(); }); return; }   // once tried, go on without whatever failed (no loop)
         const cs = S.cs = currentSpec(); if (!cs) return;
-        cloud.setCut(S.cut); cloud.setFlow(S.flow); cloud.setState(cs.spec); S.extentPm = cloud.extent * AQ.A0_PM;
+        cloud.setCut(S.cut); cloud.setFlow(S.flow); cloud.surf = !!S.surf; cloud.setState(cs.spec); S.extentPm = cloud.extent * AQ.A0_PM;
         if (cs.kind === 'orbital' && cloud.flows === false) S.flowNote = 0;
       } else {
         cloud.group.visible = false; gModel.visible = true;
