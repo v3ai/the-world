@@ -51,6 +51,10 @@ Every number below was counted from the files in this repository.
   A close-up scene is a tissue drawn cell by cell at its own scale (45 files in `data/things/tissues`). Many things also have cut-open views and layer modes.
 - **The human body.** 122 anatomical parts in 11 systems, from BodyParts3D meshes, with 12 cut-open organ views (heart, brain, both lungs, both kidneys, both eyes, stomach, liver, pancreas, small intestine), automatic layer peeling, and 235 cards for the body, its tissues, cells and organelles. Tissue close-ups (connective tissue, fat, cornea, cartilage, kidney cortex, lung alveoli, oak bark, insect gut wall) have 72 cards of their own.
 - **Cells, DNA, molecules and crystals.** A cell, DNA and a base pair at true size; 250 molecules in 13 categories with 3D geometry; 19 crystal lattices; liquids and gases at molecular scale; 5 wwPDB protein structures (data only, not drawn yet). **DNA replication** shows the machinery of a human replication fork (helicase, primase, polymerases, clamp and loader, FEN1, ligase, topoisomerase, RPA), drawn from measured structures in eleven steps (17 cards).
+- **Chemistry in every molecule scene.** Each of the 250 molecules opens in three modes.
+  - **Explore.** Click an atom to see what it is joined to, its lone pairs, its VSEPR shape, its bond angles (drawn as arcs), and its partial charge (Gasteiger–Marsili, matching RDKit within 0.01 e for 237 of 241 molecules) and formal charge. Click a bond to see how polar it is (an arrow from δ+ to δ−), its average energy, its length against the tables, and whether it can turn.
+  - **Forces.** Atoms are coloured by charge and the dipole is drawn. A second molecule (another of the same, or water) moves under the first one's pull, can be dragged, and settles where the forces balance. Hydrogen bonds are drawn as they form, with the energy read out.
+  - **Build.** Attach atoms, change elements, bond orders and charges, close rings, twist bonds and drag atoms. Hydrogens fill empty bonds, and the shape settles under a small force field. The panel flags atoms with the wrong number of bonds and recognises any of the 250 molecules, or an isomer of one. Built molecules can be kept in the browser.
 - **The atom.** All 118 elements, each with measured or sourced properties, isotopes and spectral lines, and an electron cloud drawn as up to 400,000 dots sampled from the probability density, in five historical and modern models (Dalton, Thomson, Rutherford, Bohr and the quantum picture), with single subshells, any n, l, m, and two-state superpositions.
 - **The nucleus, proton and Standard Model view.** A nucleus for any number of protons and neutrons, the inside of a proton or neutron, and the Standard Model view with its 17 particles, 12 hadrons, decays and a mass axis, from the Particle Data Group's 2026 edition. 41 cards.
 - **The phone teardown.** The phone in the hand of the person in the park opens into its parts, then a processor die, a CPU core, standard cells, a CMOS inverter, a FinFET and a silicon crystal; the battery opens into a lithium-ion cell, cut across in six views. 62 teardown cards and 18 about the cell.
@@ -100,7 +104,7 @@ docs/                development guide, figure spec, content guide, build report
 tools/               scripts that made and check the data
 ```
 
-`css/`: `app.css` (interface, design tokens, the panel), `atom.css`, `particles.css`, `things.css`, `trails.css`, `search.css`.
+`css/`: `app.css` (interface, design tokens, the panel), `atom.css`, `particles.css`, `things.css`, `trails.css`, `search.css`, `chem.css` (the molecule modes).
 
 `js/` (files load in the order shown in `index.html`; `look.js` holds the realistic picture, `descent.js` the double-click descent to what a thing is made of, and `replication.js` the DNA replication scene):
 
@@ -117,6 +121,8 @@ tools/               scripts that made and check the data
 | `levels_v2.js` | builders for molecules, DNA, the cell, the park's lawn and life, Earth textures, the solar system, galaxy, black hole and universe |
 | `world_space.js` | the cosmos down to Earth and the Sun, using real data |
 | `world_matter.js` | molecules, crystals, liquids, gases, plasma, micro scenes, landscapes and Greenwich |
+| `chem_core.js` | chemistry with no drawing (also runs in Node): formal charges, Kekulé structures, VSEPR shapes, Gasteiger charges, dipoles, recognition, a force field and the forces between two molecules |
+| `chem.js` | the molecule scene's Explore, Forces and Build modes, drawn over `world_matter.js`'s molecule (hooks `MOLX.loaded` and `MOLX.built`) |
 | `viz.js` | the figure language and its renderer |
 | `nodes.js` | the topic graph, the human body, organ views, tissues, processes, `goToNode` |
 | `body_core.js` | how a click on the body is answered: pick rule, core sample, layer peeling |
@@ -139,7 +145,7 @@ tools/               scripts that made and check the data
 
 `docs/`: `DEVELOPMENT.md` (architecture, picking, panel, performance), `VIZ_SPEC.md` (figure language), `CONTENT.md` (adding content), `ROADMAP.md` (what to build next and the evidence for it), `DESKTOP.md` (the plan for a high-definition desktop edition), and `REPORT_*.md` (how each data set was made, with sources, checks and known gaps).
 
-`tools/`: `anatomy` (body meshes), `astro` (stars, galaxies, solar system, textures), `atom` (elements, orbitals, orbital sizes), `bio_nodes`, `ee_nodes`, `nodes`, `knowledge` (card and library generators), `chem` (molecules, crystals, proteins), `particles` (Standard Model data), `things` (model toolkit, bake script, preview, content scripts), `trails` (validator and tests), `search` (index builder and tests), `viz` (figure validator and generators), `labtest` (lab solver tests). `tools/SPEC.md` is the original shared brief.
+`tools/`: `anatomy` (body meshes), `astro` (stars, galaxies, solar system, textures), `atom` (elements, orbitals, orbital sizes), `bio_nodes`, `ee_nodes`, `nodes`, `knowledge` (card and library generators), `chem` (molecules, crystals, proteins, and `check_chem.mjs`, the chemistry check), `particles` (Standard Model data), `things` (model toolkit, bake script, preview, content scripts), `trails` (validator and tests), `search` (index builder and tests), `viz` (figure validator and generators), `labtest` (lab solver tests). `tools/SPEC.md` is the original shared brief.
 
 ## Adding content without touching the engine
 
@@ -154,7 +160,7 @@ Every third-party data set, texture and model is credited in [assets/ATTRIBUTION
 - **Stars and constellations** come from the HYG database v4.1 (CC BY-SA 4.0) and Stellarium's modern sky culture (CC BY-SA 4.0).
 - **Textures** are from Solar System Scope (CC BY 4.0); the Earth water mask comes from the three-globe package (MIT) and the Pluto and Charon maps from NASA New Horizons imagery.
 - **Elements** use the `mendeleev` package (MIT); `data/atomic/sources.json` records the sources of the finer fields (NIST, NUBASE2020, CIAAW).
-- **Molecules** are computed with RDKit (BSD-3-Clause). **Crystals** are built with ASE from published lattice parameters. **Proteins** are wwPDB entries (CC0).
+- **Molecules** are computed with RDKit (BSD-3-Clause). The chemistry modes use published values: single, double and triple covalent radii (Pyykkö and co-workers, 2005–2009), typical bond lengths (Allen et al. 1987), average bond energies (OpenStax Chemistry 2e, table 7.2), dipole moments (CRC Handbook), Gasteiger–Marsili parameters as RDKit uses them, and UFF van der Waals terms (Rappé et al. 1992). **Crystals** are built with ASE from published lattice parameters. **Proteins** are wwPDB entries (CC0).
 - **Textbooks.** Titles, headings and glossary terms are indexed from OpenStax books (CC BY and CC BY-NC-SA 4.0); explanations here are original and link to openstax.org.
 - **Software.** three-mesh-bvh (MIT, vendored) and astronomy-engine (MIT, loaded from a CDN).
 - **Own text.** The knowledge map and the topic cards are original text. Solar System and galaxy tables are compiled from published reference values.

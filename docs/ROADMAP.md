@@ -133,6 +133,14 @@ The frontier list (`data/knowledge/frontier.json`) has 33 entries, re-dated wher
   - Each is reached from its scenes: the anther, the stigma, the air, the pond, the gill, the soil and the mycorrhiza.
 - **Review fixes.** The mapped near trees, the orbitals' flow text and phase colours, the guard cells' faces, and parts poking through cut faces.
 
+### Molecules you can take apart (12 Dec 2026)
+
+- **Explore.** An atom's card gives what it is joined to, its lone pairs, its VSEPR shape and the bond angles measured in the model, and its partial and formal charge. A bond's card gives its polarity (with an arrow), its average energy, its length against the tables, and whether it turns. Each molecule's card lists the forces between molecules like it.
+- **Forces.** Charge colours, the dipole, and a second molecule that moves under the forces, settles, and forms hydrogen bonds as you watch. The note says what the model leaves out: it gives about −6 kJ/mol for the water dimer, while the measured well is about −21 kJ/mol.
+- **Build.** Edit any of the 250 molecules, or start from one atom. The panel checks valence and recognises what you made.
+- **Check.** `node tools/chem/check_chem.mjs`.
+- **Then:** a solvent box (many waters around one molecule), reactions (acid–base proton transfer first), stereo labels (R/S, E/Z), and a whole-molecule electrostatic surface.
+
 **Next: ten to a hundred times more detail.** The plan is in [DETAIL.md](DETAIL.md): what to count, the foundations (a coverage audit, streaming, a part library, generators, data pipelines), and the content programmes branch by branch. Work on realism is paused for it.
 
 ## 2. Why these features, and what the evidence says

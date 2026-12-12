@@ -395,7 +395,11 @@ console.log(M.index.length + ' molecules, ' + crystals.length + ' crystals, ' + 
 EOF
 ```
 
-It prints `250 molecules, 17 crystals, 0 problems`. The check does not test the chemistry. `tools/chem/check_mols.py` does compare bond lengths with RDKit, but it reads a `data/molecules/` folder that is not in the repository.
+It prints `250 molecules, 17 crystals, 0 problems`. This check does not test the chemistry; the next one does.
+
+**The chemistry check.** `node tools/chem/check_chem.mjs` (about a minute; `-v` for detail) runs the code behind the molecule scene's Explore, Forces and Build modes (`js/chem_core.js`) over every molecule. It checks that the force field's gradient matches finite differences, that formal charges add up to each molecule's charge, that every molecule passes the bond check the Build panel uses, that the partial charges match the ones stored in the file (RDKit's) within 0.01 e for at least 95% of molecules, that only stereoisomers share a fingerprint (so recognition does not confuse two molecules), that a scrambled molecule relaxes back to within 3.5 pm and 5° of its geometry, and that two water molecules settle into one hydrogen bond. Run it after adding a molecule.
+
+The geometry check is separate. `tools/chem/check_mols.py` does compare bond lengths with RDKit, but it reads a `data/molecules/` folder that is not in the repository.
 
 ## A cell type
 
