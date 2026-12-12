@@ -63,7 +63,7 @@ async function buildWorld() {
   const dna = cell.addChild(new Frame({ type: 'dna', name: 'DNA', unit: 1e-9, radius: 30, r1: 2.5e-7 }));
   dna.place = () => { if (cell.v2 && cell.v2.nucPos) dna.pos.copy(cell.v2.nucPos).multiplyScalar(cell.v2.k); };
   FR.dna = dna;
-  const bp = dna.addChild(new Frame({ type: 'mol', name: 'A–T base pair', unit: 1e-10, radius: 25, r1: 1.2e-8, spawnD: 1e-9, opts: { mol: 'bp_AT', fixed: true } }));
+  const bp = dna.addChild(new Frame({ type: 'mol', name: 'A–T base pair', unit: 1e-10, radius: 25, r1: 1.2e-8, spawnD: 1e-9, opts: { mol: 'bp_AT' } }));
   FR.bp = bp;
   const atom = bp.addChild(atomFrame('O', new V3()));
   atom.place = () => { if (bp.molAtoms) { const a = bp.molAtoms.find(a => a[0] === 'O'); if (a) atom.pos.set(a[1], a[2], a[3]); } };
@@ -77,7 +77,7 @@ async function buildWorld() {
   for (const ext of WORLD_EXT) { try { await ext(FR); } catch (e) { console.error('world extension failed', e); } }
   // A landmark: {label, D, frame, go(then)}. `frame` is where the camera must be anchored (or inside) after the flight.
   const upright = () => innerWidth <= 860 && innerHeight > innerWidth;   // a phone held upright: the toolbar above and the sheet below leave the middle half of the screen
-  const LM = (label, f, p, D, extra) => Object.assign({ label, D, frame: f, at: p || null, go: then => { const ph = extra && extra.phone && upright() ? extra.phone : null; flyTo(f, ph ? ph[0] : p || new V3(), ph ? ph[1] : D, then, extra && extra.dir); } }, extra || {});   // at: the place in the frame, where it is not the frame's middle (the ruler names a landmark only when the camera is there)
+  const LM = (label, f, p, D, extra) => Object.assign({ label, D, frame: f, at: p || null, go: then => { const ph = extra && extra.phone && upright() ? extra.phone : null; if (f.opts && f.opts.home && f.opts.mol !== f.opts.home) { if (f.built && f.molHome) f.molHome(); else f.opts.mol = f.opts.home; } flyTo(f, ph ? ph[0] : p || new V3(), ph ? ph[1] : D, then, extra && extra.dir); } }, extra || {});   // at: the place in the frame, where it is not the frame's middle (the ruler names a landmark only when the camera is there)
   const organ = (id, fallback) => body.children.find(c => c.type === 'organ' && c.opts.organ === id) || fallback;
   const bodyLM = (id, label, D, organId) => {
     const p = AN && AN.byId[id]; if (!p) return null;

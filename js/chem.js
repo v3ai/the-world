@@ -100,6 +100,20 @@ const MOLX = (() => {
       this.bondOf = []; this.plan.forEach((p, bi) => { for (let k = 0; k < p.length * 2; k++) this.bondOf.push(bi); });
       bm.userData = { id: 'bond', priority: 1, chemView: view, infoFn: h => bondCard(F, view, view.bondOf[h.hit.instanceId] || 0), tipFn: h => bondTip(view, view.bondOf[h.hit.instanceId] || 0), onPick: h => picked(F, h), bondIx: k => view.bondOf[k] || 0 };
       bm.frustumCulled = false; this.bondMesh = bm; this.g.add(bm); F.pickables.push(bm); this.meshes.push(bm);
+      this.stubMesh = this.ghostMesh = null;
+      if (this.role === 'live') {
+        this.slotMem = this.slotMem || new Map(); this.slots = openSlots(mol, this.slotMem); const ns = Math.max(1, this.slots.length);
+        const tip = h => { const sl = view.slots[h.hit.instanceId], ch = F.chem; return sl ? `Open bond on ${nm(mol.atoms[sl.i][0])}: click to add ${nm(ch.pen || 'C')} here` : ''; };
+        const ud = () => ({ id: 'openbond', priority: 5, chemView: view, tipFn: tip, noZoom: true });
+        const sg2 = new THREE.CylinderGeometry(1, 1, 1, 8, 1); sg2.translate(0, .5, 0);
+        const smat = new THREE.MeshBasicMaterial({ color: 0xdfe6ee, transparent: true, opacity: .7 }); smat.userData.noHL = true;
+        const sm = new THREE.InstancedMesh(sg2, smat, ns); sm.userData = ud(); sm.frustumCulled = false;
+        const gmat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .6, emissive: 0x3a4652, transparent: true, opacity: .55, depthWrite: false }); gmat.userData.noHL = true;
+        const gm = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 18, 12), gmat, ns); gm.userData = ud(); gm.frustumCulled = false;
+        for (let k = 0; k < ns; k++) gm.setColorAt(k, elColor('C'));   // the colour attribute must exist before the first draw
+        sm.count = gm.count = 0; this.stubMesh = sm; this.ghostMesh = gm;
+        [sm, gm].forEach(m => { this.g.add(m); F.pickables.push(m); this.meshes.push(m); });
+      }
       this.g.visible = true; this.dirty = true; this.sync();
     }
     sync() {
@@ -107,6 +121,7 @@ const MOLX = (() => {
       const mol = this.mol, A = mol.atoms, am = this.atomMesh, q = this.color === 'charge' ? mol.d.q : null;
       A.forEach((a, i) => { const r = this.rad(a[0]); _m4.makeScale(r, r, r).setPosition(a[1], a[2], a[3]); am.setMatrixAt(i, _m4); am.setColorAt(i, q ? chargeColor(q[i], _c) : elColor(a[0])); });
       am.instanceMatrix.needsUpdate = true; if (am.instanceColor) am.instanceColor.needsUpdate = true;
+      if (this.stubMesh) this.syncSlots();
       const bm = this.bondMesh; if (this.style === 'sf') { bm.visible = false; return; } bm.visible = true;
       const nb = A.map(() => []); mol.bonds.forEach(([i, j]) => { nb[i].push(j); nb[j].push(i); });
       let k = 0; const a = new V3(), b = new V3(), dir = new V3(), mid = new V3(), v = new V3(), pp = new V3(), d = new V3();
@@ -122,6 +137,21 @@ const MOLX = (() => {
       bm.instanceMatrix.needsUpdate = true; if (bm.instanceColor) bm.instanceColor.needsUpdate = true;
     }
   }
+  /* the open bonds while building: a short stub from the atom and a pale ball, in the colour of the element a click would add, where it would go */
+  LiveView.prototype.syncSlots = function () {
+    const ch = this.F.chem, sm = this.stubMesh, gm = this.ghostMesh, show = !!ch && ch.mode === 'build' && ch.live === this;
+    if (!show) { sm.count = gm.count = 0; sm.visible = gm.visible = false; return; }
+    const sl = openSlots(this.mol, this.slotMem); if (sl.length > sm.instanceMatrix.count) { this.build(); return; }
+    this.slots = sl; sm.count = gm.count = sl.length; sm.visible = gm.visible = sl.length > 0;
+    const pen = ch.pen || 'C', sf = this.style === 'sf', col = elColor(pen).clone().lerp(new THREE.Color(0xffffff), .7), P = new V3(), E = new V3();
+    sl.forEach((s, k) => {
+      const a = this.mol.atoms[s.i], ra = this.rad(a[0]), rg = sf ? .3 : Math.max(.16, this.rad(pen) * .7);
+      const L = sf ? ra + .5 : Math.max(CHEM.idealLength(a[0], pen, 1) * .95, ra + rg + .2);
+      P.set(a[1], a[2], a[3]); _q.setFromUnitVectors(_up, s.dir); _m4.compose(P, _q, E.set(.045, Math.max(.05, L - rg), .045)); sm.setMatrixAt(k, _m4);
+      _m4.makeScale(rg, rg, rg).setPosition(P.x + s.dir.x * L, P.y + s.dir.y * L, P.z + s.dir.z * L); gm.setMatrixAt(k, _m4); gm.setColorAt(k, col);
+    });
+    sm.instanceMatrix.needsUpdate = true; gm.instanceMatrix.needsUpdate = true; if (gm.instanceColor) gm.instanceColor.needsUpdate = true;
+  };
   /* the molecule as Explore draws it (js/world_matter.js atomSet), seen through the same interface as a LiveView */
   const srcView = (F, ch) => ({ F, mol: ch.src, role: 'src', pos: (i, out) => { const a = ch.src.atoms[i]; return (out || new V3()).set(a[1], a[2], a[3]); } });
 
@@ -319,6 +349,36 @@ const MOLX = (() => {
     let best = FIB[0], bs = -9; for (const d of FIB) { let m = 9; for (const u of us) m = Math.min(m, -d.dot(u)); if (m > bs) { bs = m; best = d; } }
     return best.clone();
   }
+  /* An atom's open bonds (room for more, by its usual valence), each with the direction a new atom would take: the bonds it has, the
+     open ones and its lone pairs push apart on a sphere (VSEPR), so a lone carbon's four point to a tetrahedron's corners and a lone
+     oxygen's two make water's bend. mem keeps each atom's directions from one frame to the next, so the stubs do not jump. */
+  function openSlots(mol, mem) {
+    const out = [], d = mol.d; if (!d.probs.length) return out;
+    d.probs.forEach(p => {
+      const n = Math.min(6, Math.round(p.open)); if (n < 1) return;
+      const i = p.i, a = mol.atoms[i], P = new V3(a[1], a[2], a[3]);
+      const fixedD = nbIdx(mol, i).map(([j]) => new V3(mol.atoms[j][1], mol.atoms[j][2], mol.atoms[j][3]).sub(P)).filter(u => u.lengthSq() > 1e-6).map(u => u.normalize());
+      const ve = (CHEM.VE[a[0]] || 4) - (mol.fc[i] || 0), lp = a[0] === 'H' ? 0 : Math.max(0, Math.min(6 - n - fixedD.length, Math.floor((ve - p.sum - n) / 2)));
+      let ds = mem && mem.get(a);
+      if (!ds || ds.length !== n + lp) {
+        ds = [];
+        for (let k = 0; k < n + lp; k++) {
+          const all = fixedD.concat(ds); let best = FIB[0], bs = -9;
+          for (const f of FIB) { let m = 9; for (const u of all) m = Math.min(m, -f.dot(u)); if (m > bs + 1e-9) { bs = m; best = f; } }
+          ds.push(best.clone().addScaledVector(FIB[(k * 7 + 3) % FIB.length], .2).normalize());   // a nudge off the symmetric start, which repulsion alone would keep
+        }
+      }
+      for (let it = 0; it < 60; it++) ds.forEach((d0, k) => {
+        const f = new V3();
+        fixedD.forEach(u => { const w = d0.clone().sub(u), L = Math.max(.05, w.length()); f.addScaledVector(w, 1 / (L * L * L)); });
+        ds.forEach((u, m) => { if (m === k) return; const w = d0.clone().sub(u), L = Math.max(.05, w.length()); f.addScaledVector(w, 1 / (L * L * L)); });
+        f.addScaledVector(d0, -f.dot(d0)); d0.addScaledVector(f, .12).normalize();
+      });
+      if (mem) mem.set(a, ds);
+      for (let k = 0; k < n; k++) out.push({ i, dir: ds[k].clone() });
+    });
+    return out;
+  }
   function nbIdx(mol, i) { const L = []; mol.bonds.forEach(([x, y], k) => { if (x === i) L.push([y, k]); else if (y === i) L.push([x, k]); }); return L; }
   function addAtom(mol, s, at, near) { const p = new V3(at[1], at[2], at[3]); mol.atoms.push([s, p.x, p.y, p.z, 0]); mol.fc.push(0); return mol.atoms.length - 1; }
   function placeFrom(mol, i, s, o) { const a = mol.atoms[i], d = freeDir(mol, i), L = CHEM.idealLength(a[0], s, o || 1); return ['', a[1] + d.x * L, a[2] + d.y * L, a[3] + d.z * L]; }
@@ -358,7 +418,7 @@ const MOLX = (() => {
     refreshBuild(F);
   }
   function reselect(F, i, k) {
-    const ch = F.chem, v = ch.live;
+    const ch = F.chem, v = ch.live; if (!F.C) return;   // the scene is not placed yet (still being flown to): nothing to select in it
     if (k != null && k >= 0 && k < v.mol.bonds.length) { const inst = v.bondOf.indexOf(k); if (inst >= 0) { selectHit({ obj: v.bondMesh, hit: { instanceId: inst }, frame: F, id: 'bond', pointLocal: v.pos(v.mol.bonds[k][0]).add(F.C) }); return; } }
     if (i != null && i >= 0 && i < v.mol.atoms.length) { ch.selAtom = i; selectHit({ obj: v.atomMesh, hit: { instanceId: i }, frame: F, id: 'atom', pointLocal: v.pos(i).add(F.C) }); return; }
     ch.selAtom = null; if (typeof closeInfo === 'function') closeInfo();
@@ -395,6 +455,13 @@ const MOLX = (() => {
       return { bond: k };
     });
   }
+  function addAtSlot(F, k) {
+    const ch = F.chem, v = ch.live, sl = v && v.slots && v.slots[k]; if (!sl) return; const pen = ch.pen || 'C';
+    edit(F, m => {
+      const A = m.atoms[sl.i], L = CHEM.idealLength(A[0], pen, 1), n = addAtom(m, pen, ['', A[1] + sl.dir.x * L, A[2] + sl.dir.y * L, A[3] + sl.dir.z * L]), N = m.atoms[n];
+      m.bonds.push([sl.i, n, 1]); if (ch.autoH) fixAllH(m, [sl.i, n]); return { select: m.atoms.indexOf(N) };
+    });
+  }
   function bAct(F, a) {
     const ch = F.chem; if (!ch || !ch.live) return;
     if (a === 'fillH') edit(F, m => { fixAllH(m); return {}; });
@@ -402,11 +469,17 @@ const MOLX = (() => {
     else if (a === 'autoH') { ch.autoH = !ch.autoH; store.set('chemAutoH', ch.autoH); refreshBuild(F); }
     else if (a === 'tidy') edit(F, m => { m.atoms.forEach(x => { x[1] += (Math.random() - .5) * .4; x[2] += (Math.random() - .5) * .4; x[3] += (Math.random() - .5) * .4; }); return {}; });
     else if (a.startsWith('start:')) {
-      const s = a.slice(6); ch.undo.push(ch.live.mol.copy());
-      const m = ch.live.mol; m.atoms = [[s, 0, 0, 0, 0]]; m.bonds = []; m.fc = [0]; m.id = null; m.name = null; if (ch.autoH) fixAllH(m); liveChanged(F); reselect(F, 0); refreshBuild(F);
+      // one atom alone, its bonds left open (hydrogens are not added by themselves from here on: the stubs are where the next atoms go)
+      const s = a.slice(6); ch.undo.push(ch.live.mol.copy()); ch.autoH = false;
+      const m = ch.live.mol; m.atoms = [[s, 0, 0, 0, 0]]; m.bonds = []; m.fc = [0]; m.id = null; m.name = null;
+      if (!ch.pen) ch.pen = 'C';
+      liveChanged(F); reselect(F, 0); refreshBuild(F);
+      const open = (ch.live.slots || []).length, pn = nm(ch.pen);
+      toast(open ? `One ${nm(s)} atom, with ${plural(open, 'open bond')}: click a pale ball to add ${'aeiou'.includes(pn[0]) ? 'an' : 'a'} ${pn} atom there.` : `One ${nm(s)} atom: it makes no bonds of the usual kind.`);
     }
+    else if (a.startsWith('pen:')) { ch.pen = a.slice(4); store.set('chemPen', ch.pen); if (ch.live) ch.live.dirty = true; refreshBuild(F); }
     else if (a === 'keep') {
-      const d = ch.live.mol.d, L = store.get('chemKept', []), rec = recognise(ch.live.mol), name = rec.same.length ? LIB.name[rec.same[0]] : `${formulaText(d)} (built ${new Date().toLocaleDateString('en-GB')})`;
+      const d = ch.live.mol.d, L = store.get('chemKept', []), rec = recognise(ch.live.mol), name = rec.same.length && !d.probs.length ? LIB.name[rec.same[0]] : `${formulaText(d)} (built ${new Date().toLocaleDateString('en-GB')})`;
       L.unshift({ name, atoms: ch.live.mol.atoms.map(a => [a[0], +a[1].toFixed(3), +a[2].toFixed(3), +a[3].toFixed(3)]), bonds: ch.live.mol.bonds, fc: ch.live.mol.fc }); store.set('chemKept', L.slice(0, 20)); toast(`Kept in this browser: ${name}`); refreshBuild(F);
     }
     else if (a.startsWith('open:')) { const r = store.get('chemKept', [])[+a.slice(5)]; if (!r) return; ch.undo.push(ch.live.mol.copy()); const m = ch.live.mol; m.atoms = r.atoms.map(x => [x[0], x[1], x[2], x[3], 0]); m.bonds = r.bonds.map(b => b.slice()); m.fc = (r.fc || m.atoms.map(() => 0)).slice(); m.id = null; m.name = r.name; liveChanged(F); reselect(F, -1); refreshBuild(F); }
@@ -422,7 +495,7 @@ const MOLX = (() => {
   function probText(mol, p) {
     const s = Nm(p.sym), w = p.want, usual = w.length > 1 ? w.slice(0, -1).join(', ') + ' or ' + w[w.length - 1] : String(w[0]);
     const atomWord = `${s} ${p.i + 1}`;
-    if (p.open) return `${atomWord} has ${plural(Math.round(p.sum * 2) / 2, 'bond')} where ${nm(p.sym)}${p.fc ? ` with charge ${p.fc > 0 ? '+' : '−'}${Math.abs(p.fc)}` : ''} usually makes ${usual}: room for ${plural(p.open, 'more')}.`;
+    if (p.open) return `${atomWord} has ${plural(Math.round(p.sum * 2) / 2, 'bond')} where ${nm(p.sym)}${p.fc ? ` with charge ${p.fc > 0 ? '+' : '−'}${Math.abs(p.fc)}` : ''} usually makes ${usual}: room for ${plural(p.open, 'more', 'more')}.`;
     return `${atomWord} has ${plural(p.sum, 'bond')}, more than ${nm(p.sym)}${p.fc ? ` with charge ${p.fc > 0 ? '+' : '−'}${Math.abs(p.fc)}` : ''} makes (${usual})${p.sym === 'N' && !p.fc && p.sum === 4 ? ': set its charge to +1, as in ammonium' : p.sym === 'O' && !p.fc && p.sum === 3 ? ': set its charge to +1, as in hydronium' : ''}.`;
   }
   function refreshBuild(F) {
@@ -436,11 +509,13 @@ const MOLX = (() => {
       else st += `<p>Not one of the 250 molecules in this explorer${rec.iso.length ? `, but it has the same formula as <b>${rec.iso.slice(0, 4).map(id => LIB.name[id]).join('</b>, <b>')}</b>: an <b>isomer</b>, the same atoms joined differently` : ''}. It may still be a known compound.</p>`;
     }
     const sel = selHit && selHit.frame === F && selHit.obj.userData.chemView === ch.live;
-    ch.secB.innerHTML = `<p class="mini">Click an atom to attach to it or change it, a bond to change it. Drag an atom to pull on it: the bonds pull back. ${sel ? '' : '<b>Click an atom to begin.</b>'}</p>`
+    const open = (ch.live.slots || []).length, pen = ch.pen || 'C';
+    ch.secB.innerHTML = `<div class="carow"><span class="cal">Start from one atom</span>${PALETTE.map(s => btn('start:' + s, s, `title="Start again from one ${nm(s)} atom" aria-label="Start from one ${nm(s)} atom"`, 'act el')).join('')}</div>`
+      + `<p class="mini">${open ? `Open bonds are the stubs with pale balls: <b>click one to add ${nm(pen)}</b> there.` : 'Click an atom to attach to it or change it, a bond to change it.'} Drag an atom to pull on it: the bonds pull back. ${open || sel ? '' : '<b>Click an atom to begin.</b>'}</p>`
+      + `<div class="carow"><span class="cal">A click on an open bond adds</span>${PALETTE.map(s => btn('pen:' + s, s, `aria-pressed="${pen === s}" title="${Nm(s)}" aria-label="Add ${nm(s)}"`, 'act el')).join('')}</div>`
       + st
       + `<div class="carow">${btn('undo', 'Undo', ch.undo.length ? '' : 'disabled', 'act')}${btn('fillH', 'Fill empty bonds with hydrogen')}${btn('tidy', 'Shake out the shape')}</div>`
-      + `<div class="carow"><span class="cal">Start again from</span>${['C', 'N', 'O', 'S', 'P', 'B'].map(s => btn('start:' + s, `one ${nm(s)} atom`, `data-el="${s}"`, 'act')).join('')}</div>`
-      + `<div class="carow"><label class="chemChk"><input type="checkbox" data-chem="autoH" ${ch.autoH ? 'checked' : ''}> Add and remove hydrogens by themselves</label></div>`
+      + `<div class="carow"><label class="chemChk"><input type="checkbox" data-chem="autoH" ${ch.autoH ? 'checked' : ''}> Add and remove hydrogens by themselves (off: bonds stay open until you fill them)</label></div>`
       + `<div class="carow">${btn('keep', 'Keep this molecule')}</div>`
       + (kept.length ? `<div class="chemKept"><div class="cal">Kept in this browser</div>${kept.map((r, k) => `<div class="carow">${btn('open:' + k, 'Open ' + r.name, '', 'act link')}${btn('forget:' + k, 'Forget', `aria-label="Forget ${r.name}"`, 'act link')}</div>`).join('')}</div>` : '')
       + `<p class="mini">Model: the shape comes from a small force field (bond lengths from tables of measured bonds or from covalent radii, angles from VSEPR, flat double bonds, staggered single bonds), checked against 250 computed molecules: within about 3 pm and 3° on average. Not a quantum-chemical calculation; charges are Gasteiger estimates.</p>`;
@@ -450,10 +525,10 @@ const MOLX = (() => {
   function refreshBuildInfo(F) {
     const ch = F.chem, mol = ch.live.mol, d = mol.d, rec = recognise(mol);
     if (!mol.ver) { F.info = ch.srcInfo; F.name = ch.srcName; F.blurb = ch.srcBlurb; if (F.molLabel) F.molLabel.el.textContent = ch.src.name; refreshCaption(F); return; }   // not changed yet
-    const rn = rec.same.length ? LIB.name[rec.same[0]] : null, fh = forcesHtml(mol, rec.same[0]);
+    const done = !d.probs.length, rn = done && rec.same.length ? LIB.name[rec.same[0]] : null, fh = forcesHtml(mol, done ? rec.same[0] : null);   // named only once every atom has its usual bonds (recognition ignores bond orders)
     F.info = { title: rn ? `${rn} (built)` : 'Your molecule', tag: `Molecule you built · ${formulaText(d)}`, body: `<p>${rn ? `Built by hand, and the same as the explorer’s ${rn}.` : 'A molecule built by hand in this scene.'} ${d.probs.length ? 'Some atoms do not yet have their usual number of bonds.' : ''}</p>${fh.html}`, facts: [['Formula', formulaText(d)], ['Molar mass', `${d.mass.toFixed(2)} g/mol`], ['Atoms', mol.atoms.length]] };
     if (F.molLabel) F.molLabel.el.textContent = rn || 'Your molecule';
-    F.name = rn ? `${rn} (built)` : 'Your molecule'; F.blurb = `A molecule built by hand: ${formulaText(d)}, ${mol.atoms.length} atoms${rn ? `, the same as the explorer’s ${rn}` : ''}.`;
+    F.name = rn ? `${rn} (built)` : 'Your molecule'; F.blurb = `A molecule built by hand: ${formulaText(d)}, ${mol.atoms.length === 1 ? "one atom" : mol.atoms.length + " atoms"}${rn ? `, the same as the explorer’s ${rn}` : ''}.`;
     refreshCaption(F);
   }
 
@@ -568,6 +643,7 @@ const MOLX = (() => {
   /* the scene's note says what the picture is now (DESIGN 3.2: it begins with its kind, which MD.kind adds) */
   function modeNote(F) {
     const ch = F.chem, mode = ch.mode;
+    if (F.molLabel) F.molLabel.hideFn = () => !!(F.chem && F.chem.mode === 'build');
     F.note = mode === 'build' ? 'a molecule being built by hand. Its shape comes from a simple force field (typical bond lengths, VSEPR angles), not from a measurement or a quantum calculation; it settles as you watch. Colours are the CPK convention.'
       : mode === 'forces' ? `${ch.color === 'charge' ? 'colours show each atom’s partial charge (red negative, blue positive), a code and not real colours.' : 'colours are the CPK convention, not real colours.'} The second molecule moves under forces worked out from partial charges and van der Waals terms, in empty space and without heat motion; the arrow is the dipole.`
       : ch.srcNote;
@@ -590,6 +666,11 @@ const MOLX = (() => {
     canvas.addEventListener('pointerdown', e => {
       const F = cam.A, ch = F && F.chem; if (!ch || ch.mode === 'explore' || e.button > 0 || (typeof pointers !== 'undefined' && pointers.size)) return;
       const h = pickAt(e.clientX, e.clientY); if (!h || h.frame !== F || !h.hit) return; const u = h.obj.userData;
+      if (u.id === 'openbond') {
+        if (ch.mode !== 'build' || u.chemView !== ch.live) return;
+        e.stopImmediatePropagation(); e.preventDefault(); try { canvas.setPointerCapture(e.pointerId); } catch (_) { }
+        drag = { F, v: u.chemView, stub: h.hit.instanceId, x0: e.clientX, y0: e.clientY, moved: false, id: e.pointerId }; return;
+      }
       const v = u.chemView; if (!v || u.id !== 'atom' || !((ch.mode === 'build' && v === ch.live) || (ch.mode === 'forces' && v === ch.nbr))) return;
       e.stopImmediatePropagation(); e.preventDefault(); try { canvas.setPointerCapture(e.pointerId); } catch (_) { }
       const wp = v.pos(h.hit.instanceId).applyMatrix4(v.g.matrixWorld), n = new V3(); F.cam.getWorldDirection(n);
@@ -597,6 +678,7 @@ const MOLX = (() => {
     }, true);
     canvas.addEventListener('pointermove', e => {
       if (!drag || e.pointerId !== drag.id) return; const { F, v } = drag, ch = F.chem;
+      if (drag.stub != null) { if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) >= 5) drag.moved = true; return; }
       if (!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 5) return;
       drag.moved = true; ch.dragging = true; lastInput = performance.now();
       if (!rayPoint(F, e.clientX, e.clientY, drag.plane, _hitP)) return;
@@ -606,7 +688,9 @@ const MOLX = (() => {
       v.dirty = true; ch.annMoving = true;
     }, true);
     const end = e => {
-      if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; d.F.chem.dragging = false; d.F.chem.settle = 0; d.F.chem.eLast = undefined; d.F.chem.gain = 4;
+      if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null;
+      if (d.stub != null) { if (!d.moved && e.type === 'pointerup') addAtSlot(d.F, d.stub); return; }
+      d.F.chem.dragging = false; d.F.chem.settle = 0; d.F.chem.eLast = undefined; d.F.chem.gain = 4;
       if (!d.moved && e.type === 'pointerup' && typeof onClick === 'function') onClick(e.clientX, e.clientY, e.pointerType === 'touch', e.timeStamp);
     };
     canvas.addEventListener('pointerup', end, true); canvas.addEventListener('pointercancel', end, true);
@@ -621,6 +705,14 @@ const MOLX = (() => {
   /* ---------- each frame ---------- */
   function tick(F, dt) {
     const ch = F.chem; if (!ch || !ch.src) return;
+    if (F.molLabel && !F.molLabel.hideFn) F.molLabel.hideFn = () => !!(F.chem && F.chem.mode === 'build');   // the name over the molecule stays clear of the open bonds while building
+    if (ch.mode !== 'explore' && F._pkB) F._pkB.ok = false;   // atoms move, appear and go here every frame: the pick's bound for the whole scene (pkFrameSphere, js/engine.js) is not trusted
+    if (ch.pendingStart && cam.A === F && F.C && !(typeof fly !== 'undefined' && fly)) { const s = ch.pendingStart; ch.pendingStart = null; ch.started = true; setMode(F, 'build'); bAct(F, 'start:' + s); }
+    if (ch.mode === 'build' && ch.live && !ch.dragging && ch.live.mol.atoms.length) {
+      const A = ch.live.mol.atoms, c = [0, 0, 0]; A.forEach(a => { c[0] += a[1]; c[1] += a[2]; c[2] += a[3]; });
+      const k = Math.min(1, dt * 2.5) / A.length, L = Math.hypot(...c) / A.length;
+      if (L > .02) { A.forEach(a => { a[1] -= c[0] * k; a[2] -= c[1] * k; a[3] -= c[2] * k; }); ch.live.dirty = true; ch.annMoving = true; lastInput = performance.now(); }
+    }
     if (ch.mode === 'build' && ch.live && (ch.relaxing || ch.dragging)) {
       const v = ch.live, mol = v.mol, ff = mol.ff(), P = new Float64Array(mol.atoms.length * 3); mol.atoms.forEach((a, i) => { P[3 * i] = a[1]; P[3 * i + 1] = a[2]; P[3 * i + 2] = a[3]; });
       ch.relaxSt = ch.relaxSt || {}; const fixed = drag && drag.v === v && drag.moved ? new Set([drag.i]) : null;
@@ -639,7 +731,7 @@ const MOLX = (() => {
   /* ---------- hooks from FT.mol ---------- */
   function built(F, o, x) {
     ensureEl();
-    F.chem = { mode: 'explore', holder: x.holder, style: x.style, color: 'charge', showDipole: true, autoH: store.get('chemAutoH', true), undo: [], ann: { objs: [], labels: [], key: '' } };
+    F.chem = { mode: 'explore', holder: x.holder, style: x.style, color: 'charge', showDipole: true, autoH: store.get('chemAutoH', true), pen: store.get('chemPen', 'C'), o, undo: [], ann: { objs: [], labels: [], key: '' } };
     const ch = F.chem;
     ch.modeSeg = seg([['explore', 'Explore'], ['forces', 'Forces'], ['build', 'Build']], 'explore', k => setMode(F, k));
     ch.modeSeg.classList.add('chemModes'); ch.modeSeg.title = 'Explore the molecule, see the forces between molecules, or build your own';
@@ -668,6 +760,21 @@ const MOLX = (() => {
       return;
     }
     if (ch.mode !== 'explore') { const m = ch.mode; ch.mode = 'explore'; if (ch.live) { ch.live.remove(); ch.live = null; } setMode(F, m); }
+    if (ch.o && ch.o.start && !ch.started) ch.pendingStart = ch.o.start;   // opened to build from one atom (buildFrom): begins once the flight there lands (tick)
   }
-  return { built, loaded, Mol, LiveView, setMode, act: (a, el) => { const F = cam.A; if (F && F.chem) act(F, a, el); }, bAct: a => { const F = cam.A; if (F && F.chem) bAct(F, a); } };
+  /* "Build a molecule from this atom", from an atom's scene: a molecule scene opens in Build, holding that one atom */
+  function buildFrom(sym) {
+    if (typeof FR === 'undefined' || !FR.park || typeof placeChild !== 'function') return;
+    if (typeof closeInfo === 'function') closeInfo();
+    FR.park.ensure();
+    placeChild(FR.park, new Frame({ type: 'mol', name: `Molecule from one ${nm(sym)} atom`, unit: 1e-10, radius: 30, r1: 2e-8, spawnD: 1e-9, pos: new V3(1.2, .01, 1.4), opts: { mol: 'water', start: sym } }), 1.3e-9);
+  }
+  /* the atom scene's panel gets a section that starts a molecule with its atom (js/atom.js calls this while it builds) */
+  function atomBuilt(F, S) {
+    const sec = uiEl(document.createElement('div')); sec.className = 'chemSec'; sec.dataset.sec = 'Build a molecule'; sec.dataset.secKey = 'chemFromAtom';
+    const draw = () => { sec.innerHTML = `<p>Start a molecule with this ${nm(S.el)} atom, then add atoms to its open bonds one at a time and watch the shape settle.</p><div class="carow"><button type="button" class="act" data-buildfrom="1">Build a molecule from this atom</button></div>`; };
+    draw(); sec.addEventListener('click', e => { if (e.target.closest('[data-buildfrom]')) buildFrom(S.el); });
+    sec.addEventListener('pointerenter', draw);   // the element can change in the scene (its picker)
+  }
+  return { built, loaded, buildFrom, atomBuilt, openSlots, Mol, LiveView, setMode, act: (a, el) => { const F = cam.A; if (F && F.chem) act(F, a, el); }, bAct: a => { const F = cam.A; if (F && F.chem) bAct(F, a); } };
 })();

@@ -137,7 +137,8 @@ The frontier list (`data/knowledge/frontier.json`) has 33 entries, re-dated wher
 
 - **Explore.** An atom's card gives what it is joined to, its lone pairs, its VSEPR shape and the bond angles measured in the model, and its partial and formal charge. A bond's card gives its polarity (with an arrow), its average energy, its length against the tables, and whether it turns. Each molecule's card lists the forces between molecules like it.
 - **Forces.** Charge colours, the dipole, and a second molecule that moves under the forces, settles, and forms hydrogen bonds as you watch. The note says what the model leaves out: it gives about −6 kJ/mol for the water dimer, while the measured well is about −21 kJ/mol.
-- **Build.** Edit any of the 250 molecules, or start from one atom. The panel checks valence and recognises what you made.
+- **Build.** Start from one atom and grow the molecule by clicking its open bonds, which point where VSEPR puts them; or edit any of the 250 molecules. The panel checks valence and recognises what you made. Every atom's scene can start a molecule with its atom.
+- **Every molecule scene has the picker.** The base pair, the molecules of DNA and the gases of air used to hide it.
 - **Check.** `node tools/chem/check_chem.mjs`.
 - **Then:** a solvent box (many waters around one molecule), reactions (acid–base proton transfer first), stereo labels (R/S, E/Z), and a whole-molecule electrostatic surface.
 

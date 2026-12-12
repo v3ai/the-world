@@ -1390,6 +1390,12 @@ function pkExpand(o, box) {
   if (o.isInstancedMesh && o.count >= 16 && o.geometry.attributes.position) {
     const b = pkInstAccel(o).box; if (b.isEmpty()) return true;
     for (let i = 0; i < 8; i++) box.expandByPoint(_pkV.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).applyMatrix4(o.matrixWorld));
+  } else if (o.isInstancedMesh && o.geometry.attributes.position) {   // a few instances: each one's own sphere (the geometry's sphere alone sits at the mesh's origin, not where the instances are)
+    const g = o.geometry; if (g.boundingSphere === null) g.computeBoundingSphere();
+    for (let i = 0; i < o.count; i++) {
+      o.getMatrixAt(i, _pkLM); _pkSph.copy(g.boundingSphere).applyMatrix4(_pkLM).applyMatrix4(o.matrixWorld); if (!(_pkSph.radius >= 0) || !isFinite(_pkSph.radius)) return false;
+      box.expandByPoint(_pkV.copy(_pkSph.center).addScalar(_pkSph.radius)); box.expandByPoint(_pkV.copy(_pkSph.center).addScalar(-_pkSph.radius));
+    }
   } else if (o.geometry && o.geometry.isBufferGeometry && o.geometry.attributes.position) {
     const g = o.geometry; if (g.boundingSphere === null) g.computeBoundingSphere();
     _pkSph.copy(g.boundingSphere).applyMatrix4(o.matrixWorld); if (!(_pkSph.radius >= 0) || !isFinite(_pkSph.radius)) return false;

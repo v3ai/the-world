@@ -1069,7 +1069,8 @@ FT.mol = {
         facts: [['Formula', fm.text], ['Net charge', fm.charge ? (fm.charge > 0 ? '+' : '−') + Math.abs(fm.charge) : '0 (neutral)'], ['Molar mass', `${(+M.mw).toFixed(2)} g/mol`], ['Atoms', M.atoms.length], ['Size', `≈ ${(2 * rmax / 10 + .3).toFixed(1)} nm across`]]
       };
       g.userData.meshes.forEach(m => m.userData.molInfo = info);
-      F.info = info; F.name = o.cname || (o.stand ? 'Example molecule: ' + M.name : M.name); F.blurb = `${o.cname ? o.cname + '. ' : o.stand ? 'An example molecule that stands in for the topic you came from (the topic is bigger than one molecule). ' : ''}${M.name} (${fm.text}): ${M.atoms.length} atoms, about ${(2 * rmax / 10 + .3).toFixed(1)} nm across.`; F.note = STYLE_NOTE[style];
+      const own = id === o.home, cname = own && o.cname, stand = own && o.stand;   // the name it was opened with belongs to its own molecule, not to one chosen after
+      F.info = info; F.name = cname || (stand ? 'Example molecule: ' + M.name : M.name); F.blurb = `${cname ? cname + '. ' : stand ? 'An example molecule that stands in for the topic you came from (the topic is bigger than one molecule). ' : ''}${M.name} (${fm.text}): ${M.atoms.length} atoms, about ${(2 * rmax / 10 + .3).toFixed(1)} nm across.`; F.note = STYLE_NOTE[style];
       if (F.molLabel) { F.molLabel.el.remove(); F.labels.splice(F.labels.indexOf(F.molLabel), 1); }
       if (F.hbLabel) { F.hbLabel.el.remove(); F.labels.splice(F.labels.indexOf(F.hbLabel), 1); F.hbLabel = null; }
       const hb = MD.on && style === 'bs' ? MD.hbonds(F, holder, atoms, bonds) : 0;
@@ -1081,8 +1082,10 @@ FT.mol = {
       if (typeof MOLX !== 'undefined') MOLX.loaded(F, { id, M, atoms, bonds, g, holder, style, info });   // js/chem.js: richer cards, forces, the builder
       refreshCaption(F);
     });
+    o.home = o.home || o.mol || 'water';   // the molecule this place was made for (the ruler's "Base pair" goes back to it)
+    F.molHome = () => { if (o.mol !== o.home) load(o.home, true); };
     load(o.mol || 'water');
-    if (!o.fixed) {
+    {   // every molecule scene can switch to any of the 250 (it used to be hidden where the scene stood for one molecule, as the base pair does)
       sel = document.createElement('select'); sel.className = 'molsel'; sel.title = 'Choose any of 250 molecules'; sel.style.maxWidth = '46vw';
       getJSON('data/molecules_all.json').then(ALL => ALL.index).then(L => {
         const cats = {}; L.forEach(m => (cats[m.category] = cats[m.category] || []).push(m));
@@ -1268,7 +1271,7 @@ FT.gas = {
       let i = attId(F); if (i < 0) i = F.att.find(T); const best = mols[i]; if (!best) return null;
       const id = { N2: 'nitrogen', O2: 'oxygen', CO2: 'carbon_dioxide', H2O: 'water', H2: 'hydrogen', CH4: 'methane' }[best.kind];
       if (!id) return atomFrame(best.kind, best.p);
-      return new Frame({ type: 'mol', pinned: true, name: { N2: 'Nitrogen, N₂', O2: 'Oxygen, O₂', CO2: 'Carbon dioxide, CO₂', H2O: 'Water, H₂O', H2: 'Hydrogen, H₂', CH4: 'Methane, CH₄' }[best.kind], unit: 1e-10, radius: 30, r1: 2e-8, spawnD: 1e-9, pos: best.p.clone(), opts: { mol: id, fixed: true } });
+      return new Frame({ type: 'mol', pinned: true, name: { N2: 'Nitrogen, N₂', O2: 'Oxygen, O₂', CO2: 'Carbon dioxide, CO₂', H2O: 'Water, H₂O', H2: 'Hydrogen, H₂', CH4: 'Methane, CH₄' }[best.kind], unit: 1e-10, radius: 30, r1: 2e-8, spawnD: 1e-9, pos: best.p.clone(), opts: { mol: id } });
     };
   }
 };
@@ -1371,7 +1374,7 @@ v2frame('dna', 'dna', () => 1 / 2.4, (F, c) => {
     if (typeof REP !== 'undefined') { const r = REP.spawn(F, T, hint); if (r) return r; }   // a machine of replication: its parts (js/replication.js)
     const mol = /base_[AT]/.test(id) ? 'bp_AT' : /base_[GC]/.test(id) ? 'bp_GC' : id === 'sugar' ? 'deoxyribose' : id === 'phosphate' ? 'phosphate' : 'bp_GC';
     const nm = { bp_AT: 'Adenine-thymine base pair', bp_GC: 'Guanine-cytosine base pair', deoxyribose: 'Deoxyribose (the sugar in DNA)', phosphate: 'Phosphate group' }[mol];
-    return new Frame({ type: 'mol', name: nm, unit: 1e-10, radius: 25, r1: 1.2e-8, spawnD: 1e-9, pos: T.clone(), opts: { mol, fixed: true } });
+    return new Frame({ type: 'mol', name: nm, unit: 1e-10, radius: 25, r1: 1.2e-8, spawnD: 1e-9, pos: T.clone(), opts: { mol } });
   };
   F.spawnD = 2.5e-9;
 });

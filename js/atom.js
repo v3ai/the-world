@@ -1318,6 +1318,7 @@ if (typeof FT !== 'undefined' && AtomCloud) FT.atom = {
       else if (!S.fitDone && !fly) { S.fitDone = true; if (cam.D < S.extentPm * 2.6e-12 * Math.max(1, innerHeight / innerWidth * 0.9)) fit(); }
     };
     F.name = F.name || `${ATM.name(S.el)} atom`;
+    if (typeof MOLX !== 'undefined' && MOLX.atomBuilt) MOLX.atomBuilt(F, S);   // js/chem.js: "Build a molecule from this atom"
     syncToggles(); syncBohr();
     ATM.load().then(() => { if (F.built) refresh(); });
     refresh();
