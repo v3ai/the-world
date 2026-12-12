@@ -146,7 +146,7 @@ tools/               scripts that made and check the data
 
 `docs/`: `DEVELOPMENT.md` (architecture, picking, panel, performance), `VIZ_SPEC.md` (figure language), `CONTENT.md` (adding content), `ROADMAP.md` (what to build next and the evidence for it), `DESKTOP.md` (the plan for a high-definition desktop edition), and `REPORT_*.md` (how each data set was made, with sources, checks and known gaps).
 
-`tools/`: `anatomy` (body meshes), `astro` (stars, galaxies, solar system, textures), `atom` (elements, orbitals, orbital sizes), `bio_nodes`, `ee_nodes`, `nodes`, `knowledge` (card and library generators), `chem` (molecules, crystals, proteins, and `check_chem.mjs`, the chemistry check), `particles` (Standard Model data), `things` (model toolkit, bake script, preview, content scripts), `trails` (validator and tests), `search` (index builder and tests), `viz` (figure validator and generators), `labtest` (lab solver tests). `tools/SPEC.md` is the original shared brief.
+`tools/`: `anatomy` (body meshes), `astro` (stars, galaxies, solar system, textures), `atom` (elements, orbitals, orbital sizes), `bio_nodes`, `ee_nodes`, `nodes`, `knowledge` (card and library generators), `chem` (molecules, crystals, proteins, and `check_chem.mjs`, the chemistry check), `particles` (Standard Model data), `things` (model toolkit, bake script, preview, content scripts), `trails` (validator and tests), `search` (index builder and tests), `viz` (figure validator and generators), `ui` (the overlap check), `labtest` (lab solver tests). `tools/SPEC.md` is the original shared brief.
 
 ## Adding content without touching the engine
 
