@@ -5,7 +5,7 @@
     pip install playwright && playwright install chromium
     python3 -m http.server 8765 &                                     # the repository, served
     python3 tools/ui/check_overlap.py                                 # the short run: the places and menus that have gone wrong before
-    python3 tools/ui/check_overlap.py --all                           # every stop on the ruler, every size (about an hour)
+    python3 tools/ui/check_overlap.py --all                           # every stop on the ruler, every size (an hour or more)
     python3 tools/ui/check_overlap.py --sizes 390x844 --places Man,"mol build" --shots /tmp/shots
     python3 tools/ui/check_overlap.py --query '&look=1'               # the illustrated look; '&theme=dark' the dark one
 
@@ -57,10 +57,11 @@ EXTRA = [
     ('plant cell', new('cell', 'plant cell', '1e-6', 16, '2.5e-4', "{type:'plant'}", '4e-5'), ''), ('bacterium', new('cell', 'bacterium', '1e-6', 3, '2.5e-5', "{type:'bacterium'}", '4e-6'), ''),
     atom('atom gold', 'Au'), atom('atom one subshell', 'Fe', press('One subshell')), atom('atom any n, l, m', 'H', press('Any n')), atom('atom bohr', 'H', press('Bohr')),
     ('dna replication', '(() => { __tp(FR.dna, null, 2e-8); })()', press('eplicat')), ('dna chromatin', '(() => { __tp(FR.dna, null, 4e-8); })()', press('hromatin')),
+    ('Standard Model', "(() => { FR.nuc.ensure(); FR.proton.ensure(); const f = FR.proton.children.find(c => c.type === 'sm'); f.ensure(); PX.smFocus(f, null); __tp(f, PX.smPos(f, null), PX.smD(3.8e-17)); })()", ''),
     thing('dog', '.3', '1.6'), thing('oak', '6', '24'), thing('flower', '.3', '.6'), thing('mushroom', '.1', '.4'), thing('li_cell', '0', '.12'),
 ]
 SHORT_PLACES = ['Oxygen atom', 'Base pair (molecule)', 'DNA', 'Heart', 'People', 'Earth', 'Nearest stars', 'Solar system (to Neptune)', 'Observable universe', 'mol caffeine', 'mol water forces',
-                'mol build', 'mol build from one atom', 'mol long name', 'atom gold', 'atom any n, l, m', 'atom bohr', 'dna replication', 'dog', 'gas']
+                'mol build', 'mol build from one atom', 'mol long name', 'atom gold', 'atom any n, l, m', 'atom bohr', 'dna replication', 'dog', 'gas', 'Standard Model']
 
 RESET = ("(() => { try { if (TRAILS.cur && TRAILS.leave) TRAILS.leave(); } catch (e) {} try { SCALE.close(); } catch (e) {} closePops(); document.querySelectorAll('.pop.open, #scalePop.open').forEach(e => e.classList.remove('open'));"
          " document.body.classList.remove('trackOpen', 'srchFull'); closeInfo(); cancelTour(); document.querySelectorAll('.seg.open').forEach(e => e.classList.remove('open')); document.getElementById('toasts').innerHTML = ''; crumbMenuClose();"

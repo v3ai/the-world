@@ -124,11 +124,11 @@
     axes(o = {}) {
       const c = this.ctx, { x0, x1, y0, y1 } = this; c.save(); c.font = K.f(400, 10, '', 1); c.lineWidth = K.lw(1);
       const ticks = (a, b, log) => { if (log) { const r = []; for (let e = Math.ceil(Math.log10(a)); e <= Math.floor(Math.log10(b)); e++) r.push(Math.pow(10, e)); return r; } const st = niceStep(b - a), r = []; for (let v = Math.ceil(a / st) * st; v <= b + 1e-9 * st; v += st) r.push(Math.abs(v) < st * 1e-9 ? 0 : v); return r; };
-      if (o.grid !== false) { c.strokeStyle = K.W(.07); ticks(x0, x1, this.logx).forEach(v => { c.beginPath(); c.moveTo(this.fx(v), this.m.t); c.lineTo(this.fx(v), this.H - this.m.b); c.stroke(); }); ticks(y0, y1, this.logy).forEach(v => { c.beginPath(); c.moveTo(this.m.l, this.fy(v)); c.lineTo(this.W - this.m.r, this.fy(v)); c.stroke(); }); }
+      if (o.grid !== false) { c.strokeStyle = K.W(.07); if (o.xnums !== false) ticks(x0, x1, this.logx).forEach(v => { c.beginPath(); c.moveTo(this.fx(v), this.m.t); c.lineTo(this.fx(v), this.H - this.m.b); c.stroke(); }); ticks(y0, y1, this.logy).forEach(v => { c.beginPath(); c.moveTo(this.m.l, this.fy(v)); c.lineTo(this.W - this.m.r, this.fy(v)); c.stroke(); }); }
       c.strokeStyle = K.W(.35); c.fillStyle = K.dim;
       const ax = !this.logy && y0 < 0 && y1 > 0 ? this.fy(0) : this.H - this.m.b, ay = !this.logx && x0 < 0 && x1 > 0 ? this.fx(0) : this.m.l;
       c.beginPath(); c.moveTo(this.m.l, ax); c.lineTo(this.W - this.m.r, ax); c.moveTo(ay, this.m.t); c.lineTo(ay, this.H - this.m.b); c.stroke();
-      c.textAlign = 'center'; c.textBaseline = 'top'; ticks(x0, x1, this.logx).forEach(v => c.fillText(fmt(v), this.fx(v), this.H - this.m.b + 4));
+      c.textAlign = 'center'; c.textBaseline = 'top'; if (o.xnums !== false) ticks(x0, x1, this.logx).forEach(v => c.fillText(fmt(v), this.fx(v), this.H - this.m.b + 4));
       c.textAlign = 'right'; c.textBaseline = 'middle'; ticks(y0, y1, this.logy).forEach(v => c.fillText(fmt(v), this.m.l - 4, this.fy(v)));
       if (o.xlabel) { c.textAlign = 'right'; c.textBaseline = 'bottom'; c.fillStyle = K.ink2; c.fillText(o.xlabel, this.W - this.m.r, this.H - this.m.b - 3); }
       if (o.ylabel) { c.textAlign = 'left'; c.textBaseline = 'top'; c.fillStyle = K.ink2; c.fillText(o.ylabel, this.m.l + 4, this.m.t); }
@@ -418,8 +418,8 @@
   };
   TYPES.bits.click = (st, x, y) => (st.hits || []).forEach(([hx, hy, w, h, b]) => { if (x >= hx && x <= hx + w && y >= hy && y <= hy + h) st.val += (Math.floor(st.val / Math.pow(2, b)) % 2 ? -1 : 1) * Math.pow(2, b); });
   TYPES.bars = (c, W, H, sp, s) => {
-    const bars = (sp.bars || []).map((b, i) => ({ l: interp(b.label, s), v: num(b.value, s), c: col(b.color, i) })), mx = Math.max(...bars.map(b => b.v), 1e-12) * 1.15;
-    const V = new View(c, W, H, [0, bars.length, sp.logy ? Math.min(...bars.map(b => b.v)) / 3 : 0, mx], { logy: sp.logy, mb: 34 }); V.axes({ ylabel: sp.ylabel, grid: true }); c.save();
+    const bars = (sp.bars || []).map((b, i) => ({ l: interp(b.label, s), v: num(b.value, s), c: col(b.color, i) })), top = Math.max(...bars.map(b => b.v), 1e-12), low = Math.min(...bars.map(b => b.v)) / 3, mx = sp.logy ? top * Math.pow(top / low, .2) : top * 1.15;   // room over the tallest bar for its number and the axis's name, on a log scale too
+    const V = new View(c, W, H, [0, bars.length, sp.logy ? low : 0, mx], { logy: sp.logy, mb: 34 }); V.axes({ ylabel: sp.ylabel, grid: true, xnums: false }); c.save();   // the bars have names, not numbers
     bars.forEach((b, i) => { c.fillStyle = b.c; const x = V.fx(i + .15), w = V.fx(i + .85) - x; c.fillRect(x, V.fy(b.v), w, V.fy(V.y0) - V.fy(b.v)); c.fillStyle = K.ink2; c.font = K.f(400, 10); c.textAlign = 'center'; c.fillText(b.l, x + w / 2, H - 14); c.fillStyle = b.c; c.fillText(fmt(b.v), x + w / 2, V.fy(b.v) - 7); });
     c.restore();
   };

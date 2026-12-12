@@ -1,7 +1,8 @@
 /* styles for atom.js: the atom view panels and the periodic-table picker */
 .atomOpts { display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; color: var(--ink-2) }   /* sections of the one panel (#sceneSecs) */
 .atomOpts .arow + .arow { margin-top: 8px }
-#sceneSecs .atomOpts .seg button { padding: 5px 8px }   /* the four kinds of picture on one line of the panel */
+#sceneSecs .atomOpts .seg button { padding: 5px 6px }
+@media (max-width: 430px) { #sceneSecs .atomOpts .modeSeg { display: grid; grid-template-columns: 1fr 1fr } }   /* on a phone two by two */   /* the four kinds of picture on one line of the panel */
 .atomOpts .arow { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center }
 .atomOpts .seg { box-shadow: none; border-color: var(--rule) }
 .cfgStrip { display: flex; flex-wrap: wrap; gap: 4px; align-items: center }
