@@ -79,7 +79,7 @@ const MOLX = (() => {
     }
     pos(i, out) { const a = this.mol.atoms[i]; return (out || new V3()).set(a[1], a[2], a[3]); }
     rad(s) { return this.style === 'sf' ? elVdw(s) : elVdw(s) * .26; }
-    mat() { const m = MD.on ? MD.mat(0xffffff, 'plastic') : new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .4, metalness: 0 }); m.userData.noHL = true; return m; }
+    mat() { const m = MD.on ? MD.atomMat(0xffffff, 'plastic') : new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .4, metalness: 0 }); m.userData.noHL = true; return m; }
     dispose() { const F = this.F; this.meshes.forEach(m => { m.geometry.dispose(); const k = F.pickables.indexOf(m); if (k >= 0) F.pickables.splice(k, 1); this.g.remove(m); }); this.meshes = []; }
     remove() { this.dispose(); if (this.g.parent) this.g.parent.remove(this.g); }
     build() {
@@ -596,7 +596,7 @@ const MOLX = (() => {
     let close = 1e9; for (const a of A.mol.atoms) for (const b of B.mol.atoms) close = Math.min(close, Math.hypot(a[1] - b[1], a[2] - b[2], a[3] - b[3]));
     ch.reading = { e, hb, close, settled: ch.settle > 30 && close < 3.6 };
     // hydrogen bonds as dashes
-    if (!ch.hbMesh) { const g = new THREE.CylinderGeometry(1, 1, 1, 8, 1); g.translate(0, .5, 0); ch.hbMesh = new THREE.InstancedMesh(g, MD.on ? MD.mat(MD.HB, 'plastic') : new THREE.MeshStandardMaterial({ color: 0x9fb0c2 }), 160); ch.hbMesh.frustumCulled = false; ch.hbMesh.userData = { id: 'hbond', priority: 1, info: { title: 'Hydrogen bond', tag: 'Between two molecules', body: '<p>A hydrogen on N, O or F of one molecule, slightly positive, held by the lone pair of an N, O or F on the other. About a tenth as strong as a covalent bond, and the force that holds water together and the two strands of DNA.</p>' } }; ch.holder.add(ch.hbMesh); F.pickables.push(ch.hbMesh); }
+    if (!ch.hbMesh) { const g = new THREE.CylinderGeometry(1, 1, 1, 8, 1); g.translate(0, .5, 0); ch.hbMesh = new THREE.InstancedMesh(g, MD.on ? MD.atomMat(MD.HB, 'plastic') : new THREE.MeshStandardMaterial({ color: 0x9fb0c2 }), 160); ch.hbMesh.frustumCulled = false; ch.hbMesh.userData = { id: 'hbond', priority: 1, info: { title: 'Hydrogen bond', tag: 'Between two molecules', body: '<p>A hydrogen on N, O or F of one molecule, slightly positive, held by the lone pair of an N, O or F on the other. About a tenth as strong as a covalent bond, and the force that holds water together and the two strands of DNA.</p>' } }; ch.holder.add(ch.hbMesh); F.pickables.push(ch.hbMesh); }
     let n = 0; const dash = .2, gap = .13;
     for (const x of hb) {
       const H = x.hIn === 'A' ? A.mol.atoms[x.h] : B.mol.atoms[x.h], Ac = x.hIn === 'A' ? B.mol.atoms[x.a] : A.mol.atoms[x.a], p = new V3(H[1], H[2], H[3]), q = new V3(Ac[1], Ac[2], Ac[3]), L = p.distanceTo(q), k = Math.max(2, Math.round((L + gap) / (dash + gap))), st = L / k;

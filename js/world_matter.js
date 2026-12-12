@@ -16,7 +16,7 @@ function elInfo(sym) {
   if (e.discovered) f.push(['Discovered', e.discovered]);
   return { title: `${e.name} atom (${e.symbol})`, tag: `${e.category || 'Element'} · group ${e.group || '—'}, period ${e.period}`, body: `<p>${e.summary || ''}</p>`, facts: f };
 }
-const elColor = s => MD.on ? MD.cpk(s) : new THREE.Color(ELJ[s] && ELJ[s].color_cpk ? ELJ[s].color_cpk : '#ff66cc');
+const elColor = s => MD.cpk(s);   // one set of atom colours in both looks (MD.CPK): carbon mid grey, well apart from hydrogen's white
 const elVdw = s => (ELJ[s] && ELJ[s].radius_vdw_pm ? Math.round(ELJ[s].radius_vdw_pm) : 170) / 100; // Å
 const elHex = s => '#' + elColor(s).getHexString();
 function colorKey(syms) { return '<p class="mini">Colours (a convention, atoms have no colour): ' + [...new Set(syms)].map(s => `<span style="color:${elHex(s)};text-shadow:0 0 1px #345">●</span> ${(ELJ[s] || {}).name || s}`).join(', ') + '.</p>'; }
@@ -57,7 +57,7 @@ const MD = {
      carbon is the other common reading), nitrogen blue, oxygen red, sulfur yellow, phosphorus orange, chlorine green, sodium violet, iron
      rust-orange, each toned to a colour a real surface can have (DESIGN 3.5: no channel near 0 or 255, nothing purely saturated). An
      element not listed keeps its data colour, toned the same way. The card's colour key and the scene use the same values. */
-  CPK: { H: 0xe6e6e3, C: 0x7b828b, N: 0x4166c8, O: 0xcc4137, S: 0xd9b843, P: 0xd98a35, F: 0x8cbf5c, Cl: 0x53ad55, Br: 0x9a4a3a, I: 0x7a4f9a,
+  CPK: { H: 0xe6e6e3, C: 0x7b828b, N: 0x4c74d8, O: 0xd64c41, S: 0xd9b843, P: 0xd98a35, F: 0x8cbf5c, Cl: 0x53ad55, Br: 0x9a4a3a, I: 0x7a4f9a,
     Na: 0x8b6ccf, K: 0x8a62c4, Li: 0xa77ccc, Mg: 0x79a650, Ca: 0x9aa1a8, Fe: 0xc8743f, Cu: 0xc58a5c, Zn: 0x8a93b0, Au: 0xd6ae4c, Al: 0xb3a7aa, Si: 0xc4ab86,
     Ti: 0x9ea3a9, Co: 0xc98c9a, He: 0xd9e3e3, Ar: 0x86b7c4, B: 0xd0a08a },
   _cpk: {},
@@ -70,6 +70,12 @@ const MD = {
   /* the light of every model scene: exposed so that a mid-grey part shows about mid-grey, with the lamp stronger against the room than the
      rig's default so that form reads (about three to one, as a product is lit) */
   EXPOSURE: .52, KEY: 1.05, ENVK: .6,
+  /* Scenes made of atoms (a molecule, a crystal, a liquid, a gas) are small coloured balls, not large pale bodies: under the light above
+     carbon, oxygen and nitrogen came out as dark as the water behind them (about 1.1 to 1.3 : 1) and only hydrogen stood out. They get more
+     light, twice the room's share so the shaded side keeps its colour, and their medium darker (GROUND, a factor), which brings every
+     common element to about 3 : 1 or better. The light of a crowd is the same: its ground is mostly more atoms. */
+  ATOMS: { EXPOSURE: 1.2, KEY: 1.2, ROOM: 2, GROUND: .42 },
+  atomMat(color, kind) { const m = MD.mat(color, kind || 'plastic'); m.envMapIntensity *= MD.ATOMS.ROOM; return m; },
   /* the scene's kind as the first word of its note (DESIGN 3.2): every note set later, by any code, keeps it */
   kind(F, word, tail) {
     if (!MD.on) return; let n = F.note || '';
@@ -116,8 +122,10 @@ const MD = {
      background exactly). o.medium names the medium; without one, the studio. */
   stage(F, o) {
     if (!MD.on) return; o = o || {};
-    if (F.exposure === undefined) F.exposure = MD.EXPOSURE; if (F._lkKeyI === undefined) F._lkKeyI = MD.KEY;
-    const med = MD.MEDIA[o.medium] ? o.medium : 'studio', BG = MD.MEDIA[med][1], grad = med === 'studio' ? null : MD.MEDIA[med], tex = null; F.medium = med;
+    const AT = o.atoms ? MD.ATOMS : null;   // a scene made of atoms: more light on a darker ground
+    if (F.exposure === undefined) F.exposure = AT ? AT.EXPOSURE : MD.EXPOSURE; if (F._lkKeyI === undefined) F._lkKeyI = AT ? AT.KEY : MD.KEY;
+    const dim = h => AT ? new THREE.Color(h).multiplyScalar(AT.GROUND).getHex() : h;
+    const med = MD.MEDIA[o.medium] ? o.medium : 'studio', BG = dim(MD.MEDIA[med][1]), grad = med === 'studio' ? null : MD.MEDIA[med].map(dim), tex = null; F.medium = med;
     F.env = Object.assign({}, F.env || {}, { opaque: true, bg: BG, grad }); F.scene.background = null;   // the engine clears to bg and draws the medium's gradient (drawGrad, js/engine.js)
     const fog = new THREE.Fog(BG, 1e9, 2e9); F.scene.fog = fog; const near = o.near || .9, far = o.far || 3.2, u0 = F.update;
     F.update = function (dt, t) { if (u0) u0.call(this, dt, t); if (F._mdTick) F._mdTick();
@@ -956,7 +964,7 @@ function atomSet(F, parent, atoms, bonds, o = {}) {
     occ = MD.occlusion(C, R, Math.max(2.5, 2.2 * Math.max(...R)));
   }
   for (const s in bySym) {
-    const idx = bySym[s], mat = MD.on ? MD.mat(elColor(s), atoms.length >= 600 ? MD.KIND_CROWD : 'plastic') : new THREE.MeshStandardMaterial({ color: elColor(s), emissive: elColor(s).multiplyScalar(.28), roughness: .4, metalness: 0 });
+    const idx = bySym[s], mat = MD.on ? MD.atomMat(elColor(s), atoms.length >= 600 ? MD.KIND_CROWD : 'plastic') : new THREE.MeshStandardMaterial({ color: elColor(s), emissive: elColor(s).multiplyScalar(.12), roughness: .4, metalness: 0 });
     const mesh = new THREE.InstancedMesh(occ ? sg.clone() : sg, mat, idx.length);
     if (occ) { const a = new Float32Array(idx.length * 4); idx.forEach((ai, k) => a.set(occ.subarray(4 * ai, 4 * ai + 4), 4 * k)); mesh.geometry.setAttribute('aOcc', new THREE.InstancedBufferAttribute(a, 4)); MD.occPatch(mat); }
     const rad = radOf(s);
@@ -977,7 +985,7 @@ function atomSet(F, parent, atoms, bonds, o = {}) {
     const plan = bonds.map(([i, j, ord]) => ord >= 2.5 ? [[-.22, .065], [0, .065], [.22, .065]] : ord >= 1.95 ? [[-.13, .07], [.13, .07]] : ord > 1.05 ? [[-.07, .09], [.2, .04]] : [[0, .11]]);
     const total = plan.reduce((s, p) => s + p.length * 2, 0);
     const cg = new THREE.CylinderGeometry(1, 1, 1, MD.on && atoms.length < 600 ? 16 : 8, 1); cg.translate(0, .5, 0);
-    const bm = new THREE.InstancedMesh(cg, MD.on ? MD.mat(0xffffff, atoms.length >= 600 ? MD.KIND_CROWD : 'plastic') : new THREE.MeshStandardMaterial({ roughness: .5 }), total), q = new THREE.Quaternion(), up = new V3(0, 1, 0), bondOf = [];
+    const bm = new THREE.InstancedMesh(cg, MD.on ? MD.atomMat(0xffffff, atoms.length >= 600 ? MD.KIND_CROWD : 'plastic') : new THREE.MeshStandardMaterial({ roughness: .5 }), total), q = new THREE.Quaternion(), up = new V3(0, 1, 0), bondOf = [];
     let k = 0;
     bonds.forEach(([i, j, ord], bi) => {
       const a = A(i), b = A(j), dir = b.clone().sub(a).normalize(), mid = a.clone().lerp(b, .5);
@@ -1044,7 +1052,7 @@ const MOLIDX = { list: null };
 FT.mol = {
   build(F, o) {
     F.env = { opaque: true, bg: 0x04070f };
-    F.add(new THREE.HemisphereLight(0xdfe8ff, 0x302040, 1.1)); const dl = new THREE.DirectionalLight(0xffffff, 1.1); dl.position.set(5, 8, 6); F.add(dl);
+    F.add(new THREE.HemisphereLight(0xdfe8ff, 0x302040, .46)); const dl = new THREE.DirectionalLight(0xffffff, .54); dl.position.set(5, 8, 6); F.add(dl);
     const holder = new THREE.Group(); F.add(holder); MD.kind(F, 'Model');
     let style = store.get('molStyle', 'bs'), sel = null;
     const STYLE_NOTE = {
@@ -1097,7 +1105,7 @@ FT.mol = {
     seg([['bs', 'Ball and stick'], ['sf', 'Space-filling']], style, k => { style = k; store.set('molStyle', k); load(F.opts.mol); });
     atomAtt(F, 2.5e-9); F.spawn = (T, hint) => spawnAtomFrom(F, T, hint, 1e-2);
     F.update = (dt) => { holder.rotation.y += dt * .05 * smooth(3e-9, 5e-9, cam.D); };   // the slow turn comes to rest before the zoom starts to close on an atom
-    MD.stage(F, { near: .85, far: 2.6, medium: MD.mediumUp(F, 'water') });
+    MD.stage(F, { near: .85, far: 2.6, medium: MD.mediumUp(F, 'water'), atoms: true });
     if (typeof MOLX !== 'undefined') MOLX.built(F, o, { holder, style: () => style });   // js/chem.js: Explore, Forces and Build
   }
 };
@@ -1105,7 +1113,7 @@ FT.mol = {
 FT.crystal = {
   build(F, o) {
     F.env = { opaque: true, bg: 0x04070f };
-    F.add(new THREE.HemisphereLight(0xdfe8ff, 0x302040, 1.1)); const dl = new THREE.DirectionalLight(0xffffff, 1.1); dl.position.set(5, 8, 6); F.add(dl);
+    F.add(new THREE.HemisphereLight(0xdfe8ff, 0x302040, .46)); const dl = new THREE.DirectionalLight(0xffffff, .54); dl.position.set(5, 8, 6); F.add(dl);
     const holder = new THREE.Group(); F.add(holder); let mode = 'small', CR = null, myLabels = []; MD.kind(F, 'Model');
     const draw = () => {
       holder.clear(); F.pickables.length = 0; F.mats = null; myLabels.forEach(l => { l.el.remove(); const i = F.labels.indexOf(l); if (i >= 0) F.labels.splice(i, 1); }); myLabels = [];
@@ -1151,14 +1159,14 @@ FT.crystal = {
       uiEl(sl); uiEl(mg); if (typeof uiFrame !== 'undefined' && uiFrame === F) { uiFrame = null; }
     });
     atomAtt(F, 2.5e-9); F.spawn = (T, hint) => spawnAtomFrom(F, T, hint, 1e-2);
-    MD.stage(F, { near: .8, far: 2.6, medium: 'solid' });
+    MD.stage(F, { near: .8, far: 2.6, medium: 'solid', atoms: true });
   }
 };
 /* ---------- liquid water (unit Å) ---------- */
 FT.liquid = {
   build(F, o) {
     F.env = { opaque: true, bg: 0x04070f };
-    F.add(new THREE.HemisphereLight(0xdfe8ff, 0x203050, .75)); const dl = new THREE.DirectionalLight(0xffffff, .8); dl.position.set(5, 8, 6); F.add(dl);
+    F.add(new THREE.HemisphereLight(0xdfe8ff, 0x203050, .5)); const dl = new THREE.DirectionalLight(0xffffff, .55); dl.position.set(5, 8, 6); F.add(dl);
     const r = rng(9), R = 16, mols = [], cell = 3, grid = new Map(), key = (x, y, z) => `${Math.floor(x / cell)},${Math.floor(y / cell)},${Math.floor(z / cell)}`;
     const target = Math.floor(4 / 3 * Math.PI * R ** 3 * .0334);
     for (let t = 0; t < target * 40 && mols.length < target; t++) {
@@ -1200,14 +1208,14 @@ FT.liquid = {
     F.blurb = 'Liquid water: a ball about 3 nm across cut from the bulk, every atom shown.';
     F.note = 'Model, not a simulation: random positions at the true density (33 molecules per nm³), orientations tuned to form hydrogen bonds. Real molecules never stop moving. Atoms are drawn at a quarter of their true size so the bonds show.' + (MD.on ? ' Colours follow the CPK convention: oxygen red, hydrogen white.' : '');
     atomAtt(F, 2.5e-9); F.spawn = (T, hint) => spawnAtomFrom(F, T, hint, 1e-2);
-    MD.kind(F, 'Model'); MD.stage(F, { near: .75, far: 2.4, medium: 'water' });
+    MD.kind(F, 'Model'); MD.stage(F, { near: .75, far: 2.4, medium: 'water', atoms: true });
   }
 };
 /* ---------- gas (air, or a gas giant's hydrogen and helium) — unit nm ---------- */
 FT.gas = {
   build(F, o) {
     F.env = { opaque: true, bg: 0x061022 };
-    F.add(new THREE.HemisphereLight(0xdfe8ff, 0x203050, .9)); const dl = new THREE.DirectionalLight(0xffffff, .8); dl.position.set(5, 8, 6); F.add(dl);
+    F.add(new THREE.HemisphereLight(0xdfe8ff, 0x203050, .5)); const dl = new THREE.DirectionalLight(0xffffff, .6); dl.position.set(5, 8, 6); F.add(dl);
     /* o.mix (from the materials table, js/descent.js): [[kind, share by number], ...] with kinds N2 O2 Ar CO2 H2O H2 He H CH4, drawn like air: the number density of
        sea-level air unless o.count says how many to draw; o.gasTitle, o.gasBlurb, o.gasBody and o.gasNote are its name and its honesty line. */
     const giant = o.air === 'giant', custom = Array.isArray(o.mix) && o.mix.length ? o.mix : null;
@@ -1222,7 +1230,7 @@ FT.gas = {
     }
     const counts = {}; mols.forEach(m => counts[m.kind] = (counts[m.kind] || 0) + 1); const cs = k => counts[k] || 0;
     const sg = new THREE.SphereGeometry(1, 12, 8), meshes = {};   // about 2,000 molecules: kept at 12 x 8 (the look adds no triangles here)
-    const mk = (s, cnt) => { const m = new THREE.InstancedMesh(sg, MD.on ? MD.mat(elColor(s), 'plastic') : new THREE.MeshStandardMaterial({ color: elColor(s), emissive: elColor(s).multiplyScalar(.35), roughness: .5 }), Math.max(cnt, 1)); m.count = 0; F.add(m); meshes[s] = m; return m; };
+    const mk = (s, cnt) => { const m = new THREE.InstancedMesh(sg, MD.on ? MD.atomMat(elColor(s), 'plastic') : new THREE.MeshStandardMaterial({ color: elColor(s), emissive: elColor(s).multiplyScalar(.2), roughness: .5 }), Math.max(cnt, 1)); m.count = 0; F.add(m); meshes[s] = m; return m; };
     const need = { N: (counts.N2 || 0) * 2, O: (counts.O2 || 0) * 2 + (counts.CO2 || 0) * 2 + (counts.H2O || 0), Ar: counts.Ar || 0, C: (counts.CO2 || 0) + (counts.CH4 || 0), H: (counts.H2O || 0) * 2 + (counts.H2 || 0) * 2 + (counts.H || 0) + (counts.CH4 || 0) * 4, He: counts.He || 0 };
     const CH4_H = [[-.633, -.782, -.426], [-.39, .98, -.284], [.005, -.088, 1.089], [1.018, -.11, -.379]].map(v => new V3(v[0], v[1], v[2]).multiplyScalar(.1));   // the four C-H bonds of methane (nm), from data/molecules_all.json
     for (const s in need) if (need[s] > 0) mk(s, need[s]);
@@ -1260,7 +1268,7 @@ FT.gas = {
       mols.forEach(m => { m.p.addScaledVector(m.v, s); if (m.p.length() > R) m.p.multiplyScalar(-.98); m.d.applyAxisAngle(new V3(0, 1, 0), dt * .3); m.q.setFromUnitVectors(new V3(0, 1, 0), m.d); });
       place();
     };
-    MD.kind(F, 'Model'); MD.stage(F, { near: .6, far: 3.5, medium: 'air' });
+    MD.kind(F, 'Model'); MD.stage(F, { near: .6, far: 3.5, medium: 'air', atoms: true });
     // the molecules are what a zoom ends on: below 8 nm (when only a handful are in view) it converges on the one nearest the pointer, however empty the gas between
     F.att = {
       D: 8e-9,
