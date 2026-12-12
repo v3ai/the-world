@@ -20,6 +20,7 @@
   --r-panel: 6px; --r-ctl: 3px;
   --lift: 0 1px 0 rgba(23,32,42,.05), 0 18px 40px -22px rgba(0,0,0,.55);
   --ruler-w: 184px;
+  --lay-l: 184px; --lay-r: 0px; --lay-t: 56px; --lay-b: 40px;   /* the free area, until it has been measured (layoutStep, js/engine.js) */
   /* legacy tokens still read by older scene code */
   --text: var(--ink); --dim: var(--muted); --line: var(--rule); --gold: var(--index); --panel: var(--paper);
 }
@@ -47,6 +48,8 @@ a { color: var(--accent) }
 #ruler .lm.near { color: var(--ink); font-weight: 600 }
 #ruler svg .lead { stroke: #a9b4ba; stroke-width: 1; fill: none }
 #rulerMark { position: absolute; left: 0; right: -1px; height: 0; border-top: 2px solid var(--index); pointer-events: none; transition: top .08s linear }
+#rulerMark .ro.gone { visibility: hidden }
+#rulerMark .ro.off { border-radius: var(--r-ctl); left: calc(100% + 4px) }   /* moved away from the needle, to stay in view (updateRuler) */
 #rulerMark .ro { position: absolute; left: 100%; top: -13px; margin-left: 0; background: var(--index); color: var(--ink); font: 600 13px/24px var(--sans); padding: 0 9px 0 8px; border-radius: 0 var(--r-ctl) var(--r-ctl) 0; white-space: nowrap; box-shadow: 0 6px 16px -8px rgba(0,0,0,.6) }
 #ruler .foot { border-top: 1px solid var(--rule); padding: 8px 12px 10px; display: flex; gap: 6px }
 #ruler .foot button { flex: 1; border: 1px solid var(--rule); background: #fff; border-radius: var(--r-ctl); padding: 6px 4px; font-size: 12px; cursor: pointer; color: var(--ink-2) }
@@ -54,8 +57,8 @@ a { color: var(--accent) }
 body.trackOpen #ruler { visibility: hidden }
 
 /* ---------- top-right navigation ---------- */
-#topright { position: fixed; top: 14px; right: 16px; z-index: 7; display: flex; background: var(--paper); border: 1px solid rgba(23,32,42,.14); border-radius: var(--r-panel); box-shadow: var(--lift); overflow: hidden }
-.tb { border: 0; border-left: 1px solid var(--rule); background: none; padding: 8px 14px; font-size: 13px; cursor: pointer; color: var(--ink) }
+#topright { position: fixed; top: 14px; right: 16px; width: var(--panel-w); max-width: calc(100vw - 32px); z-index: 7; display: flex; background: var(--paper); border: 1px solid rgba(23,32,42,.14); border-radius: var(--r-panel); box-shadow: var(--lift); overflow: hidden }
+.tb { flex: 1 1 auto; border: 0; border-left: 1px solid var(--rule); background: none; padding: 8px 2px; font-size: 12.5px; white-space: nowrap; cursor: pointer; color: var(--ink) }
 .tb:first-child { border-left: 0 }
 .tb:hover { background: var(--paper-2); color: var(--accent) }
 .tb.off { color: var(--muted) }
@@ -76,7 +79,7 @@ body.trackOpen #ruler { visibility: hidden }
 .seg button:hover { background: var(--paper-2); color: var(--ink) }
 .seg button.on { background: var(--ink); color: var(--paper) }
 .seg .segMore { display: none }
-@media (max-width: 860px) {
+@media (max-width: 999px) {
   /* a phone: the choice in force and one button that opens the rest (js/engine.js, seg) */
   .seg.fold { flex-wrap: nowrap }
   .seg.fold:not(.open) > button[data-k]:not(.on) { display: none }
@@ -88,7 +91,7 @@ body.trackOpen #ruler { visibility: hidden }
 }
 .act { border: 1px solid var(--accent); background: var(--accent); color: #fff; padding: 7px 13px; border-radius: var(--r-panel); font-size: 12.5px; font-weight: 500; cursor: pointer; white-space: nowrap; box-shadow: var(--lift) }
 .act:hover { background: #173f75 }
-.molsel { max-width: 240px; padding: 7px 10px; border-radius: var(--r-panel); background: var(--paper); color: var(--ink); border: 1px solid rgba(23,32,42,.14); font: 12.5px var(--sans); box-shadow: var(--lift) }
+.molsel { width: 200px; max-width: 100%; padding: 7px 10px; border-radius: var(--r-panel); background: var(--paper); color: var(--ink); border: 1px solid rgba(23,32,42,.14); font: 12.5px var(--sans); box-shadow: var(--lift) }
 
 /* ---------- zoom and tour ---------- */
 #zoombtns { position: fixed; right: 16px; bottom: 16px; z-index: 6; display: flex; flex-direction: column; background: var(--paper); border: 1px solid rgba(23,32,42,.14); border-radius: var(--r-panel); box-shadow: var(--lift); overflow: hidden }
@@ -107,14 +110,22 @@ body.trackOpen #ruler { visibility: hidden }
 .lbl:hover { color: var(--index) }
 .lbl.you { color: var(--index); font-weight: 600 }
 
-#tip { position: fixed; z-index: 9; pointer-events: none; padding: 5px 9px; font-size: 12.5px; border-radius: var(--r-ctl); background: var(--paper); color: var(--ink); border: 1px solid rgba(23,32,42,.2); box-shadow: var(--lift); opacity: 0; transition: opacity .12s; white-space: nowrap }
+#tip { position: fixed; z-index: 9; pointer-events: none; padding: 5px 9px; font-size: 12.5px; border-radius: var(--r-ctl); background: var(--paper); color: var(--ink); border: 1px solid rgba(23,32,42,.2); box-shadow: var(--lift); opacity: 0; transition: opacity .12s; width: max-content; max-width: 260px; overflow-wrap: anywhere }
 #tip.show { opacity: 1 }
 #tip small { color: var(--muted); margin-left: 6px }
-#toasts { position: fixed; bottom: 22px; left: calc(50% + var(--ruler-w) / 2); transform: translateX(-50%); z-index: 12; display: flex; flex-direction: column; gap: 6px; align-items: center; pointer-events: none }
+/* ---------- the free area ----------
+   --lay-l, --lay-r, --lay-t, --lay-b are measured (layoutStep, js/engine.js): how far the part of the scene that nothing covers is from each edge of the
+   screen. Whatever comes and goes over the scene takes its place from them, never from a fixed number: messages stack in one column (#msgs) above the line
+   at the bottom and left of the zoom buttons; the tour's bar stands under the controls, however many rows they take. */
+#msgs { position: fixed; left: calc(var(--lay-l) + 12px); right: calc(var(--lay-r) + 64px); bottom: calc(var(--lay-b) + 8px); z-index: 12; display: flex; flex-direction: column; gap: 6px; align-items: center; pointer-events: none }
+#toasts { display: flex; flex-direction: column; gap: 6px; align-items: center }
+#toasts:empty { display: none }
+#msgs.tight :is(#loadNote, #lkSkyNote) { display: none }   /* no room for both: the message of the moment comes first */
+@media (max-height: 480px) { #msgs .toast { max-width: 100%; padding: 5px 12px } }   /* a phone on its side: one wide line rather than two */
 .toast { background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: var(--r-panel); font-size: 13px; box-shadow: var(--lift); max-width: 440px; text-align: center }
 .toast.m { background: var(--paper); color: var(--ink); border: 1px solid var(--rule) }
-#push { position: fixed; left: calc(50% + var(--ruler-w) / 2); bottom: 76px; transform: translateX(-50%); z-index: 6; padding: 9px 16px 11px; font-size: 13px; text-align: center; opacity: 0; transition: opacity .25s; pointer-events: none; min-width: 250px }
-#push.show { opacity: 1 }
+#push { padding: 9px 16px 11px; font-size: 13px; text-align: center; min-width: min(250px, 100%) }
+#push:not(.show) { display: none }
 #push .bar { height: 3px; background: var(--rule); margin-top: 7px; overflow: hidden }
 #push .bar i { display: block; height: 100%; width: 0; background: var(--accent) }
 #fade { position: fixed; inset: 0; background: #000; opacity: 1; pointer-events: none; z-index: 20 }
@@ -209,8 +220,9 @@ a.ref:hover b { text-decoration: underline }
 .trnav span { flex: none; display: flex; align-items: center; padding: 0 10px; font-size: 11.5px; color: var(--muted); border-left: 1px solid var(--rule); border-right: 1px solid var(--rule) }
 
 /* ---------- panels: library and tracks ---------- */
-.pop { position: fixed; top: 96px; right: 16px; width: 380px; max-height: calc(100% - 150px); overflow-y: auto; z-index: 9; padding: 18px 20px; display: none; background: var(--paper); border: 1px solid rgba(23,32,42,.14); border-radius: var(--r-panel); box-shadow: var(--lift); user-select: text; scrollbar-width: thin }
+.pop { position: fixed; top: 96px; right: 16px; width: var(--panel-w); max-height: calc(100% - 150px); overflow-y: auto; z-index: 9; padding: 18px 20px; display: none; background: var(--paper); border: 1px solid rgba(23,32,42,.14); border-radius: var(--r-panel); box-shadow: var(--lift); user-select: text; scrollbar-width: thin }
 .pop.open { display: block }
+body:has(.pop.open, #tracks.open, #perf.open) #panel { visibility: hidden }   /* one sheet at a time */
 .pop h3 { margin: 0 0 4px; font: 600 22px var(--serif) }
 .pop .sub { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.45 }
 #library input { width: 100%; padding: 9px 11px; border-radius: var(--r-ctl); border: 1px solid var(--rule); background: #fff; color: var(--ink); font: 14px var(--sans); outline: none }
@@ -282,7 +294,8 @@ html.look2 body #help .hhead { padding: 32px 40px 8px } html.look2 body #help .h
 #lab { position: fixed; inset: 0; z-index: 40; background: #0a0e17; display: none; flex-direction: column }
 #lab.open { display: flex }
 #lab .labbar { height: 48px; flex: none; display: flex; align-items: center; gap: 14px; padding: 0 14px; background: var(--paper); border-bottom: 1px solid var(--rule); color: var(--ink) }
-#lab .labbar button { border: 1px solid var(--rule); background: #fff; border-radius: var(--r-ctl); padding: 6px 12px; cursor: pointer; font-size: 13px; color: var(--ink-2) }
+#lab .labbar button { border: 1px solid var(--rule); background: #fff; border-radius: var(--r-ctl); padding: 6px 12px; cursor: pointer; font-size: 13px; color: var(--ink-2); white-space: nowrap }
+#lab .labbar b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 #lab .labbar button:hover { border-color: var(--accent); color: var(--accent) }
 #lab .labbar b { font: 600 18px var(--serif) }
 #labFrom { color: var(--muted); font-size: 12.5px }
@@ -335,7 +348,7 @@ html.look2 body #help .hhead { padding: 32px 40px 8px } html.look2 body #help .h
 .q .h { font-size: 12px; color: var(--muted); margin-top: 2px }
 
 /* ---------- small screens ---------- */
-@media (max-width: 860px) {
+@media (max-width: 999px) {
   :root { --ruler-w: 52px }
   #ruler .mark span, #ruler .lm { display: none }
   #ruler .mark { padding: 12px 6px 8px; text-align: center }
@@ -345,9 +358,11 @@ html.look2 body #help .hhead { padding: 32px 40px 8px } html.look2 body #help .h
   #tourbtns { display: none }
   #zoombtns { right: 8px; bottom: 10px }
   #controls { flex-wrap: wrap !important; overflow: visible !important; row-gap: 4px }
+  #controls > * { max-width: 100% } #controls > .act { overflow: hidden; text-overflow: ellipsis }   /* nothing runs on under the Search button */
+  #controls > .seg:not(.fold) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none } #controls > .seg:not(.fold) button { flex: 1 0 auto }   /* a row of choices never wraps: it scrolls */
   #library.open ~ #controls, #tracks.open ~ #controls { display: none }
-  #topright { right: 8px; top: 8px }
-  .tb { padding: 7px 10px; font-size: 12.5px }
+  #topright { left: calc(var(--ruler-w) + 8px); right: 8px; top: 8px; width: auto; max-width: none }
+  .tb { padding: 7px 1px; font-size: 12px }
   .pop { left: calc(var(--ruler-w) + 8px); right: 8px; width: auto }
   #tracks { width: auto; right: 0 }
   .ptable .grid { grid-template-columns: repeat(18, 17px); gap: 2px }
@@ -356,7 +371,7 @@ html.look2 body #help .hhead { padding: 32px 40px 8px } html.look2 body #help .h
 }
 
 /* ---- tour bar and the core-sample block of a card ---- */
-#tourBar { position: fixed; left: 50%; top: 58px; transform: translateX(-50%); z-index: 30; display: none; align-items: center; gap: 12px; padding: 7px 8px 7px 14px; max-width: calc(100vw - 32px); background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 6px 22px rgba(20, 30, 50, .18); font: 13px/1.3 var(--sans); }
+#tourBar { position: fixed; left: calc((100vw + var(--lay-l) - var(--lay-r)) / 2); top: var(--lay-t); transform: translateX(-50%); z-index: 12; display: none; align-items: center; gap: 12px; padding: 7px 8px 7px 14px; width: max-content; max-width: calc(100vw - var(--lay-l) - var(--lay-r) - 24px); background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 6px 22px rgba(20, 30, 50, .18); font: 13px/1.3 var(--sans); }
 #tourBar.on { display: flex; }
 #tourBar button { font: inherit; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--ink); cursor: pointer; }
 #tourBar button:hover { border-color: var(--accent); color: var(--accent); }
@@ -377,7 +392,7 @@ html.look2 body #help .hhead { padding: 32px 40px 8px } html.look2 body #help .h
 .core li .core-peel:hover { color: var(--accent); border-color: var(--accent); }
 .core li.more { color: var(--muted); }
 .cnote { margin: 6px 0 0; color: var(--muted); font: 12px/1.4 var(--sans); }
-@media (max-width: 860px) { #tourBar { top: 52px; font-size: 12px; } }
+@media (max-width: 999px) { #tourBar { font-size: 12px } }
 
 /* ---- one card: header, back, certainty row ---- */
 #info .cardhead { display: flex; align-items: baseline; gap: 10px; padding-right: 36px; min-height: 18px }
@@ -417,7 +432,7 @@ html.look2 body #help .hhead { padding: 32px 40px 8px } html.look2 body #help .h
 #help .steps b { font: 600 18px/1.25 var(--serif); color: var(--ink) }
 #help .steps span { font: 14px/1.5 var(--sans); color: var(--ink-2) }
 #help .fine { margin-top: 12px; font-size: 12px; color: var(--muted) }
-@media (max-width: 860px) {
+@media (max-width: 999px) {
   /* things to tap are at least 40 px tall: the steps of the path were 22 px and "Got it" 19 px */
   #crumbList .crumb { min-height: 40px; display: inline-flex; align-items: center; padding: 0 6px }
   #crumbMenu .cmi { min-height: 44px }
@@ -434,26 +449,28 @@ html.look2 body #help .hhead { padding: 32px 40px 8px } html.look2 body #help .h
   #help .grid { grid-template-columns: 96px 1fr }
 }
 
-@media (pointer: coarse), (max-width: 860px) { .kb { display: none } }
+@media (pointer: coarse), (max-width: 999px) { .kb { display: none } }
 .tours2 { display: none; align-items: center; gap: 8px; margin: 8px 0 4px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap }
 .tours2 button { font: inherit; padding: 5px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--ink); cursor: pointer }
-@media (max-width: 860px) { .tours2 { display: flex } }
+@media (max-width: 999px) { .tours2 { display: flex } }
 
 
 /* ---- learning tools: panels you can always close, label priority, caption that folds ---- */
+#ruler .lm.lk-far { opacity: 0; pointer-events: none; visibility: hidden }
+#ruler svg .lead.lk-far { opacity: 0 }
 .lbl.lblhide { visibility: hidden; pointer-events: none }
 .pop .px { position: absolute; top: 14px; right: 14px; border: 1px solid var(--rule); background: #fff; color: var(--ink-2); border-radius: var(--r-ctl); padding: 4px 10px; font-size: 12.5px; cursor: pointer }
 .pop .px:hover { border-color: var(--accent); color: var(--accent) }
 #topright { z-index: 12 }
 #tracks { z-index: 9 }
 .trnav button { white-space: normal; text-align: left; line-height: 1.25 }
-@media (max-width: 860px) {
+@media (max-width: 999px) {
   #tracks { top: 52px; left: 8px; right: 8px; bottom: 8px; width: auto; border-radius: var(--r-panel); border-width: 1px }
   #help .go { position: sticky; bottom: -18px; box-shadow: 0 0 0 10px var(--paper) }
 }
 
-/* ---- performance meter (js/perf.js): shown with ?stats=1 or Shift+P; sits left of the zoom buttons, and left of the card when one is open ---- */
-#perf { position: fixed; right: 66px; bottom: 16px; width: 372px; max-width: calc(100vw - 32px); z-index: 11; display: none; padding: 10px 12px 10px; background: var(--paper); border: 1px solid rgba(23,32,42,.14); border-radius: var(--r-panel); box-shadow: var(--lift); font: 400 12px/1.4 var(--sans); color: var(--ink); user-select: text; -webkit-user-select: text }
+/* ---- performance meter (js/perf.js): shown with ?stats=1 or Shift+P, in the place of the panel ---- */
+#perf { position: fixed; right: 16px; top: 98px; width: var(--panel-w); max-width: calc(100vw - 32px); max-height: calc(100vh - 114px); overflow-y: auto; z-index: 11; display: none; padding: 10px 12px 10px; background: var(--paper); border: 1px solid rgba(23,32,42,.14); border-radius: var(--r-panel); box-shadow: var(--lift); font: 400 12px/1.4 var(--sans); color: var(--ink); user-select: text; -webkit-user-select: text }
 #perf.open { display: block }
 #perf header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 6px }
 #perf header b { font: 600 15px/1.2 var(--serif) }
@@ -477,17 +494,16 @@ html.look2 body #help .hhead { padding: 32px 40px 8px } html.look2 body #help .h
 #perf textarea { width: 100%; height: 110px; margin-top: 6px; font: 11px/1.35 ui-monospace, Menlo, Consolas, monospace; border: 1px solid var(--rule); border-radius: var(--r-ctl); background: #fff; color: var(--ink); resize: vertical }
 /* phone: the meter sits under the top buttons, scrolls inside itself (it never traps a drag meant for the page: the rest of the screen is still the canvas), and its Hide button stays in view */
 #perf header { position: sticky; top: -10px; z-index: 1; margin: -10px -12px 6px; padding: 10px 12px 6px; background: var(--paper) }
-@media (max-width: 860px) {
-  #perf, body.panelOpen #perf { right: 8px; left: 8px; bottom: auto; top: 96px; width: auto; max-height: min(52vh, calc(100vh - 150px)); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch }
+@media (max-width: 999px) {
+  #perf { overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch }
   #perf button { min-height: 34px; padding: 4px 12px }
   #perf .pf-seg button { min-height: 30px; padding: 3px 9px }
   #perf textarea { height: 80px }
 }
 
 /* what is still arriving (js/nodes.js loadNote): a quiet line at the bottom of the view, gone when everything has loaded */
-#loadNote { position: fixed; left: calc(50% + var(--ruler-w) / 2); bottom: 118px; transform: translateX(-50%); z-index: 6; display: none; padding: 5px 12px; max-width: min(520px, calc(100vw - 32px)); background: var(--paper); border: 1px solid rgba(23,32,42,.14); border-radius: var(--r-panel); box-shadow: var(--lift); font: italic 400 13px/1.4 var(--serif); color: var(--ink-2); text-align: center; pointer-events: none }
+#loadNote { display: none; padding: 5px 12px; max-width: min(520px, 100%); background: var(--paper); border: 1px solid rgba(23,32,42,.14); border-radius: var(--r-panel); box-shadow: var(--lift); font: italic 400 13px/1.4 var(--serif); color: var(--ink-2); text-align: center; pointer-events: none }
 #loadNote.on { display: block }
-@media (max-width: 860px) { #loadNote { left: 50%; bottom: auto; top: 100px; width: max-content } }
 #library .libsb { display: block; width: 100%; margin: 4px 0 0; padding: 8px 11px; border-radius: var(--r-ctl); border: 1px solid var(--accent); background: #fff; color: var(--accent); font: 500 14px var(--sans); cursor: pointer; text-align: left }
 #library .libsb:hover { background: var(--accent); color: #fff }
 
@@ -584,7 +600,7 @@ body.panelMin #panelTab { display: flex }
 #fov .k, #clockBtn { background: rgba(237,240,240,.82); padding: 2px 8px; border-radius: var(--r-ctl) }
 #fov .k.g { color: var(--ink); background: rgba(237,240,240,.92) }   /* what an empty stretch of a descent is doing (zoomStretch) */
 #fov .k.g[hidden] { display: none }
-@media (min-width: 861px) {   /* the stretch line wraps inside the free area: never under the panel or the zoom buttons */
+@media (min-width: 1000px) {   /* the stretch line wraps inside the free area: never under the panel or the zoom buttons */
   #fov { right: 84px; flex-wrap: wrap; row-gap: 4px }
   body.panelOpen #fov { right: calc(var(--panel-w) + 84px) }
   #fov .k.g { white-space: normal; flex: 0 1 auto; min-width: 0 }
@@ -593,15 +609,14 @@ body.panelMin #panelTab { display: flex }
 #clockBtn:hover { background: var(--paper) ; text-decoration: underline }
 #clockBtn[hidden] { display: none }
 body.trackOpen #fov { left: 376px }
+@media (min-width: 1000px) { body:has(#tracks.open) #controls { left: 376px } }
 /* what moves out of the panel's way while it is open */
 body.panelOpen #controls { right: calc(var(--panel-w) + 32px) }
 body.panelOpen #zoombtns { right: calc(var(--panel-w) + 28px) }
-body.panelOpen #perf { right: calc(var(--panel-w) + 78px) }
-@media (min-width: 861px) { body.panelOpen #toasts, body.panelOpen #push, body.panelOpen #loadNote { left: calc(50% + var(--ruler-w) / 2 - var(--panel-w) / 2 - 8px) } }   /* messages sit in the middle of the free area */
-@media (max-width: 860px) {
+@media (max-width: 999px) {
   #panel { left: calc(var(--ruler-w) + 6px); right: 6px; top: auto; bottom: 8px; width: auto; max-width: none; height: 36vh; transition: transform .25s, height .2s, visibility 0s }
   #panel.min { transform: translateY(calc(100% + 40px)); transition: transform .25s, height .2s, visibility 0s .25s }
-  #panel.tall { height: 82vh }
+  #panel.tall { height: min(82vh, calc(100vh - 108px)) }   /* never up to the main buttons and Search */
   #panel .grab { display: block }
   #panelHead { padding: 20px 10px 7px 12px }
   #panelBody { padding: 10px 14px 16px }
@@ -615,11 +630,14 @@ body.panelOpen #perf { right: calc(var(--panel-w) + 78px) }
   #trail .tr-dots { gap: 5px }
   body.panelOpen #controls { right: calc(var(--srch-btn-w) + 8px) }
   body.panelOpen #zoombtns { right: 8px; bottom: calc(36vh + 16px) }
-  body.panelOpen #perf { right: 8px }
-  #fov { left: calc(var(--ruler-w) + 68px); right: 54px; bottom: 54px }   /* clear of the ruler's own read-out, which can sit at this height, and of the zoom buttons */
+  #perf { left: calc(var(--ruler-w) + 8px); right: 8px; top: auto; bottom: 8px; width: auto; max-height: 60vh }
+  #fov { left: calc(var(--ruler-w) + 8px); right: 60px; bottom: 54px }   /* clear of the zoom buttons; the ruler's read-out keeps above this line */
   #fov .k { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
   #fov { flex-wrap: wrap; row-gap: 4px } #fov .k.g { flex: 1 0 100%; order: -1; white-space: normal }   /* the stretch line gets a row of its own, above the field of view */
   #clockBtn { flex: none }
   body.panelOpen #fov { bottom: calc(36vh + 14px) }
-  body.trackOpen #fov, #library.open ~ #fov { display: none }
+  /* a sheet that has the screen: what belongs to the scene waits under it instead of showing at its edges */
+  body:has(.pop.open, #tracks.open, #perf.open, #panel.tall:not(.min)) :is(#fov, #zoombtns, #controls, #rulerRO, #tourBar, #loadNote, #push, #lkSkyNote) { display: none }
 }
+
+@media (max-width: 374px) { .tb { font-size: 10.5px; padding: 7px 0 } #controls > .seg:not(.fold) button { font-size: 12px; padding: 6px 5px } }

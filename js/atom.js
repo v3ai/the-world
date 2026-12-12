@@ -986,7 +986,7 @@ if (typeof FT !== 'undefined' && AtomCloud) FT.atom = {
     // ---------- interface ----------
     const btnEl = actBtn('', () => ATM.openPicker(F));
     const modelSeg = seg([['bohr', 'Bohr 1913'], ['quantum', 'Quantum 1926']], S.model, k => { S.model = k; store.set('atomModel', k); refresh(true); });
-    const panel = uiEl(document.createElement('div')); panel.className = 'atomOpts glass';
+    const panel = uiEl(document.createElement('div')); panel.className = 'atomOpts'; panel.dataset.sec = 'What to draw'; panel.dataset.secKey = 'atomOpts'; panel.dataset.secOpen = 'always';   // a second kind of choice is a section of the panel, not a box over the scene (docs/DESIGN.md 2.5)
     const modeSeg = ATM.segEl([['atom', 'Whole atom', 'Every occupied subshell, averaged over direction'], ['sub', 'One subshell', 'Pick a subshell in the strip and see one orbital'], ['free', 'Any n, l, m', 'Hydrogen-like atom: this nucleus with a single electron in any state'], ['super', 'Two states', 'Mix two energy states: the cloud moves']], S.qmode === 'orbital' ? 'sub' : S.qmode, k => setMode(k), 'modeSeg');
     const strip = document.createElement('div'); strip.className = 'cfgStrip';
     const nSel = ATM.selEl('', 'n', v => { S.n = +v; S.l = Math.min(S.l, S.n - 1); S.pick = ATM.defaultPick(S.l, S.fam); refresh(); });
@@ -1007,7 +1007,7 @@ if (typeof FT !== 'undefined' && AtomCloud) FT.atom = {
     r1.append(modeSeg); r2.append(strip); r3.append(famSeg, nSel, lSel, pSel, supSel); r4.append(cutBtn, surfBtn, flowBtn, dotSel); r5.append(isoSel);
     const specBox = uiEl(document.createElement('div')); specBox.className = 'atomSpec glass'; specBox.dataset.sec = 'Light from this atom'; specBox.dataset.secKey = 'atomSpec'; specBox.dataset.secOpen = 'always';   // data-sec: a section of the one panel (updateControls, js/engine.js)
     // Bohr controls
-    const bohrBar = uiEl(document.createElement('div')); bohrBar.className = 'atomOpts glass bohrBar';
+    const bohrBar = uiEl(document.createElement('div')); bohrBar.className = 'atomOpts bohrBar'; bohrBar.dataset.sec = 'Make the electron jump'; bohrBar.dataset.secKey = 'atomBohr'; bohrBar.dataset.secOpen = 'always';
     const biSel = ATM.selEl('', 'from n', v => { S.bi = +v; if (S.bf >= S.bi) S.bf = S.bi - 1; syncBohr(); refresh(); });
     const bfSel = ATM.selEl('', 'to n', v => { S.bf = +v; syncBohr(); });
     const emitBtn = document.createElement('button'); emitBtn.className = 'act'; emitBtn.textContent = 'Let it jump and emit light'; emitBtn.onclick = () => bohrEmit();
@@ -1279,14 +1279,14 @@ if (typeof FT !== 'undefined' && AtomCloud) FT.atom = {
        the explanation on the right (when it is open). Done by shifting the camera's view window, so nothing in the scene moves. */
     function centreCloud(dt) {
       let tx = 0, ty = 0;
-      if (cam.A === F && innerWidth > 860) {
+      if (cam.A === F && innerWidth >= 1000) {
         const rl = document.getElementById('ruler'), left = rl ? rl.getBoundingClientRect().right : 0;
         const pn = document.getElementById('panel'), right = pn && document.body.classList.contains('panelOpen') ? pn.offsetLeft - 8 : innerWidth;   // the panel on the right, while it is open
-        let top = 0; document.querySelectorAll('#controls > *, .atomOpts, .atomSpec').forEach(el => { if (el.offsetParent !== null) { const b = el.getBoundingClientRect(); if (b.width > 0 && b.top < innerHeight * 0.5) top = Math.max(top, b.bottom + 6); } });
+        const top = freeArea().t;
         tx = Math.max(-0.2 * innerWidth, Math.min(0.2 * innerWidth, (left + right) / 2 - innerWidth / 2));
         ty = Math.max(0, Math.min(0.2 * innerHeight, top / 2));
       }
-      if (innerWidth <= 860) return;   // phone: the engine's own shift (the bottom sheet) stands
+      if (innerWidth < 1000) return;   // phone: the engine's own shift (the bottom sheet) stands
       const k = 1 - Math.exp(-Math.min(dt, 0.2) * 6); S.vx = (S.vx || 0) + (tx - (S.vx || 0)) * k; S.vy = (S.vy || 0) + (ty - (S.vy || 0)) * k;
       if (Math.abs(S.vx) + Math.abs(S.vy) < 0.5 && tx === 0 && ty === 0) { if (F.cam.view && F.cam.view.enabled) F.cam.clearViewOffset(); }
       else F.cam.setViewOffset(W, H, -Math.round(S.vx), -Math.round(S.vy), W, H);
@@ -1375,7 +1375,7 @@ ATM.PT.build = function () {
   });
   const gap = document.createElement('div'); gap.className = 'gap'; gap.style.gridRow = 8; grid.appendChild(gap);
   [[9, '57–70'], [10, '89–102']].forEach(([r, t]) => { const m = document.createElement('div'); m.className = 'pc mark'; m.style.gridRow = r; m.style.gridColumn = 3; m.textContent = t; m.setAttribute('aria-hidden', 'true'); grid.appendChild(m); });
-  const coarse = () => window.matchMedia && matchMedia('(pointer: coarse)').matches || window.innerWidth <= 860;
+  const coarse = () => window.matchMedia && matchMedia('(pointer: coarse)').matches || window.innerWidth <= 760;
   const preview = sym => { P.sym = sym; P.detail(sym); };
   grid.addEventListener('click', ev => { const b = ev.target.closest('.pc[data-s]'); if (!b) return; if (coarse() && P.sym !== b.dataset.s) { preview(b.dataset.s); b.focus(); } else P.choose(b.dataset.s); });
   grid.addEventListener('mouseover', ev => { const b = ev.target.closest('.pc[data-s]'); if (b && !coarse()) P.detail(b.dataset.s); });

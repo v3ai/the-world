@@ -40,7 +40,7 @@
 #srchPanel a.sbook b { font: 600 14px var(--sans); color: var(--accent) }
 
 /* phone: a button; tapping it opens the field and the results over the whole screen */
-@media (max-width: 860px) {
+@media (max-width: 999px) {
   #srch { top: 48px; right: 8px; left: auto; width: auto; min-width: 0 }
   #srchBtn { display: block; border: 1px solid rgba(23,32,42,.14); background: var(--paper); border-radius: var(--r-panel); box-shadow: var(--lift); padding: 6px 12px; font: 500 14px var(--sans); color: var(--ink); cursor: pointer; min-height: 34px }
   #srchForm { display: none }

@@ -119,7 +119,7 @@ function loadNote(label, promise) {
   if (typeof document === 'undefined' || !promise || !promise.then) return promise;
   const key = {}; LOADING.set(key, label);
   const draw = () => {
-    if (!_loadEl) { _loadEl = document.createElement('div'); _loadEl.id = 'loadNote'; _loadEl.setAttribute('role', 'status'); document.body.appendChild(_loadEl); }
+    if (!_loadEl) { _loadEl = document.createElement('div'); _loadEl.id = 'loadNote'; _loadEl.setAttribute('role', 'status'); ($('#msgs') || document.body).prepend(_loadEl); }
     const names = [...new Set(LOADING.values())];
     _loadEl.textContent = names.length ? 'Still loading: ' + names.slice(0, 4).join(', ') + (names.length > 4 ? ` and ${names.length - 4} more` : '') : '';
     _loadEl.classList.toggle('on', names.length > 0);

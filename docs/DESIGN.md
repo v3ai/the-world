@@ -200,10 +200,12 @@ A disabled button is muted text at half strength; it keeps its place. On a touch
 - Small sans, weight 500, 12/16. A label sits above the thing it names with a 7 px stem pointing down at it. There is no dot: a mark must be on the thing or not exist.
 - On a dark scene the words are paper with a crisp ink halo; on a light scene (the park by day, a plate) they are ink, weight 600, with a paper halo. The halo is eight 1 px offsets and a soft 6 px one, which reads on grass, sky and stars alike.
 - "You", and the park's marker on the globe, are ink on the index colour.
-- Labels have priorities already (`data-pri`); colliding labels hide the lower one. To add (step 14): primary labels at full strength and secondary at 60 percent; labels may not run under the ruler or the panel.
+- Labels have priorities already (`data-pri`); colliding labels hide the lower one. To add (step 14): primary labels at full strength and secondary at 60 percent; labels may not run under anything of the interface.
 - Hover underlines a label. It opens the card of its thing, like the thing itself.
 
-**Tooltips and toasts.** `--tip` ground, white text, Small 500, radius 7, no border. A tooltip names the thing under the pointer and adds one muted fact at most. It is never a white box.
+**Tooltips and toasts.** `--tip` ground, white text, Small 500, radius 7, no border. A tooltip names the thing under the pointer and adds one muted fact at most. It is never a white box. It wraps at 260 px and turns to the pointer's other side at the edge of the screen.
+
+**What floats keeps to the free area.** Messages, the loading note, hints, the tour's bar and the ruler's read-out take their places from the measured free area (`--lay-l`, `--lay-r`, `--lay-t`, `--lay-b`), never from a fixed number. Messages stack in one column above the field of view, left of the zoom buttons. An open menu may hang over what is under it; nothing else may. `tools/ui/check_overlap.py` checks it.
 
 **Focus.** A 2 px accent outline, 2 px off the control, on everything that can take the keyboard. It is never removed.
 
@@ -230,14 +232,16 @@ A disabled button is muted text at half strength; it keeps its place. On a touch
 - Nothing bounces. Nothing waits for an animation to finish before it responds.
 - With `prefers-reduced-motion`, every interface transition is removed. Flights should become a short cross-fade (step 14 covers this; today they still fly).
 
-### 2.6 Phone (860 px and narrower)
+### 2.6 Phone, and any window narrower than 1000 px
 
 - The ruler is a 52 px strip. Tapping it lists the nearby stops.
 - The main buttons run across the top; search is a button that opens a full-screen field.
 - The panel is a sheet at the bottom with a 36 × 5 handle: about a third of the height at rest, most of it when dragged up. The scene stays live above it.
 - Library and Questions are sheets from just under the Search button to the bottom; while one is open the scene's own control is hidden.
 - Targets are 44 × 44. Title drops to Heading size; reading text stays 16/26.
-- Still crowded (step 14): three stacked control boxes at the top. A scene's layer control should become one row that scrolls sideways.
+- The three columns need 1000 px: below that the ruler and the panel left the scene a third of the window, so a narrow window on a desktop gets the same layout as a phone.
+- A row of choices never wraps onto a second line: it folds to "Views" (more than three choices) or scrolls sideways. A second kind of choice is a section of the panel.
+- Still crowded: up to three rows of controls at the top, over a molecule.
 
 ### 2.7 The voice of controls
 

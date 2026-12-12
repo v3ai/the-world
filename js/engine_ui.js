@@ -246,7 +246,7 @@ function crumbMenuOpen(chain) {
   m.innerHTML = chain.map((f, i) => i === n - 1 ? `<span class="cmi cur" role="menuitem" aria-current="location" aria-disabled="true">${crumbName(f)}</span>` : `<button class="cmi" type="button" role="menuitem" data-i="${i}" title="Fly out to ${humanName(f)}">${crumbName(f)}</button>`).join('');
   m.querySelectorAll('.cmi[data-i]').forEach(b => b.onclick = () => { crumbMenuClose(); crumbGo(chain[+b.dataset.i]); });
   m.hidden = false; crumbMenuFor = chain[n - 1];
-  const p = document.getElementById('panel'); if (p && matchMedia('(max-width: 860px)').matches && !p.classList.contains('tall')) { p.classList.add('tall'); crumbMenuRaised = true; }
+  const p = document.getElementById('panel'); if (p && matchMedia('(max-width: 999px)').matches && !p.classList.contains('tall')) { p.classList.add('tall'); crumbMenuRaised = true; }
   const b = document.querySelector('#crumbList .more'); if (b) b.setAttribute('aria-expanded', 'true');
   const first = m.querySelector('button'); if (first) first.focus({ preventScroll: true });
 }
@@ -256,7 +256,7 @@ function updateCrumbs(cur) {
   const show = n > 4 ? [0, -1, n - 2, n - 1] : chain.map((f, i) => i), hidden = n > 4 ? n - 3 : 0;
   const lone = chain.findIndex(crumbAlone);   // a model shown on its own: say so on its step
   ol.innerHTML = show.map(i => i < 0 ? `<li><button class="crumb more" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="crumbMenu" title="Show the whole path">${hidden} more</button></li>`
-    : `<li>${i === n - 1 ? `<span class="crumb cur" aria-current="location" title="${humanName(chain[i])}${i === lone ? ': a model shown on its own, not part of a bigger scene' : ''}">${crumbShort(chain[i])}${i === lone ? '<small class="alone" style="font-weight:400;opacity:.72"> on its own</small>' : ''}</span>` : `<button class="crumb" type="button" data-i="${i}" title="Fly out to ${humanName(chain[i])}">${crumbShort(chain[i])}</button>`}</li>`).join('');
+    : `<li>${i === n - 1 ? `<span class="crumb cur" aria-current="location" title="${humanName(chain[i])}${i === lone ? ': a model shown on its own, not part of a bigger scene' : ''}">${crumbShort(chain[i])}${i === lone ? '<small class="alone" style="font-weight:400;opacity:.72;margin-left:.4em">on its own</small>' : ''}</span>` : `<button class="crumb" type="button" data-i="${i}" title="Fly out to ${humanName(chain[i])}">${crumbShort(chain[i])}</button>`}</li>`).join('');
   ol.querySelectorAll('.crumb[data-i]').forEach(b => b.onclick = () => { crumbMenuClose(); crumbGo(chain[+b.dataset.i]); });
   const mo = ol.querySelector('.more'); if (mo) mo.onclick = () => { const m = crumbMenuEl(); if (!m.hidden) crumbMenuClose(); else crumbMenuOpen(chain); };
   if (crumbMenuFor && crumbMenuFor !== cur) crumbMenuClose();
@@ -368,7 +368,7 @@ let _ptT = 0;
 function panelSync(now) { // about four times a second: the tab's title, the dot, the scene sections that have emptied or filled
   if (now - _ptT < 240) return; _ptT = now;
   const t = panelTitle(), el = $('#panelTabT');
-  if (t !== PANEL.tab) { const first = !PANEL.tab; PANEL.tab = t; el.textContent = W <= 860 && /^Stop \d+ of \d+: /.test(t) ? t.split(':')[0] : t; if (PANEL.min && !first) $('#panelTab').classList.add('new'); } // a phone's pill has room for "Stop 3 of 9" beside the trail's buttons, not for the stop's title
+  if (t !== PANEL.tab) { const first = !PANEL.tab; PANEL.tab = t; el.textContent = W < 1000 && /^Stop \d+ of \d+: /.test(t) ? t.split(':')[0] : t; if (PANEL.min && !first) $('#panelTab').classList.add('new'); } // a phone's pill has room for "Stop 3 of 9" beside the trail's buttons, not for the stop's title
   const tt = $('#tabTrail'), on = typeof TRAILS !== 'undefined' && !!TRAILS.cur;
   if (tt.hidden === on) tt.hidden = !on;
   if (on) { const n = TRAILS.cur.stops.length; $('#tabPrev').disabled = TRAILS.i === 0; $('#tabNext').disabled = TRAILS.i >= n; }
@@ -689,7 +689,7 @@ function buildRuler() {
   items.forEach(it => { svg += `<path class="lead" d="M15 ${it.y} L48 ${it.y} L58 ${it.p}"/>`; });
   svg += '</svg>'; box.insertAdjacentHTML('beforeend', svg);
   { const ld = box.querySelectorAll('path.lead'); items.forEach((it, k) => { it.L._lead = ld[k]; }); }   // the leader line of each name, so the name and its line can be shown and hidden together
-  box._items = items; box._h = h; box._sig = null;
+  box._items = items; box._h = h; box._y0 = box.getBoundingClientRect().top; box._sig = null;
   items.forEach((it, k) => { const b = document.createElement('button'); b.className = 'lm'; b.tabIndex = k === 0 ? 0 : -1; b.style.top = it.p + 'px'; b.textContent = it.L.label; b.title = `Fly to ${it.L.label} (${fmtLen(it.L.D)} across)`; b.onclick = () => { cancelTour(); it.L.go(); }; it.L._el = b; box.appendChild(b); });
   const m = document.createElement('i'); m.id = 'rulerMark'; m.innerHTML = '<span class="ro" id="rulerRO"></span>'; box.appendChild(m);
   // on a phone the strip has no room for names: tapping it opens a small list of the places on the scale around where you tapped (and says where you are now); tap one to fly there
@@ -701,7 +701,7 @@ function buildRuler() {
   /* the scale is one stop for the keyboard (tab-order): Tab enters it on one place and leaves it; the arrow keys, Home and End move along it (37 places used to
      come before the search field) */
   if (!box._keys) { box._keys = 1; box.addEventListener('keydown', e => {
-    const bs = [...box.querySelectorAll('.lm')].filter(x => x.offsetParent && !x.classList.contains('lmhide')), i = bs.indexOf(document.activeElement); if (i < 0) return;
+    const bs = [...box.querySelectorAll('.lm')].filter(x => x.offsetParent && !x.classList.contains('lk-far')), i = bs.indexOf(document.activeElement); if (i < 0) return;
     const j = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? Math.min(bs.length - 1, i + 1) : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? Math.max(0, i - 1) : e.key === 'Home' ? 0 : e.key === 'End' ? bs.length - 1 : -1;
     if (j < 0) return; e.preventDefault(); e.stopPropagation(); bs.forEach(x => { x.tabIndex = -1; }); bs[j].tabIndex = 0; bs[j].focus();
   }); }
@@ -729,15 +729,20 @@ function lmHere(L, path) {
 function updateRuler() {
   const box = $('#rulerScale'), m = $('#rulerMark'); if (!box || !m) return;
   const view = cam.D * 2 * Math.tan(25 * Math.PI / 180), e = Math.log10(view), h = box.clientHeight;
-  m.style.top = clamp(rulerY(e, h), 0, h) + 'px'; const ro = $('#rulerRO'); const t = fmtLen(view); if (ro.textContent !== t) ro.textContent = t;
+  const ny = clamp(rulerY(e, h), 0, h); m.style.top = ny + 'px'; const ro = $('#rulerRO');
+  /* the read-out stays in the part of the screen that is free: beside the needle where it can be, else at the edge of the free area nearest to it (on a phone the needle of every small thing stood behind the sheet) */
+  { const at = box._y0 + ny - 12, y = clamp(at, LAY.chipT, Math.max(LAY.chipT, LAY.chipB - 30)), off = Math.round(y - at), t = (off - 12) + 'px'; if (ro.style.top !== t) ro.style.top = t; ro.classList.toggle('off', Math.abs(off) > 12); ro.classList.toggle('gone', LAY.chipB - LAY.chipT < 26); } const t = fmtLen(view); if (ro.textContent !== t) ro.textContent = t;
   // the name is bold only where the camera really is: a landmark whose frame is not on the camera's path (another cell, a surface you flew past) is not named, the scale tick still shows the size
   const path = chainOf(cam.A); let best = null, bd = .35; LANDMARKS.forEach(L => { const d = Math.abs(Math.log10(L.D) - e); if (d < bd && lmHere(L, path)) { bd = d; best = L; } });
   LANDMARKS.forEach(L => L._el && L._el.classList.toggle('near', L === best));
   /* the new look: a side stop (an organ, the phone) is named only within three decades of where you are, so that about twenty names are on the ruler at a time (docs/DESIGN.md 2.4) */
-  if (typeof LOOK !== 'undefined' && LOOK.on && box._items) {
-    const items = box._items, near = it => Math.abs(Math.log10(it.L.D) - e) <= 3, show = new Set(items.filter(it => !it.L.side || near(it)));
+  if (box._items) {
+    const items = box._items, look = typeof LOOK !== 'undefined' && LOOK.on, dist = it => Math.abs(Math.log10(it.L.D) - e), near = it => dist(it) <= 3, show = new Set(items.filter(it => !look || !it.L.side || near(it)));
     /* a name on each side of the needle, always: where nothing is named within a decade and a half on one side, the nearest side stops there are named after all */
     for (const dir of [1, -1]) { const side = items.filter(it => dir * (Math.log10(it.L.D) - e) > 0 && it.L._el); if (side.some(it => show.has(it) && Math.abs(Math.log10(it.L.D) - e) < 1.5)) continue; side.sort((a, b) => Math.abs(Math.log10(a.L.D) - e) - Math.abs(Math.log10(b.L.D) - e)).slice(0, 2).forEach(it => show.add(it)); }
+    /* no more names than there are lines for them (a short window squeezed them into each other): the side stops furthest from where you are go first, then the furthest of the rest */
+    const room = Math.floor((box._h - 12) / 14) + 1;
+    if (show.size > room) [...show].sort((a, b) => (a.L === best ? 1 : 0) - (b.L === best ? 1 : 0) || (b.L.side ? 1 : 0) - (a.L.side ? 1 : 0) || dist(b) - dist(a)).slice(0, show.size - room).forEach(it => show.delete(it));
     const sig = items.map(it => show.has(it) ? 1 : 0).join('');
     if (sig !== box._sig) {
       box._sig = sig; const on = items.filter(it => show.has(it)); rulerLayout(on, box._h);
@@ -823,7 +828,7 @@ function updateCaption() {
   { const zs = !fly && cam.A.built ? zoomStretch(cam.A) : null, g = $('#capG'); let t = '';
     /* it does not name the place it leads to: a waiting scene's name is not final until it is built ("Inside the tissue" became "Inside a dog's skin and
        coat"), and the panel names each place as it is entered */
-    if (zs) t = `Nothing new to draw here: the next level is ${fmtTimes(zs.ratio)} further in` + (zs.f ? (W > 860 ? '. Double-click jumps there.' : '. Double-tap jumps there.') : '.');
+    if (zs) t = `Nothing new to draw here: the next level is ${fmtTimes(zs.ratio)} further in` + (zs.f ? (W >= 1000 ? '. Double-click jumps there.' : '. Double-tap jumps there.') : '.');
     else if (f.gapNote && !fly) t = f.gapNote();   // what a model's data lacks in the view shown (the woman's skeleton has no skull or ribs)
     if (g && g.textContent !== t) { g.textContent = t; g.hidden = !t; } }
   // a thing you looked inside: when the camera arrives in the new place (or the flight is over), the place takes the panel
@@ -886,7 +891,7 @@ function loop(now) {
   for (const f of drawn) { f.ensure(); if (f.place) f.place(); }
   for (let f = cam.A; f; f = f.parent) if (f.place && !drawn.includes(f)) f.place(); // an ancestor that is not drawn (the park hides the Earth) still moves with the clock: the Sun's direction in the park comes from it
   mergeStep();
-  updateViewOffset();
+  layoutStep(tA); updateViewOffset();
   for (const f of drawn) {
     placeFrameCam(f); applyFade(f); frameCull(f); if (f._merged) mergePlace(f); if (f._faded) lastChange = tA;
     if (!f.update) continue;

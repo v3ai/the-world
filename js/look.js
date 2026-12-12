@@ -661,7 +661,7 @@ void main(){
       for (const k in PH.sky0.uniforms) if (!PH.dome.uniforms[k]) PH.dome.uniforms[k] = PH.sky0.uniforms[k]; }        // and the park's own updates (its Sun, its daylight) land in both
     const want = ok ? PH.dome : PH.sky0; if (sky.material !== want) sky.material = want;
     PH.shown = ok ? { horizon: PH.horizon, scale: PHOTOS[PH.mode].scale } : null;
-    if (!PH.noteEl) { PH.noteEl = document.createElement('div'); PH.noteEl.id = 'lkSkyNote'; PH.noteEl.setAttribute('role', 'note'); document.body.appendChild(PH.noteEl); }
+    if (!PH.noteEl) { PH.noteEl = document.createElement('div'); PH.noteEl.id = 'lkSkyNote'; PH.noteEl.setAttribute('role', 'note'); (document.getElementById('msgs') || document.body).prepend(PH.noteEl); }
     const near = drawn.includes(F) && cam.D < 400, txt = ok ? PHOTOS[PH.mode].note : PH.mode === 'photo' ? 'The photographed sky is shown only when the Sun stands about 23.5° high; now the computed sky is shown.' : '';
     PH.noteEl.hidden = !(near && txt); if (PH.noteEl.textContent !== txt) PH.noteEl.textContent = txt;
   }

@@ -105,7 +105,7 @@ html.look2 #ruler .foot button { padding: 7px 4px; font: 500 12px/16px var(--san
 
 /* ---------- the right-hand column: main buttons, search, the panel: one width, one edge ---------- */
 html.look2 #topright { top: 12px; right: 16px; width: var(--panel-w); max-width: calc(100vw - 32px); padding: 3px; gap: 2px; background: var(--vellum); border: 0; border-radius: 10px; box-shadow: var(--lift-ctl); overflow: visible }
-html.look2 .tb { flex: 1; border: 0; border-radius: var(--r-in); padding: 5px 6px; font: 500 13px/18px var(--sans); color: var(--ink-2); white-space: nowrap }
+html.look2 .tb { flex: 1 1 auto; border: 0; border-radius: var(--r-in); padding: 5px 3px; font: 500 13px/18px var(--sans); color: var(--ink-2); white-space: nowrap }
 html.look2 .tb:hover { background: rgba(22,25,29,.06); color: var(--ink) }
 html.look2 .tb.on { background: var(--raised); color: var(--ink); box-shadow: var(--lift-ctl) }
 html.look2 .tb.off { color: var(--muted) }
@@ -293,7 +293,7 @@ html.look2 #lab .labbar { border-bottom: 1px solid var(--rule) }
 html.look2 #lab .labbar b { font: 600 18px/24px var(--serif); letter-spacing: -.008em }
 
 /* ---------- phone ---------- */
-@media (max-width: 860px) {
+@media (max-width: 999px) {
   html.look2 { --panel-w: 100vw }
   html.look2 #topright { top: 8px; right: 8px; width: auto; left: calc(var(--ruler-w) + 8px); max-width: none }
   html.look2 .tb { padding: 7px 2px; font-size: 12px }
@@ -311,7 +311,7 @@ html.look2 #lab .labbar b { font: 600 18px/24px var(--serif); letter-spacing: -.
   html.look2 #questions h3, html.look2 #questions .sub { padding: 0 16px }
   html.look2 .qtheme { padding: 14px 16px 4px } html.look2 .qitem { padding: 10px 16px 12px }
   html.look2 #tracks { top: 50px; left: 8px; right: 8px; bottom: auto; max-height: calc(100vh - 58px); width: auto; border-radius: var(--r-panel); box-shadow: var(--lift) }
-  html.look2 #perf, html.look2 body.panelOpen #perf { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-height: 60vh }
+  html.look2 #perf, html.look2 body.panelOpen #perf { left: calc(var(--ruler-w) + 8px); right: 8px; top: auto; bottom: 8px; width: auto; max-height: 60vh }
   html.look2 #trail .tr-model { position: sticky; bottom: 58px; z-index: 1; background: var(--paper); margin: 0; padding: 6px 0 4px; font-size: 13px; line-height: 18px }   /* the note that says what the picture is stays on screen above Back and Next, even when the sheet is low */
   html.look2 #panelTab { top: auto; border-radius: 12px; box-shadow: var(--lift-ctl) }
   html.look2 #help .card { padding: 24px 20px 20px; border-radius: 16px }
@@ -319,13 +319,19 @@ html.look2 #lab .labbar b { font: 600 18px/24px var(--serif); letter-spacing: -.
   html.look2 #help .go { position: sticky; bottom: -12px; display: block; width: 100%; box-shadow: 0 0 0 14px var(--paper) }   /* a solid strip behind the button: no text runs under it */
   html.look2 #ruler .mark { padding: 12px 4px 8px } html.look2 #ruler .mark b { font-size: 15px; line-height: 18px }
   html.look2 .seg button { padding: 6px 9px }
+}
+@media (max-width: 374px) {   /* the narrowest phones: the same buttons, closer set, so that none is cut off */
+  html.look2 #topright { gap: 0 } html.look2 .tb { font-size: 10.5px; padding: 7px 1px }
+  html.look2 #controls .seg button { font-size: 12px; padding: 6px 5px }
+}
+@media (max-width: 999px) {
   html.look2 body:has(.pop.open) #controls, html.look2 body:has(#perf.open) #controls { display: none }   /* a sheet has the screen: the scene's own control waits */
   html.look2 #ruler svg .lead { display: none }   /* the names are hidden on a phone: so are the lines that led to them */
 }
 
 /* the note that says the sky over the park is a photograph (js/look.js, section 7) */
-#lkSkyNote { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); max-width: min(560px, calc(100vw - 32px)); padding: 6px 10px; border-radius: 6px;
-  background: rgba(250, 251, 250, .9); color: #16191d; font: 12px/1.4 -apple-system, BlinkMacSystemFont, 'IBM Plex Sans', 'Segoe UI', sans-serif; z-index: 5; pointer-events: none }
+#lkSkyNote { max-width: min(560px, 100%); padding: 6px 10px; border-radius: 6px;
+  background: rgba(250, 251, 250, .9); color: #16191d; font: 12px/1.4 -apple-system, BlinkMacSystemFont, 'IBM Plex Sans', 'Segoe UI', sans-serif; order: 1; pointer-events: none }
 #lkSkyNote[hidden] { display: none }
 
 /* ---------- step 14: what the system left for the interface ---------- */
@@ -342,9 +348,9 @@ html.look2 .lbl { transition: opacity .16s ease-out }
 html.look2 .lbl.lk-sec { opacity: .6 }
 html.look2 .lbl.lblhide { opacity: 0; transition: opacity .16s ease-out, visibility 0s .16s }
 /* tooltips: the thing under the pointer, and one muted fact */
-html.look2 #tip { max-width: 260px }
 /* the sheets' close buttons and lists keep a 44 px target for a finger */
 @media (pointer: coarse) { html.look2 .crumb, html.look2 .tb, html.look2 #srchBtn, html.look2 .qitem, html.look2 #ruler .foot button { min-height: 44px } html.look2 .tb { min-height: 36px } }
+@media (pointer: coarse) and (min-width: 1000px) { html.look2 #topright { top: 4px } }   /* taller buttons for a finger: the search field under them stays where it is */
 /* keyboard focus is a 2 px accent outline, 2 px off, on everything; never removed; inside a field it is the field's ring */
 html.look2 #srchQ:focus-visible { outline: 0 }
 html.look2 .seg button:focus-visible, html.look2 .tb:focus-visible { outline-offset: -2px }
@@ -355,7 +361,7 @@ html.look2 #crumbMenu .cmi { font: 500 13px/18px var(--sans); border-radius: var
 html.look2 #crumbMenu button.cmi:hover, html.look2 #crumbMenu button.cmi:focus-visible { background: var(--paper-2); text-decoration: none }
 
 /* the path on a phone is one row that scrolls, so a separator never starts a line on its own */
-@media (max-width: 860px) {
+@media (max-width: 999px) {
   html.look2 #crumbList { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent); mask-image: linear-gradient(90deg, #000 92%, transparent) }
   html.look2 #crumbList::-webkit-scrollbar { display: none }
   html.look2 #crumbList li { flex: none }
@@ -364,4 +370,4 @@ html.look2 #crumbMenu button.cmi:hover, html.look2 #crumbMenu button.cmi:focus-v
 
 /* a card panel hugs its content on a desktop: it ends where the text ends (up to the height of the screen) and gives the rest back to the scene.
    On a phone it is a bottom sheet with its own two heights (css/app.css). */
-@media (min-width: 861px) { html.look2 #panel { bottom: auto; height: auto; max-height: calc(100vh - 110px) } }
+@media (min-width: 1000px) { html.look2 #panel { bottom: auto; height: auto; max-height: calc(100vh - 110px) } }

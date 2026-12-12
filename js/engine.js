@@ -540,17 +540,41 @@ const _cp = new V3(), _tp = new V3(), _dv = new V3(), _uv = new V3();
    projection so the camera's target appears in the middle of that free area (the panel open on the right, Tracks on the left; on a
    phone the panel is a sheet at the bottom). It eases in and out, and everything that projects through f.cam (picking, labels) follows.
    freeArea() is that part of the screen, in CSS pixels: between the ruler (or Tracks) and the open panel, below the top controls; on a
-   phone, between the top buttons and the sheet. It is read from layout positions, not from the panel's rectangle while it slides. */
+   phone, between the top buttons and the sheet. It is read from layout positions, not from the panel's rectangle while it slides.
+   What floats over the scene is measured, not assumed (layoutStep): how far down the controls reach (one row or three) and how high the line at the
+   bottom stands. The same numbers go to the style sheets (--lay-l, --lay-r, --lay-t, --lay-b: how far the free area is from each edge of the screen),
+   so messages, the tour's bar, the ruler's read-out and the names in the scene all keep to one free area (css/app.css, "the free area"). */
+const LAY = { t: 0, b: 0, chipT: 0, chipB: 0, at: -1e9, css: '' };
+function layoutStep(now, force) {
+  if (!force && now - LAY.at < 120) return; LAY.at = now;
+  const q = s => document.querySelector(s), box = e => { const r = e && e.getBoundingClientRect(); return r && r.width > 1 && r.height > 1 ? r : null; };
+  const A = freeArea(), phone = W < 1000, mid = H / 2;
+  if (!q('#controls .seg.open')) {   // an open menu hangs over the scene for a moment: it does not move it
+    let t = 0; for (const e of [...ctrlEl.children, ...(phone ? [q('#topright'), q('#srchBtn')] : [])]) { const r = box(e); if (r && r.top < mid) t = Math.max(t, r.bottom); }
+    LAY.t = Math.round(Math.min(Math.max(t + 8, phone ? 52 : 56), Math.max(56, A.b - 90)));
+  }
+  let b = A.b; for (const e of [...document.querySelectorAll('#fov > *'), ...(phone && !A.panel ? [q('#panelTab')] : [])]) { const r = box(e); if (r && r.top > LAY.t) b = Math.min(b, r.top); }
+  LAY.b = Math.round(b);
+  /* the read-out on the ruler steps past what stands beside it: the tour's bar at the top, a message at the bottom */
+  const ro = box(q('#rulerRO')), right = ro ? ro.right + 6 : A.l + 80; let ct = LAY.t, cb = LAY.b;
+  const tb = box(q('#tourBar')); if (tb && tb.left < right) ct = Math.max(ct, tb.bottom + 6);
+  for (const e of document.querySelectorAll('#msgs > *, #toasts > *')) { const r = box(e); if (r && r.left < right) cb = Math.min(cb, r.top); }
+  LAY.chipT = ct; LAY.chipB = cb;
+  /* a small phone with three rows of controls has room for one message: the older one goes */
+  const me = q('#msgs'), ms = box(me), ts = $('#toasts'); if (me) { if (ms && ms.top < LAY.t && ts.children.length) { if (me.classList.contains('tight') && ts.children.length > 1) ts.firstChild.remove(); me.classList.add('tight'); } else if (!ts.children.length) me.classList.remove('tight'); }
+  const css = [A.l, W - A.r, LAY.t, H - LAY.b].map(Math.round).join(',');
+  if (css !== LAY.css) { LAY.css = css; const v = css.split(','), st = document.documentElement.style; ['l', 'r', 't', 'b'].forEach((k, i) => st.setProperty('--lay-' + k, v[i] + 'px')); }
+}
 const viewOff = { x: 0, y: 0, wantX: 0, wantY: 0 };   // wantX, wantY: where it is easing to
 let _voT = performance.now();
 function freeArea() {
   const A = { l: 0, r: W, t: 0, b: H }, pn = document.getElementById('panel'), open = pn && document.body.classList.contains('panelOpen');
   const tr = document.getElementById('tracks'), rl = document.getElementById('ruler');
-  if (tr && tr.classList.contains('open') && W > 860) A.l = tr.getBoundingClientRect().right; else if (rl && rl.offsetWidth) A.l = rl.getBoundingClientRect().right;
-  if (W > 860) { A.t = 56; if (open) A.r = Math.min(W, pn.offsetLeft); }
-  else { A.t = 96; if (open) A.b = Math.min(H, pn.offsetTop); }
+  if (tr && tr.classList.contains('open') && W >= 1000) A.l = tr.getBoundingClientRect().right; else if (rl && rl.offsetWidth) A.l = rl.getBoundingClientRect().right;
+  if (W >= 1000) { A.t = LAY.t || 56; if (open) A.r = Math.min(W, pn.offsetLeft); }
+  else { A.t = LAY.t || 96; if (open) A.b = Math.min(H, pn.offsetTop); }
   A.tracks = !!(tr && tr.classList.contains('open')); A.panel = !!open;
-  A.cx = (A.l + A.r) / 2; A.cy = (W > 860 ? H / 2 : (A.t + A.b) / 2); A.w = A.r - A.l; A.h = A.b - A.t;
+  A.cx = (A.l + A.r) / 2; A.cy = (W >= 1000 ? H / 2 : (A.t + A.b) / 2); A.w = A.r - A.l; A.h = A.b - A.t;
   return A;
 }
 function updateViewOffset() {
@@ -558,7 +582,7 @@ function updateViewOffset() {
   let tx = 0, ty = 0;
   const A = freeArea();
   if (!A.tracks && !A.panel) { /* no panel open: the view is centred as ever */ }
-  else if (W > 860) tx = clamp(A.cx - W / 2, -W * .3, W * .3); // the free area's centre, relative to the screen's centre
+  else if (W >= 1000) tx = clamp(A.cx - W / 2, -W * .3, W * .3); // the free area's centre, relative to the screen's centre
   else if (A.panel) { tx = A.cx - W / 2; ty = clamp(A.cy - H / 2, -H * .3, 0); } // phone: up above the sheet, and clear of the ruler strip
   // setViewOffset moves the window over the full image: a window shifted right shows content that sits further right, so the scene moves left by +x
   const k = 1 - Math.exp(-dt * 9), nx = -tx, ny = -ty; viewOff.wantX = nx; viewOff.wantY = ny;
@@ -1585,6 +1609,12 @@ function setHighlight(obj, on) { // returns how many materials took the glow
 }
 function setHover(o) { if (o === hovered) return; setHighlight(hovered, false); hovered = o; setHighlight(hovered, true); if (typeof selHit !== 'undefined' && selHit && selHit.obj !== o) setHighlight(selHit.obj, true); canvas.style.cursor = o ? 'pointer' : 'grab'; } // the selected thing keeps its glow when the pointer leaves it
 const tipEl = $('#tip');
+/* the tooltip stands below and to the right of the pointer, and on its other side where that would run off the screen or under the open panel */
+function tipPlace() {
+  tipEl.style.left = tipEl.style.top = '0px'; const w = tipEl.offsetWidth, h = tipEl.offsetHeight, A = freeArea(), r = A.r - 8, b = A.b - 8;
+  const x = mouse.x + 14 + w > r ? mouse.x - 10 - w : mouse.x + 14, y = mouse.y + 14 + h > b ? mouse.y - 10 - h : mouse.y + 14;
+  tipEl.style.left = Math.max(8, Math.min(x, W - w - 8)) + 'px'; tipEl.style.top = Math.max(8, Math.min(y, H - h - 8)) + 'px';
+}
 const HOVER_REST_MS = 70;
 /* The hover (highlight and tooltip) is worked out once the pointer has moved and then rested for HOVER_REST_MS, or when the view under a
    resting pointer has changed and come to rest; never while the camera moves (the loop decides: see engine_ui.js). */
@@ -1596,7 +1626,7 @@ function doHover() {
   if (h && (h.obj.userData.priority ?? 1) >= 0) {
     const ud = h.obj.userData, tf = ud.tipFn && ud.tipFn(h), d = tf ? { title: tf } : (ud.infoFn && ud.infoFn(h)) || ud.info || INFO[h.id] || (ud.title ? { title: ud.title } : null);
     setHover(h.obj);
-    if (d) { tipEl.textContent = d.title; tipEl.classList.add('show'); tipEl.style.left = (mouse.x + 14) + 'px'; tipEl.style.top = (mouse.y + 14) + 'px'; } else tipEl.classList.remove('show');
+    if (d) { tipEl.textContent = d.title; tipEl.classList.add('show'); tipPlace(); } else tipEl.classList.remove('show');
   } else { setHover(null); tipEl.classList.remove('show'); }
 }
 /* ================= CLICK AND DOUBLE-CLICK =================
@@ -1985,13 +2015,14 @@ function onLabelText(el, x, y) {
 labelLayer.addEventListener('wheel', e => { e.preventDefault(); e.stopImmediatePropagation(); const el = e.target && e.target.closest ? e.target.closest('.lbl') : null; zoomLabel = el && e.deltaY < 0 && onLabelText(el, e.clientX, e.clientY) && !lblOverModel(e.clientX, e.clientY) ? { h: el._lblHit(), t: performance.now() } : null; canvas.dispatchEvent(new WheelEvent('wheel', { deltaX: e.deltaX, deltaY: e.deltaY, deltaMode: e.deltaMode, clientX: e.clientX, clientY: e.clientY, shiftKey: e.shiftKey, bubbles: true, cancelable: true })); }, { passive: false });
 // where labels collide, the one with the higher data-pri stays (then the upper one); the rest hide until there is room. Re-evaluated every 160 ms, in every scene.
 let lblClashT = 0;
+const UI_BOXES = '#ruler, #rulerRO, #topright, #srch, #panel:not(.min), #panelTab, .pop.open, #scalePop.open, #tracks.open, #perf.open, #controls > *, #fov > *, #zoombtns, #tourBar, #msgs > *, #toasts > *';
 function declutterLabels(now) {
   if (now - lblClashT < 160) return; lblClashT = now;
   const items = []; for (const el of labelLayer.children) if (el.style.display !== 'none') items.push({ e: el, pri: +el.dataset.pri || 0, r: el.getBoundingClientRect() }); else if (el.classList.contains('lblhide')) el.classList.remove('lblhide');
   items.sort((a, b) => b.pri - a.pri || a.r.top - b.r.top);
   const kept = [], look = typeof LOOK !== 'undefined' && LOOK.on;
-  /* under the new look (docs/DESIGN.md 2.4): a name does not run under the ruler, the main buttons, the search field or the open panel, and where names have priorities the lower ones are set at 60 percent */
-  const under = look ? ['#ruler', '#topright', '#srch', '#panel:not(.min)', '.pop.open', '#tracks.open', '#perf.open', '#controls > *'].flatMap(q => [...document.querySelectorAll(q)]).filter(e => e && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden').map(e => e.getBoundingClientRect()) : null;
+  /* (docs/DESIGN.md 2.4) a name does not run under anything of the interface: everything that can float over the scene is in UI_BOXES. Under the new look, where names have priorities, the lower ones are set at 60 percent */
+  const under = items.length ? [...document.querySelectorAll(UI_BOXES)].filter(e => e && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden').map(e => e.getBoundingClientRect()) : null;
   const top = look && items.length ? items[0].pri : 0;
   for (const it of items) {
     const r = it.r; let clash = kept.some(k => !(r.right + 4 < k.left || r.left - 4 > k.right || r.bottom + 2 < k.top || r.top - 2 > k.bottom));
@@ -2053,7 +2084,7 @@ function lblOccluded(L, f) {
 function updateLabels() {
   _lkLbl = typeof LOOK !== 'undefined' && !!LOOK.on;
   lblGroups(); const occQ = [], now = performance.now();
-  const shown = new Set(), topY = W <= 860 ? freeArea().t / H : 0;   // on a phone the top of the screen belongs to the buttons: a name is not drawn under them (the Search button sat on "Storage" in the battery view)
+  const shown = new Set(), topY = W < 1000 ? freeArea().t / H : 0;   // on a phone the top of the screen belongs to the buttons: a name is not drawn under them (the Search button sat on "Storage" in the battery view)
   for (const f of drawn) {
     if (f.alpha < .6 || !f.labels || f._culled) continue;
     if (f !== cam.A && f.dLoc < f.radius * 1e-3) continue; // outer frames: only when their structure is in view

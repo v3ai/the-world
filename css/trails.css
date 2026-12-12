@@ -1,5 +1,5 @@
 /* Trails: question-led journeys. Porcelain panels, serif for reading, sans for controls. */
-#questions { width: 440px; padding: 18px 0 8px }
+#questions { padding: 18px 0 8px }
 #questions h3, #questions .sub { padding: 0 20px }
 #questions .qx { position: absolute; top: 8px; right: 10px; border: 0; background: none; font-size: 20px; line-height: 1; padding: 4px 8px; cursor: pointer; color: var(--muted) }
 #questions .qx:hover { color: var(--accent) }
@@ -61,7 +61,7 @@
 #help .starters button:hover { text-decoration: underline }
 #help .starters button span { font: 13px var(--sans); color: var(--muted); font-weight: 400; margin-left: 6px }
 
-@media (max-width: 860px) {
+@media (max-width: 999px) {
   #questions { left: calc(var(--ruler-w) + 8px); right: 8px; width: auto }
   #trail h3 { font-size: 18px }
   #trail p { font-size: 15px; line-height: 1.5 }

@@ -788,7 +788,7 @@ const REP = (() => {
     if (!force && (!namesMoved || now - namesT < 150 || namesF < 8)) return;
     namesT = now; namesF = 0; namesMoved = false;
     S.root.updateMatrixWorld(); F.cam.updateMatrixWorld(); _cp.setFromMatrixPosition(F.cam.matrixWorld); S.root.worldToLocal(_cp);
-    const A = typeof freeArea === 'function' ? freeArea() : { l: 0, r: W, t: 0, b: H }; RECT.l = A.l + (W > 860 ? 78 : 8); RECT.r = A.r - 10; RECT.t = A.t + 36; RECT.b = A.b - (W > 860 ? 44 : 12);
+    const A = typeof freeArea === 'function' ? freeArea() : { l: 0, r: W, t: 0, b: H }; RECT.l = A.l + (W >= 1000 ? 78 : 8); RECT.r = A.r - 10; RECT.t = A.t + 36; RECT.b = A.b - (W >= 1000 ? 44 : 12);
     if (UI && UI.bar.style.display !== 'none') { const r = UI.bar.getBoundingClientRect(); if (r.height > 0) RECT.t = Math.max(RECT.t, r.bottom + 10); }   // clear of the step bar
     buildOcc();
     const st = G.stage, act = STAGES[st][3], k = G.k, dt = G.dt;
@@ -851,7 +851,8 @@ const REP = (() => {
 .repCtl .repList button.on { border-color: var(--accent); color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent) }
 .repCtl .repSpeed { margin: 0 0 6px; color: var(--muted); font-size: 12px }
 .repCtl .repMore summary { cursor: pointer; color: var(--accent); font: 500 12.5px var(--sans) } .repCtl .repMore p { margin: 6px 0 0; font-size: 12px; color: var(--ink-2) }
-@media (max-width: 860px) { .repStep { padding: 3px 4px 3px 8px; gap: 4px; font-size: 12px } .repStep .repN { display: none } .repStep button { padding: 5px 8px } }`; document.head.appendChild(st); }
+@media (max-width: 999px) { .repStep { padding: 3px 4px 3px 8px; gap: 4px; font-size: 12px } .repStep .repN { display: none } .repStep button { padding: 5px 7px } #controls > .repStep { max-width: calc(100% + var(--srch-btn-w)) } }
+@media (max-width: 374px) { .repStep { gap: 3px } .repStep button { padding: 5px 4px; font-size: 12px } }`; document.head.appendChild(st); }
     uiEl(el); uiEl(bar);
     Promise.resolve().then(() => { const u = c.frame && c.frame.uiEls; if (u && u.includes(bar)) { u.splice(u.indexOf(bar), 1); u.push(bar); } });   // after the scene's own buttons
     return { el, bar, n: bar.querySelector('.repN'), t: bar.querySelector('.repT'), play: bar.querySelector('[data-a=play]'), track: el.querySelector('.repTrack i'), list: [...el.querySelectorAll('.repList button')] };

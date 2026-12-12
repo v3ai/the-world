@@ -781,7 +781,8 @@ const CSS = `
 .cl-tbl th{font:600 10.5px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent,#6ee7ff);text-align:left;padding:2px 12px 4px 0;position:sticky;top:0;background:#0a0e1a}
 .cl-tbl td{padding:2px 12px 2px 0;border-top:1px solid rgba(255,255,255,.06);color:#d7def0}
 .cl-tbl td.n{color:var(--dim,#98a2b8)}
-@media (max-width:760px){.cl-main{flex-direction:column}.cl-pal{width:auto;flex-direction:row;display:flex;overflow-x:auto;overflow-y:hidden;border-right:0;border-bottom:1px solid var(--line,rgba(255,255,255,.12))}.cl-pb{flex:0 0 54px}.cl-explain{max-height:40%}.cl-drawer{--cl-dh:230px}.cl-ctl{flex-basis:150px}}
+@media (max-width:760px){.cl-main{flex-direction:column}.cl-pal{width:auto;flex-direction:row;display:flex;overflow-x:auto;overflow-y:hidden;border-right:0;border-bottom:1px solid var(--line,rgba(255,255,255,.12))}.cl-pb{flex:0 0 54px}.cl-explain{max-height:40%}.cl-drawer{--cl-dh:230px}.cl-ctl{flex-basis:168px}.cl-ctl .cl-row{flex-wrap:wrap}.cl-ctl .cl-row label{flex:0 0 auto;min-width:54px}.cl-ctl .cl-btn{padding:3px 6px}.cl-tabs{padding:4px 4px 0}.cl-tab{padding:5px 6px;font-size:12px;white-space:nowrap;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.cl-tab[data-t=hide]{flex:none;min-width:32px}}
+@media (max-height:480px){.cl-drawer{--cl-dh:104px}}
 `;
 
 /* ---------- symbol drawing (local grid coordinates; caller sets stroke/lineWidth) ---------- */

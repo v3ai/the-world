@@ -1,5 +1,4 @@
 /* Scale games (js/scale.js): the "How big?" pop */
-#scalepop { width: 420px }
 #scalepop .sg-tabs { margin: 4px 0 12px }
 #scalepop .sg-q { font: 600 18px/1.35 var(--serif); color: var(--ink); margin: 0 0 12px }
 #scalepop .sg-lab { display: block; font: 13.5px var(--sans); color: var(--ink-2); margin-bottom: 4px }
@@ -36,5 +35,4 @@
 #scalepop .sg-pin.g { background: #c2571a }
 #scalepop .sg-pin em { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); font: 600 10.5px var(--sans); font-style: normal; white-space: nowrap; color: var(--ink-2) }
 #scalepop .sg-pin.g em { bottom: 26px }
-@media (max-width: 600px) { #scalepop { width: auto; left: 8px; right: 8px } }
 @media (max-width: 760px) { #bScale { display: none } }   /* no room in a phone's top bar: the games open from the top of the Questions list */

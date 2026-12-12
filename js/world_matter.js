@@ -812,7 +812,7 @@ const MDC = {
     const _ws = new V3(), _we = new V3(), pxPerUnit = (o, f) => { const cmr = f.cam; if (!cmr) return 1e9; o.getWorldPosition(_mdV); _we.setFromMatrixPosition(cmr.matrixWorld); const d = Math.max(1e-30, _we.distanceTo(_mdV)); return G.getWorldScale(_ws).x / d * H / (2 * Math.tan((cmr.fov || 50) * Math.PI / 360)); };
     // a name's anchor stands for its part (its id and card), so a click on the name goes to that place, not to the middle of the whole set
     const lbl = (o, t, pk, pri, dimUm) => { o.userData = Object.assign({}, pk.userData); const L = F.label(o, t, {}); L.scaleRef = c; L.el.dataset.pri = pri;
-      L.minSizeFn = f => (W > 860 ? !L.phone : pri >= 2.5 && !L.desk) && (!dimUm || dimUm * U * pxPerUnit(o, f) >= 6); return L; };
+      L.minSizeFn = f => (W >= 1000 ? !L.phone : pri >= 2.5 && !L.desk) && (!dimUm || dimUm * U * pxPerUnit(o, f) >= 6); return L; };
     const topOfNuc = C.clone().addScaledVector(up, NA.y * .98).addScaledVector(nN, -.8);
     lbl(anchor(topOfNuc), 'Nucleus', env, 3);
     lbl(anchor(C.clone().add(NUCL[0][0]).addScaledVector(up, NUCL[0][1])), 'Nucleolus', nlMesh, 2, 1.3);
@@ -831,7 +831,7 @@ const MDC = {
     lbl(anchor(cs.clone().addScaledVector(nN, .1 * U)), 'Centrosome', cen, 1, .25);
     const fl = lysoD.filter(x => x.p.clone().sub(C).dot(nN) > -.6 * U && x.p.clone().sub(C).dot(rt) < -3 * U).sort((a, b) => a.p.clone().sub(C).dot(up) - b.p.clone().sub(C).dot(up))[0]; if (fl) lbl(anchor(fl.p.clone().addScaledVector(up, fl.R)), 'Lysosome', lysoI, 2, .4);
     const sn = nodes.filter(p => p.clone().sub(C).dot(nN) > -1.5).sort((a, b) => a.y - b.y)[0]; if (sn) lbl(anchor(sn), 'Smooth endoplasmic reticulum', ser, 2, 1);
-    const ribL = lbl(anchor(new V3()), 'Ribosomes (true size)', ribI, 2); ribL.minSizeFn = () => ribI.visible && ribI.count > 0 && W > 860;
+    const ribL = lbl(anchor(new V3()), 'Ribosomes (true size)', ribI, 2); ribL.minSizeFn = () => ribI.visible && ribI.count > 0 && W >= 1000;
     F.labels.forEach(L => { if (L.el.textContent === 'Cell membrane' && !L.el.dataset.pri) L.el.dataset.pri = 2; });
     /* the frame's per-frame step: detail where the camera is close */
     let tChk = 0; const _T = new V3();

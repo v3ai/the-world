@@ -76,7 +76,7 @@ async function buildWorld() {
 
   for (const ext of WORLD_EXT) { try { await ext(FR); } catch (e) { console.error('world extension failed', e); } }
   // A landmark: {label, D, frame, go(then)}. `frame` is where the camera must be anchored (or inside) after the flight.
-  const upright = () => innerWidth <= 860 && innerHeight > innerWidth;   // a phone held upright: the toolbar above and the sheet below leave the middle half of the screen
+  const upright = () => innerWidth < 1000 && innerHeight > innerWidth;   // a phone held upright: the toolbar above and the sheet below leave the middle half of the screen
   const LM = (label, f, p, D, extra) => Object.assign({ label, D, frame: f, at: p || null, go: then => { const ph = extra && extra.phone && upright() ? extra.phone : null; if (f.opts && f.opts.home && f.opts.mol !== f.opts.home) { if (f.built && f.molHome) f.molHome(); else f.opts.mol = f.opts.home; } flyTo(f, ph ? ph[0] : p || new V3(), ph ? ph[1] : D, then, extra && extra.dir); } }, extra || {});   // at: the place in the frame, where it is not the frame's middle (the ruler names a landmark only when the camera is there)
   const organ = (id, fallback) => body.children.find(c => c.type === 'organ' && c.opts.organ === id) || fallback;
   const bodyLM = (id, label, D, organId) => {
@@ -123,7 +123,7 @@ function startView() {
   chainOf(park).reverse().forEach(f => { f.ensure(); if (f.place) f.place(); });
   fly = null; zoom.pending = 0; zoom.pivot = null; anchored.length = 0; ztDrop('start');   // a scroll made while the world was loading does not carry over into the first view
   cam.A = park; cam.T.set(-.6, 1.05, 0); cam.D = 7.5; cam.dir.set(.35, .28, 1).normalize(); cam.up.set(0, 1, 0);   // the man and the woman side by side
-  if (innerWidth <= 860 && innerHeight > innerWidth) { cam.T.set(-.2, .95, .3); cam.D = 9.5; }   // a phone held upright sees a narrow strip: stand further back and look between the two people and the dog, so neither she nor the dog is cut off
+  if (innerWidth < 1000 && innerHeight > innerWidth) { cam.T.set(-.2, .95, .3); cam.D = 9.5; }   // a phone held upright sees a narrow strip: stand further back and look between the two people and the dog, so neither she nor the dog is cut off
 }
 /* "What is it made of?" — jump straight to the material, wherever you are */
 function diveMaterial(h, quiet) {   // returns the frame it flies into, or null when there is none for this material (quiet: say nothing then)

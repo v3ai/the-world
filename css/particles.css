@@ -6,7 +6,7 @@
 .pxk i.b.hol { background: transparent; border: 2px solid #2bbfcf }
 .pxk i.b.gl { background: linear-gradient(90deg, #e2533f 50%, #2bbfcf 50%) }
 .pxk i.b.p { background: #e0664a } .pxk i.b.n { background: #b4c0d0 }
-@media (max-width: 860px) { .pxp { left: calc(var(--ruler-w) + 8px); right: 8px; top: 96px; width: auto; max-height: 30vh } }
+@media (max-width: 999px) { .pxp { left: calc(var(--ruler-w) + 8px); right: 8px; top: 96px; width: auto; max-height: 30vh } }
 
 .pxp.pxsm { left: auto; right: 16px; top: 64px; width: 300px; max-height: calc(100vh - 64px - 96px) }
 .pxp p { margin: 0 0 8px }
@@ -34,5 +34,5 @@
 #info .pxrow .btnrow { margin-top: 4px }
 #info .pxwhere { flex-basis: 100%; font: italic 13px/1.4 var(--serif); color: var(--muted) }
 #info .pxnuc { font: 14.5px/1.5 var(--serif); margin: 4px 0 }
-@media (max-width: 860px) { .pxp.pxsm { left: calc(var(--ruler-w) + 8px); right: 8px; top: 96px; width: auto; max-height: 24vh; top: 132px } .pxp { max-height: 24vh; top: 132px }
+@media (max-width: 999px) { .pxp.pxsm { left: calc(var(--ruler-w) + 8px); right: 8px; top: 96px; width: auto; max-height: 24vh; top: 132px } .pxp { max-height: 24vh; top: 132px }
   #controls:has(.pxmodes) { flex-wrap: wrap; gap: 6px; max-width: calc(100vw - var(--ruler-w) - 16px) } .pxmodes { flex: 1 1 100%; overflow-x: auto; scrollbar-width: none } .pxmodes button { flex: none; white-space: nowrap } }
