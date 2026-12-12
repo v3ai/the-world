@@ -989,7 +989,7 @@ function atomSet(F, parent, atoms, bonds, o = {}) {
       });
     });
     grp.add(bm);
-    bm.userData = { id: 'bond', priority: 1, infoFn: h => bondCard(atoms, bonds[bondOf[h.hit.instanceId] || 0], o) }; F.pickables.push(bm);
+    bm.userData = { id: 'bond', priority: 1, infoFn: h => bondCard(atoms, bonds[bondOf[h.hit.instanceId] || 0], o), bondIx: k => bondOf[k] || 0 }; F.pickables.push(bm);
   }
   grp.userData.meshes = meshes;
   F.atomSet = { grp, atoms };   // the atoms a zoom in this frame can end on (atomAtt)
@@ -1078,6 +1078,7 @@ FT.mol = {
       if (fit && cam.A === F) cam.D = Math.max(rmax * 2.6e-10, 1.2e-9);
       if (o.onLoad) o.onLoad(F);
       F.opts.mol = id; if (sel && sel.value !== id) sel.value = id;
+      if (typeof MOLX !== 'undefined') MOLX.loaded(F, { id, M, atoms, bonds, g, holder, style, info });   // js/chem.js: richer cards, forces, the builder
       refreshCaption(F);
     });
     load(o.mol || 'water');
@@ -1094,6 +1095,7 @@ FT.mol = {
     atomAtt(F, 2.5e-9); F.spawn = (T, hint) => spawnAtomFrom(F, T, hint, 1e-2);
     F.update = (dt) => { holder.rotation.y += dt * .05 * smooth(3e-9, 5e-9, cam.D); };   // the slow turn comes to rest before the zoom starts to close on an atom
     MD.stage(F, { near: .85, far: 2.6, medium: MD.mediumUp(F, 'water') });
+    if (typeof MOLX !== 'undefined') MOLX.built(F, o, { holder, style: () => style });   // js/chem.js: Explore, Forces and Build
   }
 };
 /* ---------- crystal lattice (unit Å) ---------- */

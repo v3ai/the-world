@@ -204,6 +204,7 @@ const CHEM = (() => {
   const TYP = { 'C-H1': 109, 'C-C1': 153, 'C-C2': 134, 'C-C3': 120, 'C-C1.5': 139, 'C-N1': 147, 'C-N2': 128, 'C-N3': 115, 'C-N1.5': 134, 'C-O1': 143, 'C-O2': 121,
     'C-F1': 135, 'C-Cl1': 177, 'Br-C1': 194, 'C-I1': 214, 'C-S1': 182, 'H-N1': 101, 'H-O1': 96, 'H-S1': 134, 'N-N1': 145, 'N-N2': 125, 'N-N3': 110, 'N-O1': 140,
     'N-O2': 121, 'O-O1': 148, 'O-P1': 159, 'O-P2': 149, 'O-Si1': 163, 'O-S1': 157, 'O-S2': 144, 'H-H1': 74 };
+  const typicalLength = (a, b, order) => { const t = TYP[pairKey(a, b) + order]; return t ? t / 100 : null; };
   /* the bond's length (Å): the typical one where it is in the table, else the sum of the covalent radii */
   function idealLength(a, b, order) {
     const t = TYP[pairKey(a, b) + order]; if (t) return t / 100;
@@ -440,14 +441,15 @@ const CHEM = (() => {
   }
   /* one step of the second molecule moving as a rigid body under the pull of the first, as if through a thick liquid (its speed in
      proportion to the force: no inertia, so it settles where the forces balance). Moves B in place; returns the energy before the step
-     and the net force (kJ/mol/Å). maxStep: Å; maxTurn: radians. */
-  function rigidStep(A, qa, pha, B, qb, phb, maxStep, maxTurn) {
+     and the net force (kJ/mol/Å). maxStep: Å; maxTurn: radians; gain: how far a step goes for a given force (1 if not given). */
+  function rigidStep(A, qa, pha, B, qb, phb, maxStep, maxTurn, gain) {
+    gain = gain || 1;
     const FB = new Float64Array(3 * B.length), e = between(A, qa, pha, B, qb, phb, FB);
     let cx = 0, cy = 0, cz = 0; B.forEach(b => { cx += b[1]; cy += b[2]; cz += b[3]; }); cx /= B.length; cy /= B.length; cz /= B.length;
     let fx = 0, fy = 0, fz = 0, tx = 0, ty = 0, tz = 0;
     B.forEach((b, j) => { const f0 = FB[3 * j], f1 = FB[3 * j + 1], f2 = FB[3 * j + 2], rx = b[1] - cx, ry = b[2] - cy, rz = b[3] - cz;
       fx += f0; fy += f1; fz += f2; tx += ry * f2 - rz * f1; ty += rz * f0 - rx * f2; tz += rx * f1 - ry * f0; });
-    const F = Math.hypot(fx, fy, fz), T = Math.hypot(tx, ty, tz), s = F > 0 ? Math.min(maxStep, .004 * F) / F : 0, w = T > 0 ? Math.min(maxTurn, .0015 * T) : 0;
+    const F = Math.hypot(fx, fy, fz), T = Math.hypot(tx, ty, tz), s = F > 0 ? Math.min(maxStep, .004 * gain * F) / F : 0, w = T > 0 ? Math.min(maxTurn, .0015 * gain * T) : 0;
     const ax = T ? tx / T : 0, ay = T ? ty / T : 0, az = T ? tz / T : 0, cs = Math.cos(w), sn = Math.sin(w);
     B.forEach(b => {
       let rx = b[1] - cx, ry = b[2] - cy, rz = b[3] - cz;
@@ -464,7 +466,7 @@ const CHEM = (() => {
     return seen;
   }
 
-  return { setElements, valenceFor, bondEnergy, polarity, idealLength, graph, ringBonds, ringSize, components, kekulize, electrons, hybrid, shape, idealAngle,
+  return { setElements, valenceFor, bondEnergy, polarity, idealLength, typicalLength, graph, ringBonds, ringSize, components, kekulize, electrons, hybrid, shape, idealAngle,
     gasteiger, dipole, formula, mass, check, fingerprint, makeFF, ffGrad, relax, between, rigidStep, hbonds, polarH, forcesOf, side,
     DIPOLE, UFF, VAL, VE, GROUP, isMetal, EN: () => EN, VDW: () => VDW, MASS: () => MASS };
 })();
